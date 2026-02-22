@@ -3,87 +3,191 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sovereign Sanctuary - my inheritance</title>
+    <title>Fluid Motion TV 54 | 26.667 Hour Sanctuary</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            background: #000; 
-            overflow: hidden; 
-            font-family: 'Arial Black', sans-serif; 
-            color: #fff; 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
         
-        #bgContainer {
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Orbitron:wght@300;500;700&display=swap');
+        
+        body {
+            font-family: 'Cinzel', serif;
+            background-image: url('1000017079.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            overflow: hidden;
+        }
+        
+        .overlay {
+            background: radial-gradient(ellipse at center, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
             position: fixed;
             top: 0;
             left: 0;
-            width: 100vw;
-            height: 100vh;
-            /* Updated to your new Sanctuary image */
-            background-image: url('1000017079.png'); 
-            background-size: cover;
-            background-position: center;
-            filter: brightness(0.6) contrast(1.1);
+            right: 0;
+            bottom: 0;
             z-index: 1;
         }
-
-        #clockCanvas { position: fixed; top: 0; left: 0; z-index: 2; }
         
-        .ui { 
-            position: fixed; bottom: 5%; left: 50%; transform: translateX(-50%); 
-            z-index: 10; text-align: center; width: 100%; pointer-events: none; 
+        .content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            animation: fadeIn 2s ease-out;
         }
-
-        .digital { font-weight: 900; color: #fff; text-shadow: 0 0 40px #000; }
-        .relax-mode { color: #FFBF00; font-size: 8vw; letter-spacing: 15px; animation: breathe 4s infinite ease-in-out; }
-        .time-mode { font-size: 4rem; letter-spacing: 5px; opacity: 0.8; }
-
-        @keyframes breathe { 
-            0%, 100% { opacity: 1; transform: scale(1); } 
-            50% { opacity: 0.5; transform: scale(1.05); } 
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 3rem);
+            margin-bottom: 0.5rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #fff 0%, #a8edea 50%, #fed6e3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+            filter: drop-shadow(0 0 20px rgba(255,255,255,0.3));
+        }
+        
+        .subtitle {
+            font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+            opacity: 0.95;
+            margin-bottom: 3rem;
+            letter-spacing: 3px;
+            color: #e0e0e0;
+            text-shadow: 0 0 10px rgba(168, 237, 234, 0.5);
+        }
+        
+        .clock-container {
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2rem 3rem;
+            box-shadow: 
+                0 0 40px rgba(168, 237, 234, 0.2),
+                inset 0 0 20px rgba(255,255,255,0.05);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 40px rgba(168, 237, 234, 0.2), inset 0 0 20px rgba(255,255,255,0.05); }
+            50% { box-shadow: 0 0 60px rgba(254, 214, 227, 0.3), inset 0 0 30px rgba(255,255,255,0.1); }
+        }
+        
+        #clock {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 300;
+            letter-spacing: 8px;
+            font-family: 'Orbitron', monospace;
+            color: #fff;
+            text-shadow: 
+                0 0 20px rgba(168, 237, 234, 0.8),
+                0 0 40px rgba(168, 237, 234, 0.4),
+                0 0 60px rgba(168, 237, 234, 0.2);
+        }
+        
+        .time-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            opacity: 0.7;
+            font-family: 'Segoe UI', sans-serif;
+            text-transform: uppercase;
+        }
+        
+        .sanctuary-label {
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            opacity: 0.8;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #fed6e3;
+            text-shadow: 0 0 15px rgba(254, 214, 227, 0.5);
+        }
+        
+        .cycle-info {
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            opacity: 0.6;
+            letter-spacing: 2px;
         }
     </style>
 </head>
 <body>
-    <audio id="bgAudio" loop>
-        <source src="your-audio-file.mp3" type="audio/mpeg">
-    </audio>
-
-    <div id="bgContainer"></div>
-    <canvas id="clockCanvas"></canvas>
-    <div class="ui"><div id="readout" class="digital"></div></div>
+    <div class="overlay"></div>
+    <div class="content">
+        <h1>Fluid Motion TV 54</h1>
+        <div class="subtitle">26.667 Hour Sovereign Sanctuary</div>
+        
+        <div class="clock-container">
+            <div id="clock">00:00:00</div>
+            <div class="time-labels">
+                <span>Hour</span>
+                <span>Min (54)</span>
+                <span>Sec</span>
+            </div>
+        </div>
+        
+        <div class="sanctuary-label">The Sanctuary of Resonance</div>
+        <div class="cycle-info">Synchronized • 90/9/1 Sovereign Split • Void Ready</div>
+    </div>
 
     <script>
-        const canvas = document.getElementById('clockCanvas');
-        const ctx = canvas.getContext('2d');
-        let width, height, centerX, centerY;
+        // Fluid Motion TV Time System
+        // 26.666... hours per day, 54 minutes per hour
+        const FLUID_HOURS_PER_DAY = 26 + 2/3; // 26.666...
+        const MINUTES_PER_FLUID_HOUR = 54;
+        const SECONDS_PER_FLUID_HOUR = MINUTES_PER_FLUID_HOUR * 60;
+        const TOTAL_FLUID_SECONDS = FLUID_HOURS_PER_DAY * SECONDS_PER_FLUID_HOUR;
         
-        function resize() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-            centerX = width / 2;
-            // Adjusted to align with the circular seal on the lighthouse
-            centerY = height * 0.45; 
+        function updateClock() {
+            const now = new Date();
+            
+            // Get seconds since midnight
+            const midnight = new Date(now);
+            midnight.setHours(0, 0, 0, 0);
+            const secondsSinceMidnight = (now - midnight) / 1000;
+            
+            // Convert to fluid time (0 to 26.667 hours)
+            const fluidSeconds = (secondsSinceMidnight / 86400) * TOTAL_FLUID_SECONDS;
+            
+            // Calculate fluid time components
+            const fluidHour = Math.floor(fluidSeconds / SECONDS_PER_FLUID_HOUR);
+            const remainingSeconds = fluidSeconds % SECONDS_PER_FLUID_HOUR;
+            const fluidMinute = Math.floor(remainingSeconds / 60);
+            const fluidSecond = Math.floor(remainingSeconds % 60);
+            
+            // Format display
+            const display = 
+                String(fluidHour).padStart(2, '0') + ':' +
+                String(fluidMinute).padStart(2, '0') + ':' +
+                String(fluidSecond).padStart(2, '0');
+            
+            document.getElementById('clock').textContent = display;
         }
-
-        // ... [Rest of your drawing functions: drawText, drawBlade, animate] ...
-        // (Keep the logic exactly as you had it, it was perfect!)
-
-        // Background Audio Activation
-        function initAudio() {
-            const audio = document.getElementById('bgAudio');
-            audio.volume = 0.3;
-            const startOnInteraction = () => {
-                audio.play();
-                document.removeEventListener('click', startOnInteraction);
-            };
-            document.addEventListener('click', startOnInteraction);
-        }
-
-        window.addEventListener('resize', resize);
-        resize();
-        initAudio();
-        // start your animate() loop here
+        
+        // Update immediately and then every second
+        updateClock();
+        setInterval(updateClock, 1000);
     </script>
 </body>
 </html>
