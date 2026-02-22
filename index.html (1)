@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluid Motion TV 54 | 26.667 Hour Sanctuary</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('sanctuary-bg.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 0 0 20px rgba(0,0,0,0.8);
+        }
+        
+        .overlay {
+            background: rgba(0, 0, 0, 0.3);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1;
+        }
+        
+        .content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        
+        #clock {
+            font-size: 5rem;
+            font-weight: 300;
+            letter-spacing: 5px;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 30px rgba(255,255,255,0.5);
+        }
+        
+        .sanctuary-label {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+    <div class="content">
+        <h1>Fluid Motion TV 54</h1>
+        <div class="subtitle">26.667 Hour Sovereign Sanctuary</div>
+        <div id="clock">Loading...</div>
+        <div class="sanctuary-label">Synchronise Time TV • The Sanctuary of Resonance</div>
+    </div>
+
+    <script>
+        // Your 54-minute hour / 26.667-hour cycle calculation here
+        function updateClock() {
+            const now = new Date();
+            const totalSeconds = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+            const totalDaySeconds = 24 * 3600;
+            
+            // Convert to 26.667-hour day (26 hours + 40 minutes = 1600 minutes total)
+            const fluidHours = 26.6666666667;
+            const fluidSeconds = (totalSeconds / totalDaySeconds) * (fluidHours * 54 * 60);
+            
+            const fh = Math.floor(fluidSeconds / (54 * 60));
+            const fm = Math.floor((fluidSeconds % (54 * 60)) / 60);
+            const fs = Math.floor(fluidSeconds % 60);
+            
+            document.getElementById('clock').textContent = 
+                `${fh.toString().padStart(2, '0')}:${fm.toString().padStart(2, '0')}:${fs.toString().padStart(2, '0')}`;
+        }
+        
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
