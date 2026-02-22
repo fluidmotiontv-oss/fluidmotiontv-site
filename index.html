@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0a0a1a">
+    <meta name="description" content="Fluid Motion TV - 54 Minute Hour Clock. High Resolution Era time system by Tim Doing.">
+    <meta name="author" content="Tim Doing - Fluid Motion TV">
+    
+    <!-- Open Graph for sharing previews -->
+    <meta property="og:title" content="Fluid Motion TV Clock">
+    <meta property="og:description" content="54 Minute Hours • 26.667 Hour Days • Interactive Lotus Clock">
+    <meta property="og:type" content="website">
+    
+    <title>Fluid Motion TV</title>
+    
+    <!-- App icon -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%230a0a1a' stroke='%2300ffff' stroke-width='3'/%3E%3Ctext x='50' y='58' text-anchor='middle' fill='%2300ffff' font-size='35' font-family='monospace'%3E54%3C/text%3E%3C/svg%3E">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        html, body { 
+            height: 100%; 
+            width: 100%; 
+            overflow: hidden;
+            background: #0a0a1a;
+            font-family: 'Courier New', Courier, monospace;
+            touch-action: none;
+        }
+
+        .bg-layer {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 50%, #0a0a1a 100%);
+            z-index: -2;
+        }
+        
+        .bg-layer::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle at 30% 70%, rgba(0,255,255,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 30%, rgba(255,0,110,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 50% 50%, rgba(131,56,236,0.05) 0%, transparent 60%);
+            animation: bgRotate 60s linear infinite;
+        }
+        
+        @keyframes bgRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        #canvas { 
+            display: block; 
+            width: 100%; 
+            height: 100%; 
+            position: relative; 
+            z-index: 1;
+        }
+
+        .ui-layer {
+            position: fixed;
+            pointer-events: none;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+
+        /* Branding Header */
+        .brand-header {
+            position: absolute;
+            top: 12px;
+            left: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+            pointer-events: auto;
+        }
+
+        .brand-name {
+            color: #00ffff;
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px rgba(0,255,255,0.5);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .brand-name:hover {
+            text-shadow: 0 0 20px rgba(0,255,255,0.9);
+            transform: translateX(3px);
+        }
+
+        .brand-tagline {
+            color: #94a3b8;
+            font-size: clamp(0.65rem, 2vw, 0.75rem);
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        .youtube-link {
+            margin-top: 8px;
+            background: rgba(255, 0, 0, 0.15);
+            border: 1px solid #ff0000;
+            color: #ff4444;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: clamp(0.7rem, 2vw, 0.8rem);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .youtube-link:hover, .youtube-link:active {
+            background: #ff0000;
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255,0,0,0.4);
+        }
+
+        .youtube-link svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        .harmony-badge {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 8px 15px;
+            color: #ffbe0b;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(5px);
+        }
+
+        .apex { 
+            position: absolute; 
+            top: 16%; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            text-align: center; 
+        }
+        .apex-text { 
+            color: white; 
+            font-size: clamp(0.9rem, 3vw, 1.2rem); 
+            font-weight: bold; 
+            letter-spacing: 4px; 
+            text-shadow: 0 0 20px rgba(0,255,255,0.5);
+            animation: pulse 3s ease-in-out infinite;
+        }
+        .apex-triangle { 
+            width: 0; 
+            height: 0; 
+            border-left: 14px solid transparent; 
+            border-right: 14px solid transparent; 
+            border-bottom: 22px solid #00ffff; 
+            margin: 8px auto 0; 
+            filter: drop-shadow(0 0 15px #00ffff);
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; text-shadow: 0 0 40px rgba(0,255,255,0.9); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .labels { 
+            position: absolute; 
+            bottom: 30%; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            text-align: center; 
+            width: 90%;
+        }
+        .main-label { 
+            color: white; 
+            font-size: clamp(1rem, 4vw, 1.3rem); 
+            font-weight: bold; 
+            letter-spacing: 2px; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            transition: all 0.3s;
+        }
+        .sub-label { 
+            color: #94a3b8; 
+            font-size: clamp(0.7rem, 2.5vw, 0.85rem); 
+            margin-top: 5px; 
+            opacity: 0.8;
+        }
+
+        .time-panel {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.95);
+            border: 2px solid #4ade80;
+            border-radius: 16px;
+            padding: 20px 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            width: 90%;
+            max-width: 380px;
+            pointer-events: auto;
+        }
+
+        .time-display { 
+            font-size: clamp(2.2rem, 9vw, 3.5rem); 
+            color: #00ffff; 
+            font-weight: bold; 
+            text-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
+            letter-spacing: 2px;
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .sub-display { 
+            font-size: clamp(0.7rem, 2.5vw, 0.85rem); 
+            color: #94a3b8; 
+            margin-top: 8px;
+        }
+
+        .controls { 
+            position: absolute; 
+            bottom: 140px;
+            right: 15px; 
+            pointer-events: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        button { 
+            background: rgba(74, 222, 128, 0.15); 
+            border: 1px solid #4ade80;
+            padding: 10px; 
+            border-radius: 10px; 
+            color: #4ade80;
+            font-weight: bold; 
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            font-size: 0.9rem;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        button:hover, button:active { 
+            background: #4ade80; 
+            color: #0a0a1a;
+            transform: scale(1.1);
+        }
+
+        .info-btn {
+            position: absolute;
+            bottom: 140px;
+            left: 15px;
+            background: rgba(0, 255, 255, 0.15);
+            border: 1px solid #00ffff;
+            color: #00ffff;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 10, 26, 0.95);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            pointer-events: auto;
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background: rgba(15, 23, 42, 0.9);
+            border: 2px solid #4ade80;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            color: white;
+        }
+
+        .modal-content h2 {
+            color: #00ffff;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .modal-content p {
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .modal-content .highlight {
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        .close-modal {
+            background: #4ade80;
+            color: #0a0a1a;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+            margin-top: 10px;
+        }
+
+        .youtube-btn-large {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ff0000;
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .youtube-btn-large:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255,0,0,0.4);
+        }
+
+        @media (max-width: 600px) {
+            .brand-header { top: 10px; left: 12px; }
+            .harmony-badge { top: 10px; right: 12px; padding: 6px 12px; font-size: 0.75rem; }
+            .time-panel { padding: 15px 20px; bottom: 15px; }
+            .controls { bottom: 125px; right: 12px; }
+            .info-btn { bottom: 125px; left: 12px; }
+            button { width: 40px; height: 40px; font-size: 0.85rem; }
+            .apex { top: 18%; }
+            .labels { bottom: 32%; }
+        }
+
+        @media (display-mode: standalone) {
+            .brand-header { top: 40px; }
+            .harmony-badge { top: 40px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-layer"></div>
+    <canvas id="canvas"></canvas>
+    
+    <div class="ui-layer">
+        <!-- Branding & YouTube -->
+        <div class="brand-header">
+            <a href="https://youtube.com/@fluidmotiontv?si=XT9wxuSPjRsKVrP1" target="_blank" class="brand-name" onclick="event.stopPropagation()">
+                <span>◈</span>
+                <span>FLUID MOTION TV</span>
+            </a>
+            <div class="brand-tagline">High Resolution Era</div>
+            <a href="https://youtube.com/@fluidmotiontv?si=XT9wxuSPjRsKVrP1" target="_blank" class="youtube-link" onclick="event.stopPropagation()">
+                <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                <span>Subscribe</span>
+            </a>
+        </div>
+
+        <div class="harmony-badge">
+            <span>♪</span>
+            <span id="harmonyNote">C</span>
+        </div>
+        
+        <div class="apex">
+            <div class="apex-text">APEX</div>
+            <div class="apex-triangle"></div>
+        </div>
+        
+        <div class="labels">
+            <div class="main-label" id="cycleLabel">54 MINUTE HOUR</div>
+            <div class="sub-label">26.667 Hour Day • 90/9/1 Sovereign Split</div>
+        </div>
+        
+        <div class="time-panel">
+            <div class="time-display" id="fluidTime">00:00:00</div>
+            <div class="sub-display" id="standardTime">Standard: 00:00:00</div>
+        </div>
+        
+        <div class="controls">
+            <button onclick="togglePulse()" id="pulseBtn" title="Toggle Pulse">◉</button>
+            <button onclick="toggleParticles()" id="partBtn" title="Toggle Particles">✦</button>
+            <button onclick="toggleFullscreen()" title="Fullscreen">⛶</button>
+        </div>
+
+        <button class="info-btn" onclick="showInfo()" title="About">?</button>
+    </div>
+
+    <!-- Info Modal -->
+    <div class="modal" id="infoModal" onclick="hideInfo(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h2>◈ Fluid Motion TV</h2>
+            <p>
+                Welcome to the <span class="highlight">High Resolution Era</span> time system.
+                <br><br>
+                • <span class="highlight">54-minute hours</span> for enhanced flow<br>
+                • <span class="highlight">26.667-hour days</span> for natural rhythm<br>
+                • <span class="highlight">5-petal lotus</span> tracks your progress<br>
+                • <span class="highlight">Harmony notes</span> shift with each phase<br>
+                <br>
+                Part of the 90/9/1 Sovereign Split economy.
+                <br><br>
+                Created by <span class="highlight">Tim Doing</span>
+            </p>
+            <a href="https://youtube.com/@fluidmotiontv?si=XT9wxuSPjRsKVrP1" target="_blank" class="youtube-btn-large">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                <span>Watch on YouTube</span>
+            </a>
+            <br>
+            <button class="close-modal" onclick="hideInfo()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Fluid Motion TV Clock - Self-contained
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height, centerX, centerY;
+        let particles = [], rippleParticles = [];
+        let mouseX = 0, mouseY = 0, targetMouseX = 0, targetMouseY = 0;
+        let pulseActive = true, particlesActive = true;
+        let time = 0, lastSecond = -1;
+        
+        const colors = ['#ff006e', '#fb5607', '#ffbe0b', '#8338ec', '#3a86ff'];
+        const harmonyNotes = ['C', 'D', 'E', 'G', 'A'];
+        const particleColors = ['#ffffff', '#fff9e6', '#ffbe0b', '#00ffff', '#4ade80'];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            centerX = width / 2; 
+            centerY = height / 2 - (height * 0.06);
+            initParticles();
+        }
+
+        function initParticles() {
+            const count = width < 600 ? 40 : 80;
+            particles = Array(count).fill().map(() => ({
+                x: Math.random() * width, 
+                y: Math.random() * height,
+                size: Math.random() * 2 + 0.5, 
+                speedX: (Math.random() - 0.5) * 0.3, 
+                speedY: (Math.random() - 0.5) * 0.6,
+                alpha: Math.random() * 0.5 + 0.1,
+                color: particleColors[Math.floor(Math.random() * particleColors.length)],
+                pulse: Math.random() * Math.PI * 2
+            }));
+        }
+
+        function updateMouse() {
+            targetMouseX += (mouseX - targetMouseX) * 0.1;
+            targetMouseY += (mouseY - targetMouseY) * 0.1;
+        }
+
+        function drawParticles() {
+            if (!particlesActive) return;
+            
+            particles.forEach((p, i) => {
+                const dx = p.x - targetMouseX;
+                const dy = p.y - targetMouseY;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                
+                if (dist < 120) {
+                    const force = (120 - dist) / 120;
+                    p.x += (dx / dist) * force * 2;
+                    p.y += (dy / dist) * force * 2;
+                }
+                
+                p.x += p.speedX + Math.sin(time * 0.001 + i) * 0.15;
+                p.y += p.speedY;
+                p.pulse += 0.02;
+                
+                if (p.x < -10) p.x = width + 10;
+                if (p.x > width + 10) p.x = -10;
+                if (p.y < -10) p.y = height + 10;
+                if (p.y > height + 10) p.y = -10;
+                
+                const pulseSize = p.size + Math.sin(p.pulse) * 0.3;
+                const alpha = p.alpha + Math.sin(p.pulse) * 0.15;
+                
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, Math.max(0.1, pulseSize), 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+                ctx.fill();
+            });
+            ctx.globalAlpha = 1.0;
+        }
+
+        function drawRipples() {
+            rippleParticles = rippleParticles.filter(r => r.life > 0);
+            rippleParticles.forEach(r => {
+                r.life -= 0.025;
+                r.radius += 1.5;
+                
+                ctx.beginPath();
+                ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+                ctx.strokeStyle = `rgba(0, 255, 255, ${r.life * 0.4})`;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            });
+        }
+
+        function drawLotus(progress) {
+            const radius = Math.min(width, height) * 0.26;
+            const currentPetal = Math.floor(progress * 5);
+            
+            const dx = targetMouseX - centerX;
+            const dy = targetMouseY - centerY;
+            const mouseAngle = Math.atan2(dy, dx) + Math.PI / 2;
+            const normalizedMouseAngle = mouseAngle < 0 ? mouseAngle + Math.PI * 2 : mouseAngle;
+            const hoveredPetal = Math.floor(normalizedMouseAngle / (Math.PI * 2 / 5)) % 5;
+            const mouseDist = Math.sqrt(dx*dx + dy*dy);
+            
+            for (let i = 0; i < 5; i++) {
+                const angle = i * (Math.PI * 2 / 5) - Math.PI / 2;
+                const isActive = i === currentPetal;
+                const isHovered = i === hoveredPetal && mouseDist < radius * 1.3;
+                
+                const glowIntensity = isActive ? 35 : (isHovered ? 25 : 0);
+                ctx.shadowBlur = pulseActive ? glowIntensity : glowIntensity * 0.5;
+                ctx.shadowColor = colors[i];
+                
+                ctx.beginPath();
+                const tipX = centerX + radius * 0.85 * Math.cos(angle);
+                const tipY = centerY + radius * 0.85 * Math.sin(angle);
+                const base1X = centerX + radius * 0.12 * Math.cos(angle - 0.4);
+                const base1Y = centerY + radius * 0.12 * Math.sin(angle - 0.4);
+                const base2X = centerX + radius * 0.12 * Math.cos(angle + 0.4);
+                const base2Y = centerY + radius * 0.12 * Math.sin(angle + 0.4);
+                const ctrl1X = centerX + radius * 0.55 * Math.cos(angle - 0.2);
+                const ctrl1Y = centerY + radius * 0.55 * Math.sin(angle - 0.2);
+                const ctrl2X = centerX + radius * 0.55 * Math.cos(angle + 0.2);
+                const ctrl2Y = centerY + radius * 0.55 * Math.sin(angle + 0.2);
+                
+                ctx.moveTo(base1X, base1Y);
+                ctx.quadraticCurveTo(ctrl1X, ctrl1Y, tipX, tipY);
+                ctx.quadraticCurveTo(ctrl2X, ctrl2Y, base2X, base2Y);
+                ctx.closePath();
+                
+                const grad = ctx.createRadialGradient(centerX, centerY, 0, tipX, tipY, radius);
+                const alpha = isActive ? 'FF' : (isHovered ? 'CC' : '60');
+                grad.addColorStop(0, colors[i] + '15');
+                grad.addColorStop(1, colors[i] + alpha);
+                
+                ctx.fillStyle = grad;
+                ctx.fill();
+                
+                ctx.strokeStyle = isActive ? '#ffffff' : (isHovered ? colors[i] : 'rgba(255,255,255,0.3)');
+                ctx.lineWidth = isActive ? 3 : (isHovered ? 2.5 : 1.5);
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+                
+                ctx.fillStyle = isActive ? '#ffffff' : (isHovered ? colors[i] : 'rgba(255,255,255,0.6)');
+                ctx.font = isHovered ? 'bold 14px monospace' : 'bold 12px monospace';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                const labelX = centerX + radius * 0.6 * Math.cos(angle);
+                const labelY = centerY + radius * 0.6 * Math.sin(angle);
+                const floatY = Math.sin(time * 0.003 + i) * 2;
+                ctx.fillText(`${Math.round((i + 1) * 10.8)}m`, labelX, labelY + floatY);
+                
+                if (isActive) {
+                    const noteEl = document.getElementById('harmonyNote');
+                    noteEl.textContent = harmonyNotes[i];
+                    noteEl.style.color = colors[i];
+                }
+            }
+        }
+
+        function drawProgress(progress) {
+            const radius = Math.min(width, height) * 0.29;
+            
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(0, 255, 255, 0.1)';
+            ctx.lineWidth = 5;
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * progress);
+            ctx.strokeStyle = '#00ffff';
+            ctx.lineWidth = 5;
+            ctx.lineCap = 'round';
+            ctx.shadowBlur = pulseActive ? 18 + Math.sin(time * 0.008) * 6 : 10;
+            ctx.shadowColor = '#00ffff';
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+            
+            for (let i = 0; i < 5; i++) {
+                const dotAngle = -Math.PI / 2 + (Math.PI * 2 / 5) * i;
+                const dotX = centerX + radius * Math.cos(dotAngle);
+                const dotY = centerY + radius * Math.sin(dotAngle);
+                
+                ctx.beginPath();
+                ctx.arc(dotX, dotY, i === Math.floor(progress * 5) ? 5 : 3, 0, Math.PI * 2);
+                ctx.fillStyle = i === Math.floor(progress * 5) ? '#ffffff' : 'rgba(0,255,255,0.4)';
+                ctx.fill();
+            }
+        }
+
+        function drawCenter() {
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, 38, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(0, 255, 255, 0.2)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, 35, 0, Math.PI * 2);
+            ctx.strokeStyle = '#00ffff';
+            ctx.lineWidth = 3;
+            ctx.shadowBlur = pulseActive ? 22 : 10;
+            ctx.shadowColor = '#00ffff';
+            ctx.stroke();
+            
+            const grad = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, 32);
+            grad.addColorStop(0, '#ffffff');
+            grad.addColorStop(0.5, '#00ffff');
+            grad.addColorStop(1, 'rgba(0, 255, 255, 0.1)');
+            
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, 32, 0, Math.PI * 2);
+            ctx.fillStyle = grad;
+            ctx.fill();
+            ctx.shadowBlur = 0;
+            
+            if (pulseActive) {
+                const pulseRadius = 35 + Math.sin(time * 0.005) * 3;
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, pulseRadius, 0, Math.PI * 2);
+                ctx.strokeStyle = `rgba(0, 255, 255, ${0.25 + Math.sin(time * 0.005) * 0.15})`;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+        }
+
+        function updateTime() {
+            const now = new Date();
+            const totalSeconds = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds() + now.getMilliseconds() / 1000;
+            const fluidHour = Math.floor(totalSeconds / 3240);
+            const remainder = totalSeconds % 3240;
+            const fluidMinute = Math.floor(remainder / 60);
+            const fluidSecond = Math.floor(remainder % 60);
+            
+            const timeString = `${String(fluidHour).padStart(2, '0')}:${String(fluidMinute).padStart(2, '0')}:${String(fluidSecond).padStart(2, '0')}`;
+            
+            if (fluidSecond !== lastSecond) {
+                document.getElementById('fluidTime').textContent = timeString;
+                document.getElementById('standardTime').textContent = `Standard: ${now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit', second:'2-digit'})}`;
+                lastSecond = fluidSecond;
+            }
+            
+            if (fluidMinute === 0 && fluidSecond === 0) {
+                const label = document.getElementById('cycleLabel');
+                label.style.transform = 'scale(1.15)';
+                label.style.color = '#00ffff';
+                label.style.textShadow = '0 0 20px #00ffff';
+                setTimeout(() => {
+                    label.style.transform = 'scale(1)';
+                    label.style.color = 'white';
+                    label.style.textShadow = '2px 2px 4px rgba(0,0,0,0.5)';
+                }, 600);
+            }
+            
+            return remainder / 3240;
+        }
+
+        function animate() {
+            time = Date.now();
+            ctx.clearRect(0, 0, width, height);
+            
+            updateMouse();
+            drawParticles();
+            drawRipples();
+            
+            const progress = updateTime();
+            drawLotus(progress);
+            drawProgress(progress);
+            drawCenter();
+            
+            requestAnimationFrame(animate);
+        }
+
+        // Input handling
+        function handleInput(x, y) {
+            mouseX = x;
+            mouseY = y;
+        }
+
+        canvas.addEventListener('mousemove', e => handleInput(e.clientX, e.clientY));
+        canvas.addEventListener('touchmove', e => {
+            e.preventDefault();
+            handleInput(e.touches[0].clientX, e.touches[0].clientY);
+        }, {passive: false});
+        
+        canvas.addEventListener('touchstart', e => {
+            handleInput(e.touches[0].clientX, e.touches[0].clientY);
+        }, {passive: true});
+
+        canvas.addEventListener('click', e => {
+            if (e.target !== canvas) return;
+            
+            rippleParticles.push({
+                x: e.clientX,
+                y: e.clientY,
+                radius: 5,
+                life: 1.0
+            });
+            
+            const dx = e.clientX - centerX;
+            const dy = e.clientY - centerY;
+            if (Math.sqrt(dx*dx + dy*dy) < 50) togglePulse();
+        });
+        
+        canvas.addEventListener('touchend', e => {
+            if (e.changedTouches.length > 0) {
+                rippleParticles.push({
+                    x: e.changedTouches[0].clientX,
+                    y: e.changedTouches[0].clientY,
+                    radius: 5,
+                    life: 1.0
+                });
+            }
+        });
+
+        // Controls
+        function togglePulse() {
+            pulseActive = !pulseActive;
+            document.getElementById('pulseBtn').style.opacity = pulseActive ? '1' : '0.4';
+        }
+
+        function toggleParticles() {
+            particlesActive = !particlesActive;
+            document.getElementById('partBtn').style.opacity = particlesActive ? '1' : '0.4';
+            if (particlesActive) initParticles();
+        }
+
+        function toggleFullscreen() {
+            const elem = document.documentElement;
+            if (!document.fullscreenElement) {
+                elem.requestFullscreen?.() || elem.webkitRequestFullscreen?.();
+            } else {
+                document.exitFullscreen?.() || document.webkitExitFullscreen?.();
+            }
+        }
+
+        function showInfo() {
+            document.getElementById('infoModal').classList.add('active');
+        }
+
+        function hideInfo(e) {
+            if (!e || e.target.id === 'infoModal' || e.target.classList.contains('close-modal')) {
+                document.getElementById('infoModal').classList.remove('active');
+            }
+        }
+
+        // Init
+        window.addEventListener('resize', resize);
+        resize();
+        animate();
+
+        // Keep awake
+        if ('wakeLock' in navigator) {
+            navigator.wakeLock.request('screen').catch(() => {});
+        }
+    </script>
+</body>
+</html>
