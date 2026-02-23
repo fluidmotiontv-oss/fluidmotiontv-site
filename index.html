@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sovereign Sanctuary - Fluid Motion TV 54</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Orbitron:wght@300;500;700&display=swap');
+        
+        body { 
+            background: #000; 
+            overflow: hidden; 
+            font-family: 'Cinzel', serif;
+            color: #fff; 
+        }
+        
+        #bgContainer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: url('1000017079.png'); 
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.5) contrast(1.1);
+            z-index: 1;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.4) 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        #clockCanvas { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            z-index: 3;
+        }
+        
+        .ui { 
+            position: fixed; 
+            bottom: 5%; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            z-index: 10; 
+            text-align: center; 
+            width: 100%; 
+            pointer-events: none;
+            padding: 0 20px;
+        }
+
+        .digital { 
+            font-weight: 900; 
+            color: #fff; 
+            text-shadow: 0 0 40px rgba(0,0,0,0.8);
+            margin-bottom: 1rem;
+        }
+        
+        .fluid-time { 
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(2rem, 5vw, 4rem);
+            letter-spacing: 8px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 20px rgba(168, 237, 234, 0.5));
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        .standard-time {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            letter-spacing: 4px;
+            opacity: 0.7;
+            color: #e0e0e0;
+            margin-top: 0.5rem;
+        }
+        
+        .labels {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 0.5rem;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            opacity: 0.6;
+            text-transform: uppercase;
+        }
+
+        .sanctuary-label {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #fed6e3;
+            text-shadow: 0 0 15px rgba(254, 214, 227, 0.5);
+        }
+
+        .wedge-info {
+            margin-top: 0.5rem;
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            opacity: 0.5;
+            color: #FFBF00;
+            text-transform: uppercase;
+        }
+
+        @keyframes pulse { 
+            0%, 100% { opacity: 1; filter: drop-shadow(0 0 20px rgba(168, 237, 234, 0.5)); } 
+            50% { opacity: 0.8; filter: drop-shadow(0 0 30px rgba(254, 214, 227, 0.6)); } 
+        }
+    </style>
+</head>
+<body>
+    <div id="bgContainer"></div>
+    <div class="overlay"></div>
+    <canvas id="clockCanvas"></canvas>
+    
+    <div class="ui">
+        <div class="digital fluid-time" id="fluidReadout">00:00:00</div>
+        <div class="digital standard-time" id="standardReadout">00:00:00</div>
+        <div class="labels">
+            <span>Fluid Time (54m)</span>
+            <span>Standard Time</span>
+        </div>
+        <div class="sanctuary-label">The Sanctuary of Resonance • 26.667 Hour Cycle</div>
+        <div class="wedge-info">9° Wedge • 18min Wrist Turn • 13.333 Cycles</div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('clockCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, centerX, centerY;
+        
+        // Fluid Time Constants
+        const FLUID_HOURS_PER_DAY = 26 + 2/3;
+        const MINUTES_PER_FLUID_HOUR = 54;
+        const SECONDS_PER_FLUID_HOUR = MINUTES_PER_FLUID_HOUR * 60;
+        const TOTAL_FLUID_SECONDS = FLUID_HOURS_PER_DAY * SECONDS_PER_FLUID_HOUR;
+        
+        // Wedge Constants
+        const WEDGE_ANGLE = 9;
+        const WEDGE_HALF = WEDGE_ANGLE / 2;
+        
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            centerX = width / 2;
+            centerY = height * 0.42;
+        }
+        
+        window.addEventListener('resize', resize);
+        resize();
+        
+        function getFluidTime() {
+            const now = new Date();
+            const midnight = new Date(now);
+            midnight.setHours(0, 0, 0, 0);
+            const secondsSinceMidnight = (now - midnight) / 1000;
+            
+            const fluidSeconds = (secondsSinceMidnight / 86400) * TOTAL_FLUID_SECONDS;
+            
+            const fluidHour = Math.floor(fluidSeconds / SECONDS_PER_FLUID_HOUR);
+            const remainingSeconds = fluidSeconds % SECONDS_PER_FLUID_HOUR;
+            const fluidMinute = Math.floor(remainingSeconds / 60);
+            const fluidSecond = Math.floor(remainingSeconds % 60);
+            
+            const hourHandAngle = (fluidSeconds / SECONDS_PER_FLUID_HOUR / FLUID_HOURS_PER_DAY) * 360;
+            const minuteHandAngle = (remainingSeconds / SECONDS_PER_FLUID_HOUR) * 360;
+            const secondHandAngle = (fluidSecond / 60) * 360;
+            
+            return {
+                hours: fluidHour,
+                minutes: fluidMinute,
+                seconds: fluidSecond,
+                hourAngle: hourHandAngle,
+                minuteAngle: minuteHandAngle,
+                secondAngle: secondHandAngle,
+                standard: now
+            };
+        }
+        
+        function drawHand(angle, length, width, color, glow = true) {
+            ctx.save();
+            ctx.translate(centerX, centerY);
+            ctx.rotate((angle - 90) * Math.PI / 180);
+            
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(length, 0);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = width;
+            ctx.lineCap = 'round';
+            
+            if (glow) {
+                ctx.shadowColor = color;
+                ctx.shadowBlur = 20;
+            }
+            
+            ctx.stroke();
+            ctx.restore();
+        }
+        
+        function drawWedge(radius) {
+            const startAngle = (-90 - WEDGE_HALF) * Math.PI / 180;
+            const endAngle = (-90 + WEDGE_HALF) * Math.PI / 180;
+            
+            ctx.save();
+            
+            // Outer glow
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.arc(centerX, centerY, radius + 25, startAngle, endAngle);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(255, 191, 0, 0.15)';
+            ctx.shadowColor = '#FFBF00';
+            ctx.shadowBlur = 40;
+            ctx.fill();
+            
+            // Main wedge body
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.arc(centerX, centerY, radius + 15, startAngle, endAngle);
+            ctx.closePath();
+            const gradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, radius + 15);
+            gradient.addColorStop(0, 'rgba(255, 191, 0, 0.4)');
+            gradient.addColorStop(1, 'rgba(255, 191, 0, 0.1)');
+            ctx.fillStyle = gradient;
+            ctx.shadowBlur = 30;
+            ctx.fill();
+            
+            // Border lines
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.lineTo(
+                centerX + Math.cos(startAngle) * (radius + 15),
+                centerY + Math.sin(startAngle) * (radius + 15)
+            );
+            ctx.moveTo(centerX, centerY);
+            ctx.lineTo(
+                centerX + Math.cos(endAngle) * (radius + 15),
+                centerY + Math.sin(endAngle) * (radius + 15)
+            );
+            ctx.strokeStyle = 'rgba(255, 191, 0, 0.8)';
+            ctx.lineWidth = 2;
+            ctx.shadowBlur = 15;
+            ctx.stroke();
+            
+            // Center line (dashed)
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.lineTo(
+                centerX + Math.cos(-90 * Math.PI / 180) * (radius + 20),
+                centerY + Math.sin(-90 * Math.PI / 180) * (radius + 20)
+            );
+            ctx.strokeStyle = 'rgba(255, 191, 0, 0.9)';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([5, 5]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            
+            ctx.restore();
+        }
+        
+        function drawClockFace() {
+            const radius = Math.min(width, height) * 0.25;
+            
+            // Draw wedge first (behind other elements)
+            drawWedge(radius);
+            
+            // Outer glow ring
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius + 10, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(168, 237, 234, 0.3)';
+            ctx.lineWidth = 2;
+            ctx.shadowColor = 'rgba(168, 237, 234, 0.5)';
+            ctx.shadowBlur = 30;
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+            
+            // Inner ring
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            
+            // Hour markers (27 marks for 26.667 hours)
+            for (let i = 0; i < 27; i++) {
+                const angle = (i * 360 / 27) * Math.PI / 180;
+                const x1 = centerX + Math.cos(angle) * (radius - 15);
+                const y1 = centerY + Math.sin(angle) * (radius - 15);
+                const x2 = centerX + Math.cos(angle) * (radius - 5);
+                const y2 = centerY + Math.sin(angle) * (radius - 5);
+                
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.strokeStyle = i % 2 === 0 ? 'rgba(255, 255, 255, 0.6)' : 'rgba(255, 255, 255, 0.3)';
+                ctx.lineWidth = i % 2 === 0 ? 3 : 1;
+                ctx.stroke();
+            }
+            
+            // Center dot
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, 8, 0, Math.PI * 2);
+            ctx.fillStyle = '#fff';
+            ctx.shadowColor = '#a8edea';
+            ctx.shadowBlur = 20;
+            ctx.fill();
+            ctx.shadowBlur = 0;
+            
+            return radius;
+        }
+        
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            const time = getFluidTime();
+            const radius = drawClockFace();
+            
+            // Draw hands
+            drawHand(time.hourAngle, radius * 0.5, 6, '#fed6e3', true);
+            drawHand(time.minuteAngle, radius * 0.75, 4, '#a8edea', true);
+            drawHand(time.secondAngle, radius * 0.9, 2, '#ffffff', true);
+            
+            // Update digital displays
+            const fluidStr = 
+                String(time.hours).padStart(2, '0') + ':' +
+                String(time.minutes).padStart(2, '0') + ':' +
+                String(time.seconds).padStart(2, '0');
+            document.getElementById('fluidReadout').textContent = fluidStr;
+            
+            const standardStr = 
+                String(time.standard.getHours()).padStart(2, '0') + ':' +
+                String(time.standard.getMinutes()).padStart(2, '0') + ':' +
+                String(time.standard.getSeconds()).padStart(2, '0');
+            document.getElementById('standardReadout').textContent = standardStr;
+            
+            requestAnimationFrame(animate);
+        }
+        
+        animate();
+    </script>
+</body>
+</html>
