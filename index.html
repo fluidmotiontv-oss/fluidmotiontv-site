@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FLUID MOTION TV | Port Waikato Station</title>
+    <style>
+        body { background: #000; margin: 0; overflow: hidden; touch-action: none; font-family: 'Courier New', monospace; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        
+        #lighthouse-bg { 
+            position: absolute; width: 100vw; height: 100vh; object-fit: cover; z-index: 1; 
+            transition: filter 8s ease-in-out; 
+        }
+
+        #ui-layer { 
+            position: absolute; top: 20px; left: 20px; border-left: 3px solid #00ff41; 
+            padding-left: 20px; z-index: 10; color: #fff; 
+        }
+        .clock26 { 
+            font-size: 2.8rem; font-weight: bold; text-shadow: 0 0 20px #00ff41; 
+            letter-spacing: 4px; transition: all 1s ease; 
+        }
+        .clockStd { font-size: 1rem; color: #00ff41; opacity: 0.6; letter-spacing: 2px; margin-top: 5px; }
+        .brand-label { font-size: 0.9rem; color: #00ff41; letter-spacing: 5px; text-transform: uppercase; font-weight: bold; }
+
+        .res-dot {
+            position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
+            width: 12px; height: 12px; background: #00441b; border: 1px solid #00ff41;
+            border-radius: 50%; cursor: pointer; z-index: 9999; transition: 0.4s; padding: 0;
+        }
+        .res-dot.active { background: #00ff41; box-shadow: 0 0 20px #00ff41; }
+        
+        @keyframes heartbeat {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.02); }
+        }
+        .relax-mode { animation: heartbeat 4s ease-in-out infinite; color: #fff !important; }
+    </style>
+</head>
+<body>
+
+<img id="lighthouse-bg" src="1000016550..png" alt="Sanctuary">
+
+<div id="ui-layer">
+    <div class="brand-label">Fluid Motion TV</div>
+    <div style="font-size: 0.6rem; opacity: 0.7; margin-bottom: 5px;">Port Waikato Station</div>
+    <div id="clock26" class="clock26">--:--:--</div>
+    <div id="clockStd" class="clockStd">LOCAL: --:--:--</div>
+</div>
+
+<button id="ignite-btn" class="res-dot" onclick="toggleResonance()"></button>
+<canvas id="canvas-layer" style="position: absolute; z-index: 2; pointer-events: none;"></canvas>
+
+<script>
+    const canvas = document.getElementById('canvas-layer');
+    const ctx = canvas.getContext('2d');
+    const d26 = document.getElementById('clock26');
+    const dStd = document.getElementById('clockStd');
+    const bg = document.getElementById('lighthouse-bg');
+
+    let gearAngle = 0;
+    let isRelaxing = false;
+    let audioCtx, oscillator, gainNode, isResonating = false;
+
+    function setup() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener('resize', setup);
+    setup();
+
+    function update() {
+        const now = new Date();
+        const h24 = now.getHours();
+        const m = now.getMinutes();
+        const s = now.getSeconds();
+        const totalM = (h24 * 60) + m;
+
+        // DUAL 18-MINUTE RELAX WINDOWS (11:51 to 12:09 AM & PM)
+        const isMiddayRelax = (totalM >= 711 && totalM <= 728);
+        const isMidnightRelax = (totalM >= 1431 || totalM <= 8);
+
+        if (isMiddayRelax || isMidnightRelax) {
+            if (d26.innerText !== "RELAX") {
+                d26.innerText = "RELAX";
+                d26.classList.add('relax-mode');
+                bg.style.filter = "brightness(0.3) saturate(0.2)";
+                isRelaxing = true;
+            }
+        } else {
+            // FLUID MOTION RESONANCE LOGIC
+            const totalS = (h24 * 3600) + (m * 60) + s;
+            const syncRatio = 1.083333; 
+            const resTotal = totalS * syncRatio;
+            const rH = Math.floor(resTotal / 3600) % 26;
+            const rM = Math.floor((resTotal % 3600) / 60);
+            const rS = Math.floor(resTotal % 60);
+
+            d26.innerText = `${rH.toString().padStart(2,'0')}:${rM.toString().padStart(2,'0')}:${rS.toString().padStart(2,'0')}`;
+            d26.classList.remove('relax-mode');
+            bg.style.filter = "brightness(1) saturate(1)";
+            isRelaxing = false;
+        }
+        dStd.innerText = `LOCAL: ${h24.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+    }
+
+    function draw() {
+        update();
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        gearAngle += isRelaxing ? 0.1 : 0.6;
+        ctx.save();
+        ctx.translate(canvas.width/2, canvas.height/2 - 50);
+        ctx.rotate(gearAngle * Math.PI / 180);
+        for(let i=0; i<12; i++) {
+            ctx.rotate(Math.PI / 6);
+            ctx.beginPath(); ctx.arc(72, 0, 4, 0, Math.PI*2);
+            ctx.fillStyle = (i === 0) ? '#fff' : '#00ff41';
+            ctx.fill();
+        }
+        ctx.restore();
+        requestAnimationFrame(draw);
+    }
+
+    function toggleResonance() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            oscillator = audioCtx.createOscillator();
+            gainNode = audioCtx.createGain();
+            oscillator.frequency.setValueAtTime(54, audioCtx.currentTime);
+            gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+            oscillator.connect(gainNode); gainNode.connect(audioCtx.destination);
+            oscillator.start();
+        }
+        isResonating = !isResonating;
+        gainNode.gain.setTargetAtTime(isResonating ? 0.08 : 0, audioCtx.currentTime, 0.5);
+        document.getElementById('ignite-btn').classList.toggle('active');
+    }
+    draw();
+</script>
+</body>
+</html>
