@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>THE SANCTUARY OF RESONANCE</title>
+    <style>
+        body { background: #000; color: #fff; font-family: 'Courier New', monospace; margin: 0; overflow: hidden; touch-action: none; }
+        #ui-layer { position: absolute; top: 20px; left: 20px; border-left: 2px solid #00ff41; padding-left: 15px; z-index: 10; pointer-events: none; }
+        .label { font-size: 0.6rem; color: #00ff41; letter-spacing: 2px; text-transform: uppercase; }
+        .clock26 { font-size: 1.8rem; margin-bottom: 10px; font-weight: bold; text-shadow: 0 0 10px #fff; }
+        canvas { display: block; filter: saturate(1.5) contrast(1.1); }
+    </style>
+</head>
+<body>
+
+<div id="ui-layer">
+    <div class="label">Time Cycle</div>
+    <div id="clockDisplay" class="clock26">00:00:00</div>
+    <div class="label">Engine Status</div>
+    <div style="font-size: 0.8rem;">DRAGON 9 - 0.3ms SYNC</div>
+</div>
+
+<canvas id="sancCanvas"></canvas>
+
+<script>
+    const canvas = document.getElementById('sancCanvas');
+    const ctx = canvas.getContext('2d');
+    const clockDisplay = document.getElementById('clockDisplay');
+
+    let gearAngle = 0;
+    let lastTick = performance.now();
+    const TARGET = 0.3;
+
+    function setup() {
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        canvas.style.width = window.innerWidth + 'px';
+        canvas.style.height = window.innerHeight + 'px';
+        ctx.scale(dpr, dpr);
+    }
+    window.addEventListener('resize', setup);
+    setup();
+
+    function engine() {
+        let now = performance.now();
+        while (now - lastTick >= TARGET) {
+            gearAngle = (lastTick * 0.05) % 360; 
+            lastTick += TARGET;
+        }
+        draw();
+        requestAnimationFrame(engine);
+    }
+
+    function draw() {
+        const w = window.innerWidth, h = window.innerHeight;
+        const cx = w / 2, cy = h / 2;
+        const now = new Date();
+
+        // 26-Hour Logic
+        let progress = ((now.getHours() * 3600) + (now.getMinutes() * 60) + now.getSeconds()) / 86400;
+        let h26 = Math.floor(progress * 26), m26 = Math.floor((progress * 26 * 60) % 60), s26 = Math.floor((progress * 26 * 3600) % 60);
+        clockDisplay.innerText = `${h26.toString().padStart(2,'0')}:${m26.toString().padStart(2,'0')}:${s26.toString().padStart(2,'0')}`;
+
+        ctx.fillStyle = 'rgba(0, 5, 15, 0.3)';
+        ctx.fillRect(0, 0, w, h);
+
+        // --- 1. THE CRYSTAL LIGHTHOUSE CORE ---
+        let grad = ctx.createLinearGradient(cx, cy - 200, cx, cy + 200);
+        grad.addColorStop(0, '#a18cd1'); // Violet top
+        grad.addColorStop(0.3, '#00ff41'); // Green mid
+        grad.addColorStop(0.7, '#f093fb'); // Pink/Red crystals
+        grad.addColorStop(1, '#fbc2eb'); // Bottom glow
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 3;
+
+        // Draw the Lighthouse Shape from your image
+        ctx.beginPath();
+        ctx.moveTo(cx - 40, cy + 150); // Base Left
+        ctx.lineTo(cx + 40, cy + 150); // Base Right
+        ctx.lineTo(cx + 25, cy - 180); // Top Right
+        ctx.lineTo(cx - 25, cy - 180); // Top Left
+        ctx.closePath();
+        ctx.stroke();
+
+        // --- 2. THE DRAGON 9 "STARGATE" RING ---
+        ctx.save();
+        ctx.translate(cx, cy - 50);
+        ctx.rotate(gearAngle * Math.PI / 180);
+        for(let i=0; i<12; i++) {
+            ctx.rotate(Math.PI / 6);
+            ctx.beginPath();
+            ctx.arc(60, 0, 4, 0, Math.PI*2);
+            ctx.fillStyle = (i === 0) ? '#fff' : '#00ff41';
+            ctx.fill();
+            // Connect to center with light rays
+            ctx.beginPath();
+            ctx.moveTo(0,0);
+            ctx.lineTo(60,0);
+            ctx.strokeStyle = 'rgba(0, 255, 65, 0.1)';
+            ctx.stroke();
+        }
+        ctx.restore();
+
+        // --- 3. THE LIGHTHOUSE BEAM ---
+        let beamGlow = ctx.createRadialGradient(cx, cy-180, 0, cx, cy-180, 150);
+        beamGlow.addColorStop(0, 'rgba(255, 255, 255, 0.8)');
+        beamGlow.addColorStop(1, 'rgba(161, 140, 209, 0)');
+        ctx.fillStyle = beamGlow;
+        ctx.beginPath();
+        ctx.arc(cx, cy-180, 150, 0, Math.PI*2);
+        ctx.fill();
+    }
+
+    engine();
+</script>
+</body>
+</html>
