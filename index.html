@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FLUID MOTION TV | Sanctuary</title>
+    <style>
+        body { background: #000; margin: 0; overflow: hidden; touch-action: none; font-family: 'Courier New', monospace; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        
+        #lighthouse-bg { 
+            position: absolute; 
+            width: 100vw; 
+            height: 100vh; 
+            object-fit: cover; 
+            z-index: 1; 
+            animation: breathe 10s ease-in-out infinite; 
+        }
+
+        @keyframes breathe { 
+            0%, 100% { filter: brightness(0.7); } 
+            50% { filter: brightness(1.1) drop-shadow(0 0 40px rgba(0,255,65,0.4)); } 
+        }
+
+        #canvas-layer { position: absolute; z-index: 2; pointer-events: none; }
+        
+        /* UI Branding - Top Left */
+        #ui-layer { 
+            position: absolute; 
+            top: 20px; 
+            left: 20px; 
+            border-left: 3px solid #00ff41; 
+            padding-left: 20px; 
+            z-index: 10; 
+            color: #fff; 
+        }
+        .clock26 { font-size: 2.5rem; font-weight: bold; text-shadow: 0 0 20px #00ff41; letter-spacing: 4px; }
+        .brand-label { font-size: 0.9rem; color: #00ff41; letter-spacing: 5px; text-transform: uppercase; font-weight: bold; margin-bottom: 2px; }
+        .station-label { font-size: 0.6rem; color: #fff; letter-spacing: 3px; opacity: 0.7; text-transform: uppercase; margin-bottom: 10px; }
+        
+        /* THE NEW BUTTON - Top Right & Bold */
+        .res-button {
+            position: fixed !important; /* Forces it to the top */
+            top: 20px !important; 
+            right: 20px !important; 
+            bottom: auto !important; /* Prevents it from going down */
+            z-index: 999;
+            background: #1a1a1a;
+            color: #00ff41;
+            border: 2px solid #00ff41;
+            padding: 12px 24px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px #00441b;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+        }
+
+        .res-button:active {
+            box-shadow: 0px 0px 0px #00441b;
+            transform: translate(2px, 2px);
+        }
+
+        .res-button.active {
+            background: #00ff41;
+            color: #000;
+            box-shadow: 0 0 20px #00ff41;
+        }
+    </style>
+</head>
+<body>
+
+<img id="lighthouse-bg" src="1000016550..png" alt="Sanctuary">
+
+<div id="ui-layer">
+    <div class="brand-label">Fluid Motion TV</div>
+    <div class="station-label">Port Waikato Station</div>
+    <div id="clockDisplay" class="clock26">00:00:00</div>
+    <div style="font-size: 0.7rem; color: #00ff41; opacity: 0.9; margin-top: 5px; letter-spacing: 2px;">DRAGON 9 ENGINE // SYNC: 0.3ms</div>
+</div>
+
+<button id="ignite-btn" class="res-button" onclick="toggleResonance()">Ignite Resonance</button>
+
+<canvas id="canvas-layer"></canvas>
+
+<script>
+    const canvas = document.getElementById('canvas-layer');
+    const ctx = canvas.getContext('2d');
+    const clockDisplay = document.getElementById('clockDisplay');
+
+    let gearAngle = 0;
+    let lastTick = performance.now();
+    const TARGET = 0.3;
+    let comets = [];
+
+    let audioCtx, oscillator, gainNode, analyser, dataArray;
+    let isResonating = false;
+
+    function toggleResonance() {
+        const btn = document.getElementById('ignite-btn');
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            analyser = audioCtx.createAnalyser();
+            oscillator = audioCtx.createOscillator();
+            gainNode = audioCtx.createGain();
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(54, audioCtx.currentTime); 
+            gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+            oscillator.connect(gainNode);
+            gainNode.connect(analyser);
+            analyser.connect(audioCtx.destination);
+            analyser.fftSize = 128;
+            dataArray = new Uint8Array(analyser.frequencyBinCount);
+            oscillator.start();
+        }
+
+        if (!isResonating) {
+            gainNode.gain.setTargetAtTime(0.12, audioCtx.currentTime, 0.1);
+            btn.innerText = "Stabilize Station";
+            btn.classList.add('active');
+            isResonating = true;
+        } else {
+            gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.1);
+            btn.innerText = "Ignite Resonance";
+            btn.classList.remove('active');
+            isResonating = false;
+        }
+    }
+
+    function setup() {
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        canvas.style.width = window.innerWidth + 'px';
+        canvas.style.height = window.innerHeight + 'px';
+        ctx.scale(dpr, dpr);
+    }
+    window.addEventListener('resize', setup);
+    setup();
+
+    function turboEngine() {
+        let now = performance.now();
+        while (now - lastTick >= TARGET) {
+            gearAngle = (lastTick * 0.06) % 360; 
+            lastTick += TARGET;
+        }
+        if (Math.random() > 0.985 && comets.length < 5) {
+            comets.push({x: Math.random()*window.innerWidth, y: -50, length: 70, speed: 10, angle: Math.PI/4, opacity: 0.5});
+        }
+        draw();
+        requestAnimationFrame(turboEngine);
+    }
+
+    function draw() {
+        const w = window.innerWidth, h = window.innerHeight;
+        const cx = w / 2, cy = h / 2;
+        const now = new Date();
+
+        let progress = ((now.getHours() * 3600) + (now.getMinutes() * 60) + now.getSeconds()) / 86400;
+        let h26 = Math.floor(progress * 26), m26 = Math.floor((progress * 26 * 60) % 60), s26 = Math.floor((progress * 26 * 3600) % 60);
+        clockDisplay.innerText = `${h26.toString().padStart(2,'0')}:${m26.toString().padStart(2,'0')}:${s26.toString().padStart(2,'0')}`;
+
+        ctx.clearRect(0, 0, w, h);
+
+        comets.forEach((c, i) => {
+            c.x += Math.cos(c.angle) * c.speed; c.y += Math.sin(c.angle) * c.speed;
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(0, 255, 65, ${c.opacity})`;
+            ctx.moveTo(c.x, c.y); ctx.lineTo(c.x - c.length, c.y - c.length);
+            ctx.stroke();
+            if (c.y > h) comets.splice(i, 1);
+        });
+
+        if (isResonating && analyser) {
+            analyser.getByteFrequencyData(dataArray);
+            const barWidth = w / dataArray.length;
+            for (let i = 0; i < dataArray.length; i++) {
+                let barHeight = dataArray[i] * 0.7;
+                ctx.fillStyle = `rgba(0, 255, 65, ${dataArray[i]/200})`;
+                ctx.fillRect(i * barWidth, h - barHeight, barWidth - 4, barHeight);
+            }
+        }
+
+        ctx.save();
+        ctx.translate(cx, cy - (h * 0.08)); 
+        ctx.rotate(gearAngle * Math.PI / 180);
+        for(let i=0; i<12; i++) {
+            ctx.rotate(Math.PI / 6);
+            ctx.beginPath(); ctx.arc(72, 0, 4, 0, Math.PI*2);
+            ctx.fillStyle = (i === 0) ? '#fff' : 'rgba(0, 255, 65, 0.8)';
+            ctx.shadowBlur = (i === 0) ? 25 : 12; ctx.shadowColor = '#00ff41';
+            ctx.fill();
+        }
+        ctx.restore();
+    }
+    turboEngine();
+</script>
+</body>
+</html>
