@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FLUID MOTION TV | Dragon 9 Station</title>
+    <style>
+        body { background: #000; margin: 0; overflow: hidden; font-family: 'Courier New', monospace; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        
+        #lighthouse-container { position: absolute; width: 100vw; height: 100vh; overflow: hidden; z-index: 1; }
+        #lighthouse-bg { width: 100%; height: 100%; object-fit: cover; transition: filter 8s ease; }
+        #beam { 
+            position: absolute; top: 50%; left: 50%; width: 200vw; height: 100vh;
+            background: conic-gradient(from 0deg at 50% 50%, transparent 0%, rgba(255,255,255,0.1) 15%, transparent 30%);
+            transform-origin: center; z-index: 2; pointer-events: none;
+        }
+
+        #ui-layer { position: absolute; top: 20px; left: 20px; border-left: 3px solid #00ff41; padding-left: 20px; z-index: 10; color: #fff; pointer-events: none; }
+        .clock26 { font-size: 2.8rem; font-weight: bold; text-shadow: 0 0 20px #00ff41; letter-spacing: 4px; }
+        .clockStd { font-size: 1rem; color: #00ff41; opacity: 0.6; letter-spacing: 2px; margin-top: 5px; }
+        
+        .res-dot { 
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); 
+            width: 25px; height: 25px; background: #00441b; border: 2px solid #00ff41; 
+            border-radius: 50%; cursor: pointer; z-index: 9999; transition: 0.3s; 
+        }
+        .res-dot.active { background: #00ff41; box-shadow: 0 0 30px #00ff41; transform: translateX(-50%) scale(1.1); }
+        
+        @keyframes heartbeat { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+        .relax-mode { animation: heartbeat 4s ease-in-out infinite; color: #fff !important; }
+    </style>
+</head>
+<body>
+
+<div id="lighthouse-container">
+    <img id="lighthouse-bg" src="1000016550..png" alt="Lighthouse">
+    <div id="beam"></div>
+</div>
+
+<canvas id="dragon-layer" style="position: absolute; z-index: 3; pointer-events: none;"></canvas>
+
+<div id="ui-layer">
+    <div style="font-size: 0.9rem; color: #00ff41; letter-spacing: 5px; text-transform: uppercase; font-weight: bold;">Fluid Motion TV</div>
+    <div style="font-size: 0.6rem; opacity: 0.7; margin-bottom: 5px;">Port Waikato Station</div>
+    <div id="clock26" class="clock26">--:--:--</div>
+    <div id="clockStd" class="clockStd">LOCAL: --:--:--</div>
+</div>
+
+<button id="ignite-btn" class="res-dot" onclick="toggleResonance()"></button>
+
+<script>
+    const canvas = document.getElementById('dragon-layer');
+    const ctx = canvas.getContext('2d');
+    const d26 = document.getElementById('clock26');
+    const dStd = document.getElementById('clockStd');
+    const bg = document.getElementById('lighthouse-bg');
+    const beam = document.getElementById('beam');
+
+    let beamAngle = 0;
+    let gearAngle = 0;
+    let isRelaxing = false;
+    let audioCtx, oscillator, gainNode, isResonating = false;
+
+    function setup() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener('resize', setup);
+    setup();
+
+    function update() {
+        const now = new Date();
+        const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+        const totalM = (h * 60) + m;
+
+        // RELAX WINDOWS: 11:51 to 12:09 (AM and PM)
+        const isRelax = (totalM >= 711 && totalM < 729) || (totalM >= 1431 || totalM < 9);
+
+        if (isRelax) {
+            d26.innerText = "RELAX";
+            if (!isRelaxing) { d26.classList.add('relax-mode'); bg.style.filter = "brightness(0.2) saturate(0.1)"; isRelaxing = true; }
+            beam.style.background = "conic-gradient(from 0deg at 50% 50%, transparent 0%, rgba(255, 165, 0, 0.05) 15%, transparent 30%)";
+        } else {
+            let elapsedS = ((h * 3600) + (m * 60) + s) - (9 * 60);
+            if (elapsedS < 0) elapsedS += 86400;
+            if (totalM >= 729) elapsedS -= 1080;
+
+            // 54-MINUTE HOUR LOCK
+            const fluidH = Math.floor(elapsedS / 3240);
+            const remainingS = elapsedS % 3240;
+            const fluidM = Math.floor(remainingS / 60);
+            const fluidS = remainingS % 60;
+
+            d26.innerText = `${fluidH.toString().padStart(2,'0')}:${fluidM.toString().padStart(2,'0')}:${fluidS.toString().padStart(2,'0')}`;
+            d26.classList.remove('relax-mode');
+            bg.style.filter = "brightness(1) saturate(1)";
+            beam.style.background = "conic-gradient(from 0deg at 50% 50%, transparent 0%, rgba(255,255,255,0.1) 15%, transparent 30%)";
+            isRelaxing = false;
+        }
+        dStd.innerText = `LOCAL: ${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        // SYNCED ROTATION
+        beamAngle += isRelaxing ? 0.1 : 0.5;
+        gearAngle += isRelaxing ? 0.05 : 0.4;
+        beam.style.transform = `translate(-50%, -50%) rotate(${beamAngle}deg)`;
+
+        // DRAGON 9 ENGINE VISUALIZER
+        ctx.save();
+        ctx.translate(canvas.width/2, canvas.height/2);
+        ctx.rotate(gearAngle * Math.PI / 180);
+        
+        // Nodes pulse in time with the beam sweep
+        const pulse = Math.abs(Math.sin(beamAngle * Math.PI / 180));
+        
+        for(let i=0; i<9; i++) {
+            ctx.rotate((Math.PI*2)/9);
+            ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,-120);
+            ctx.strokeStyle = isRelaxing ? '#222' : (isResonating ? '#fff' : '#00ff41');
+            ctx.lineWidth = isResonating ? 2 : 1; 
+            ctx.stroke();
+            
+            ctx.beginPath(); ctx.arc(0,-120, 5 + (pulse * 3), 0, Math.PI*2);
+            ctx.fillStyle = isRelaxing ? '#333' : '#00ff41';
+            ctx.shadowBlur = isRelaxing ? 0 : (10 + pulse * 10);
+            ctx.shadowColor = '#00ff41';
+            ctx.fill();
+        }
+        ctx.restore();
+        
+        update();
+        requestAnimationFrame(draw);
+    }
+
+    function toggleResonance() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            oscillator = audioCtx.createOscillator();
+            gainNode = audioCtx.createGain();
+            oscillator.frequency.setValueAtTime(54, audioCtx.currentTime); 
+            gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+            oscillator.connect(gainNode); gainNode.connect(audioCtx.destination);
+            oscillator.start();
+        }
+        isResonating = !isResonating;
+        gainNode.gain.setTargetAtTime(isResonating ? 0.1 : 0, audioCtx.currentTime, 0.2);
+        document.getElementById('ignite-btn').classList.toggle('active');
+    }
+    draw();
+</script>
+</body>
+</html>
