@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FLUID MOTION TV | Port Waikato Station</title>
+    <style>
+        body { background: #000; margin: 0; overflow: hidden; touch-action: none; font-family: 'Courier New', monospace; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        
+        #lighthouse-bg { 
+            position: absolute; width: 100vw; height: 100vh; object-fit: cover; z-index: 1; 
+            transition: filter 10s ease-in-out; 
+        }
+
+        #ui-layer { 
+            position: absolute; top: 20px; left: 20px; border-left: 3px solid #00ff41; 
+            padding-left: 20px; z-index: 10; color: #fff; 
+        }
+        .clock26 { font-size: 2.8rem; font-weight: bold; text-shadow: 0 0 20px #00ff41; letter-spacing: 4px; }
+        .clockStd { font-size: 1rem; color: #00ff41; opacity: 0.6; letter-spacing: 2px; margin-top: 5px; }
+        .brand-label { font-size: 0.9rem; color: #00ff41; letter-spacing: 5px; text-transform: uppercase; font-weight: bold; }
+
+        /* THE STEALTH DOT */
+        .res-dot {
+            position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
+            width: 12px; height: 12px; background: #00441b; border: 1px solid #00ff41;
+            border-radius: 50%; cursor: pointer; z-index: 9999; transition: 0.4s;
+        }
+        .res-dot.active { background: #00ff41; box-shadow: 0 0 20px #00ff41; }
+
+        #relax-msg {
+            position: fixed; bottom: 40px; width: 100%; text-align: center;
+            color: #00ff41; font-size: 0.7rem; letter-spacing: 4px;
+            opacity: 0; transition: opacity 3s ease; z-index: 5; text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+<img id="lighthouse-bg" src="1000016550..png" alt="Sanctuary">
+
+<div id="ui-layer">
+    <div class="brand-label">Fluid Motion TV</div>
+    <div style="font-size: 0.6rem; opacity: 0.7; margin-bottom: 5px;">Port Waikato Station</div>
+    <div id="clock26" class="clock26">25:54:00</div>
+    <div id="clockStd" class="clockStd">LOCAL: 23:51:00</div>
+</div>
+
+<div id="relax-msg">18 Minutes of Relax Initiated // My Inheritance</div>
+
+<button id="ignite-btn" class="res-dot" onclick="toggleResonance()"></button>
+
+<canvas id="canvas-layer" style="position: absolute; z-index: 2; pointer-events: none;"></canvas>
+
+<script>
+    const canvas = document.getElementById('canvas-layer');
+    const ctx = canvas.getContext('2d');
+    const display26 = document.getElementById('clock26');
+    const displayStd = document.getElementById('clockStd');
+    const relaxMsg = document.getElementById('relax-msg');
+    const bg = document.getElementById('lighthouse-bg');
+
+    let gearAngle = 0;
+    let isRelaxing = false;
+    let audioCtx, oscillator, gainNode, analyser, dataArray, isResonating = false;
+
+    function setup() {
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', setup);
+    setup();
+
+    function updateClocks() {
+        const now = new Date();
+        const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+        
+        // 24h Total Seconds
+        const totalS = (h * 3600) + (m * 60) + s;
+        
+        // Precision 26h Ratio (93600 / 86400)
+        const ratio = 1.08333333;
+        const resTotal = totalS * ratio;
+        
+        const rH = Math.floor(resTotal / 3600);
+        const rM = Math.floor((resTotal % 3600) / 60);
+        const rS = Math.floor(resTotal % 60);
+
+        display26.innerText = `${rH.toString().padStart(2,'0')}:${rM.toString().padStart(2,'0')}:${rS.toString().padStart(2,'0')}`;
+        displayStd.innerText = `LOCAL: ${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+
+        // THE 25:54 TRIGGER (23:51 LOCAL)
+        if (h === 23 && m >= 51 && !isRelaxing) {
+            isRelaxing = true;
+            relaxMsg.style.opacity = "0.8";
+            bg.style.filter = "brightness(0.4) contrast(1.1) saturate(0.8)";
+            if (gainNode) gainNode.gain.setTargetAtTime(0.03, audioCtx.currentTime, 10);
+        } else if (h === 0 && m === 0) {
+            isRelaxing = false;
+            relaxMsg.style.opacity = "0";
+            bg.style.filter = "brightness(1) contrast(1) saturate(1)";
+        }
+    }
+
+    function draw() {
+        updateClocks();
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        // Dragon 9 Engine Speed
+        gearAngle += isRelaxing ? 0.15 : 0.6; 
+        
+        ctx.save();
+        ctx.translate(canvas.width/2, canvas.height/2 - 50);
+        ctx.rotate(gearAngle * Math.PI / 180);
+        for(let i=0; i<12; i++) {
+            ctx.rotate(Math.PI / 6);
+            ctx.beginPath(); ctx.arc(72, 0, 4, 0, Math.PI*2);
+            ctx.fillStyle = (i === 0) ? '#fff' : 'rgba(0, 255, 65, 0.8)';
+            ctx.shadowBlur = (i === 0) ? 20 : 10; ctx.shadowColor = '#00ff41';
+            ctx.fill();
+        }
+        ctx.restore();
+        
+        requestAnimationFrame(draw);
+    }
+
+    function toggleResonance() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            analyser = audioCtx.createAnalyser();
+            oscillator = audioCtx.createOscillator();
+            gainNode = audioCtx.createGain();
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(54, audioCtx.currentTime); 
+            gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+            oscillator.connect(gainNode); gainNode.connect(analyser); analyser.connect(audioCtx.destination);
+            oscillator.start();
+        }
+        if (!isResonating) {
+            let vol = isRelaxing ? 0.05 : 0.12;
+            gainNode.gain.setTargetAtTime(vol, audioCtx.currentTime, 0.5);
+            document.getElementById('ignite-btn').classList.add('active');
+            isResonating = true;
+        } else {
+            gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.5);
+            document.getElementById('ignite-btn').classList.remove('active');
+            isResonating = false;
+        }
+    }
+    draw();
+</script>
+</body>
+</html>
