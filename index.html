@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanctuary of Resonance | Unified Core</title>
+    <style>
+        body { background: #000; color: #00ff41; font-family: 'Courier New', monospace; margin: 0; overflow: hidden; }
+        #overlay { position: absolute; top: 20px; left: 20px; border-left: 2px solid #00ff41; padding: 10px; pointer-events: none; background: rgba(0,0,0,0.5); }
+        .stat { font-size: 0.7rem; color: #008f11; text-transform: uppercase; }
+        .val { font-size: 1rem; margin-bottom: 5px; color: #fff; }
+        canvas { display: block; filter: contrast(1.2) brightness(1.2); }
+    </style>
+</head>
+<body>
+
+<div id="overlay">
+    <div class="stat">Station</div><div class="val">'Pee Dub' Port</div>
+    <div class="stat">Delta</div><div class="val" id="d-out">16.6ms</div>
+    <div class="stat">Engine</div><div class="val">Dragon 9 (Turbo)</div>
+</div>
+
+<canvas id="sancCanvas"></canvas>
+
+<script>
+    const canvas = document.getElementById('sancCanvas');
+    const ctx = canvas.getContext('2d');
+    const dOut = document.getElementById('d-out');
+
+    let width, height, cx, cy;
+    let gearAngle = 0;
+    let lastTick = performance.now();
+    const TARGET = 0.3;
+
+    function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        cx = width / 2;
+        cy = height / 2;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function update() {
+        let now = performance.now();
+        let frameDelta = now - lastTick;
+
+        if (Math.random() > 0.9) dOut.innerText = frameDelta.toFixed(1) + "ms";
+
+        // Dragon 9 Turbo Logic: synchronise time across the hardware lag
+        let cycles = 0;
+        while (now - lastTick >= TARGET) {
+            gearAngle = (lastTick * 0.08) % 360; 
+            lastTick += TARGET;
+            if (++cycles > 1000) { lastTick = now; break; }
+        }
+
+        draw();
+        requestAnimationFrame(update);
+    }
+
+    function draw() {
+        // Subtle Fluid Motion persistence
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+        ctx.fillRect(0, 0, width, height);
+
+        const now = new Date();
+
+        // 1. THE SANCTUARY RADIANCE (Glow)
+        let glow = Math.sin(performance.now() * 0.002) * 30 + 150;
+        let grad = ctx.createRadialGradient(cx, cy, 50, cx, cy, 250);
+        grad.addColorStop(0, 'rgba(0, 68, 27, 0)');
+        grad.addColorStop(1, 'rgba(0, 68, 27, 0.15)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        // 2. THE CALENDAR ORBIT
+        const start = new Date(now.getFullYear(), 0, 0);
+        const dayOfYear = Math.floor((now - start) / 86400000);
+        let yrAng = (dayOfYear / 365) * Math.PI * 2 - Math.PI / 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 240, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(0, 255, 65, 0.05)';
+        ctx.stroke();
+        let yx = cx + Math.cos(yrAng) * 240, yy = cy + Math.sin(yrAng) * 240;
+        ctx.fillStyle = '#00ff41';
+        ctx.fillText(now.toDateString().toUpperCase(), yx + 15, yy + 5);
+
+        // 3. SANCTUARY DOTS (Fluid Seconds)
+        for (let i = 0; i < 60; i++) {
+            let a = (i * 6) * Math.PI / 180 - (Math.PI / 2);
+            let x = cx + Math.cos(a) * 190, y = cy + Math.sin(a) * 190;
+            ctx.beginPath();
+            ctx.fillStyle = (i <= now.getSeconds()) ? '#00ff41' : '#00220d';
+            ctx.arc(x, y, (i % 5 === 0 ? 3.5 : 2), 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // 4. DRAGON 9 CORE
+        for (let j = 0; j < 12; j++) {
+            let dAng = ((gearAngle + (j * 30)) * Math.PI) / 180;
+            let dx = cx + Math.cos(dAng) * 110, dy = cy + Math.sin(dAng) * 110;
+            ctx.beginPath();
+            ctx.fillStyle = (j === 0) ? '#fff' : '#00ff41';
+            ctx.shadowBlur = (j === 0) ? 20 : 0;
+            ctx.shadowColor = '#00ff41';
+            ctx.arc(dx, dy, 5, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+
+        // Digital Time
+        ctx.fillStyle = '#fff';
+        ctx.textAlign = "center";
+        ctx.font = "18px Courier New";
+        ctx.fillText(now.toTimeString().split(' ')[0], cx, cy + 7);
+    }
+
+    update();
+</script>
+</body>
+</html>
