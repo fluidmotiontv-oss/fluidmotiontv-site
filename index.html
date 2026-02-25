@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sovereign Sanctuary - My Inheritance</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Orbitron:wght@300;500;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #000; overflow: hidden; font-family: 'Cinzel', serif; color: #fff; transition: background 2s ease; }
+        
+        #bgContainer {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background-image: url('1000017079.png'); 
+            background-size: cover; background-position: center;
+            filter: brightness(0.4) contrast(1.1); z-index: 1;
+            transition: filter 2s ease;
+        }
+
+        body.relaxing #bgContainer { filter: brightness(0.2) contrast(1.2); }
+
+        #clockCanvas { position: fixed; top: 0; left: 0; z-index: 3; }
+        
+        .ui { 
+            position: fixed; bottom: 8%; left: 50%; transform: translateX(-50%); 
+            z-index: 10; text-align: center; width: 100%; pointer-events: none;
+        }
+
+        .digital { font-family: 'Orbitron', monospace; font-weight: 900; text-shadow: 0 0 40px rgba(0,0,0,0.9); }
+        
+        .fluid-time { 
+            font-size: clamp(2.5rem, 6vw, 5rem); letter-spacing: 12px; 
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); 
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            transition: opacity 0.5s ease;
+        }
+
+        body.relaxing .fluid-time {
+            background: linear-gradient(135deg, #FFBF00 0%, #fceabb 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px rgba(255, 191, 0, 0.8));
+        }
+
+        .standard-label { font-size: 1.2rem; opacity: 0.3; margin-top: 15px; letter-spacing: 6px; }
+        
+        #relaxStatus {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 8px;
+            color: #FFBF00;
+            opacity: 0;
+            margin-bottom: 15px;
+            transition: opacity 1s ease, transform 1s ease;
+            transform: translateY(10px);
+        }
+        body.relaxing #relaxStatus { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+    <div id="bgContainer"></div>
+    <canvas id="clockCanvas"></canvas>
+    
+    <div class="ui">
+        <div id="relaxStatus">RELAXED PERIOD ACTIVE</div>
+        <div class="digital fluid-time" id="fluidReadout">00:00:00</div>
+        <div class="digital standard-label" id="standardReadout">00:00:00</div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('clockCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, centerX, centerY;
+        
+        const MIN_PER_FLUID_HOUR = 54;
+        const SEC_PER_FLUID_HOUR = MIN_PER_FLUID_HOUR * 60;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            centerX = width / 2;
+            centerY = height * 0.45;
+        }
+
+        function drawHand(angle, length, width, color, glow) {
+            ctx.save();
+            ctx.translate(centerX, centerY);
+            ctx.rotate((angle - 90) * Math.PI / 180);
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(length, 0);
+            ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round';
+            if (glow) { ctx.shadowColor = color; ctx.shadowBlur = 30; }
+            ctx.stroke(); ctx.restore();
+        }
+        
+        function drawWedge(radius, isRelaxing) {
+            const startAngle = (-90 - 4.5) * Math.PI / 180;
+            const endAngle = (-90 + 4.5) * Math.PI / 180;
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.arc(centerX, centerY, radius + 25, startAngle, endAngle);
+            ctx.closePath();
+            ctx.fillStyle = isRelaxing ? 'rgba(255, 191, 0, 0.4)' : 'rgba(255, 191, 0, 0.15)';
+            ctx.shadowColor = '#FFBF00';
+            ctx.shadowBlur = isRelaxing ? 60 : 30;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255, 191, 0, 0.8)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            const now = new Date();
+            const totalMins = (now.getHours() * 60) + now.getMinutes();
+            const stdSecsTotal = (now.getHours() * 3600) + (now.getMinutes() * 60) + now.getSeconds();
+            
+            // RELAX Logic: 11:51am-12:09pm & 11:51pm-12:09am
+            const isRelaxing = (totalMins >= 711 && totalMins < 729) || (totalMins >= 1431 || totalMins < 9);
+            document.body.classList.toggle('relaxing', isRelaxing);
+
+            const radius = Math.min(width, height) * 0.28;
+            
+            // Hand rotation: Synchronise time for 54-minute hour
+            const fluidSeconds = (stdSecsTotal % SEC_PER_FLUID_HOUR) + (now.getMilliseconds() / 1000);
+            const minuteAngle = (fluidSeconds / SEC_PER_FLUID_HOUR) * 360;
+            
+            drawWedge(radius, isRelaxing);
+            drawHand(minuteAngle, radius * 0.85, 6, isRelaxing ? '#FFBF00' : '#a8edea', true);
+            
+            // Digital Logic
+            const fluidHour = Math.floor(stdSecsTotal / SEC_PER_FLUID_HOUR);
+            const fluidMin = Math.floor((stdSecsTotal % SEC_PER_FLUID_HOUR) / 60);
+            
+            document.getElementById('fluidReadout').textContent = 
+                `${String(fluidHour).padStart(2,'0')}:${String(fluidMin).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+            document.getElementById('standardReadout').textContent = now.toLocaleTimeString('en-NZ');
+            
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        animate();
+    </script>
+</body>
+</html>
