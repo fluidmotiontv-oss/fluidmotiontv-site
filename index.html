@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluid Motion TV | Dragon 9 Master Sync</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: #000; 
+            color: #00ff41; 
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #00ff41;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .world-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .station { 
+            border: 1px solid #333; 
+            border-radius: 12px; 
+            padding: 20px;
+            background: #0a0a0a;
+            text-align: center;
+        }
+        .station.active { border-color: #00ff41; box-shadow: 0 0 15px rgba(0,255,65,0.1); }
+        .station.relax { border-color: #ffaa00; }
+        .fluid-time {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 15px 0;
+            display: block;
+        }
+        .relax .fluid-time { color: #ffaa00; }
+        .micros { color: #0ff; font-size: 0.9rem; margin-bottom: 10px; }
+        .local-label { color: #444; font-size: 0.7rem; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1 style="letter-spacing: 10px;">DRAGON 9</h1>
+    <p style="color: #666; font-size: 0.8rem; margin-top: 10px;">MASTER ANCHOR: NEW ZEALAND (UTC+13)</p>
+</div>
+
+<div class="world-grid" id="network"></div>
+
+<script>
+    // These are the stations you want to track from pee dub
+    const stations = [
+        { name: 'Auckland (MASTER)', offset: 13 },
+        { name: 'Sydney', offset: 11 },
+        { name: 'Tokyo', offset: 9 },
+        { name: 'London', offset: 0 },
+        { name: 'New York', offset: -5 },
+        { name: 'Honolulu', offset: -10 }
+    ];
+
+    function update() {
+        const now = new Date();
+        const networkEl = document.getElementById('network');
+        networkEl.innerHTML = '';
+
+        // --- THE LOGIC YOU SENT ---
+        const nzOffset = 13; 
+        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+        const nzTime = new Date(utc + (nzOffset * 3600000));
+        const nzMidnight = new Date(nzTime.getFullYear(), nzTime.getMonth(), nzTime.getDate()).getTime();
+        const masterMsSinceMidnight = nzTime.getTime() - nzMidnight;
+
+        stations.forEach(s => {
+            const hourDiff = nzOffset - s.offset;
+            const msShift = hourDiff * 3600000;
+            let localMs = (masterMsSinceMidnight - msShift + 86400000) % 86400000;
+
+            const hour54 = 54 * 60000;
+            const relaxLen = 18 * 60000;
+            const trigger1 = (11 * 60 + 51) * 60000; 
+            const trigger2 = (23 * 60 + 51) * 60000;
+
+            let result = {};
+
+            if (localMs < (9 * 60000)) {
+                result = { mode: 'relax', display: 'DRAGON 9', micros: '000000' };
+            } else if (localMs >= trigger1 && localMs < trigger1 + relaxLen) {
+                result = { mode: 'relax', display: 'RELAX', micros: '000000' };
+            } else if (localMs >= trigger2) {
+                result = { mode: 'relax', display: 'RELAX', micros: '000000' };
+            } else {
+                let fH, fM, fS, msVal;
+                if (localMs < trigger1) {
+                    const diff = localMs - (9 * 60000);
+                    fH = Math.floor(diff / hour54);
+                    const rem = diff % hour54;
+                    fM = Math.floor(rem / 60000);
+                    fS = Math.floor((rem % 60000) / 1000);
+                    msVal = rem % 1000;
+                } else {
+                    const diff = localMs - (trigger1 + relaxLen);
+                    fH = Math.floor(diff / hour54) + 13;
+                    const rem = diff % hour54;
+                    fM = Math.floor(rem / 60000);
+                    fS = Math.floor((rem % 60000) / 1000);
+                    msVal = rem % 1000;
+                }
+                result = { 
+                    mode: 'active', 
+                    display: `${String(fH).padStart(2,'0')}:${String(fM).padStart(2,'0')}:${String(fS).padStart(2,'0')}`,
+                    micros: String(msVal * 1000).padStart(6, '0')
+                };
+            }
+
+            // Create the UI Card
+            const card = document.createElement('div');
+            card.className = `station ${result.mode}`;
+            const zTime = new Date(utc + (s.offset * 3600000));
+            
+            card.innerHTML = `
+                <div class="local-label">${s.name}</div>
+                <div class="fluid-time">${result.display}</div>
+                <div class="micros">${result.micros}μs</div>
+                <div class="local-label" style="font-size:0.6rem">LOCAL: ${zTime.toTimeString().split(' ')}</div>
+            `;
+            networkEl.appendChild(card);
+        });
+
+        requestAnimationFrame(update);
+    }
+
+    update();
+</script>
+</body>
+</html>
