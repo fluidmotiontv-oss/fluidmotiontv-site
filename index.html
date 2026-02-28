@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Pulse - Dragon 9 Sync</title>
+    <style>
+        :root { --bg: #000; --card: #0a0a0a; --dragon: #ff3333; --gold: #ffcc00; }
+        body { font-family: 'Courier New', Courier, monospace; background: var(--bg); color: #fff; margin: 0; padding: 20px; }
+        header { text-align: center; padding: 30px; border-bottom: 1px solid #222; margin-bottom: 30px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px; max-width: 1900px; margin: 0 auto; }
+        .card { background: var(--card); border: 1px solid #1a1a1a; border-radius: 15px; padding: 25px; text-align: center; position: relative; }
+        .hub-label { font-size: 0.9rem; color: #666; text-transform: uppercase; letter-spacing: 3px; }
+        .dragon-time { font-size: 3.5rem; font-weight: 900; margin: 15px 0; font-variant-numeric: tabular-nums; }
+        .ms-blur { font-size: 1.4rem; color: #444; margin-left: 2px; }
+        .sync-indicator { font-size: 0.7rem; padding: 3px 10px; border-radius: 4px; background: #111; display: inline-block; margin-bottom: 15px; }
+        iframe { width: 100%; height: 320px; border: none; border-radius: 10px; background: #000; filter: contrast(1.3) saturate(0.8); }
+        .pee-dub-anchor { border: 2px solid var(--dragon); box-shadow: 0 0 25px rgba(255, 51, 51, 0.2); }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>THE FLUID MOTION OF THE FUTURE</h1>
+    <p>Dragon 9:00 | Locked Second Pulse | 0.3ms Refresh</p>
+</header>
+
+<div class="grid" id="master-grid"></div>
+
+<script>
+    const clockUrl = "https://fluidmotiontv-oss.github.io/Fluidmotiontv-clock/";
+    const hubs = [
+        { name: "Port Waikato (Pee Dub)", offset: 13, anchor: true },
+        { name: "Sydney", offset: 11 },
+        { name: "Tokyo", offset: 9 },
+        { name: "London", offset: 0 },
+        { name: "New York", offset: -5 },
+        { name: "Los Angeles", offset: -8 }
+    ];
+
+    function pulse() {
+        const now = new Date();
+        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+
+        hubs.forEach((hub, i) => {
+            const localDate = new Date(utc + (3600000 * hub.offset));
+            const h = localDate.getHours();
+            const m = localDate.getMinutes();
+            const s = localDate.getSeconds();
+            const ms = localDate.getMilliseconds();
+
+            const totalMins12h = ((h % 12) * 60) + m;
+            const totalSecs12h = (totalMins12h * 60) + s;
+
+            // Logic Anchors: 00:09 Start | 11:51 End
+            const startSecs = 9 * 60;
+            const endSecs = 711 * 60;
+            const total12hSecs = 720 * 60;
+
+            let timeStr, color, status;
+
+            if (totalSecs12h >= startSecs && totalSecs12h < endSecs) {
+                // FLUID MOTION ACTIVE
+                const elapsed = totalSecs12h - startSecs;
+                const dH = Math.floor(elapsed / 3240); // 13 hour scale
+                const dM = Math.floor((elapsed % 3240) / 60);
+                // Seconds (dS) are locked to the local standard second (s)
+                const dS = s; 
+                
+                timeStr = `${dH.toString().padStart(2, '0')}:${dM.toString().padStart(2, '0')}:${dS.toString().padStart(2, '0')}`;
+                color = "var(--dragon)";
+                status = "FLUID SYNC";
+            } else {
+                // THE 18-MINUTE VOID COUNTDOWN
+                let remaining;
+                if (totalSecs12h < startSecs) {
+                    remaining = startSecs - totalSecs12h;
+                } else {
+                    remaining = (total12hSecs - totalSecs12h) + startSecs;
+                }
+                const cM = Math.floor(remaining / 60);
+                const cS = remaining % 60;
+
+                timeStr = `-${cM.toString().padStart(2, '0')}:${cS.toString().padStart(2, '0')}`;
+                color = "var(--gold)";
+                status = "VOID COUNTDOWN";
+            }
+
+            const card = document.getElementById(`h-${i}`);
+            if (card) {
+                const timeBox = card.querySelector('.dragon-time');
+                timeBox.innerHTML = `${timeStr}<span class="ms-blur">.${ms.toString().padStart(3, '0')}</span>`;
+                timeBox.style.color = color;
+                card.querySelector('.sync-indicator').innerText = status;
+                card.querySelector('.sync-indicator').style.color = color;
+            }
+        });
+    }
+
+    const grid = document.getElementById('master-grid');
+    hubs.forEach((hub, i) => {
+        const anchorClass = hub.anchor ? 'pee-dub-anchor' : '';
+        grid.innerHTML += `
+            <div class="card ${anchorClass}" id="h-${i}">
+                <div class="hub-label">${hub.name}</div>
+                <div class="dragon-time">00:00:00<span class="ms-blur">.000</span></div>
+                <div class="sync-indicator">INITIALIZING</div>
+                <iframe src="${clockUrl}"></iframe>
+            </div>
+        `;
+    });
+
+    setInterval(pulse, 0.3);
+</script>
+
+</body>
+</html>
