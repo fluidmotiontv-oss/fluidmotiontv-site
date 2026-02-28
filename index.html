@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluid Motion TV | Dragon 9 Global Sync</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: #000; 
+            color: #fff; 
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+        }
+        .network-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-bottom: 2px solid #00ff41;
+        }
+        .network-title {
+            color: #00ff41;
+            font-size: 1.5rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+        .world-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        .station { 
+            border: 1px solid #333; 
+            border-radius: 12px; 
+            padding: 20px;
+            background: #0a0a0a;
+            position: relative;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .station.active { border-color: #00ff41; }
+        .station.relax { border-color: #ffaa00; }
+        .fluid-time {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #00ff41;
+            text-align: center;
+        }
+        .relax .fluid-time { color: #ffaa00; }
+        .micros {
+            font-size: 0.9rem;
+            color: #0ff;
+            text-align: center;
+        }
+        .local-label {
+            font-size: 0.7rem;
+            color: #666;
+            margin-top: 10px;
+            text-align: center;
+        }
+        .split-bar {
+            display: flex;
+            height: 4px;
+            margin-top: 10px;
+        }
+        .split-shield { background: #4b0082; flex: 9; }
+        .split-kitties { background: #00ff41; flex: 0.9; }
+        .split-master { background: #ffd700; flex: 0.1; }
+    </style>
+</head>
+<body>
+
+<div class="network-header">
+    <div class="network-title">Dragon 9 Global Network</div>
+    <div style="color: #444; font-size: 0.8rem; margin-top: 10px;">GLOBAL UTC SYNC • 54-MINUTE LOCK</div>
+</div>
+
+<div class="world-grid" id="network"></div>
+
+<script>
+    const stations = [
+        { name: 'Auckland', offset: 13 },
+        { name: 'Sydney', offset: 11 },
+        { name: 'Tokyo', offset: 9 },
+        { name: 'Singapore', offset: 8 },
+        { name: 'London', offset: 0 },
+        { name: 'New York', offset: -5 },
+        { name: 'Los Angeles', offset: -8 },
+        { name: 'Honolulu', offset: -10 }
+    ];
+
+    const networkEl = document.getElementById('network');
+
+    stations.forEach((s, i) => {
+        const div = document.createElement('div');
+        div.className = 'station';
+        div.id = `st-${i}`;
+        div.innerHTML = `
+            <div>
+                <div style="color:#00ff41; font-size:0.8rem;">${s.name}</div>
+                <div class="fluid-time" id="fl-${i}">--:--:--</div>
+                <div class="micros" id="mi-${i}">000000</div>
+            </div>
+            <div>
+                <div class="local-label" id="lo-${i}">LOCAL: --:--:--</div>
+                <div class="split-bar">
+                    <div class="split-shield"></div>
+                    <div class="split-kitties"></div>
+                    <div class="split-master"></div>
+                </div>
+            </div>
+        `;
+        networkEl.appendChild(div);
+    });
+
+    function getDragonTime(offset) {
+        const now = new Date();
+        // Get total MS since UTC Midnight to create a Global Pulse
+        const utcMidnight = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+        let globalMs = now.getTime() - utcMidnight.getTime();
+        
+        // Apply the timezone offset to the global pulse
+        let localMs = globalMs + (offset * 3600000);
+        
+        // Ensure the fluid motion wraps correctly around the 24h/26h boundary
+        const msInDay = 86400000;
+        localMs = (localMs + msInDay) % msInDay;
+
+        const hour54 = 54 * 60000;
+        const relaxLen = 18 * 60000;
+        const trigger1 = (11 * 60 + 51) * 60000;
+        const trigger2 = (23 * 60 + 51) * 60000;
+
+        // Transition Checks
+        if (localMs < (9 * 60000)) return { mode: 'relax', label: 'DRAGON 9' };
+        if (localMs >= trigger1 && localMs < trigger1 + relaxLen) return { mode: 'relax', label: 'RELAX' };
+        if (localMs >= trigger2) return { mode: 'relax', label: 'RELAX' };
+
+        let fH, fM, fS, ms;
+        if (localMs < trigger1) {
+            const diff = localMs - (9 * 60000);
+            fH = Math.floor(diff / hour54);
+            const rem = diff % hour54;
+            fM = Math.floor(rem / 60000);
+            fS = Math.floor((rem % 60000) / 1000);
+            ms = rem % 1000;
+        } else {
+            const diff = localMs - (trigger1 + relaxLen);
+            fH = Math.floor(diff / hour54) + 13;
+            const rem = diff % hour54;
+            fM = Math.floor(rem / 60000);
+            fS = Math.floor((rem % 60000) / 1000);
+            ms = rem % 1000;
+        }
+
+        return {
+            mode: 'active',
+            display: `${String(fH).padStart(2,'0')}:${String(fM).padStart(2,'0')}:${String(fS).padStart(2,'0')}`,
+            micros: String(ms * 1000).padStart(6, '0')
+        };
+    }
+
+    function update() {
+        const now = new Date();
+        stations.forEach((s, i) => {
+            const data = getDragonTime(s.offset);
+            const card = document.getElementById(`st-${i}`);
+            const fl = document.getElementById(`fl-${i}`);
+            const mi = document.getElementById(`mi-${i}`);
+            const lo = document.getElementById(`lo-${i}`);
+
+            if (data.mode === 'relax') {
+                card.className = 'station relax';
+                fl.innerText = data.label;
+                mi.innerText = "000000";
+            } else {
+                card.className = 'station active';
+                fl.innerText = data.display;
+                mi.innerText = data.micros;
+            }
+
+            // Calculate local time display
+            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+            const zTime = new Date(utc + (3600000 * s.offset));
+            lo.innerText = "LOCAL: " + zTime.toTimeString().split(' ');
+        });
+        requestAnimationFrame(update);
+    }
+
+    update();
+</script>
+</body>
+</html>
