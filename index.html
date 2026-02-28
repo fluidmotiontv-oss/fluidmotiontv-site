@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluid Motion: Dragon 9 Clock</title>
+    <style>
+        :root {
+            --vibrant-glow: rgba(255, 215, 0, 0.7);
+            --deep-glow: rgba(0, 191, 255, 0.5);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+            color: #fff;
+            font-family: 'Segoe UI', 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            transition: background 5s ease-in-out;
+        }
+
+        /* 26-Hour Day States */
+        .midday-18 { background: radial-gradient(circle at center, #2c003e 0%, #000000 70%, #ff00ea 120%); }
+        .midnight-18 { background: radial-gradient(circle at center, #001f3f 0%, #000000 70%, #0074d9 120%); }
+
+        #clock-canvas {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* The Dragon 9 Water Wheel */
+        .wheel-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            animation: rotateWheel 120s linear infinite;
+        }
+
+        @keyframes rotateWheel {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .bucket {
+            position: absolute;
+            width: 60px;
+            height: 35px;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.05);
+            left: calc(50%
