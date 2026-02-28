@@ -1,60 +1,133 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fluid Motion: Dragon 9 Clock</title>
+    <title>Fluid Motion Clock</title>
     <style>
-        :root {
-            --vibrant-glow: rgba(255, 215, 0, 0.7);
-            --deep-glow: rgba(0, 191, 255, 0.5);
-        }
-
         body {
             margin: 0;
-            padding: 0;
-            background: #000;
+            background-color: #000;
             color: #fff;
-            font-family: 'Segoe UI', 'Courier New', monospace;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
-            overflow: hidden;
-            transition: background 5s ease-in-out;
+            font-family: sans-serif;
+            transition: background 3s;
         }
-
-        /* 26-Hour Day States */
-        .midday-18 { background: radial-gradient(circle at center, #2c003e 0%, #000000 70%, #ff00ea 120%); }
-        .midnight-18 { background: radial-gradient(circle at center, #001f3f 0%, #000000 70%, #0074d9 120%); }
-
-        #clock-canvas {
+        #clock-container {
             position: relative;
-            width: 500px;
-            height: 500px;
+            width: 300px;
+            height: 300px;
             display: flex;
             justify-content: center;
             align-items: center;
         }
-
-        /* The Dragon 9 Water Wheel */
-        .wheel-container {
+        /* The Water Wheel */
+        #wheel {
             position: absolute;
             width: 100%;
             height: 100%;
             border-radius: 50%;
-            animation: rotateWheel 120s linear infinite;
+            border: 1px solid #333;
         }
-
-        @keyframes rotateWheel {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
         .bucket {
             position: absolute;
-            width: 60px;
-            height: 35px;
-            border: 1px solid rgba(255,255,255,0.3);
-            background: rgba(255,255,255,0.05);
-            left: calc(50%
+            width: 40px;
+            height: 25px;
+            border: 1px solid #666;
+            left: 130px;
+            top: 0;
+            transform-origin: 20px 150px;
+        }
+        /* The Lighthouse Core */
+        #core {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            border: 2px solid #444;
+        }
+        .vibrant { background: radial-gradient(circle, #4b0082, #000); }
+        .deep { background: radial-gradient(circle, #00008b, #000); }
+        
+        #timer { font-size: 24px; margin: 5px 0; font-weight: bold; }
+        #micros { font-size: 14px; color: #0ff; opacity: 0.7; font-family: monospace; }
+        #label { font-size: 10px; letter-spacing: 3px; color: gold; text-transform: uppercase; }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 10px gold; }
+            50% { box-shadow: 0 0 40px gold; }
+            100% { box-shadow: 0 0 10px gold; }
+        }
+        .active-pulse { animation: pulse 2s infinite; }
+    </style>
+</head>
+<body>
+
+    <div id="clock-container">
+        <div id="wheel"></div>
+        <div id="core">
+            <div id="label">Synchronise</div>
+            <div id="timer">00:00:00</div>
+            <div id="micros">000000</div>
+        </div>
+    </div>
+
+    <script>
+        // Setup 9 Buckets
+        const wheel = document.getElementById('wheel');
+        for (let i = 0; i < 9; i++) {
+            const b = document.createElement('div');
+            b.className = 'bucket';
+            b.style.transform = `rotate(${i * 40}deg)`;
+            wheel.appendChild(b);
+        }
+
+        let rotation = 0;
+
+        function tick() {
+            const now = new Date();
+            const h = now.getHours() % 26;
+            const m = now.getMinutes();
+            const s = now.getSeconds();
+            const ms = Math.floor(performance.now() % 1000 * 1000);
+
+            const label = document.getElementById('label');
+            const timer = document.getElementById('timer');
+            const core = document.getElementById('core');
+            const body = document.body;
+
+            // Relax 18 Logic
+            const isMidday = (h === 13 && m < 18);
+            const isMidnight = (h === 0 && m < 18);
+
+            if (isMidday || isMidnight) {
+                label.innerText = "Relax";
+                timer.innerText = m + ":" + s.toString().padStart(2, '0');
+                core.classList.add('active-pulse');
+                body.style.backgroundColor = isMidday ? "#1a001a" : "#00001a";
+            } else {
+                label.innerText = "Synchronise";
+                timer.innerText = h.toString().padStart(2, '0') + ":" + m.toString().padStart(2, '0') + ":" + s.toString().padStart(2, '0');
+                core.classList.remove('active-pulse');
+                body.style.backgroundColor = "#000";
+            }
+
+            document.getElementById('micros').innerText = ms.toString().padStart(6, '0');
+            
+            // Spin the wheel
+            rotation += 0.1;
+            wheel.style.transform = `rotate(${rotation}deg)`;
+
+            requestAnimationFrame(tick);
+        }
+        tick();
+    </script>
+</body>
+</html>
