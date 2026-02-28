@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluid Motion TV | Global 26-Hour Network</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: #000; 
+            color: #fff; 
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(0,255,65,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0,255,65,0.03) 0%, transparent 50%);
+        }
+        
+        .network-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-bottom: 2px solid #00ff41;
+        }
+        
+        .network-title {
+            color: #00ff41;
+            font-size: 1.5rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px #00ff41;
+        }
+        
+        .network-sub {
+            color: #666;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            letter-spacing: 3px;
+        }
+        
+        .world-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+        
+        .station { 
+            border: 1px solid #222; 
+            border-radius: 15px; 
+            padding: 20px;
+            background: linear-gradient(180deg, #0a0a0a 0%, #000 100%);
+            position: relative;
+            overflow: hidden;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .station:hover { border-color: #00ff41; }
+        .station.active { border-color: #00ff41; box-shadow: 0 0 15px rgba(0,255,65,0.1); }
+        .station.relax { border-color: #ffaa00; }
+        
+        /* Water Wheel Container */
+        .wheel-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            pointer-events: none;
+            opacity: 0.15;
+            z-index: 1;
+        }
+        
+        .water-wheel {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid #00ff41;
+            border-radius: 50%;
+        }
+        
+        .bucket {
+            position: absolute;
+            width: 20px;
+            height: 15px;
+            background: rgba(0,255,65,0.3);
+            border: 1px solid #00ff41;
+            left: 90px;
+            top: 0;
+            transform-origin: 10px 100px;
+        }
+        
+        /* Water Droplets */
+        .droplet {
+            position: absolute;
+            width: 3px;
+            height: 8px;
+            background: linear-gradient(to bottom, #00ff41, transparent);
+            border-radius: 50%;
+            opacity: 0;
+            animation: fall 2s linear infinite;
+        }
+        
+        @keyframes fall {
+            0% { transform: translateY(0); opacity: 0.8; }
+            100% { transform: translateY(120px); opacity: 0; }
+        }
+        
+        /* Crystals at Bottom */
+        .crystal-container {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 2;
+        }
+        
+        .crystal {
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 20px solid;
+            opacity: 0.4;
+            animation: crystalPulse 3s ease-in-out infinite;
+        }
+        
+        .crystal:nth-child(1) { border-bottom-color: #4b0082; animation-delay: 0s; }   /* Shield - Indigo */
+        .crystal:nth-child(2) { border-bottom-color: #4b0082; animation-delay: 0.2s; }
+        .crystal:nth-child(3) { border-bottom-color: #4b0082; animation-delay: 0.4s; }
+        .crystal:nth-child(4) { border-bottom-color: #4b0082; animation-delay: 0.6s; }
+        .crystal:nth-child(5) { border-bottom-color: #4b0082; animation-delay: 0.8s; }
+        .crystal:nth-child(6) { border-bottom-color: #4b0082; animation-delay: 1s; }
+        .crystal:nth-child(7) { border-bottom-color: #4b0082; animation-delay: 1.2s; }
+        .crystal:nth-child(8) { border-bottom-color: #4b0082; animation-delay: 1.4s; }
+        .crystal:nth-child(9) { border-bottom-color: #4b0082; animation-delay: 1.6s; }
+        
+        @keyframes crystalPulse {
+            0%, 100% { opacity: 0.3; transform: translateX(-50%) scale(1); }
+            50% { opacity: 0.8; transform: translateX(-50%) scale(1.1); filter: brightness(1.5); }
+        }
+        
+        /* Content Layer */
+        .station-content {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .station-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+        
+        .station-name {
+            color: #00ff41;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .station-region {
+            font-size: 0.6rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .fluid-time {
+            font-size: 2.2rem;
+            font-weight: bold;
+            text-shadow: 0 0 15px currentColor;
+            letter-spacing: 3px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .fluid-time.relax-mode {
+            color: #ffaa00;
+            font-size: 1.8rem;
+            animation: heartbeat 3s ease-in-out infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        
+        .micros {
+            font-size: 0.9rem;
+            color: #0ff;
+            opacity: 0.7;
+            font-family: monospace;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+        
+        .local-time {
+            font-size: 0.7rem;
+            color: #444;
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00ff41;
+            box-shadow: 0 0 8px currentColor;
+        }
+        
+        .status-indicator.relax { background: #ffaa00; }
+        
+        /* Sovereign Split Indicator */
+        .split-bar {
+            display: flex;
+            height: 3px;
+            margin-top: 10px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .split-shield { background: #4b0082; flex: 9; }  /* 90% */
+        .split-kitties { background: #00ff41; flex: 0.9; }  /* 9% */
+        .split-master { background: #ffd700; flex: 0.1; }  /* 1% */
+    </style>
+</head>
+<body>
+
+<div class="network-header">
+    <div class="network-title">Global 26-Hour Network</div>
+    <div class="network-sub">Dragon 9 Water Wheel • 90/9/1 Sovereign Split • 54-Minute Hour Lock</div>
+</div>
+
+<div class="world-grid" id="network"></div>
+
+<script>
+    // 26 Stations - Global Coverage
+    const stations = [
+        { name: 'Auckland', region: 'Oceania', offset: 13 },
+        { name: 'Sydney', region: 'Oceania', offset: 11 },
+        { name: 'Tokyo', region: 'Asia', offset: 9 },
+        { name: 'Seoul', region: 'Asia', offset: 9 },
+        { name: 'Singapore', region: 'Asia', offset: 8 },
+        { name: 'Hong Kong', region: 'Asia', offset: 8 },
+        { name: 'Bangkok', region: 'Asia', offset: 7 },
+        { name: 'Mumbai', region: 'Asia', offset: 5.5 },
+        { name: 'Dubai', region: 'Middle East', offset: 4 },
+        { name: 'Tehran', region: 'Middle East', offset: 3.5 },
+        { name: 'Moscow', region: 'Europe', offset: 3 },
+        { name: 'Cairo', region: 'Africa', offset: 2 },
+        { name: 'Paris', region: 'Europe', offset: 1 },
+        { name: 'London', region: 'Europe', offset: 0 },
+        { name: 'Lagos', region: 'Africa', offset: 1 },
+        { name: 'Johannesburg', region: 'Africa', offset: 2 },
+        { name: 'Rio de Janeiro', region: 'South America', offset: -3 },
+        { name: 'Buenos Aires', region: 'South America', offset: -3 },
+        { name: 'New York', region: 'North America', offset: -5 },
+        { name: 'Chicago', region: 'North America', offset: -6 },
+        { name: 'Mexico City', region: 'North America', offset: -6 },
+        { name: 'Denver', region: 'North America', offset: -7 },
+        { name: 'Los Angeles', region: 'North America', offset: -8 },
+        { name: 'Vancouver', region: 'North America', offset: -8 },
+        { name: 'Anchorage', region: 'North America', offset: -9 },
+        { name: 'Honolulu', region: 'Pacific', offset: -10 }
+    ];
+
+    const networkEl = document.getElementById('network');
+
+    // Create station cards with water wheels
+    stations.forEach((station, index) => {
+        const card = document.createElement('div');
+        card.className = 'station';
+        card.id = `station-${index}`;
+        
+        // Create water wheel with 9 buckets
+        let bucketsHTML = '';
+        for (let i = 0; i < 9; i++) {
+            bucketsHTML += `<div class="bucket" style="transform: rotate(${i * 40}deg);"></div>`;
+        }
+        
+        // Create 9 crystals
+        let crystalsHTML = '';
+        for (let i = 0; i < 9; i++) {
+            crystalsHTML += `<div class="crystal"></div>`;
+        }
+        
+        card.innerHTML = `
+            <div class="wheel-container" id="wheel-${index}">
+                <div class="water-wheel" id="water-wheel-${index}">
+                    ${bucketsHTML}
+                </div>
+                <div id="droplets-${index}"></div>
+            </div>
+            <div class="crystal-container">
+                ${crystalsHTML}
+            </div>
+            <div class="station-content">
+                <div class="station-header">
+                    <div>
+                        <div class="station-name">${station.name}</div>
+                        <div class="station-region">${station.region}</div>
+                    </div>
+                    <div class="status-indicator" id="status-${index}"></div>
+                </div>
+                <div>
+                    <div class="fluid-time" id="fluid-${index}">--:--:--</div>
+                    <div class="micros" id="micros-${index}">000000</div>
+                    <div class="local-time" id="local-${index}">LOCAL: --:--:--</div>
+                </div>
+                <div class="split-bar">
+                    <div class="split-shield"></div>
+                    <div class="split-kitties"></div>
+                    <div class="split-master"></div>
+                </div>
+            </div>
+        `;
+        networkEl.appendChild(card);
+    });
+
+    function getTimeInZone(offsetHours) {
+        const now = new Date();
+        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+        return new Date(utc + (3600000 * offsetHours));
+    }
+
+    function createDroplet(stationIndex) {
+        const container = document.getElementById(`droplets-${stationIndex}`);
+        const droplet = document.createElement('div');
+        droplet.className = 'droplet';
+        
+        // Random position near center
+        const left = 95 + Math.random() * 10;
+        droplet.style.left = `${left}px`;
+        droplet.style.top = '20px';
+        
+        container.appendChild(droplet);
+        
+        setTimeout(() => {
+            droplet.remove();
+        }, 2000);
+    }
+
+    function updateStation(index, station) {
+        const zoneTime = getTimeInZone(station.offset);
+        const h = zoneTime.getHours();
+        const m = zoneTime.getMinutes();
+        const s = zoneTime.getSeconds();
+        const ms = zoneTime.getMilliseconds();
+        const totalM = (h * 60) + m;
+
+        const stationEl = document.getElementById(`station-${index}`);
+        const fluidEl = document.getElementById(`fluid-${index}`);
+        const microsEl = document.getElementById(`micros-${index}`);
+        const localEl = document.getElementById(`local-${index}`);
+        const statusEl = document.getElementById(`status-${index}`);
+        const wheel = document.getElementById(`water-wheel-${index}`);
+
+        // RELAX WINDOWS: 11:51-12:09
+        const isRelax = (totalM >= 711 && totalM < 729) || (totalM >= 1431 || totalM < 9);
+
+        // Rotate water wheel based on fluid seconds
+        const rotation = (s / 60) * 360;
+        wheel.style.transform = `rotate(${rotation}deg)`;
+
+        // Create droplets randomly when not relaxing
+        if (!isRelax && Math.random() > 0.95) {
+            createDroplet(index);
+        }
+
+        if (isRelax) {
+            fluidEl.innerText = "RELAX";
+            fluidEl.className = 'fluid-time relax-mode';
+            microsEl.innerText = "000000";
+            stationEl.className = 'station relax';
+            statusEl.className = 'status-indicator relax';
+        } else {
+            // 54-MINUTE HOUR LOCK
+            let elapsedS = ((h * 3600) + (m * 60) + s) - (9 * 60);
+            if (elapsedS < 0) elapsedS += 86400;
+            if (totalM >= 729) elapsedS -= 1080;
+
+            const fluidH = Math.floor(elapsedS / 3240);
+            const remainingS = elapsedS % 3240;
+            const fluidM = Math.floor(remainingS / 60);
+            const fluidS = remainingS % 60;
+            const micros = Math.floor((ms / 1000) * 1000000);
+
+            fluidEl.innerText = `${fluidH.toString().padStart(2,'0')}:${fluidM.toString().padStart(2,'0')}:${fluidS.toString().padStart(2,'0')}`;
+            fluidEl.className = 'fluid-time';
+            microsEl.innerText = micros.toString().padStart(6, '0');
+            stationEl.className = 'station active';
+            statusEl.className = 'status-indicator';
+        }
+
+        localEl.innerText = `LOCAL: ${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+    }
+
+    function tick() {
+        stations.forEach((station, index) => updateStation(index, station));
+        requestAnimationFrame(tick);
+    }
+
+    tick();
+</script>
+</body>
+</html>
