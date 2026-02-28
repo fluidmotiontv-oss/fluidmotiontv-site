@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sovereign Dashboard • Fluid Motion</title>
+    <style>
+        :root {
+            --shield-color: #2d5016;
+            --kitties-color: #8b4513;
+            --master-color: #ffd700;
+            --bg-dark: #0a0a0b;
+            --panel-bg: rgba(255,255,255,0.03);
+            --border-light: rgba(255,255,255,0.1);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #e0e0e0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* Sovereign Split Bars */
+        .sovereign-split {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border-light);
+            background: var(--panel-bg);
+        }
+
+        .split-title {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+            opacity: 0.6;
+            text-transform: uppercase;
+        }
+
+        .split-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .split-bar {
+            position: relative;
+            height: 24px;
+            background: rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .split-bar::before {
+            content: attr(data-label);
+            position: absolute;
+            left: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.6rem;
+            letter-spacing: 0.1em;
+            z-index: 2;
+            mix-blend-mode: difference;
+            color: white;
+        }
+
+        .split-bar .fill {
+            height: 100%;
+            transition: width 1s ease;
+        }
+
+        .split-bar.shield .fill { background: var(--shield-color); }
+        .split-bar.kitties .fill { background: var(--kitties-color); }
+        .split-bar.master .fill { background: var(--master-color); }
+
+        .split-bar .pct {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.7rem;
+            font-family: monospace;
+        }
+
+        /* Void Panel */
+        .void-panel {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border-left: 3px solid #ff0000;
+            background: linear-gradient(90deg, rgba(255,0,0,0.05) 0%, transparent 100%);
+        }
+
+        .void-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .void-label { font-size: 0.7rem; letter-spacing: 0.2em; }
+
+        .void-status {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.6rem;
+            background: #ff0000;
+            color: white;
+            font-weight: bold;
+        }
+
+        .void-status.open { background: #00ff00; color: black; }
+
+        .void-countdown { font-size: 1.5rem; font-family: monospace; margin: 0.5rem 0; }
+
+        /* Jewel Grid */
+        .jewel-grid {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border-light);
+        }
+
+        .jewel-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .jewel-slot {
+            aspect-ratio: 1;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .jewel-slot.active {
+            background: var(--master-color);
+            color: black;
+            box-shadow: 0 0 15px rgba(255,215,0,0.4);
+        }
+
+        /* Shavings & Pulse */
+        .shavings-panel, .pulse-panel {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border-light);
+        }
+
+        .shaving-metric {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .pulse-metrics { display: flex; justify-content: space-around; text-align: center; }
+        .pulse-metric .number { display: block; font-size: 2rem; font-family: monospace; }
+        .pulse-metric .label { font-size: 0.6rem; opacity: 0.6; text-transform: uppercase; }
+
+        /* Progress Ring */
+        .genesis-track {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            border: 1px solid var(--border-light);
+        }
+
+        .progress-ring { position: relative; width: 80px; height: 80px; }
+        .progress-ring svg { transform: rotate(-90deg); width: 80px; height: 80px; }
+        .progress-ring circle { fill: none; stroke-width: 6; }
+        .progress-ring .bg { stroke: rgba(255,255,255,0.05); }
+        .progress-ring .progress {
+            stroke: var(--master-color);
+            stroke-dasharray: 283;
+            stroke-dashoffset: 283;
+            stroke-linecap: round;
+        }
+        .progress-text {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.9rem; font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sovereign-split">
+        <div class="split-title">GENESIS SPLIT • 90/9/1</div>
+        <div class="split-bars">
+            <div class="split-bar shield" data-label="SHIELD">
+                <div class="fill" id="shield-fill" style="width: 90%;"></div>
+                <span class="pct">90%</span>
+            </div>
+            <div class="split-bar kitties" data-label="KITTIES">
+                <div class="fill" id="kitties-fill" style="width: 9%;"></div>
+                <span class="pct">9%</span>
+            </div>
+            <div class="split-bar master" data-label="MASTER">
+                <div class="fill" id="master-fill" style="width: 1%;"></div>
+                <span class="pct">1%</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="void-panel">
+        <div class="void-header">
+            <span class="void-label">VOID VOTING</span>
+            <span class="void-status" id="void-status">CLOSED</span>
+        </div>
+        <div class="void-countdown" id="void-timer">Calculating...</div>
+        <div class="void-participation">
+            <span id="void-count">0</span> sovereigns in session
+        </div>
+    </div>
+
+    <div class="jewel-grid">
+        <div class="split-title">JEWEL SLOTS • <span id="active-slots">0</span>/9 ACTIVE</div>
+        <div class="jewel-container" id="jewel-container"></div>
+        <div style="text-align: right; font-size: 0.7rem; margin-top: 1rem; opacity: 0.6;">
+            Next rotation: <span id="jewel-timer">--:--</span>
+        </div>
+    </div>
+
+    <div class="shavings-panel">
+        <div class="split-title" style="color: var(--master-color);">SHAVINGS CIRCULATION</div>
+        <div class="shaving-metric">
+            <span class="label">Today's Flow</span>
+            <span class="value" id="shaving-flow">0</span>
+        </div>
+        <div class="shaving-metric">
+            <span class="label">Sanctuary Reserve</span>
+            <span class="value" id="shaving-reserve">1,000,000</span>
+        </div>
+        <div style="text-align: right; font-size: 0.7rem; opacity: 0.6; margin-top: 0.5rem;">
+            Earning rate: <span id="shaving-rate">1.0</span>/hour
+        </div>
+    </div>
+
+    <div class="pulse-panel">
+        <div class="split-title">SANCTUARY PULSE</div>
+        <div class="pulse-metrics">
+            <div class="pulse-metric">
+                <span class="number" id="active-sovereigns">1</span>
+                <span class="label">Active</span>
+            </div>
+            <div class="pulse-metric">
+                <span class="number" id="safe-spaces">0</span>
+                <span class="label">Safe Spaces</span>
+            </div>
+            <div class="pulse-metric">
+                <span class="number" id="garden-sessions">0</span>
+                <span class="label">Gardens</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="genesis-track">
+        <div class="progress-ring">
+            <svg viewBox="0 0 100 100">
+                <circle class="bg" cx="50" cy="50" r="45"/>
+                <circle class="progress" id="cycle-progress" cx="50" cy="50" r="45"/>
+            </svg>
+            <div class="progress-text" id="cycle-pct">0%</div>
+        </div>
+        <div class="phase-indicator" id="current-phase">PHASE: GATHERING</div>
+    </div>
+
+    <script>
+        class SovereignCounters {
+            constructor() {
+                this.cycleStart = new Date('2026-03-01T00:00:00');
+                this.cycleDuration = 26.667 * 54 * 60 * 1000; 
+                this.voidInterval = 4 * 54 * 60 * 1000; 
+                this.jewelRotation = 54 * 60 * 1000; 
+                this.shavings = { reserve: 1000000, flow: 0, rate: 1.0 };
+                this.community = { sovereigns: 1, spaces: 0, gardens: 0 };
+                this.init();
+            }
+
+            init() {
+                this.generateJewelSlots();
+                this.startLoops();
+                this.updateAll();
+            }
+
+            generateJewelSlots() {
+                const container = document.getElementById('jewel-container');
+                for(let i = 0; i < 9; i++) {
+                    const slot = document.createElement('div');
+                    slot.className = 'jewel-slot';
+                    slot.id = `jewel-${i}`;
+                    slot.textContent = i + 1;
+                    container.appendChild(slot);
+                }
+            }
+
+            startLoops() {
+                setInterval(() => this.updateAll(), 1000);
+                setInterval(() => this.simulateCommunityPulse(), 15000);
+                setInterval(() => this.accumulateShavings(), 60000);
+            }
+
+            updateAll() {
+                this.updateGenesisProgress();
+                this.updateVoidStatus();
+                this.updateJewelRotation();
+                this.updateShavingsDisplay();
+            }
+
+            updateGenesisProgress() {
+                const now = new Date();
+                const elapsed = (now - this.cycleStart) % this.cycleDuration;
+                const pct = (elapsed / this.cycleDuration) * 100;
+                const circumference = 2 * Math.PI * 45;
+                const offset = circumference - (circumference * pct / 100);
+                
+                document.getElementById('cycle-progress').style.strokeDashoffset = offset;
+                document.getElementById('cycle-pct').textContent = `${Math.floor(pct)}%`;
+                document.getElementById('current-phase').textContent = `PHASE: ${this.determinePhase(pct)}`;
+            }
+
+            determinePhase(pct) {
+                if(pct < 40) return 'GATHERING';
+                if(pct < 70) return 'CREATION';
+                if(pct < 90) return 'REFINEMENT';
+                if(pct < 99) return 'DISTRIBUTION';
+                return 'VOID';
+            }
+
+            updateVoidStatus() {
+                const now = new Date();
+                const elapsed = (now - this.cycleStart) % this.voidInterval;
+                const isOpen = elapsed > (this.voidInterval * 0.9);
+                const statusEl = document.getElementById('void-status');
+                const timerEl = document.getElementById('void-timer');
+                
+                if(isOpen) {
+                    statusEl.textContent = 'OPEN';
+                    statusEl.classList.add('open');
+                    timerEl.textContent = `Closes in: ${this.formatTime(this.voidInterval - elapsed)}`;
+                } else {
+                    statusEl.textContent = 'CLOSED';
+                    statusEl.classList.remove('open');
+                    timerEl.textContent = `Next window: ${this.formatTime(this.voidInterval - elapsed)}`;
+                }
+            }
+
+            updateJewelRotation() {
+                const now = new Date();
+                const elapsed = (now - this.cycleStart) % this.jewelRotation;
+                document.getElementById('jewel-timer').textContent = this.formatTime(this.jewelRotation - elapsed);
+                
+                const activeCount = Math.floor(Math.random() * 3) + 1;
+                document.getElementById('active-slots').textContent = activeCount;
+                for(let i = 0; i < 9; i++) {
+                    const slot = document.getElementById(`jewel-${i}`);
+                    slot.className = 'jewel-slot';
+                    if(i < activeCount) slot.classList.add('active');
+                }
+            }
+
+            accumulateShavings() {
+                this.shavings.flow += this.shavings.rate;
+                this.shavings.reserve -= this.shavings.rate;
+            }
+
+            updateShavingsDisplay() {
+                document.getElementById('shaving-flow').textContent = Math.floor(this.shavings.flow).toLocaleString();
+                document.getElementById('shaving-reserve').textContent = Math.floor(this.shavings.reserve).toLocaleString();
+                document.getElementById('shaving-rate').textContent = this.shavings.rate.toFixed(1);
+            }
+
+            simulateCommunityPulse() {
+                this.community.sovereigns = Math.max(1, this.community.sovereigns + (Math.random() > 0.5 ? 1 : -1));
+                document.getElementById('active-sovereigns').textContent = this.community.sovereigns;
+                document.getElementById('void-count').textContent = this.community.sovereigns;
+            }
+
+            formatTime(ms) {
+                const totalSeconds = Math.floor(ms / 1000);
+                const h = Math.floor(totalSeconds / 3600);
+                const m = Math.floor((totalSeconds % 3600) / 60);
+                const s = totalSeconds % 60;
+                return `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => new SovereignCounters());
+    </script>
+</body>
+</html>
