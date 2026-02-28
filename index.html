@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluid Motion TV | Dragon 9 Network</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: #000; 
+            color: #fff; 
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .network-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-bottom: 2px solid #00ff41;
+            position: relative;
+            z-index: 100;
+        }
+
+        .network-title {
+            color: #00ff41;
+            font-size: 1.5rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px #00ff41;
+        }
+
+        .world-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .station { 
+            border: 1px solid #333; 
+            border-radius: 12px; 
+            padding: 20px;
+            background: #0a0a0a;
+            position: relative;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .station.active { border-color: #00ff41; }
+        .station.relax { border-color: #ffaa00; }
+
+        .fluid-time {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00ff41;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .relax .fluid-time { color: #ffaa00; }
+
+        .micros {
+            font-size: 0.8rem;
+            color: #0ff;
+            text-align: center;
+            font-family: monospace;
+        }
+
+        .local-time {
+            font-size: 0.7rem;
+            color: #666;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .wheel-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            height: 150px;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .water-wheel {
+            width: 100%;
+            height: 100%;
+            border: 2px solid #00ff41;
+            border-radius: 50%;
+        }
+
+        .split-bar {
+            display: flex;
+            height: 4px;
+            margin-top: 15px;
+            background: #222;
+        }
+        .split-shield { background: #4b0082; flex: 9; }
+        .split-kitties { background: #00ff41; flex: 0.9; }
+        .split-master { background: #ffd700; flex: 0.1; }
+    </style>
+</head>
+<body>
+
+<div class="network-header">
+    <div class="network-title">Dragon 9 Water Wheel</div>
+    <div style="color: #666; font-size: 0.7rem; margin-top: 5px;">54-MIN LOCK • SYNCHRONISED</div>
+</div>
+
+<div class="world-grid" id="network"></div>
+
+<script>
+    const stations = [
+        { name: 'Auckland', offset: 13 },
+        { name: 'Sydney', offset: 11 },
+        { name: 'Tokyo', offset: 9 },
+        { name: 'Singapore', offset: 8 },
+        { name: 'Dubai', offset: 4 },
+        { name: 'Paris', offset: 1 },
+        { name: 'London', offset: 0 },
+        { name: 'New York', offset: -5 },
+        { name: 'Los Angeles', offset: -8 },
+        { name: 'Honolulu', offset: -10 }
+    ];
+
+    const networkEl = document.getElementById('network');
+
+    stations.forEach((s, i) => {
+        const div = document.createElement('div');
+        div.className = 'station';
+        div.id = `st-${i}`;
+        div.innerHTML = `
+            <div class="wheel-container"><div class="water-wheel" id="wh-${i}"></div></div>
+            <div style="z-index:10">
+                <div style="color:#00ff41; font-size:0.8rem; letter-spacing:2px;">${s.name}</div>
+                <div class="fluid-time" id="fl-${i}">--:--:--</div>
+                <div class="micros" id="mi-${i}">000000</div>
+            </div>
+            <div style="z-index:10">
+                <div class="local-time" id="lo-${i}">LOCAL: --:--:--</div>
+                <div class="split-bar">
+                    <div class="split-shield"></div>
+                    <div class="split-kitties"></div>
+                    <div class="split-master"></div>
+                </div>
+            </div>
+        `;
+        networkEl.appendChild(div);
+    });
+
+    function getFluidTime(date) {
+        const msInDay = 24 * 60 * 60 * 1000;
+        const hour54 = 54 * 60 * 1000;
+        const mid = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+        const elapsed = date.getTime() - mid;
+
+        // Dragon 9 Thresholds
+        const t1 = (11 * 60 + 51) * 60 * 1000; 
+        const t2 = (23 * 60 + 51) * 60 * 1000;
+        const relaxLen = 18 * 60 * 1000;
+
+        if (elapsed < (9 * 60 * 1000)) return { mode: 'relax', label: 'DRAGON 9' };
+        if (elapsed >= t1 && elapsed < t1 + relaxLen) return { mode: 'relax', label: 'RELAX' };
+        if (elapsed >= t2) return { mode: 'relax', label: 'RELAX' };
+
+        let fHour, fMin, fSec, ms;
+        if (elapsed < t1) {
+            const diff = elapsed - (9 * 60 * 1000);
+            fHour = Math.floor(diff / hour54);
+            const rem = diff % hour54;
+            fMin = Math.floor(rem / 60000);
+            fSec = Math.floor((rem % 60000) / 1000);
+            ms = rem % 1000;
+        } else {
+            const diff = elapsed - (t1 + relaxLen);
+            fHour = Math.floor(diff / hour54) + 13;
+            const rem = diff % hour54;
+            fMin = Math.floor(rem / 60000);
+            fSec = Math.floor((rem % 60000) / 1000);
+            ms = rem % 1000;
+        }
+
+        return {
+            mode: 'active',
+            display: `${String(fHour).padStart(2,'0')}:${String(fMin).padStart(2,'0')}:${String(fSec).padStart(2,'0')}`,
+            micros: String(ms * 1000).padStart(6, '0')
+        };
+    }
+
+    function update() {
+        const now = new Date();
+        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+
+        stations.forEach((s, i) => {
+            const zTime = new Date(utc + (3600000 * s.offset));
+            const data = getFluidTime(zTime);
+            
+            const card = document.getElementById(`st-${i}`);
+            const fl = document.getElementById(`fl-${i}`);
+            const mi = document.getElementById(`mi-${i}`);
+            const lo = document.getElementById(`lo-${i}`);
+            const wh = document.getElementById(`wh-${i}`);
+
+            if (data.mode === 'relax') {
+                card.className = 'station relax';
+                fl.innerText = data.label;
+                mi.innerText = "000000";
+            } else {
+                card.className = 'station active';
+                fl.innerText = data.display;
+                mi.innerText = data.micros;
+            }
+
+            lo.innerText = "LOCAL: " + zTime.toTimeString().split(' ');
+            const rot = (now.getTime() / 50) % 360;
+            wh.style.transform = `rotate(${rot}deg)`;
+        });
+        requestAnimationFrame(update);
+    }
+
+    update();
+</script>
+</body>
+</html>
