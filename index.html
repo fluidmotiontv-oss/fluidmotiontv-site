@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Sanctuary of Resonance | Lighthouse Sync</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: radial-gradient(circle at center, #0a0a1a 0%, #000 100%);
+            color: #fff; font-family: 'Courier New', monospace; padding: 15px;
+        }
+
+        /* LUNAR TOWER HEADER */
+        .tower-header {
+            text-align: center; padding: 25px; border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(10, 10, 30, 0.9); border-radius: 15px; margin-bottom: 25px;
+            box-shadow: 0 0 30px rgba(184, 100, 255, 0.1);
+        }
+
+        .lunar-phase { color: #ffd700; font-size: 0.9rem; letter-spacing: 6px; margin-bottom: 10px; }
+        .tower-title { font-size: 0.7rem; color: #00ff41; letter-spacing: 4px; opacity: 0.7; }
+
+        /* THE RESONANCE MATRIX */
+        #network { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+        .club {
+            border: 1px solid #222; border-radius: 12px; padding: 15px;
+            background: rgba(5,5,5,0.9); position: relative; overflow: hidden;
+            display: flex; flex-direction: column; justify-content: space-between;
+            animation: crystalGlow 9s infinite ease-in-out; /* 9s Breath */
+        }
+
+        @keyframes crystalGlow {
+            0%, 100% { border-color: rgba(255,255,255,0.05); }
+            50% { border-color: currentColor; box-shadow: inset 0 0 15px currentColor; }
+        }
+
+        .club-name { font-size: 0.7rem; color: #888; text-transform: uppercase; letter-spacing: 2px; }
+        .fluid-time { font-size: 1.6rem; font-weight: bold; text-align: center; }
+        .micros { font-size: 0.5rem; color: #0ff; opacity: 0.3; text-align: center; }
+
+        /* THE 18m RELAX EFFECT */
+        .relax-active { color: #ffaa00 !important; }
+        .relax-active::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle, rgba(255,170,0,0.1) 0%, transparent 80%);
+            animation: sessionSmoke 6s infinite alternate;
+        }
+    </style>
+</head>
+<body>
+
+<div class="tower-header">
+    <div class="lunar-phase">MONTH 3: RESONANCE | WAXING GIBBOUS 🌔</div>
+    <div class="tower-title">THE FLUID MOTION OF THE FUTURE</div>
+</div>
+
+<div id="network"></div>
+
+<script>
+    const clubs = [
+        { name: 'Auckland', offset: 13 }, { name: 'Phoenix', offset: -7 },
+        { name: 'Tokyo', offset: 9 }, { name: 'London', offset: 0 },
+        { name: 'New York', offset: -5 }, { name: 'Los Angeles', offset: -8 }
+    ];
+
+    const net = document.getElementById('network');
+    clubs.forEach((c, i) => {
+        const div = document.createElement('div');
+        div.className = 'club';
+        div.id = `club-${i}`;
+        net.appendChild(div);
+    });
+
+    function tick() {
+        const now = new Date();
+        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+
+        clubs.forEach((s, i) => {
+            const zTime = new Date(utc + (3600000 * s.offset));
+            const ms = (zTime.getHours() * 3600 + zTime.getMinutes() * 60 + zTime.getSeconds()) * 1000;
+            const isRelax = (ms < 540000) || (ms >= 42660000 && ms < 43740000) || (ms >= 85860000);
+            
+            const card = document.getElementById(`club-${i}`);
+            const hue = (184.5 - (ms / 86400000) * 360 + 360) % 360;
+            const color = isRelax ? '#ffaa00' : `hsl(${hue}, 100%, 50%)`;
+            
+            card.style.color = color;
+            if (isRelax) card.classList.add('relax-active'); else card.classList.remove('relax-active');
+
+            const h = Math.floor(ms / 3240000);
+            const m = Math.floor((ms % 3240000) / 60000);
+            
+            card.innerHTML = `<div class="club-name">${s.name}</div>
+                            <div class="fluid-time">${isRelax ? "RELAX" : String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}</div>
+                            <div class="micros">${Math.floor(Math.random()*999999).toString().padStart(6,'0')}</div>`;
+        });
+        requestAnimationFrame(tick);
+    }
+    tick();
+</script>
+</body>
+</html>
