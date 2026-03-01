@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluid Motion | Chromatic Matrix</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #000; color: #fff; font-family: 'Courier New', monospace; padding: 10px; }
+        
+        .network-header {
+            text-align: center; padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); 
+            background: #050505; border-radius: 10px; margin-bottom: 15px;
+        }
+
+        /* 9-SECOND MEDITATIVE BREATH */
+        @keyframes meditativeGlow {
+            0%, 100% { border-color: rgba(255,255,255,0.05); box-shadow: 0 0 2px rgba(0,0,0,0); }
+            50% { border-color: currentColor; box-shadow: 0 0 10px currentColor; }
+        }
+
+        .world-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 8px; 
+            transition: all 1s ease; /* Smooth re-sorting movement */
+        }
+        
+        .station { 
+            border: 1px solid #222; border-radius: 8px; padding: 10px;
+            background: #030303; min-height: 80px; display: flex; flex-direction: column; 
+            justify-content: space-between;
+            animation: meditativeGlow 9s infinite ease-in-out;
+            transition: transform 0.5s ease-in-out, opacity 0.5s;
+        }
+
+        .station-name { font-size: 0.6rem; color: #555; text-transform: uppercase; letter-spacing: 1px; }
+        .fluid-time { font-size: 1.3rem; font-weight: bold; text-align: center; }
+        .micros { font-size: 0.5rem; color: #0ff; opacity: 0.2; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="network-header">
+    <div style="font-size: 0.7rem; letter-spacing: 5px; color: #888;">CHROMATIC FLUID CLASSIFICATION</div>
+    <div id="apex-ledger" style="font-size: 0.6rem; color: #00ff41; margin-top: 5px;">APEX RESETS: 0</div>
+</div>
+
+<div class="world-grid" id="network"></div>
+
+<script>
+    const stations = [
+        { name: 'Auckland', offset: 13 }, { name: 'Sydney', offset: 11 }, { name: 'Tokyo', offset: 9 },
+        { name: 'London', offset: 0 }, { name: 'New York', offset: -5 }, { name: 'Los Angeles', offset: -8 },
+        { name: 'Singapore', offset: 8 }, { name: 'Dubai', offset: 4 }, { name: 'Paris', offset: 1 },
+        { name: 'Rio', offset: -3 }, { name: 'Seoul', offset: 9 }, { name: 'Jakarta', offset: 7 },
+        { name: 'Cairo', offset: 2 }, { name: 'Mumbai', offset: 5.5 }, { name: 'Mexico City', offset: -6 },
+        { name: 'Vancouver', offset: -8 }, { name: 'Brisbane', offset: 10 }, { name: 'Bangkok', offset: 7 },
+        { name: 'Hong Kong', offset: 8 }, { name: 'Perth', offset: 8 }, { name: 'Moscow', offset: 3 },
+        { name: 'Chicago', offset: -6 }, { name: 'Phoenix', offset: -7 }, { name: 'Anchorage', offset: -9 },
+        { name: 'Honolulu', offset: -10 }, { name: 'Fiji', offset: 12 }, { name: 'Tahiti', offset: -10 },
+        { name: 'Azores', offset: -1 }, { name: 'Buenos Aires', offset: -3 }, { name: 'Denver', offset: -7 },
+        { name: 'Berlin', offset: 1 }, { name: 'Lagos', offset: 1 }, { name: 'Cape Town', offset: 2 },
+        { name: 'Casablanca', offset: 0 }, { name: 'Nairobi', offset: 3 }, { name: 'Pago Pago', offset: -11 }
+    ];
+
+    const networkEl = document.getElementById('network');
+    let apexCount = parseInt(localStorage.getItem('apex_reset_count')) || 0;
+
+    // Create cards once
+    stations.forEach((s, i) => {
+        const card = document.createElement('div');
+        card.className = 'station';
+        card.id = `st-${s.name.replace(/\s/g, '')}`;
+        card.innerHTML = `<div class="station-name">${s.name}</div><div class="fluid-time" id="f-${i}">--:--</div><div class="micros" id="m-${i}">000000</div>`;
+        networkEl.appendChild(card);
+    });
+
+    function getDragonNineTime(date) {
+        const ms = (date.getHours() * 3600 + date.getMinutes() * 60 + date.getSeconds()) * 1000;
+        const rawH = ms / 3240000;
+        const hue = (184.5 - (rawH / 26.66) * 360 + 360) % 360;
+        const isRelax = (ms < 540000) || (ms >= 42660000 && ms < 43740000) || (ms >= 85860000);
+        return { h: Math.floor(rawH), m: Math.floor((ms % 3240000) / 60000), hue, isRelax, rawH };
+    }
+
+    function tick() {
+        const now = new Date();
+        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+        document.getElementById('apex-ledger').innerText = `APEX RESETS: ${apexCount}`;
+
+        // Calculate data and sort by Hue
+        const sortedStations = stations.map((s, i) => {
+            const zTime = new Date(utc + (3600000 * s.offset));
+            const dragon = getDragonNineTime(zTime);
+            return { ...s, ...dragon, index: i };
+        }).sort((a, b) => a.hue - b.hue);
+
+        // Update DOM and Reorder
+        sortedStations.forEach((s, sortPos) => {
+            const card = document.getElementById(`st-${s.name.replace(/\s/g, '')}`);
+            const fluidEl = document.getElementById(`f-${s.index}`);
+            const microsEl = document.getElementById(`m-${s.index}`);
+            
+            const color = s.isRelax ? '#ffaa00' : `hsl(${s.hue}, 100%, 50%)`;
+            card.style.color = color;
+            card.style.order = sortPos; // This magic line re-sorts them on the grid
+
+            fluidEl.innerText = s.isRelax ? "RELAX" : `${String(s.h).padStart(2,'0')}:${String(s.m).padStart(2,'0')}`;
+            microsEl.innerText = Math.floor(Math.random() * 999999).toString().padStart(6,'0');
+        });
+
+        requestAnimationFrame(tick);
+    }
+    tick();
+</script>
+</body>
+</html>
