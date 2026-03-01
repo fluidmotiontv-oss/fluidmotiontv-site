@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { background: #000; color: #00ff41; font-family: monospace; margin: 0; text-align: center; overflow: hidden; }
+        canvas { display: block; margin: 0 auto; background: #050505; touch-action: none; }
+        #overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 1px solid #00ff41; padding: 20px; background: rgba(0,0,0,0.8); cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div id="overlay" onclick="startEngine()">
+    <h2>DRAGON 9</h2>
+    <p>TAP TO SYNCHRONISE TIME</p>
+</div>
+
+<canvas id="c"></canvas>
+
+<script>
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+    let running = false;
+    let angle = 0;
+    let lastTick = performance.now();
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    function startEngine() {
+        document.getElementById('overlay').style.display = 'none';
+        running = true;
+        animate();
+    }
+
+    function animate() {
+        if (!running) return;
+
+        let now = performance.now();
+        let delta = now - lastTick;
+
+        // 0.3ms Math Check
+        if (delta >= 0.3) {
+            angle = (now * 0.05) % 360;
+            draw();
+            lastTick = now;
+        }
+        requestAnimationFrame(animate);
+    }
+
+    function draw() {
+        ctx.fillStyle = '#050505';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+
+        // Fluid Motion of the inheritance gears
+        ctx.beginPath();
+        ctx.arc(cx, cy, 80, 0, Math.PI * 2);
+        ctx.strokeStyle = '#00441b';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        for (let i = 0; i < 8; i++) {
+            let a = ((angle + (i * 45)) * Math.PI) / 180;
+            let x = cx + Math.cos(a) * 80;
+            let y = cy + Math.sin(a) * 80;
+            
+            ctx.beginPath();
+            ctx.fillStyle = (i === 0) ? '#fff' : '#00ff41';
+            ctx.arc(x, y, 8, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        ctx.fillStyle = '#00ff41';
+        ctx.fillText("STATION: PEE DUB", 20, 30);
+        ctx.fillText("PRECISION: 0.3ms", 20, 50);
+    }
+</script>
+</body>
+</html>
