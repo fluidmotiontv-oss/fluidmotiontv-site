@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluid Motion TV | Sovereign Network</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --active-glow: #00ff41; --bg-dark: #000; }
+        
+        body { 
+            background: var(--bg-dark); 
+            color: #fff; 
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .network-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(5, 5, 5, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.05);
+        }
+
+        .network-title {
+            color: #fff;
+            font-size: 1.6rem;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .liquidity-counter {
+            font-size: 1.3rem;
+            color: #ffd700;
+            letter-spacing: 4px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .world-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 20px;
+            max-width: 1800px;
+            margin: 0 auto;
+            flex: 1;
+        }
+
+        .station { 
+            border: 1px solid #222; 
+            border-radius: 15px; 
+            padding: 20px;
+            background: #030303;
+            position: relative;
+            overflow: hidden;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.8s ease, box-shadow 0.8s ease;
+        }
+
+        .wheel-container {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 220px; height: 220px;
+            opacity: 0.12;
+            z-index: 1;
+        }
+
+        .water-wheel {
+            position: absolute;
+            width: 100%; height: 100%;
+            border: 2px solid currentColor;
+            border-radius: 50%;
+        }
+
+        .bucket {
+            position: absolute;
+            width: 18px; height: 12px;
+            background: currentColor;
+            left: 101px; top: 0;
+            transform-origin: 9px 110px;
+        }
+
+        .station-content { z-index: 10; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        
+        .station-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 12px; }
+        
+        .station-name { font-size: 1rem; letter-spacing: 3px; text-transform: uppercase; font-weight: bold; }
+        
+        .fluid-time { font-size: 2.5rem; font-weight: bold; margin: 15px 0; text-align: center; letter-spacing: 6px; }
+
+        .micros { font-size: 0.75rem; opacity: 0.5; text-align: center; letter-spacing: 3px; font-family: monospace; }
+
+        .split-bar { display: flex; height: 4px; margin-top: 15px; border-radius: 2px; overflow: hidden; background: #111; }
+        .split-shield { background: #4b0082; flex: 9; }
+        .split-kitties { background: #00ff41; flex: 0.9; }
+        .split-master { background: #ffd700; flex: 0.1; }
+
+        .relax-mode { animation: breathe 3s infinite ease-in-out; color: #ffaa00 !important; }
+        @keyframes breathe { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="network-header">
+    <div class="network-title">Global 26-Hour Network</div>
+    <div id="total-liquidity" class="liquidity-counter">HARMONY NOTES: 1.000000</div>
+    <div style="font-size: 0.65rem; color: #555; margin-top: 8px; letter-spacing: 4px;">DRAGON 9 WATER WHEEL • SOVEREIGN SPLIT LOCK</div>
+</div>
+
+<div class="world-grid" id="network"></div>
+
+<script>
+    const stations = [
+        { name: 'Pee Dub', region: 'Waikato', offset: 13 },
+        { name: 'Tokyo', region: 'Asia', offset: 9 },
+        { name: 'London', region: 'Europe', offset: 0 },
+        { name: 'New York', region: 'North America', offset: -5 },
+        { name: 'Honolulu', region: 'Pacific', offset: -10 }
+    ];
+
+    const networkEl = document.getElementById('network');
+    let totalHarmonyNotes = 1.000000;
+
+    stations.forEach((station, index) => {
+        const card = document.createElement('div');
+        card.className = 'station';
+        card.id = `station-${index}`;
+
+        let bucketsHTML = '';
+        for (let i = 0; i < 9; i++) {
+            bucketsHTML += `<div class="bucket" style="transform: rotate(${i * 40}deg);"></div>`;
+        }
+
+        card.innerHTML = `
+            <div class="wheel-container">
+                <div class="water-wheel" id="wheel-${index}">${bucketsHTML}</div>
+            </div>
+            <div class="station-content">
+                <div class="station-header">
+                    <div>
+                        <div class="station-name">${station.name}</div>
+                        <div style="font-size: 0.6rem; color: #666; letter-spacing: 1px;">${station.region}</div>
+                    </div>
+                    <div id="status-${index}" style="width: 10px; height: 10px; border-radius: 50%;"></div>
+                </div>
+                <div>
+                    <div class="fluid-time" id="fluid-${index}">--:--:--</div>
+                    <div class="micros" id="micros-${index}">000000</div>
+                </div>
+                <div class="split-bar">
+                    <div class="split-shield"></div>
+                    <div class="split-kitties"></div>
+                    <div class="split-master"></div>
+                </div>
+            </div>
+        `;
+        networkEl.appendChild(card);
+    });
+
+    function getDragonNineTime(date) {
+        const msSinceMidnight = (date.getHours() * 3600 + date.getMinutes() * 60 + date.getSeconds()) * 1000 + date.getMilliseconds();
+        const hourMS = 3240000; // 54 Minutes
+        
+        // Relax: 00:00-00:09, 11:51-12:09, 23:51-24:00
+        const isRelax = (msSinceMidnight < 540000) || 
+                        (msSinceMidnight >= 42660000 && msSinceMidnight < 43740000) ||
+                        (msSinceMidnight >= 85860000);
+
+        let h, m, s;
+        if (msSinceMidnight >= 540000 && msSinceMidnight < 42660000) {
+            const active = msSinceMidnight - 540000;
+            h = Math.floor(active / hourMS);
+            m = Math.floor((active % hourMS) / 60000);
+            s = Math.floor((active % 60000) / 1000);
+        } else if (msSinceMidnight >= 43740000 && msSinceMidnight < 85860000) {
+            const active = msSinceMidnight - 43740000;
+            h = Math.floor(active / hourMS) + 13;
+            m = Math.floor((active % hourMS) / 60000);
+            s = Math.floor((active % 60000) / 1000);
+        }
+
+        return { mode: isRelax ? 'relax' : 'active', h, m, s, rawHour: (msSinceMidnight / 3240000) };
+    }
+
+    function tick() {
+        const now = new Date();
+        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+        
+        stations.forEach((station, index) => {
+            const zoneTime = new Date(utc + (3600000 * station.offset));
+            const dragon = getDragonNineTime(zoneTime);
+            
+            // Codex Color Calculation
+            const hueStart = 184.5; // Apex Offset (180 + 4.5)
+            const currentHue = (hueStart - (dragon.rawHour / 26.66) * 360 + 360) % 360;
+            const activeColor = `hsl(${currentHue}, 100%, 50%)`;
+
+            const card = document.getElementById(`station-${index}`);
+            const fluidEl = document.getElementById(`fluid-${index}`);
+            const statusEl = document.getElementById(`status-${index}`);
+            const wheel = document.getElementById(`wheel-${index}`);
+
+            if (dragon.mode === 'relax') {
+                fluidEl.innerText = "RELAX";
+                fluidEl.className = "fluid-time relax-mode";
+                card.style.borderColor = "#ffaa00";
+                statusEl.style.backgroundColor = "#ffaa00";
+            } else {
+                fluidEl.innerText = `${String(dragon.h).padStart(2,'0')}:${String(dragon.m).padStart(2,'0')}:${String(dragon.s).padStart(2,'0')}`;
+                fluidEl.className = "fluid-time";
+                fluidEl.style.color = activeColor;
+                card.style.borderColor = activeColor;
+                card.style.boxShadow = `0 0 20px ${activeColor}22`;
+                statusEl.style.backgroundColor = activeColor;
+            }
+
+            wheel.style.color = activeColor;
+            wheel.style.transform = `rotate(${(now.getTime() / 60) % 360}deg)`;
+            document.getElementById(`micros-${index}`).innerText = Math.floor(Math.random() * 999999).toString().padStart(6,'0');
+        });
+
+        // Harmony Note Accumulation
+        totalHarmonyNotes += 0.000002; 
+        document.getElementById('total-liquidity').innerText = `HARMONY NOTES: ${totalHarmonyNotes.toFixed(6)}`;
+
+        requestAnimationFrame(tick);
+    }
+
+    tick();
+</script>
+</body>
+</html>
