@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluid Motion | Chromatic Architecture</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: #000; color: #fff; font-family: 'Courier New', monospace; 
+            padding: 10px; overflow-x: hidden;
+        }
+
+        /* 28-DAY LUNAR WATERMARK */
+        .lunar-grid {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 95%; height: 80%; opacity: 0.03; z-index: -1;
+            display: grid; grid-template-columns: repeat(7, 1fr); gap: 20px;
+            text-align: center; font-size: 3rem; pointer-events: none;
+        }
+
+        .header {
+            text-align: center; padding: 15px; border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(5,5,5,0.9); border-radius: 12px; margin-bottom: 15px;
+        }
+
+        .lunar-title { color: #ffd700; font-size: 0.8rem; letter-spacing: 5px; margin-bottom: 5px; }
+
+        /* THE FLOW GRID */
+        #network {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* High density for mobile */
+            gap: 6px;
+            transition: all 2s ease-in-out; /* Smooth re-sorting */
+        }
+
+        .club {
+            border: 1px solid #222; border-radius: 6px; padding: 8px;
+            background: rgba(3,3,3,0.9); min-height: 75px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            animation: meditativePulse 9s infinite ease-in-out;
+            transition: transform 1s ease, color 1.5s ease;
+        }
+
+        @keyframes meditativePulse {
+            0%, 100% { border-color: rgba(255,255,255,0.05); box-shadow: 0 0 2px transparent; }
+            50% { border-color: currentColor; box-shadow: 0 0 10px currentColor; }
+        }
+
+        .club-name { font-size: 0.5rem; color: #555; text-transform: uppercase; letter-spacing: 1px; }
+        .fluid-time { font-size: 1.1rem; font-weight: bold; text-align: center; letter-spacing: 1px; }
+        .micros { font-size: 0.45rem; color: #0ff; opacity: 0.2; text-align: center; font-family: monospace; }
+        
+        .home-star { color: #ffd700; font-size: 0.8rem; animation: starGlow 2s infinite; }
+        @keyframes starGlow { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="lunar-grid" id="bg-cal"></div>
+
+<div class="header">
+    <div class="lunar-title" id="lunar-header">MONTH: RESONANCE | DAY: 1</div>
+    <div style="font-size: 0.5rem; color: #00ff41; letter-spacing: 3px;">36-STATION CHROMATIC ALIGNMENT</div>
+</div>
+
+<div id="network"></div>
+
+<script>
+    const clubs = [
+        { n: 'AKL', o: 13, h: true }, { n: 'SYD', o: 11 }, { n: 'TYO', o: 9 }, { n: 'SEL', o: 9 },
+        { n: 'SIN', o: 8 }, { n: 'HKG', o: 8 }, { n: 'PER', o: 8 }, { n: 'BKK', o: 7 },
+        { n: 'JKT', o: 7 }, { n: 'BOM', o: 5.5 }, { n: 'DXB', o: 4 }, { n: 'SVO', o: 3 },
+        { n: 'NBO', o: 3 }, { n: 'CAI', o: 2 }, { n: 'PAR', o: 1 }, { n: 'LON', o: 0 },
+        { n: 'CAS', o: 0 }, { n: 'PDL', o: -1 }, { n: 'RIO', o: -3 }, { n: 'BUE', o: -3 },
+        { n: 'SCL', o: -4 }, { n: 'NYC', o: -5 }, { n: 'MIA', o: -5 }, { n: 'CHI', o: -6 },
+        { n: 'MEX', o: -6 }, { n: 'DEN', o: -7 }, { n: 'PHX', o: -7 }, { n: 'LAX', o: -8 },
+        { n: 'YVR', o: -8 }, { n: 'ANC', o: -9 }, { n: 'HNL', o: -10 }, { n: 'PPT', o: -10 },
+        { n: 'PPG', o: -11 }, { n: 'NAN', o: 12 }, { n: 'BNE', o: 10 }, { n: 'BER', o: 1 }
+    ];
+
+    // Background Calendar
+    const cal = document.getElementById('bg-cal');
+    for(let i=1; i<=28; i++) { const d = document.createElement('div'); d.innerText = i; cal.appendChild(d); }
+
+    const net = document.getElementById('network');
+    clubs.forEach((c, i) => {
+        const div = document.createElement('div');
+        div.className = 'club';
+        div.id = `club-${i}`;
+        net.appendChild(div);
+    });
+
+    function getDragonTime(date) {
+        const ms = (date.getHours() * 3600 + date.getMinutes() * 60 + date.getSeconds()) * 1000 + date.getMilliseconds();
+        const isRelax = (ms < 540000) || (ms >= 42660000 && ms < 43740000) || (ms >= 85860000);
+        let h = 0, m = 0;
+        if (ms >= 540000 && ms < 42660000) { h = Math.floor((ms-540000)/3240000); m = Math.floor(((ms-540000)%3240000)/60000); }
+        else if (ms >= 43740000 && ms < 85860000) { h = Math.floor((ms-43740000)/3240000)+13; m = Math.floor(((ms-43740000)%3240000)/60000); }
+        return { h: h>26?26:h, m, isRelax, hue: (184.5 - (ms / 86400000) * 360 + 360) % 360 };
+    }
+
+    function tick() {
+        const now = new Date();
+        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+        
+        // Dynamic Sorting Logic
+        const sorted = clubs.map((c, i) => {
+            const zTime = new Date(utc + (3600000 * c.o));
+            return { ...c, ...getDragonTime(zTime), id: i };
+        }).sort((a, b) => a.hue - b.hue);
+
+        sorted.forEach((c, pos) => {
+            const el = document.getElementById(`club-${c.id}`);
+            const color = c.isRelax ? '#ffaa00' : `hsl(${c.hue}, 100%, 50%)`;
+            el.style.color = color;
+            el.style.order = pos; // This re-positions the clubs based on color similarity
+            const star = c.h ? '<span class="home-star">★</span>' : '';
+            el.innerHTML = `<div class="club-name">${c.n}${star}</div>
+                            <div class="fluid-time">${c.isRelax ? "RELAX" : String(c.h).padStart(2,'0')+':'+String(c.m).padStart(2,'0')}</div>
+                            <div class="micros">${Math.floor(Math.random()*999999).toString().padStart(6,'0')}</div>`;
+        });
+        requestAnimationFrame(tick);
+    }
+    tick();
+</script>
+</body>
+</html>
