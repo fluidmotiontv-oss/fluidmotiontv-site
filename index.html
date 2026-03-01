@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fluid Motion TV | Global Matrix</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: #000; 
+            color: #fff; 
+            font-family: 'Courier New', monospace; 
+            padding: 5px;
+        }
+        
+        .network-header {
+            text-align: center; padding: 10px;
+            border: 1px solid rgba(255,255,255,0.1); 
+            background: #050505;
+            border-radius: 8px; margin-bottom: 10px;
+        }
+
+        .network-title { font-size: 0.8rem; letter-spacing: 4px; text-transform: uppercase; }
+        .ledger-info { font-size: 0.6rem; color: #00ff41; margin-top: 5px; letter-spacing: 1px; }
+
+        /* The Grid: 3 columns on small phones, 4-6 on larger ones */
+        .world-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 6px;
+            max-width: 100%;
+        }
+
+        .station { 
+            border: 1px solid #222; border-radius: 6px; padding: 6px;
+            background: #030303; position: relative;
+            min-height: 70px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+        }
+
+        .station-name { font-size: 0.5rem; letter-spacing: 1px; text-transform: uppercase; color: #666; }
+        
+        .fluid-time { 
+            font-size: 1rem; font-weight: bold; margin: 2px 0; 
+            text-align: center; letter-spacing: 1px;
+        }
+
+        .relax-mode { animation: breathe 2s infinite; color: #ffaa00 !important; font-size: 0.7rem; }
+        @keyframes breathe { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+        /* Quick-Start Guide Section */
+        .quick-start {
+            margin-top: 20px; padding: 15px; border-top: 1px solid #222;
+            font-size: 0.65rem; color: #888; line-height: 1.4;
+        }
+        .quick-start b { color: #00ff41; }
+    </style>
+</head>
+<body>
+
+<div class="network-header">
+    <div class="network-title">Global 26-Hour Matrix</div>
+    <div id="apex-ledger" class="ledger-info">APEX RESETS: 0</div>
+</div>
+
+<div class="world-grid" id="network"></div>
+
+<div class="quick-start">
+    <b>FLUID MOTION QUICK-START:</b><br>
+    • <b>The Hour:</b> 54 minutes (3,240 seconds).<br>
+    • <b>The Day:</b> 26.66 hours total.<br>
+    • <b>The Relax:</b> An 18-minute null-point at Midday and Midnight.<br>
+    • <b>The Split:</b> 90% Shield, 9% Kitties, 1% Master (90/9/1).<br>
+    • <b>The Color:</b> Red = Midday Resonance | Cyan = Apex Reset.
+</div>
+
+<script>
+    const stations = [
+        { name: 'AKL', offset: 13 }, { name: 'SYD', offset: 11 }, { name: 'TYO', offset: 9 },
+        { name: 'SIN', offset: 8 }, { name: 'DXB', offset: 4 }, { name: 'LON', offset: 0 },
+        { name: 'NYC', offset: -5 }, { name: 'LAX', offset: -8 }, { name: 'HNL', offset: -10 },
+        { name: 'PAR', offset: 1 }, { name: 'CAI', offset: 2 }, { name: 'BOM', offset: 5.5 },
+        { name: 'RIO', offset: -3 }, { name: 'SEL', offset: 9 }, { name: 'JKT', offset: 7 },
+        { name: 'MEX', offset: -6 }, { name: 'YVR', offset: -8 }, { name: 'NAN', offset: 12 },
+        { name: 'BNE', offset: 10 }, { name: 'BKK', offset: 7 }, { name: 'HKG', offset: 8 },
+        { name: 'PER', offset: 8 }, { name: 'SVO', offset: 3 }, { name: 'CHI', offset: -6 },
+        { name: 'PHX', offset: -7 }, { name: 'ANC', offset: -9 }, { name: 'PPT', offset: -10 },
+        { name: 'PDL', offset: -1 }, { name: 'BUE', offset: -3 }, { name: 'DEN', offset: -7 },
+        { name: 'BER', offset: 1 }, { name: 'LOS', offset: 1 }, { name: 'CPT', offset: 2 },
+        { name: 'CAS', offset: 0 }, { name: 'NBO', offset: 3 }, { name: 'PPG', offset: -11 }
+    ];
+
+    const networkEl = document.getElementById('network');
+    let apexCount = parseInt(localStorage.getItem('apex_reset_count')) || 0;
+    let hasResetThisCycle = false;
+
+    stations.forEach((station, index) => {
+        const card = document.createElement('div');
+        card.className = 'station';
+        card.id = `station-${index}`;
+        card.innerHTML = `<div class="station-name">${station.name}</div>
+                          <div class="fluid-time" id="fluid-${index}">--:--</div>`;
+        networkEl.appendChild(card);
+    });
+
+    function getDragonNineTime(date) {
+        const msSinceMidnight = (date.getHours() * 3600 + date.getMinutes() * 60 + date.getSeconds()) * 1000;
+        const isRelax = (msSinceMidnight < 540000) || (msSinceMidnight >= 42660000 && msSinceMidnight < 43740000) || (msSinceMidnight >= 85860000);
+        let h = 0, m = 0;
+        if (msSinceMidnight >= 540000 && msSinceMidnight < 42660000) {
+            const active = msSinceMidnight - 540000;
+            h = Math.floor(active / 3240000);
+            m = Math.floor((active % 3240000) / 60000);
+        } else if (msSinceMidnight >= 43740000 && msSinceMidnight < 85860000) {
+            const active = msSinceMidnight - 43740000;
+            h = Math.floor(active / 3240000) + 13;
+            m = Math.floor((active % 3240000) / 60000);
+        }
+        return { mode: isRelax ? 'relax' : 'active', h, m, rawHour: (msSinceMidnight / 3240000) };
+    }
+
+    function tick() {
+        const now = new Date();
+        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+        document.getElementById('apex-ledger').innerText = `APEX RESETS: ${apexCount}`;
+
+        stations.forEach((station, index) => {
+            const zoneTime = new Date(utc + (3600000 * station.offset));
+            const dragon = getDragonNineTime(zoneTime);
+            
+            if (station.name === 'AKL') {
+                if (dragon.mode === 'relax' && !hasResetThisCycle) {
+                    apexCount++;
+                    hasResetThisCycle = true;
+                    localStorage.setItem('apex_reset_count', apexCount);
+                } else if (dragon.mode === 'active') { hasResetThisCycle = false; }
+            }
+
+            const fluidEl = document.getElementById(`fluid-${index}`);
+            const card = document.getElementById(`station-${index}`);
+            const currentHue = (184.5 - (dragon.rawHour / 26.66) * 360 + 360) % 360;
+            const activeColor = `hsl(${currentHue}, 100%, 50%)`;
+
+            if (dragon.mode === 'relax') {
+                fluidEl.innerText = "RELAX";
+                fluidEl.className = "fluid-time relax-mode";
+                card.style.borderColor = "#ffaa00";
+            } else {
+                fluidEl.innerText = `${String(dragon.h).padStart(2,'0')}:${String(dragon.m).padStart(2,'0')}`;
+                fluidEl.className = "fluid-time";
+                fluidEl.style.color = activeColor;
+                card.style.borderColor = activeColor;
+            }
+        });
+        requestAnimationFrame(tick);
+    }
+    tick();
+</script>
+</body>
+</html>
