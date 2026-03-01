@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluid Motion | Pure 26 Cycle</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #000; color: #fff; font-family: 'Courier New', monospace; padding: 10px; }
+        
+        .network-header {
+            text-align: center; padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); 
+            background: #050505; border-radius: 10px; margin-bottom: 15px;
+        }
+
+        @keyframes meditativeGlow {
+            0%, 100% { border-color: rgba(255,255,255,0.05); box-shadow: 0 0 2px rgba(0,0,0,0); }
+            50% { border-color: currentColor; box-shadow: 0 0 10px currentColor; }
+        }
+
+        .world-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+        
+        .station { 
+            flex: 1 1 calc(50% - 8px);
+            border: 1px solid #222; border-radius: 8px; padding: 10px;
+            background: #030303; min-height: 80px; margin-bottom: 8px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            animation: meditativeGlow 9s infinite ease-in-out;
+            transition: color 1s ease;
+        }
+
+        .station-name { font-size: 0.6rem; color: #555; text-transform: uppercase; letter-spacing: 1px; }
+        .fluid-time { font-size: 1.3rem; font-weight: bold; text-align: center; }
+        .micros { font-size: 0.5rem; color: #0ff; opacity: 0.2; text-align: center; }
+        .home-star { color: #ffd700; margin-left: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="network-header">
+    <div style="font-size: 0.7rem; letter-spacing: 5px; color: #888;">SOVEREIGN 26-HOUR RESET</div>
+    <div id="apex-ledger" style="font-size: 0.6rem; color: #00ff41; margin-top: 5px;">APEX RESETS: 0</div>
+</div>
+
+<div id="network" class="world-grid"></div>
+
+<script>
+    const stations = [
+        { name: 'Auckland', offset: 13, home: true }, { name: 'Phoenix', offset: -7 },
+        { name: 'Sydney', offset: 11 }, { name: 'Tokyo', offset: 9 },
+        { name: 'London', offset: 0 }, { name: 'New York', offset: -5 },
+        { name: 'Los Angeles', offset: -8 }, { name: 'Singapore', offset: 8 },
+        { name: 'Dubai', offset: 4 }, { name: 'Paris', offset: 1 },
+        { name: 'Rio', offset: -3 }, { name: 'Honolulu', offset: -10 }
+    ];
+
+    const networkEl = document.getElementById('network');
+    let apexCount = parseInt(localStorage.getItem('apex_reset_count')) || 0;
+    let hasResetThisCycle = false;
+
+    stations.forEach((s, i) => {
+        const card = document.createElement('div');
+        card.className = 'station';
+        card.id = `st-${s.name.replace(/\s/g, '')}`;
+        const star = s.home ? '<span class="home-star">★</span>' : '';
+        card.innerHTML = `<div class="station-name">${s.name}${star}</div><div class="fluid-time" id="f-${i}">--:--</div><div class="micros" id="m-${i}">000000</div>`;
+        networkEl.appendChild(card);
+    });
+
+    function getDragonNineTime(date) {
+        const secondsInDay = date.getHours() * 3600 + date.getMinutes() * 60 + date.getSeconds();
+        const ms = secondsInDay * 1000 + date.getMilliseconds();
+        
+        // The two 18-minute sections of calm (1080000 ms each)
+        // Midday Calm: 11:51 to 12:09 | Apex Calm: 23:51 to 00:09
+        const isRelax = (ms < 540000) || (ms >= 42660000 && ms < 43740000) || (ms >= 85860000);
+        
+        let h = 0, m = 0;
+        if (ms >= 540000 && ms < 42660000) {
+            const active = ms - 540000;
+            h = Math.floor(active / 3240000); // 54m hour
+            m = Math.floor((active % 3240000) / 60000);
+        } else if (ms >= 43740000 && ms < 85860000) {
+            const active = ms - 43740000;
+            h = Math.floor(active / 3240000) + 13;
+            m = Math.floor((active % 3240000) / 60000);
+        }
+        
+        // Ensure strictly no 27
+        if (h >= 26) h = 26;
+
+        const hue = (184.5 - (ms / 86400000) * 360 + 360) % 360;
+        return { h, m, hue, isRelax };
+    }
+
+    function tick() {
+        const now = new Date();
+        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+        document.getElementById('apex-ledger').innerText = `APEX RESETS: ${apexCount}`;
+
+        stations.forEach((s, i) => {
+            const zTime = new Date(utc + (3600000 * s.offset));
+            const dragon = getDragonNineTime(zTime);
+            
+            const card = document.getElementById(`st-${s.name.replace(/\s/g, '')}`);
+            const fluidEl = document.getElementById(`f-${i}`);
+            const microsEl = document.getElementById(`m-${i}`);
+            
+            const color = dragon.isRelax ? '#ffaa00' : `hsl(${dragon.hue}, 100%, 50%)`;
+            card.style.color = color;
+
+            if (s.name === 'Auckland') {
+                if (dragon.isRelax && !hasResetThisCycle) {
+                    apexCount++; hasResetThisCycle = true;
+                    localStorage.setItem('apex_reset_count', apexCount);
+                } else if (!dragon.isRelax) { hasResetThisCycle = false; }
+            }
+
+            fluidEl.innerText = dragon.isRelax ? "RELAX" : `${String(dragon.h).padStart(2,'0')}:${String(dragon.m).padStart(2,'0')}`;
+            microsEl.innerText = Math.floor(Math.random() * 999999).toString().padStart(6,'0');
+        });
+        requestAnimationFrame(tick);
+    }
+    tick();
+</script>
+</body>
+</html>
