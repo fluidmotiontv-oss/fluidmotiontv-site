@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluid Motion | The Master Architecture</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: #000; color: #fff; font-family: 'Courier New', monospace; 
+            padding: 10px; overflow-x: hidden; position: relative;
+        }
+        
+        /* 13-MONTH LUNAR WATERMARK */
+        .lunar-bg {
+            position: fixed; top: 55%; left: 50%; transform: translate(-50%, -50%);
+            width: 95%; opacity: 0.04; z-index: -1; pointer-events: none;
+            display: grid; grid-template-columns: repeat(7, 4fr); gap: 15px;
+            text-align: center; font-size: 2.5rem; font-weight: bold;
+        }
+
+        .network-header {
+            text-align: center; padding: 20px; border: 1px solid rgba(0,255,65,0.1); 
+            background: rgba(5,5,5,0.95); border-radius: 12px; margin-bottom: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .lunar-display { font-size: 0.9rem; color: #ffd700; letter-spacing: 5px; margin-bottom: 8px; text-transform: uppercase; }
+        .reset-ledger { font-size: 0.6rem; color: #00ff41; opacity: 0.8; letter-spacing: 2px; }
+
+        /* THE 36-STATION MATRIX */
+        .world-grid { 
+            display: flex; flex-wrap: wrap; gap: 8px; 
+            justify-content: center;
+        }
+        
+        .station { 
+            flex: 1 1 calc(33% - 10px); /* 3 columns for density */
+            min-width: 100px;
+            border: 1px solid #222; border-radius: 8px; padding: 12px;
+            background: rgba(3,3,3,0.85); min-height: 90px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            animation: meditativeGlow 9s infinite ease-in-out;
+            transition: color 1.5s ease;
+        }
+
+        @keyframes meditativeGlow {
+            0%, 100% { border-color: rgba(255,255,255,0.05); box-shadow: 0 0 2px rgba(0,0,0,0); }
+            50% { border-color: currentColor; box-shadow: 0 0 12px currentColor; }
+        }
+
+        .station-name { font-size: 0.55rem; color: #666; text-transform: uppercase; letter-spacing: 1px; }
+        .fluid-time { font-size: 1.2rem; font-weight: bold; text-align: center; letter-spacing: 2px; }
+        .micros { font-size: 0.5rem; color: #0ff; opacity: 0.25; text-align: center; }
+
+        .home-star { color: #ffd700; font-size: 0.9rem; animation: starPulse 2.5s infinite; }
+        @keyframes starPulse { 0%, 100% { opacity: 0.3; transform: scale(0.9); } 50% { opacity: 1; transform: scale(1.1); } }
+        
+        .relax-active { color: #ffaa00 !important; }
+    </style>
+</head>
+<body>
+
+<div class="lunar-bg" id="lunar-matrix"></div>
+
+<div class="network-header">
+    <div id="lunar-info" class="lunar-display">LUNAR: MOON 3 | DAY 1</div>
+    <div id="apex-ledger" class="reset-ledger">APEX RESETS RECORDED: 0</div>
+</div>
+
+<div id="network" class="world-grid"></div>
+
+<script>
+    const lunarMonths = ["Unity", "Fluid", "Resonance", "Sanctuary", "Apex", "Shield", "Sol", "Kitty", "Master", "Future", "Sovereign", "Motion", "High-Res"];
+    
+    // THE 36 CLUBS
+    const stations = [
+        { n: 'Auckland', o: 13, h: true }, { n: 'Sydney', o: 11 }, { n: 'Tokyo', o: 9 }, { n: 'Seoul', o: 9 },
+        { n: 'Singapore', o: 8 }, { n: 'Hong Kong', o: 8 }, { n: 'Perth', o: 8 }, { n: 'Bangkok', o: 7 },
+        { n: 'Jakarta', o: 7 }, { n: 'Mumbai', o: 5.5 }, { n: 'Dubai', o: 4 }, { n: 'Moscow', o: 3 },
+        { n: 'Nairobi', o: 3 }, { n: 'Cairo', o: 2 }, { n: 'Paris', o: 1 }, { n: 'London', o: 0 },
+        { n: 'Casablanca', o: 0 }, { n: 'Azores', o: -1 }, { n: 'Rio', o: -3 }, { n: 'Buenos Aires', o: -3 },
+        { n: 'Santiago', o: -4 }, { n: 'New York', o: -5 }, { n: 'Miami', o: -5 }, { n: 'Chicago', o: -6 },
+        { n: 'Mexico City', o: -6 }, { n: 'Denver', o: -7 }, { n: 'Phoenix', o: -7 }, { n: 'Los Angeles', o: -8 },
+        { n: 'Vancouver', o: -8 }, { n: 'Anchorage', o: -9 }, { n: 'Honolulu', o: -10 }, { n: 'Tahiti', o: -10 },
+        { n: 'Pago Pago', o: -11 }, { name: 'Fiji', o: 12 }, { n: 'Brisbane', o: 10 }, { n: 'Berlin', o: 1 }
+    ];
+
+    // Background Calendar Generation
+    const lMat = document.getElementById('lunar-matrix');
+    for(let i=1; i<=28; i++) {
+        const d = document.createElement('div');
+        d.innerText = i;
+        lMat.appendChild(d);
+    }
+
+    const networkEl = document.getElementById('network');
+    let apexCount = parseInt(localStorage.getItem('apex_reset_count')) || 0;
+    let hasReset = false;
+
+    stations.forEach((s, i) => {
+        const card = document.createElement('div');
+        card.className = 'station';
+        card.id = `st-${i}`;
+        networkEl.appendChild(card);
+    });
+
+    function getDragonNine(date) {
+        const ms = (date.getHours() * 3600 + date.getMinutes() * 60 + date.getSeconds()) * 1000 + date.getMilliseconds();
+        const isRelax = (ms < 540000) || (ms >= 42660000 && ms < 43740000) || (ms >= 85860000);
+        let h = 0, m = 0;
+        if (ms >= 540000 && ms < 42660000) { h = Math.floor((ms - 540000) / 3240000); m = Math.floor(((ms - 540000) % 3240000) / 60000); }
+        else if (ms >= 43740000 && ms < 85860000) { h = Math.floor((ms - 43740000) / 3240000) + 13; m = Math.floor(((ms - 43740000) % 3240000) / 60000); }
+        return { h: h > 26 ? 26 : h, m, isRelax, hue: (184.5 - (ms / 86400000) * 360 + 360) % 360 };
+    }
+
+    function tick() {
+        const now = new Date();
+        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+        
+        // Accurate Lunar Date (March 1st = Month 3, Day 1)
+        const startOfYear = new Date(now.getFullYear(), 0, 1);
+        const dayOfYear = Math.floor((now - startOfYear) / 86400000) + 1;
+        const monthIdx = Math.floor((dayOfYear - 1) / 28);
+        const dayOfMonth = ((dayOfYear - 1) % 28) + 1;
+        document.getElementById('lunar-info').innerText = `MONTH: ${lunarMonths[monthIdx]} | DAY: ${dayOfMonth}`;
+        document.getElementById('apex-ledger').innerText = `APEX RESETS RECORDED: ${apexCount}`;
+
+        stations.forEach((s, i) => {
+            const zTime = new Date(utc + (3600000 * s.o));
+            const d = getDragonNine(zTime);
+            const card = document.getElementById(`st-${i}`);
+            const color = d.isRelax ? '#ffaa00' : `hsl(${d.hue}, 100%, 50%)`;
+            
+            card.style.color = color;
+            const star = s.h ? '<span class="home-star"> ★</span>' : '';
+            card.innerHTML = `<div class="station-name">${s.n}${star}</div>
+                              <div class="fluid-time">${d.isRelax ? "RELAX" : String(d.h).padStart(2,'0')+':'+String(d.m).padStart(2,'0')}</div>
+                              <div class="micros">${Math.floor(Math.random()*999999).toString().padStart(6,'0')}</div>`;
+            
+            if (s.h) {
+                if (d.isRelax && !hasReset) { apexCount++; hasReset = true; localStorage.setItem('apex_reset_count', apexCount); }
+                else if (!d.isRelax) { hasReset = false; }
+            }
+        });
+        requestAnimationFrame(tick);
+    }
+    tick();
+</script>
+</body>
+</html>
