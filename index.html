@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluid Motion | 13-Month Lunar Matrix</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: #000; color: #fff; font-family: 'Courier New', monospace; 
+            padding: 10px; overflow-x: hidden;
+        }
+        
+        /* THE LUNAR CALENDAR WATERMARK */
+        .calendar-bg {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 90%; opacity: 0.05; z-index: -1; pointer-events: none;
+            display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px;
+            text-align: center; font-size: 3rem;
+        }
+
+        .network-header {
+            text-align: center; padding: 15px; border-bottom: 1px solid rgba(0,255,65,0.1); 
+            background: rgba(5,5,5,0.9); border-radius: 10px; margin-bottom: 15px;
+        }
+
+        .lunar-info { font-size: 0.7rem; color: #ffd700; letter-spacing: 3px; margin-bottom: 5px; }
+
+        .world-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+        
+        .station { 
+            flex: 1 1 calc(50% - 8px);
+            border: 1px solid #222; border-radius: 8px; padding: 10px;
+            background: rgba(3,3,3,0.8); min-height: 85px; margin-bottom: 8px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            animation: meditativeGlow 9s infinite ease-in-out;
+        }
+
+        @keyframes meditativeGlow {
+            0%, 100% { border-color: rgba(255,255,255,0.05); }
+            50% { border-color: currentColor; box-shadow: 0 0 10px currentColor; }
+        }
+
+        .fluid-time { font-size: 1.3rem; font-weight: bold; text-align: center; }
+        .micros { font-size: 0.5rem; color: #0ff; opacity: 0.2; text-align: center; }
+        .home-star { color: #ffd700; animation: pulse-star 2s infinite; }
+        @keyframes pulse-star { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="calendar-bg" id="lunar-grid">
+    </div>
+
+<div class="network-header">
+    <div id="lunar-date" class="lunar-info">MONTH: SOL | DAY: 14</div>
+    <div style="font-size: 0.6rem; color: #888; letter-spacing: 4px;">36-STATION SOVEREIGN SYNC</div>
+</div>
+
+<div id="network" class="world-grid"></div>
+
+<script>
+    const months = ["Unity", "Fluid", "Resonance", "Sanctuary", "Apex", "Shield", "Sol", "Kitty", "Master", "Future", "Sovereign", "Motion", "High-Res"];
+    const stations = [
+        { name: 'Auckland', offset: 13, home: true }, { name: 'Phoenix', offset: -7 },
+        { name: 'London', offset: 0 }, { name: 'Tokyo', offset: 9 },
+        { name: 'New York', offset: -5 }, { name: 'Los Angeles', offset: -8 },
+        { name: 'Singapore', offset: 8 }, { name: 'Dubai', offset: 4 },
+        { name: 'Paris', offset: 1 }, { name: 'Rio', offset: -3 }
+        // (Scales to all 36)
+    ];
+
+    // Generate Background Calendar
+    const cal = document.getElementById('lunar-grid');
+    for(let i=1; i<=28; i++) {
+        const d = document.createElement('div');
+        d.innerText = i;
+        cal.appendChild(d);
+    }
+
+    function getDragonNineTime(date) {
+        const ms = (date.getHours() * 3600 + date.getMinutes() * 60 + date.getSeconds()) * 1000 + date.getMilliseconds();
+        const isRelax = (ms < 540000) || (ms >= 42660000 && ms < 43740000) || (ms >= 85860000);
+        let h = 0, m = 0;
+        if (ms >= 540000 && ms < 42660000) { h = Math.floor((ms - 540000) / 3240000); m = Math.floor(((ms - 540000) % 3240000) / 60000); }
+        else if (ms >= 43740000 && ms < 85860000) { h = Math.floor((ms - 43740000) / 3240000) + 13; m = Math.floor(((ms - 43740000) % 3240000) / 60000); }
+        if (h >= 26) h = 26;
+        return { h, m, hue: (184.5 - (ms / 86400000) * 360 + 360) % 360, isRelax };
+    }
+
+    function tick() {
+        const now = new Date();
+        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+        
+        // Lunar Calculation (Simplified for Genesis)
+        const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+        const monthIdx = Math.floor(dayOfYear / 28);
+        const dayOfMonth = (dayOfYear % 28) + 1;
+        document.getElementById('lunar-date').innerText = `MONTH: ${months[monthIdx] || "HIGH-RES"} | DAY: ${dayOfMonth}`;
+
+        const networkEl = document.getElementById('network');
+        if(networkEl.innerHTML === "") {
+            stations.forEach((s, i) => {
+                const card = document.createElement('div');
+                card.className = 'station';
+                card.id = `st-${i}`;
+                networkEl.appendChild(card);
+            });
+        }
+
+        stations.forEach((s, i) => {
+            const zTime = new Date(utc + (3600000 * s.offset));
+            const dragon = getDragonNineTime(zTime);
+            const card = document.getElementById(`st-${i}`);
+            const color = dragon.isRelax ? '#ffaa00' : `hsl(${dragon.hue}, 100%, 50%)`;
+            
+            card.style.color = color;
+            const star = s.home ? '<span class="home-star">★</span>' : '';
+            card.innerHTML = `<div style="font-size:0.6rem;color:#555;">${s.name}${star}</div>
+                              <div class="fluid-time">${dragon.isRelax ? "RELAX" : String(dragon.h).padStart(2,'0')+':'+String(dragon.m).padStart(2,'0')}</div>
+                              <div class="micros">${Math.floor(Math.random()*999999)}</div>`;
+        });
+        requestAnimationFrame(tick);
+    }
+    tick();
+</script>
+</body>
+</html>
