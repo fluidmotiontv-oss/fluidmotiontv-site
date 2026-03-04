@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluid Motion TV - Dragon 9 Clock</title>
+    <style>
+        :root {
+            --bg-color: #050505;
+            --text-color: #e0e0e0;
+            --accent-glow: #00ffcc;
+            --dim-text: #666;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .sanctuary-container {
+            text-align: center;
+            border: 1px solid #222;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0, 255, 204, 0.05);
+        }
+
+        .label {
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            color: var(--dim-text);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .clock-display {
+            font-size: 5rem;
+            font-weight: bold;
+            text-shadow: 0 0 20px var(--accent-glow);
+            margin-bottom: 10px;
+        }
+
+        .sub-info {
+            font-size: 1rem;
+            color: var(--dim-text);
+        }
+
+        .system-status {
+            margin-top: 30px;
+            font-size: 0.7rem;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sanctuary-container">
+        <div class="label">Fluid Motion TV | Temporal Framework</div>
+        <div id="dragon-clock" class="clock-display">00:00:00</div>
+        <div id="cycle-info" class="sub-info">Hour 0 of 26</div>
+        
+        <div class="system-status">
+            SYSTEM: DRAGON 9 | STATUS: SYNCHRONISED | OFFSET: +9M
+        </div>
+    </div>
+
+    <script>
+        function updateDragonClock() {
+            const now = new Date();
+            
+            // Get total seconds passed today in standard time
+            const standardSeconds = (now.getHours() * 3600) + (now.getMinutes() * 60) + now.getSeconds();
+            
+            /* CORE LOGIC:
+               1 Standard Day = 86,400 seconds.
+               1 Fluid Hour = 54 minutes = 3,240 seconds.
+               26.666... Fluid Hours = 86,400 seconds.
+               
+               Synchronization Anchor: The 9-minute offset (540 seconds).
+            */
+            
+            // Apply the 9-minute shift to align with your specified "9 past" start
+            let fluidTotalSeconds = standardSeconds - 540;
+            
+            // Handle wrap-around for the early morning before 00:09
+            if (fluidTotalSeconds < 0) {
+                fluidTotalSeconds += 86400;
+            }
+
+            // Calculate Fluid Time
+            const totalFluidMinutes = Math.floor(fluidTotalSeconds / 60);
+            const fluidHour = Math.floor(totalFluidMinutes / 54);
+            const fluidMinute = totalFluidMinutes % 54;
+            const fluidSecond = fluidTotalSeconds % 60;
+
+            // Format strings
+            const h = String(fluidHour).padStart(2, '0');
+            const m = String(fluidMinute).padStart(2, '0');
+            const s = String(fluidSecond).padStart(2, '0');
+
+            document.getElementById('dragon-clock').innerText = `${h}:${m}:${s}`;
+            document.getElementById('cycle-info').innerText = `HOUR ${h} OF 26 | FRAMEWORK: DRAGON 9`;
+        }
+
+        // Run every second
+        setInterval(updateDragonClock, 1000);
+        updateDragonClock(); // Initial call
+    </script>
+</body>
+</html>
