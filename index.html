@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fluid Motion | Dragon 9 Architecture</title>
+    <style>
+        :root {
+            --gold: #d4af37; --cream: #f4e4bc; --purple: #5d4e75; --dark: #0a0a0a; --cyan: #00e5ff; --magenta: #ff0080;
+        }
+        body {
+            margin: 0; background: var(--dark);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            min-height: 100vh; font-family: 'Courier New', monospace; color: var(--cream);
+        }
+        .clock-face {
+            position: relative; width: 550px; height: 550px;
+            background: var(--cream); border-radius: 50%; border: 12px solid var(--purple);
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.2);
+        }
+        .apex-sector {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: conic-gradient(from 355.5deg, transparent 0deg, var(--gold) 0deg, var(--gold) 9deg, transparent 9deg);
+            opacity: 0.9; border-radius: 50%; z-index: 1;
+        }
+        .marker-pair { position: absolute; height: 100%; width: 100%; text-align: center; z-index: 2; }
+        .label-wrap { position: absolute; width: 100%; top: 15px; display: flex; flex-direction: column; align-items: center; }
+        .hour-top { font-size: 28px; font-weight: 900; color: var(--purple); }
+        .hour-bottom { font-size: 18px; font-weight: bold; color: #8e7fa3; margin-top: -2px; }
+        
+        .hand { position: absolute; left: 50%; bottom: 50%; transform-origin: bottom center; border-radius: 10px; }
+        .hour-hand { width: 12px; height: 165px; background: var(--purple); z-index: 5; }
+        .min-hand { width: 6px; height: 235px; background: var(--gold); z-index: 4; }
+        .sec-hand { width: 2px; height: 250px; background: var(--cyan); z-index: 6; }
+        
+        .sec-hand::after {
+            content: ''; position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%);
+            width: 12px; height: 12px; background: var(--magenta); border-radius: 50%;
+        }
+
+        .hub { position: absolute; top: 50%; left: 50%; width: 32px; height: 32px; background: var(--purple); border-radius: 50%; transform: translate(-50%, -50%); z-index: 10; }
+        .digital-time { font-size: 82px; color: var(--cyan); text-shadow: 0 0 25px rgba(0, 229, 255, 0.6); font-weight: bold; margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <div class="clock-face" id="face">
+        <div class="apex-sector"></div>
+        <div class="hand hour-hand" id="hHand"></div>
+        <div class="hand min-hand" id="mHand"></div>
+        <div class="hand sec-hand" id="sHand"></div>
+        <div class="hub"></div>
+    </div>
+    <div class="digital-time" id="digital">00:00:00</div>
+
+    <script>
+        const face = document.getElementById('face');
+        for (let i = 0; i < 13; i++) {
+            const marker = document.createElement('div');
+            marker.className = 'marker-pair';
+            const angle = i * (360 / 13); 
+            marker.style.transform = `rotate(${angle}deg)`;
+            const topNum = i === 0 ? "13/0" : i;
+            const bottomNum = i === 0 ? "26" : (i + 13);
+            marker.innerHTML = `<div class="label-wrap" style="transform: rotate(-${angle}deg);"><div class="hour-top">${topNum}</div><div class="hour-bottom">${bottomNum}</div></div>`;
+            face.appendChild(marker);
+        }
+
+        function update() {
+            const now = new Date();
+            const totalSecToday = (now.getHours() * 3600) + (now.getMinutes() * 60) + now.getSeconds();
+            
+            // Dragon 9 Calculation
+            const fluidHourSeconds = 54 * 60; // 3240s
+            const totalFluidHoursToday = totalSecToday / fluidHourSeconds;
+            
+            // Hour hand rotation based on the 13-segment dial (two laps for 26 hours)
+            const hDeg = (totalFluidHoursToday / 13) * 360; 
+
+            // Minute hand rotation (54 minute sweep)
+            const mDeg = ((totalSecToday / 60) % 54 / 54) * 360;
+
+            // Second hand rotation
+            const sDeg = (now.getSeconds() / 60) * 360;
+
+            const fH = Math.floor(totalFluidHoursToday);
+            const fM = Math.floor((totalFluidHoursToday - fH) * 54);
+            const fS = now.getSeconds();
+
+            document.getElementById('hHand').style.transform = `rotate(${hDeg}deg)`;
+            document.getElementById('mHand').style.transform = `rotate(${mDeg}deg)`;
+            document.getElementById('sHand').style.transform = `rotate(${sDeg}deg)`;
+            document.getElementById('digital').innerText = `${String(fH).padStart(2,'0')}:${String(fM).padStart(2,'0')}:${String(fS).padStart(2,'0')}`;
+        }
+        setInterval(update, 1000);
+        update();
+    </script>
+</body>
+</html>
