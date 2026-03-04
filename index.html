@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sovereign Master | Fluid Motion 26.66</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Orbitron:wght@700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #000; overflow: hidden; font-family: 'Cinzel', serif; color: #fff; height: 100vh; }
+
+        /* VORTEX PULSE */
+        #bg {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, rgba(184, 100, 255, 0.02) 50%, transparent 80%);
+            animation: pulse 13.3s infinite ease-in-out; z-index: 1;
+        }
+        @keyframes pulse { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.05); } }
+
+        #canvas { position: fixed; top: 0; left: 0; z-index: 3; }
+
+        .ui-core { 
+            position: fixed; bottom: 18%; left: 50%; transform: translateX(-50%); 
+            z-index: 10; text-align: center; width: 100%; pointer-events: none;
+        }
+
+        .fluid-readout { 
+            font-family: 'Orbitron', monospace; font-size: clamp(2.5rem, 10vw, 4.5rem);
+            letter-spacing: 10px; font-weight: 900; transition: color 0.5s ease;
+        }
+        
+        .std-bridge { font-family: 'Orbitron', monospace; font-size: 0.9rem; opacity: 0.4; margin-top: 10px; letter-spacing: 4px; }
+
+        .kiosk-footer {
+            position: fixed; bottom: 0; width: 100%; padding: 25px;
+            background: rgba(0,0,0,0.95); border-top: 1px solid #222;
+            display: flex; justify-content: space-between; align-items: center; z-index: 100;
+        }
+
+        .channel-btn { 
+            color: #fff; text-decoration: none; border: 1px solid #fff;
+            padding: 10px 25px; border-radius: 30px; font-size: 0.8rem; font-weight: bold;
+            transition: 0.4s; pointer-events: auto; background: rgba(255, 255, 255, 0.05);
+            font-family: 'Orbitron', sans-serif;
+        }
+        .channel-btn:hover { background: #fff; color: #000; box-shadow: 0 0 25px #fff; }
+
+        .network-grid {
+            position: fixed; top: 20px; width: 100%;
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 10px; padding: 0 20px; z-index: 10; pointer-events: none;
+        }
+        .city-node { background: rgba(0,0,0,0.5); padding: 5px; border-radius: 4px; text-align: center; }
+        .city-name { font-size: 0.5rem; color: #666; text-transform: uppercase; }
+        .city-time { font-family: 'Orbitron', monospace; font-size: 0.7rem; color: #fff; }
+    </style>
+</head>
+<body>
+    <div id="bg"></div>
+    <div class="network-grid" id="net"></div>
+    <canvas id="canvas"></canvas>
+    
+    <div class="ui-core">
+        <div class="fluid-readout" id="fluidOut">00:00:00</div>
+        <div class="std-bridge" id="stdOut">00:00:00</div>
+        <div id="statusMsg" style="margin-top: 15px; font-size: 0.6rem; letter-spacing: 5px; color: #fff; opacity: 0.6;">SANCTUARY OF RESONANCE</div>
+    </div>
+
+    <div class="kiosk-footer">
+        <div>
+            <div id="vortexRoot" style="font-size: 0.7rem; letter-spacing: 3px; font-weight: bold;">ROOT: 9</div>
+            <div style="font-size: 0.5rem; color: #666; margin-top: 5px;">13:18 SYMMETRY | 54m HOUR</div>
+        </div>
+        <a href="https://www.youtube.com/@FluidmotionTV" target="_blank" class="channel-btn">FLUIDMOTION TV</a>
+    </div>
+
+<script>
+    const c = document.getElementById('canvas');
+    const ctx = c.getContext('2d');
+    let w, h, cx, cy;
+    const VORTEX = { 1: '#ff3131', 2: '#ff914d', 4: '#ffde59', 8: '#7ed957', 7: '#5271ff', 5: '#8c52ff', 3: '#00c2cb', 6: '#ff66c4', 9: '#ffffff' };
+    const stations = [
+        {name:'Tokyo', tz:9}, {name:'London', tz:0}, {name:'NYC', tz:-5}, {name:'LA', tz:-8}
+    ];
+
+    function resize() {
+        w = c.width = window.innerWidth;
+        h = c.height = window.innerHeight;
+        cx = w / 2; cy = h * 0.38;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function getSovereignTime(offsetHours = 0) {
+        const now = new Date();
+        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+        const date = new Date(utc + (3600000 * offsetHours));
+        
+        // Split day into two 12h Standard blocks (720 mins each)
+        const totalMins = (date.getHours() % 12) * 60 + date.getMinutes();
+        const isRelax = totalMins >= 702; // Last 18 mins of the 12h block
+        
+        // 13 Fluid Hours + 18m Relax = 720 Standard Mins
+        let fluidH = 0, fluidM = 0;
+        if (!isRelax) {
+            fluidH = Math.floor(totalMins / 54);
+            fluidM = totalMins % 54;
+        }
+
+        const sec = date.getSeconds();
+        return { 
+            h: fluidH, m: fluidM, s: sec, 
+            isRelax,
+            hA: (totalMins / 720) * 360,
+            mA: (fluidM / 54) * 360,
+            sA: (sec / 60) * 360,
+            std: date
+        };
+    }
+
+    function drawHand(a, l, thick, col, glow) {
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate((a - 90) * Math.PI / 180);
+        ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(l,0);
+        ctx.strokeStyle = col; ctx.lineWidth = thick; ctx.lineCap = 'round';
+        if (glow) { ctx.shadowColor = col; ctx.shadowBlur = 15; }
+        ctx.stroke(); ctx.restore();
+    }
+
+    function frame() {
+        ctx.clearRect(0, 0, w, h);
+        const t = getSovereignTime(13); // Local New Zealand Anchor
+        const r = Math.min(w, h) * 0.32;
+        const root = t.isRelax ? 9 : ((t.h || 13) - 1) % 9 + 1;
+        const col = VORTEX[root];
+
+        // 9° Wedge (White Singularity)
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(-94.5 * Math.PI / 180);
+        ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0, r+20, 0, 9 * Math.PI / 180);
+        ctx.fillStyle = t.isRelax ? 'rgba(255,255,255,0.4)' : 'rgba(255,255,255,0.1)';
+        ctx.fill(); ctx.restore();
+
+        // Face Markers (27 markers for the 26.66 cycle symmetry)
+        for(let i=0; i<27; i++){
+            const a = (i * 360 / 27) * Math.PI / 180;
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(a)*(r-8), cy + Math.sin(a)*(r-8));
+            ctx.lineTo(cx + Math.cos(a)*r, cy + Math.sin(a)*r);
+            ctx.strokeStyle = i%3===0 ? col : 'rgba(255,255,255,0.2)';
+            ctx.stroke();
+        }
+
+        drawHand(t.hA, r * 0.55, 7, col, true);
+        drawHand(t.mA, r * 0.8, 4, '#fff', false);
+        drawHand(t.sA, r * 0.95, 1, col, false);
+
+        // UI Updates
+        const out = document.getElementById('fluidOut');
+        out.textContent = t.isRelax ? "SINGULARITY" : `${String(t.h).padStart(2,'0')}:${String(t.m).padStart(2,'0')}:${String(t.s).padStart(2,'0')}`;
+        out.style.color = col;
+        document.getElementById('stdOut').textContent = t.std.toLocaleTimeString();
+        document.getElementById('vortexRoot').textContent = `ROOT: ${root} | ${t.isRelax ? 'RELAX ACTIVE' : 'FLOW ACTIVE'}`;
+        document.getElementById('vortexRoot').style.color = col;
+
+        // Network Update
+        const net = document.getElementById('net'); net.innerHTML = '';
+        stations.forEach(s => {
+            const st = getSovereignTime(s.tz);
+            net.innerHTML += `<div class="city-node"><div class="city-name">${s.name}</div><div class="city-time">${st.isRelax ? '99:99' : st.h+':'+st.m}</div></div>`;
+        });
+
+        requestAnimationFrame(frame);
+    }
+    frame();
+</script>
+</body>
+</html>
