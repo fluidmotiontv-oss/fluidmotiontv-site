@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Origami 54 Node | Synchronise Time &amp; Harmonic Geometry</title>
+  <style>
+    :root {
+      --bg: #06080d;
+      --surface: #0e131e;
+      --border: #22304a;
+      --text: #e8eef7;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --emerald: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+      padding: 2rem 1.25rem 5rem;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    nav.topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1.5rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    nav.topbar a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    nav.topbar a:hover { text-decoration: underline; }
+    .node-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+    @media (min-width: 768px) {
+      .node-grid { grid-template-columns: 1fr 1.15fr; }
+    }
+    .graphic-card {
+      background: #04060a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .graphic-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--emerald);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .statement p + p { margin-top: 1rem; color: var(--muted); }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+    }
+    .metric-box {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 0.75rem;
+      text-align: center;
+    }
+    .metric-val { font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+    .metric-lbl { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .clock-panel {
+      margin-top: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .live-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.35rem;
+      color: var(--emerald);
+      font-weight: 700;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.35rem;
+      border-radius: 8px;
+      background: var(--emerald);
+      color: #03140e;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topbar">
+      <a href="../index.html">&larr; Back to Spatial Portal</a>
+      <a href="../protocol/index.html">Dragon Nine Protocol Framework &rarr;</a>
+    </nav>
+
+    <div class="node-grid">
+      <div class="graphic-card">
+        <img src="../assets/1000045229.png" alt="Origami 54 Harmonic Geometry" />
+      </div>
+
+      <div class="statement">
+        <span class="tag">Dragon 9 Educational Node &bull; Synchronise Time</span>
+        <h1>Origami 54 &amp; The 26.66-Hour Day</h1>
+        <p>
+          Ever feel like the standard 60-minute clock just doesn't align with natural rhythms? Origami 54 folds the 1,440 minutes of a solar day into 26.66 harmonic cycles of 54 minutes each—untying rigid structures for sustainable, creator-driven flow.
+        </p>
+        <p>
+          Built on 18-degree pentagonal geometry, it structures growth and timing without hitting arbitrary walls.
+        </p>
+
+        <div class="metrics">
+          <div class="metric-box">
+            <div class="metric-val">54 min</div>
+            <div class="metric-lbl">Harmonic Hour</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">26.66</div>
+            <div class="metric-lbl">Cycles / Day</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">18&deg;</div>
+            <div class="metric-lbl">Pentagon Fold</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="clock-panel">
+      <div>
+        <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted);">Live Synchronise Time Readout</div>
+        <div class="live-readout" id="d9-clock">Cycle 00 &bull; 00:00</div>
+      </div>
+      <a href="https://fluidmotiontv-oss.github.io/Fluidmotiontv-clock/" target="_blank" rel="noopener" class="btn">
+        Launch Full Fluidmotiontv-clock &rarr;
+      </a>
+    </div>
+  </div>
+
+  <script>
+    function updateHarmonicClock() {
+      const now = new Date();
+      const secondsToday = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+      const cycleSeconds = 54 * 60;
+      const cycleIndex = Math.floor(secondsToday / cycleSeconds) + 1;
+      const rem = secondsToday % cycleSeconds;
+      const mins = String(Math.floor(rem / 60)).padStart(2, '0');
+      const secs = String(rem % 60).padStart(2, '0');
+      document.getElementById('d9-clock').textContent = `Cycle ${String(cycleIndex).padStart(2, '0')} / 26.66  •  ${mins}:${secs}`;
+    }
+    updateHarmonicClock();
+    setInterval(updateHarmonicClock, 1000);
+  </script>
+</body>
+</html>
