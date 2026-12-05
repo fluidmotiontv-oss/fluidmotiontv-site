@@ -1,0 +1,9 @@
+{
+	admin off
+}
+
+:8080 {
+	root * /home/tim/studio_project/dist
+	file_server
+	try_files {path} {path}/ /index.html
+}
