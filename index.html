@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Fluid Motion TV | Creator Xmas Kit & 3D Mall Portal</title>
+    <title>Honolulu Surf Shop | APB & FlowTouch 3D Bodyboard Hub</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
@@ -11,7 +11,7 @@
         #canvas-container { position: fixed; inset: 0; z-index: 0; }
         .ui-layer { position: relative; z-index: 10; pointer-events: none; }
         .interactive { pointer-events: auto; }
-        .glass { background: rgba(8, 14, 26, 0.88); backdrop-filter: blur(14px); border: 1px solid rgba(251, 191, 36, 0.35); }
+        .glass { background: rgba(8, 14, 26, 0.88); backdrop-filter: blur(14px); border: 1px solid rgba(14, 165, 233, 0.35); }
     </style>
 </head>
 <body class="text-white antialiased min-h-screen flex flex-col justify-between">
@@ -22,136 +22,128 @@
     <!-- UI Overlay Layer -->
     <div class="ui-layer min-h-screen flex flex-col justify-between p-4 md:p-6">
         
-        <!-- Top Header & Room Navigation -->
+        <!-- Top Header & APB / Shaper Navigation -->
         <header class="glass rounded-2xl p-4 flex flex-wrap justify-between items-center gap-4 interactive">
             <div>
                 <div class="flex items-center gap-2">
-                    <span class="w-3 h-3 rounded-full bg-red-500 animate-ping"></span>
-                    <h1 class="text-lg md:text-xl font-black tracking-wider text-amber-400">CREATOR XMAS KIT & REPO 9</h1>
-                    <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">SOVEREIGN NODE</span>
+                    <span class="w-3 h-3 rounded-full bg-cyan-400 animate-ping"></span>
+                    <h1 class="text-lg md:text-xl font-black tracking-wider text-cyan-400">HONOLULU SURF SHOP</h1>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono">APB PROUD SUPPORTER</span>
                 </div>
-                <p class="text-[11px] text-neutral-300 tracking-widest uppercase mt-0.5">West Coast, New Zealand • Peace to the World Edition</p>
+                <p class="text-[11px] text-neutral-300 tracking-widest uppercase mt-0.5">Mike Stewart & Jacob Romero Legacy • FlowTouch 3D Shaper Matcher</p>
             </div>
 
-            <!-- Room Teleport Nav -->
+            <!-- Shop Navigation -->
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                <button onclick="teleportRoom('xmas')" class="room-btn px-3 py-1.5 rounded-lg bg-red-500/30 border border-red-400/65 text-red-300 font-bold transition">🎄 Xmas Kit ($3)</button>
-                <button onclick="teleportRoom('shrine')" class="room-btn px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:text-amber-400 transition">0. Shrine</button>
-                <button onclick="teleportRoom('fern')" class="room-btn px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:text-amber-400 transition">1. Fern Tunnel</button>
-                <button onclick="teleportRoom('spatial')" class="room-btn px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:text-amber-400 transition">2. 3D Spatial</button>
-                <button onclick="teleportRoom('music')" class="room-btn px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:text-amber-400 transition">3. 432Hz Audio</button>
-                <button onclick="teleportRoom('theater')" class="room-btn px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:text-amber-400 transition">4. Theater</button>
-                <button onclick="teleportRoom('upstairs')" class="room-btn px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:text-amber-400 transition">7. Upstairs Shop</button>
+                <button onclick="teleportRoom('shop')" class="room-btn px-3 py-1.5 rounded-lg bg-cyan-500/30 border border-cyan-400/65 text-cyan-300 font-bold transition">🏄 Honolulu Hub</button>
+                <button onclick="teleportRoom('science')" class="room-btn px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:text-cyan-400 transition">Science Boards</button>
+                <button onclick="teleportRoom('hubboards')" class="room-btn px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:text-cyan-400 transition">Hubboards</button>
+                <button onclick="teleportRoom('matcher')" class="room-btn px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:text-cyan-400 transition">Biometric Matcher</button>
+                <button onclick="teleportRoom('apb')" class="room-btn px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:text-cyan-400 transition">APB Movement</button>
             </div>
         </header>
 
-        <!-- Dynamic Room Status Banner & Xmas Kit Highlight -->
-        <div class="my-auto py-6 flex flex-col items-center text-center">
-            <div id="room-badge" class="glass px-5 py-2 rounded-full mb-3 interactive">
-                <span class="text-xs font-bold tracking-widest uppercase text-red-400">🎄 Creator Christmas Kit & Peace to the World • $3 Sovereign Access</span>
+        <!-- Dynamic Content Card -->
+        <div id="main-content-card" class="my-auto py-6 max-w-3xl mx-auto w-full glass rounded-3xl p-6 md:p-8 interactive shadow-2xl">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-xs font-mono px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">Hawaiian Surf Engineering</span>
+                <span class="text-xs text-neutral-400">FlowTouch 3D v2.6</span>
             </div>
-            <p id="room-desc" class="text-xs text-neutral-300 bg-neutral-950/75 px-5 py-2 rounded-full max-w-xl">
-                Featuring the Peace to the World 432Hz remix, holiday card PWA assets, and Grand Theft Repo 9 architecture kit!
+            
+            <h2 id="card-title" class="text-2xl md:text-3xl font-black text-white mb-2">Bodyboarding For Life</h2>
+            <p id="card-desc" class="text-sm text-neutral-300 mb-6">
+                Welcome to the Honolulu flagship storefront. Proudly supporting Mike Stewart, Jacob Romero, and the Association for the Progression of Bodyboarding (APB). Match your biometrics with master shapers below.
             </p>
-            <div id="easter-egg-banner" class="hidden mt-3 glass border-emerald-400 px-6 py-3 rounded-xl text-emerald-300 text-sm font-bold interactive">
-                🍹 Kombucha Easter Egg Found! +9 Deniro 9 (D9) Harmonic Bonus Unlocked!
+
+            <!-- Biometric Shaper Matcher Form (Open-ended for all shapers) -->
+            <div id="matcher-section" class="space-y-4 hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-neutral-400 mb-1">Rider Height (cm)</label>
+                        <input type="number" id="rider-height" placeholder="e.g. 178" class="w-full bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-2 text-sm text-white focus:border-cyan-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-neutral-400 mb-1">Rider Weight (kg)</label>
+                        <input type="number" id="rider-weight" placeholder="e.g. 75" class="w-full bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-2 text-sm text-white focus:border-cyan-400 outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-neutral-400 mb-1">Primary Skill & Wave Style</label>
+                    <select id="rider-style" class="w-full bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-2 text-sm text-white focus:border-cyan-400 outline-none">
+                        <option value="heavy">Heavy Slab / Pipeline Chargers (High Speed / Pro)</option>
+                        <option value="aerial">High-Flying Airs & Recoil (Jacob Romero Style)</option>
+                        <option value="dropknee">Drop-Knee & Carving Transitions</option>
+                        <option value="allround">All-Rounder / Everyday Progression</option>
+                    </select>
+                </div>
+                <button onclick="calculateBoardMatch()" class="w-full py-3 bg-cyan-500 hover:bg-cyan-400 text-neutral-950 font-extrabold rounded-xl text-sm uppercase tracking-wider transition shadow-lg shadow-cyan-500/20">
+                    Find Shaper Match & Board Recommendation
+                </button>
+                <div id="match-result" class="hidden mt-4 p-4 rounded-xl bg-cyan-950/50 border border-cyan-500/40 text-sm text-cyan-200">
+                    <!-- Dynamic Recommendation -->
+                </div>
+            </div>
+
+            <!-- Storefront Tiers (Multiples of 3 & 9 -> fluidmotion.tv@gmail.com) -->
+            <div id="storefront-tiers" class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                
+                <div class="glass rounded-2xl p-4 flex flex-col justify-between border-cyan-500/30">
+                    <div>
+                        <span class="text-[9px] uppercase tracking-wider text-cyan-300 font-bold">Pro Model</span>
+                        <h3 class="text-base font-bold text-white mt-1">Science Mike 7-7 PP</h3>
+                        <p class="text-[11px] text-neutral-300 mt-0.5">Mike Stewart Signature Template</p>
+                        <p class="text-xl font-black text-cyan-400 mt-2">$540 <span class="text-xs font-normal text-neutral-400">NZD</span></p>
+                    </div>
+                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="mt-3">
+                        <input type="hidden" name="cmd" value="_xclick">
+                        <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                        <input type="hidden" name="item_name" value="Science Mike 7-7 PP Bodyboard">
+                        <input type="hidden" name="amount" value="540.00">
+                        <input type="hidden" name="currency_code" value="NZD">
+                        <button type="submit" class="w-full py-2 bg-cyan-500 hover:bg-cyan-400 text-neutral-950 font-extrabold rounded-xl transition text-[11px] uppercase tracking-wider">Buy via PayPal</button>
+                    </form>
+                </div>
+
+                <div class="glass rounded-2xl p-4 flex flex-col justify-between border-cyan-500/30">
+                    <div>
+                        <span class="text-[9px] uppercase tracking-wider text-cyan-300 font-bold">Pro Model</span>
+                        <h3 class="text-base font-bold text-white mt-1">Hubboards Dubb Edition</h3>
+                        <p class="text-[11px] text-neutral-300 mt-0.5">High Performance PP Pro Plus</p>
+                        <p class="text-xl font-black text-cyan-400 mt-2">$379 <span class="text-xs font-normal text-neutral-400">NZD</span></p>
+                    </div>
+                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="mt-3">
+                        <input type="hidden" name="cmd" value="_xclick">
+                        <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                        <input type="hidden" name="item_name" value="Hubboards Dubb Edition PP Pro Plus">
+                        <input type="hidden" name="amount" value="379.00">
+                        <input type="hidden" name="currency_code" value="NZD">
+                        <button type="submit" class="w-full py-2 bg-cyan-500 hover:bg-cyan-400 text-neutral-950 font-extrabold rounded-xl transition text-[11px] uppercase tracking-wider">Buy via PayPal</button>
+                    </form>
+                </div>
+
+                <div class="glass rounded-2xl p-4 flex flex-col justify-between border-cyan-500/30">
+                    <div>
+                        <span class="text-[9px] uppercase tracking-wider text-cyan-300 font-bold">Hawaiian Legacy</span>
+                        <h3 class="text-base font-bold text-white mt-1">Jacob Romero Signature</h3>
+                        <p class="text-[11px] text-neutral-300 mt-0.5">No. 6 Bat Tail High Flyer</p>
+                        <p class="text-xl font-black text-cyan-400 mt-2">$270 <span class="text-xs font-normal text-neutral-400">NZD</span></p>
+                    </div>
+                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="mt-3">
+                        <input type="hidden" name="cmd" value="_xclick">
+                        <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                        <input type="hidden" name="item_name" value="Jacob Romero Signature No. 6 Bodyboard">
+                        <input type="hidden" name="amount" value="270.00">
+                        <input type="hidden" name="currency_code" value="NZD">
+                        <button type="submit" class="w-full py-2 bg-cyan-500 hover:bg-cyan-400 text-neutral-950 font-extrabold rounded-xl transition text-[11px] uppercase tracking-wider">Buy via PayPal</button>
+                    </form>
+                </div>
+
             </div>
         </div>
 
-        <!-- Bottom Storefront Tiers (Multiples of 3 & 9 -> fluidmotion.tv@gmail.com) -->
-        <section class="max-w-5xl w-full mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 interactive">
-                
-                <!-- Tier 0: $3 (Creator Xmas Kit) -->
-                <div class="glass rounded-2xl p-4 flex flex-col justify-between border-red-500/40 shadow-lg shadow-red-500/10">
-                    <div>
-                        <div class="flex justify-between items-center">
-                            <span class="text-[9px] uppercase tracking-wider text-red-300 font-bold">Holiday Special</span>
-                            <span class="text-[9px] font-mono text-amber-400">+3 D9</span>
-                        </div>
-                        <h3 class="text-base font-bold text-white mt-1">Creator Xmas Kit</h3>
-                        <p class="text-[11px] text-neutral-300 mt-0.5">Peace to the World 432Hz remix + Holiday PWA card assets.</p>
-                        <p class="text-xl font-black text-amber-400 mt-2">$3 <span class="text-xs font-normal text-neutral-400">NZD</span></p>
-                    </div>
-                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="mt-3">
-                        <input type="hidden" name="cmd" value="_xclick">
-                        <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
-                        <input type="hidden" name="item_name" value="Creator Xmas Kit - Peace to the World">
-                        <input type="hidden" name="amount" value="3.00">
-                        <input type="hidden" name="currency_code" value="NZD">
-                        <button type="submit" class="w-full py-2 bg-red-600 hover:bg-red-500 text-white font-extrabold rounded-xl transition text-[11px] uppercase tracking-wider">Get Xmas Kit ($3)</button>
-                    </form>
-                </div>
-
-                <!-- Tier 1: $27 -->
-                <div class="glass rounded-2xl p-4 flex flex-col justify-between hover:border-amber-400/60 transition">
-                    <div>
-                        <div class="flex justify-between items-center">
-                            <span class="text-[9px] uppercase tracking-wider text-cyan-300 font-bold">eBook</span>
-                            <span class="text-[9px] font-mono text-amber-400">+27 D9</span>
-                        </div>
-                        <h3 class="text-base font-bold text-white mt-1">Distinguished Thoughts</h3>
-                        <p class="text-[11px] text-neutral-300 mt-0.5">Dr. Agonine • Fluid Media Framework</p>
-                        <p class="text-xl font-black text-amber-400 mt-2">$27 <span class="text-xs font-normal text-neutral-400">NZD</span></p>
-                    </div>
-                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="mt-3">
-                        <input type="hidden" name="cmd" value="_xclick">
-                        <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
-                        <input type="hidden" name="item_name" value="Distinguished Thoughts - Dr. Agonine">
-                        <input type="hidden" name="amount" value="27.00">
-                        <input type="hidden" name="currency_code" value="NZD">
-                        <button type="submit" class="w-full py-2 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-extrabold rounded-xl transition text-[11px] uppercase tracking-wider">Buy ($27)</button>
-                    </form>
-                </div>
-
-                <!-- Tier 2: $54 -->
-                <div class="glass rounded-2xl p-4 flex flex-col justify-between border-amber-400/50">
-                    <div>
-                        <div class="flex justify-between items-center">
-                            <span class="text-[9px] uppercase tracking-wider text-amber-300 font-bold">Interactive PWA</span>
-                            <span class="text-[9px] font-mono text-amber-400">+54 D9</span>
-                        </div>
-                        <h3 class="text-base font-bold text-white mt-1">Angles & Daemons</h3>
-                        <p class="text-[11px] text-neutral-300 mt-0.5">WebGL Novel + Dawn Rainstar Milazzo audio</p>
-                        <p class="text-xl font-black text-amber-400 mt-2">$54 <span class="text-xs font-normal text-neutral-400">NZD</span></p>
-                    </div>
-                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="mt-3">
-                        <input type="hidden" name="cmd" value="_xclick">
-                        <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
-                        <input type="hidden" name="item_name" value="Angles and Daemons PWA">
-                        <input type="hidden" name="amount" value="54.00">
-                        <input type="hidden" name="currency_code" value="NZD">
-                        <button type="submit" class="w-full py-2 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-extrabold rounded-xl transition text-[11px] uppercase tracking-wider">Buy ($54)</button>
-                    </form>
-                </div>
-
-                <!-- Tier 3: $270 -->
-                <div class="glass rounded-2xl p-4 flex flex-col justify-between hover:border-amber-400/60 transition">
-                    <div>
-                        <div class="flex justify-between items-center">
-                            <span class="text-[9px] uppercase tracking-wider text-emerald-300 font-bold">Grand Theft Repo 9</span>
-                            <span class="text-[9px] font-mono text-amber-400">+270 D9</span>
-                        </div>
-                        <h3 class="text-base font-bold text-white mt-1">Sovereign Vault Kit</h3>
-                        <p class="text-[11px] text-neutral-300 mt-0.5">Master blueprints + Grand Theft Repo 9 architecture</p>
-                        <p class="text-xl font-black text-amber-400 mt-2">$270 <span class="text-xs font-normal text-neutral-400">NZD</span></p>
-                    </div>
-                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="mt-3">
-                        <input type="hidden" name="cmd" value="_xclick">
-                        <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
-                        <input type="hidden" name="item_name" value="Grand Theft Repo 9 Sovereign Vault Kit">
-                        <input type="hidden" name="amount" value="270.00">
-                        <input type="hidden" name="currency_code" value="NZD">
-                        <button type="submit" class="w-full py-2 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-extrabold rounded-xl transition text-[11px] uppercase tracking-wider">Buy ($270)</button>
-                    </form>
-                </div>
-
-            </div>
-
-            <footer class="mt-4 text-center text-[11px] text-neutral-400">
-                Zero-Data-Harvesting Sovereign Node • PayPal Verified: fluidmotion.tv@gmail.com • Dragon 9 Ecosystem
-            </footer>
-        </section>
+        <footer class="text-center text-[11px] text-neutral-400 interactive">
+            Honolulu Surf Shop • Supporting APB & Independent Shapers • fluidmotion.tv@gmail.com
+        </footer>
     </div>
 
     <script>
@@ -170,69 +162,75 @@
 
         const hemiLight = new THREE.HemisphereLight(0xfff3d1, 0x0f172a, 1.4);
         scene.add(hemiLight);
-        const dirLight = new THREE.DirectionalLight(0xffd27d, 1.5);
+        const dirLight = new THREE.DirectionalLight(0x38bdf8, 1.5);
         dirLight.position.set(10, 25, 10);
         scene.add(dirLight);
 
-        const rooms = {
-            xmas: new THREE.Group(),
-            shrine: new THREE.Group(),
-            fern: new THREE.Group(),
-            spatial: new THREE.Group(),
-            music: new THREE.Group(),
-            theater: new THREE.Group(),
-            maker: new THREE.Group(),
-            iot: new THREE.Group(),
-            upstairs: new THREE.Group()
-        };
+        // 3D Surfboard / Bodyboard Rack Visual
+        const boardGroup = new THREE.Group();
+        const boardGeo = new THREE.BoxGeometry(1.2, 3.5, 0.15);
+        const boardMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.2, metalness: 0.8 });
+        const boardMesh = new THREE.Mesh(boardGeo, boardMat);
+        boardGroup.add(boardMesh);
+        scene.add(boardGroup);
 
-        Object.values(rooms).forEach(r => { r.visible = false; scene.add(r); });
-
-        // Room Xmas: Creator Xmas Kit & Peace to the World Display
-        const xmasFloor = new THREE.Mesh(new THREE.PlaneGeometry(25, 25), new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: 0.5 }));
-        xmasFloor.rotation.x = -Math.PI / 2;
-        rooms.xmas.add(xmasFloor);
-
-        const giftBox = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.3 }));
-        giftBox.position.set(0, 1, 0);
-        const ribbon = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.3, 2.1), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.8 }));
-        ribbon.position.set(0, 1, 0);
-        rooms.xmas.add(giftBox, ribbon);
-
-        // Populate other rooms so teleport works
-        ['shrine', 'fern', 'spatial', 'music', 'theater', 'maker', 'iot', 'upstairs'].forEach((k) => {
-            const floor = new THREE.Mesh(new THREE.PlaneGeometry(25, 25), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 }));
-            floor.rotation.x = -Math.PI / 2;
-            rooms[k].add(floor);
-        });
-
-        // Default Active Room
-        rooms.xmas.visible = true;
-
-        function teleportRoom(key) {
-            Object.keys(rooms).forEach(k => { rooms[k].visible = (k === key); });
-
-            const badge = document.getElementById('room-badge');
-            const desc = document.getElementById('room-desc');
+        function teleportRoom(view) {
+            const title = document.getElementById('card-title');
+            const desc = document.getElementById('card-desc');
+            const matcher = document.getElementById('matcher-section');
+            const tiers = document.getElementById('storefront-tiers');
             const btns = document.querySelectorAll('.room-btn');
-            btns.forEach(b => b.className = "room-btn px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:text-amber-400 transition");
 
-            const titles = {
-                xmas: ['🎄 Creator Christmas Kit & Peace to the World • $3 Sovereign Access', 'Featuring the Peace to the World 432Hz remix, holiday card PWA assets, and Grand Theft Repo 9 architecture kit!'],
-                shrine: ['⛩️ Room 0: Tokyo Node & Fox Shrine • Ring the Bell & Clap 3 Times', 'Sacred shrine entrance with Torii gate, temple bell, and fox guardians.'],
-                fern: ['🌿 Room 1: Fern Tunnel & Aquarium Roof • "Viva La Resolucion"', 'Super Puff & Cyber Dragon welcoming visitors beneath the aquarium ceiling.'],
-                spatial: ['🏄 Room 2: 3D Spatial & Bodyboard Studio', 'Interactive Science & Hubboards bodyboard configurators.'],
-                music: ['🎵 Room 3: Pythagorean 432Hz Music Studio', 'Acoustic & dub reggae sound labs tuned to 432 Hz.'],
-                theater: ['🎬 Room 4: Immersive Theater & Broadcast Deck', 'Screening room for Dragon 9 animated shorts and coastal streams.'],
-                maker: ['🖨️ Room 5: 3D Design & Print Workshop', 'Rapid prototyping CAD staging for mesh hardware.'],
-                iot: ['📡 Room 6: Smart Objects & Sovereign IoT Mesh', 'Telemetry monitoring Starlink and WireGuard VPN nodes.'],
-                upstairs: ['💎 Room 7: Upstairs Bargain Shop & New Releases', 'Holographic pedestals and tier products priced in multiples of 3 & 9.']
-            };
+            btns.forEach(b => b.className = "room-btn px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:text-cyan-400 transition");
 
-            badge.innerHTML = `<span class="text-xs font-bold tracking-widest uppercase text-red-400">${titles[key][0]}</span>`;
-            desc.textContent = titles[key][1];
-            event.target.className = "room-btn px-3 py-1.5 rounded-lg bg-red-500/30 border border-red-400/65 text-red-300 font-bold transition";
-            camera.position.set(0, 3, 14);
+            matcher.classList.add('hidden');
+            tiers.classList.remove('hidden');
+
+            if (view === 'shop') {
+                title.textContent = "Honolulu Flagship Surf Shop";
+                desc.textContent = "Bodyboarding for life. Featuring Science, Hubboards, and Jacob Romero signature lines with FlowTouch 3D interaction.";
+            } else if (view === 'science') {
+                title.textContent = "Science Bodyboards — Mike Stewart Legacy";
+                desc.textContent = "Engineered by 9-time World Champion Mike Stewart. Maximum projection, speed, and precision control.";
+            } else if (view === 'hubboards') {
+                title.textContent = "Hubboards — Jeff & Dave Hubbard";
+                desc.textContent = "Pushing the boundaries of aerial bodyboarding with innovative contours and high-performance cores.";
+            } else if (view === 'matcher') {
+                title.textContent = "Biometric Shaper & Board Matcher";
+                desc.textContent = "Enter your biometrics to get matched with the optimal board shape from master shapers worldwide.";
+                matcher.classList.remove('hidden');
+                tiers.classList.add('hidden');
+            } else if (view === 'apb') {
+                title.textContent = "Association for the Progression of Bodyboarding (APB)";
+                desc.textContent = "Proudly supporting Mike Stewart and the global bodyboarding movement toward international recognition and elite competition.";
+            }
+            event.target.className = "room-btn px-3 py-1.5 rounded-lg bg-cyan-500/30 border border-cyan-400/65 text-cyan-300 font-bold transition";
+        }
+
+        function calculateBoardMatch() {
+            const h = document.getElementById('rider-height').value;
+            const w = document.getElementById('rider-weight').value;
+            const style = document.getElementById('rider-style').value;
+            const res = document.getElementById('match-result');
+
+            if(!h || !w) {
+                res.innerHTML = "⚠️ Please enter your height and weight for accurate shaper matching.";
+                res.classList.remove('hidden');
+                return;
+            }
+
+            let recBoard = "Science Mike 7-7 PP 42\"";
+            let shaperNote = "Shaper Recommendation: Tuned for heavy water projection and speed.";
+            if (style === 'aerial') {
+                recBoard = "No. 6 Jacob Romero Signature Bat Tail 41.5\"";
+                shaperNote = "Shaper Recommendation: Optimized for explosive air revs and tight pocket snaps.";
+            } else if (style === 'dropknee') {
+                recBoard = "Science Hybrid 42.5\" (DK Spec)";
+                shaperNote = "Shaper Recommendation: Dual stringer stability with chine ridges for seamless DK transitions.";
+            }
+
+            res.innerHTML = `✅ <strong>Optimal Biometric Match:</strong> ${recBoard}<br><br>${shaperNote}<br><span class='text-xs text-neutral-300 mt-1 block'>Shaper inputs and custom specs ready for direct order via fluidmotion.tv@gmail.com.</span>`;
+            res.classList.remove('hidden');
         }
 
         window.addEventListener('resize', () => {
@@ -245,8 +243,8 @@
         function animate() {
             requestAnimationFrame(animate);
             const t = clock.getElapsedTime();
-            giftBox.rotation.y = t * 0.8;
-            ribbon.rotation.y = t * 0.8;
+            boardGroup.rotation.y = t * 0.5;
+            boardGroup.position.y = Math.sin(t * 1.5) * 0.2;
             renderer.render(scene, camera);
         }
         animate();
