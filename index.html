@@ -1,304 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fluid Motion TV // FlowTouch 3D Beachfront Storefront</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { overflow: hidden; background: #030a0f; color: #fff; }
-    #canvas-container { position: fixed; inset: 0; z-index: 1; }
-
-    .hud-top {
-      position: fixed; top: 12px; left: 12px; right: 12px; z-index: 10;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      pointer-events: none;
-    }
-    .badge {
-      pointer-events: auto;
-      background: rgba(5, 20, 28, 0.9);
-      border: 1px solid rgba(0, 255, 204, 0.5);
-      backdrop-filter: blur(12px);
-      padding: 8px 14px; border-radius: 12px;
-      font-size: 0.8rem; letter-spacing: 0.5px;
-      box-shadow: 0 8px 30px rgba(0, 255, 204, 0.15);
-    }
-    .badge strong { color: #00ffcc; text-shadow: 0 0 10px rgba(0,255,204,0.5); }
-
-    .audio-dock {
-      pointer-events: auto;
-      display: flex; align-items: center; gap: 8px;
-      background: rgba(5, 20, 28, 0.9);
-      border: 1px solid rgba(255, 204, 0, 0.6);
-      padding: 6px 12px; border-radius: 12px;
-    }
-    button.btn {
-      background: linear-gradient(135deg, #00ffcc, #00b894);
-      color: #030f14; font-weight: 700; border: none;
-      padding: 8px 14px; border-radius: 8px; cursor: pointer;
-      font-size: 0.8rem; box-shadow: 0 4px 15px rgba(0,255,204,0.3);
-    }
-    button.btn-gold {
-      background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
-      color: #1e1e1e;
-    }
-
-    .shop-bar {
-      position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 10;
-      display: flex; justify-content: center; gap: 8px; overflow-x: auto;
-      pointer-events: none; padding-bottom: 4px;
-    }
-    .shop-card {
-      pointer-events: auto;
-      background: rgba(5, 20, 28, 0.92);
-      border: 1px solid rgba(0, 255, 204, 0.45);
-      backdrop-filter: blur(12px);
-      padding: 10px 12px; border-radius: 14px;
-      text-align: center; min-width: 135px; flex-shrink: 0;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
-    }
-    .shop-card h4 { font-size: 0.82rem; color: #ffeaa7; margin-bottom: 2px; }
-    .shop-card p { font-size: 0.7rem; color: #b2bec3; margin-bottom: 8px; }
-
-    #modal {
-      display: none; position: fixed; inset: 0; z-index: 30;
-      background: rgba(3, 10, 15, 0.85); backdrop-filter: blur(8px);
-      align-items: center; justify-content: center; padding: 20px;
-    }
-    .modal-box {
-      background: linear-gradient(145deg, #071c26, #041018);
-      border: 2px solid #00ffcc; border-radius: 20px;
-      max-width: 420px; width: 100%; padding: 24px; text-align: center;
-      box-shadow: 0 16px 50px rgba(0, 255, 204, 0.3);
-    }
-    .modal-box h2 { color: #00ffcc; margin-bottom: 8px; font-size: 1.2rem; }
-    .modal-box p { color: #dfe6e9; font-size: 0.9rem; line-height: 1.45; margin-bottom: 18px; }
-    .modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluid Motion TV | Beachfront Storefront</title>
+    <style>
+        :root {
+            --bg-color: #050508;
+            --panel-bg: #0f1015;
+            --accent: #00ffcc;
+            --text-main: #f0f0f5;
+            --text-muted: #888899;
+            --border: #222530;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--bg-color); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
+        header { padding: 24px 32px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: var(--panel-bg); }
+        .logo { font-size: 1.25rem; font-weight: 700; letter-spacing: 1px; color: var(--accent); text-transform: uppercase; }
+        .tag { font-size: 0.8rem; color: var(--text-muted); }
+        main { flex: 1; max-width: 1200px; width: 100%; margin: 0 auto; padding: 40px 20px; display: grid; grid-template-columns: 1fr; gap: 40px; }
+        @media(min-width: 768px) { main { grid-template-columns: 1fr 1fr; } }
+        .hero { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 12px; padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 16px; font-weight: 800; letter-spacing: -0.5px; }
+        .hero p { color: var(--text-muted); line-height: 1.6; margin-bottom: 24px; font-size: 1rem; }
+        .store-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        .product-card { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.2s; }
+        .product-card:hover { border-color: var(--accent); }
+        .product-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
+        .product-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; }
+        .product-footer { display: flex; justify-content: space-between; align-items: center; }
+        .price { font-size: 1.2rem; font-weight: 700; color: var(--accent); }
+        .btn { background: var(--accent); color: #000; font-weight: 600; padding: 10px 20px; border-radius: 6px; text-decoration: none; border: none; cursor: pointer; font-size: 0.9rem; transition: opacity 0.2s; }
+        .btn:hover { opacity: 0.9; }
+        audio { width: 100%; margin-top: 20px; border-radius: 8px; }
+        footer { text-align: center; padding: 24px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.85rem; }
+    </style>
 </head>
 <body>
+    <header>
+        <div class="logo">Fluid Motion TV</div>
+        <div class="tag">West Coast, NZ</div>
+    </header>
 
-  <div id="canvas-container"></div>
+    <main>
+        <div class="hero">
+            <h1>The Future Fluid Media Framework</h1>
+            <p>Curated digital publications, code modules, and immersive architectural assets. Built with precision, tuned to 432 Hz harmonics.</p>
+            <audio controls>
+                <source src="audio/raw-power.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
 
-  <div class="hud-top">
-    <div class="badge">
-      <strong>FLUID MOTION TV</strong> // West Coast, NZ (Tauranganui) • <em>"Viva La Resolucion"</em>
-    </div>
-    <div class="audio-dock">
-      <span id="track-label" style="font-size:0.75rem; color:#ffeaa7;">432Hz Audio</span>
-      <button class="btn btn-gold" id="audio-btn">▶ Play</button>
-    </div>
-  </div>
+        <div class="store-grid">
+            <div class="product-card">
+                <div>
+                    <div class="product-title">Distinguished Thoughts (Vol. I)</div>
+                    <div class="product-desc">Core foundational documents and architectural manifestos.</div>
+                </div>
+                <div class="product-footer">
+                    <span class="price">$18 NZD</span>
+                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+                        <input type="hidden" name="cmd" value="_xclick">
+                        <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                        <input type="hidden" name="item_name" value="Distinguished Thoughts Vol. I">
+                        <input type="hidden" name="amount" value="18.00">
+                        <input type="hidden" name="currency_code" value="NZD">
+                        <button type="submit" class="btn">Buy Now</button>
+                    </form>
+                </div>
+            </div>
 
-  <div class="shop-bar">
-    <div class="shop-card">
-      <h4>Distinguished Thoughts</h4>
-      <p>eBook • $9 USD</p>
-      <a class="btn" style="text-decoration:none; display:inline-block;"
-         href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Distinguished+Thoughts+eBook&amount=9.00&currency_code=USD"
-         target="_blank">Buy $9</a>
-    </div>
-    <div class="shop-card">
-      <h4>Angles &amp; Daemons</h4>
-      <p>Interactive • $18 USD</p>
-      <a class="btn" style="text-decoration:none; display:inline-block;"
-         href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Angles+and+Daemons+Interactive+Edition&amount=18.00&currency_code=USD"
-         target="_blank">Buy $18</a>
-    </div>
-    <div class="shop-card">
-      <h4>Dragon 9 Suite</h4>
-      <p>Templates • $27 USD</p>
-      <a class="btn" style="text-decoration:none; display:inline-block;"
-         href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Dragon+9+Creator+Suite&amount=27.00&currency_code=USD"
-         target="_blank">Buy $27</a>
-    </div>
-    <div class="shop-card">
-      <h4>Complete Toolkit</h4>
-      <p>Full Library • $54 USD</p>
-      <a class="btn" style="text-decoration:none; display:inline-block;"
-         href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Fluid+Motion+Complete+Toolkit&amount=54.00&currency_code=USD"
-         target="_blank">Buy $54</a>
-    </div>
-  </div>
+            <div class="product-card">
+                <div>
+                    <div class="product-title">Dragon 9 Chronos Suite</div>
+                    <div class="product-desc">Advanced temporal framework and invariant calendar PWA modules.</div>
+                </div>
+                <div class="product-footer">
+                    <span class="price">$54 NZD</span>
+                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+                        <input type="hidden" name="cmd" value="_xclick">
+                        <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                        <input type="hidden" name="item_name" value="Dragon 9 Chronos Suite">
+                        <input type="hidden" name="amount" value="54.00">
+                        <input type="hidden" name="currency_code" value="NZD">
+                        <button type="submit" class="btn">Buy Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
 
-  <div id="modal">
-    <div class="modal-box">
-      <h2 id="modal-title">Item</h2>
-      <p id="modal-desc">Description</p>
-      <div class="modal-actions">
-        <a id="modal-buy" class="btn" style="text-decoration:none;" href="#" target="_blank">PayPal Checkout</a>
-        <button class="btn btn-gold" onclick="document.getElementById('modal').style.display='none'">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <audio id="bg-audio" preload="none"></audio>
-
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-      }
-    }
-  </script>
-
-  <script type="module">
-    import * as THREE from 'three';
-    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-
-    const playlist = [
-      { title: 'Raw Proof - Raw Power (432Hz)', src: './audio/raw-power.mp3' },
-      { title: 'Dawn Rainstar Milazzo', src: './audio/dawn-rainstar.mp3' }
-    ];
-    let trackIdx = 0;
-    const audioEl = document.getElementById('bg-audio');
-    const audioBtn = document.getElementById('audio-btn');
-    const trackLabel = document.getElementById('track-label');
-
-    function loadTrack(idx) {
-      trackIdx = idx % playlist.length;
-      audioEl.src = playlist[trackIdx].src;
-      trackLabel.textContent = playlist[trackIdx].title;
-    }
-    audioEl.addEventListener('ended', () => {
-      loadTrack(trackIdx + 1);
-      audioEl.play().catch(() => {});
-    });
-    audioBtn.addEventListener('click', () => {
-      if (!audioEl.src) loadTrack(0);
-      if (audioEl.paused) {
-        audioEl.play().then(() => { audioBtn.textContent = '⏸ Pause'; }).catch(() => {
-          trackLabel.textContent = 'Add MP3 to ./audio/';
-        });
-      } else {
-        audioEl.pause();
-        audioBtn.textContent = '▶ Play';
-      }
-    });
-
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x030a0f);
-    scene.fog = new THREE.FogExp2(0x030a0f, 0.015);
-
-    const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 200);
-    camera.position.set(0, 4.2, 12);
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    document.getElementById('canvas-container').appendChild(renderer.domElement);
-
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.maxPolarAngle = Math.PI / 2 - 0.02;
-    controls.target.set(0, 1.4, 0);
-
-    scene.add(new THREE.AmbientLight(0x1e3a8a, 1.4));
-    const sun = new THREE.DirectionalLight(0x00ffcc, 2.2);
-    sun.position.set(12, 22, 10);
-    scene.add(sun);
-
-    const sand = new THREE.Mesh(
-      new THREE.CylinderGeometry(32, 32, 0.5, 40),
-      new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.8 })
-    );
-    sand.position.y = -0.25;
-    scene.add(sand);
-
-    const ocean = new THREE.Mesh(
-      new THREE.PlaneGeometry(180, 180, 40, 40),
-      new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.2, metalness: 0.4, emissive: 0x0369a1, emissiveIntensity: 0.3 })
-    );
-    ocean.rotation.x = -Math.PI / 2;
-    ocean.position.set(0, -0.38, -40);
-    scene.add(ocean);
-
-    const interactables = [];
-    function registerClickable(mesh, title, desc, price, itemName) {
-      mesh.userData = { title, desc, price, itemName };
-      interactables.push(mesh);
-    }
-
-    const dragonGroup = new THREE.Group();
-    const dragonBody = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(1.2, 1),
-      new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.5 })
-    );
-    dragonBody.position.y = 1.6;
-    const dragonHead = new THREE.Mesh(
-      new THREE.OctahedronGeometry(0.8, 0),
-      new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x10b981, emissiveIntensity: 0.6 })
-    );
-    dragonHead.position.set(0, 2.9, 0.35);
-    dragonGroup.add(dragonBody, dragonHead);
-    dragonGroup.position.set(0, 0, -4);
-    scene.add(dragonGroup);
-    registerClickable(dragonBody, 'Super Puff & Cyber Dragon — "Viva La Resolucion"', 'Welcome to Fluid Motion TV Storefront. Tap any holographic item below.', '9.00', 'Pass');
-
-    function createBookPedestal(x, z, color, title, desc, price, itemName) {
-      const group = new THREE.Group();
-      const base = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.8, 1.0, 1.2, 24),
-        new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.8, roughness: 0.1 })
-      );
-      base.position.y = 0.6;
-      group.add(base);
-
-      const holoBook = new THREE.Mesh(
-        new THREE.BoxGeometry(1.0, 1.4, 0.2),
-        new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.8, transparent: true, opacity: 0.9 })
-      );
-      holoBook.position.y = 2.2;
-      group.add(holoBook);
-      group.position.set(x, 0, z);
-      scene.add(group);
-      registerClickable(holoBook, title, desc, price, itemName);
-      return holoBook;
-    }
-
-    const book1 = createBookPedestal(-3.4, 1.0, 0x00ffcc, 'Distinguished Thoughts', 'Dr. Agonine eBook ($9 USD)', '9.00', 'Distinguished+Thoughts+eBook');
-    const book2 = createBookPedestal(3.4, 1.0, 0xf472b6, 'Angles & Daemons', 'Interactive Novel ($18 USD)', '18.00', 'Angles+and+Daemons');
-
-    const raycaster = new THREE.Raycaster();
-    const pointer = new THREE.Vector2();
-    let downPos = { x: 0, y: 0 };
-
-    window.addEventListener('pointerdown', (e) => { downPos = { x: e.clientX, y: e.clientY }; });
-    window.addEventListener('pointerup', (e) => {
-      if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 8) return;
-      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
-      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
-      raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObjects(interactables);
-      if (hits.length > 0) {
-        const d = hits[0].object.userData;
-        document.getElementById('modal-title').textContent = d.title;
-        document.getElementById('modal-desc').textContent = d.desc;
-        document.getElementById('modal-buy').href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=${d.itemName}&amount=${d.price}&currency_code=USD`;
-        document.getElementById('modal').style.display = 'flex';
-      }
-    });
-
-    const clock = new THREE.Clock();
-    function animate() {
-      requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
-      book1.rotation.y = t * 1.0;
-      book1.position.y = 2.2 + Math.sin(t * 2.5) * 0.15;
-      book2.rotation.y = -t * 1.0;
-      book2.position.y = 2.2 + Math.cos(t * 2.5) * 0.15;
-      dragonGroup.position.y = Math.abs(Math.sin(t * 2.0)) * 0.3;
-      controls.update();
-      renderer.render(scene, camera);
-    }
-    animate();
-
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-  </script>
+    <footer>
+        &copy; Fluid Motion TV &bull; Zero Data Harvesting &bull; Direct Secure P2P
+    </footer>
 </body>
 </html>
