@@ -2,91 +2,349 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fluid Motion TV | 3D Beachfront Storefront</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Fluid Motion TV | FlowTouch 3D Beachfront Ecosystem</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        body { margin: 0; overflow-x: hidden; background: #070b14; }
+        #canvas-container { position: fixed; inset: 0; z-index: 0; }
+        .ui-layer { position: relative; z-index: 10; pointer-events: none; }
+        .interactive { pointer-events: auto; }
+        .glass { background: rgba(10, 16, 28, 0.72); backdrop-filter: blur(12px); border: 1px solid rgba(251, 191, 36, 0.25); }
+    </style>
 </head>
-<body class="bg-neutral-950 text-white font-sans antialiased min-h-screen flex flex-col justify-between">
-    <!-- Header -->
-    <header class="p-6 border-b border-neutral-800 flex justify-between items-center bg-neutral-900/50 backdrop-blur-md">
-        <div>
-            <h1 class="text-xl font-bold tracking-wider text-amber-400">FLUID MOTION TV</h1>
-            <p class="text-[10px] text-neutral-400 uppercase tracking-widest">West Coast, New Zealand (beach: Tauranganui) • Dragon 9 Node</p>
-        </div>
-        <nav class="flex gap-4 text-sm text-neutral-300">
-            <a href="https://fluidmotiontv.tech" class="hover:text-amber-400 transition">Tech Room</a>
-            <a href="https://dragon9.online" class="hover:text-amber-400 transition">Broadcast</a>
-        </nav>
-    </header>
+<body class="text-white font-sans antialiased">
 
-    <!-- Main 3D Beachfront Shop & Holographic Pedestals -->
-    <main class="flex-1 flex flex-col items-center justify-center p-6 text-center">
-        <div class="max-w-2xl mb-8">
-            <span class="inline-block px-3 py-1 bg-amber-500/10 text-amber-400 text-xs font-semibold rounded-full border border-amber-500/20 mb-4">Viva La Resolucion</span>
-            <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">Super Puff & Cyber Dragon Entrance</h2>
-            <p class="text-neutral-400 text-sm md:text-base mb-6">Welcome to the sovereign 3D beachfront storefront. Explore holographic eBooks on pedestals and professional Science & Hubboards bodyboard configurations.</p>
-            
-            <!-- Storefront Pricing Tiers (Multiples of 3 & 9) -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-                <!-- Tier 1: $27 -->
-                <div class="bg-neutral-900/80 border border-neutral-800 p-6 rounded-xl flex flex-col justify-between">
+    <!-- Fullscreen Three.js 3D Beachfront & Ferns & Flows Portal Canvas -->
+    <div id="canvas-container"></div>
+
+    <!-- Overlay UI Layer -->
+    <div class="ui-layer min-h-screen flex flex-col justify-between p-4 md:p-6">
+        
+        <!-- Top Navigation & Dragon 9 Status -->
+        <header class="glass rounded-2xl p-4 flex flex-wrap justify-between items-center gap-4 interactive">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <h1 class="text-lg md:text-xl font-black tracking-wider text-amber-400">FLUID MOTION TV</h1>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">27 AGENTS ACTIVE</span>
+                </div>
+                <p class="text-[11px] text-neutral-300 tracking-widest uppercase mt-0.5">West Coast, New Zealand (beach: Tauranganui) • Ferns & Flows 3x3 Portal</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs">
+                <button id="audio-btn" onclick="toggle432Audio()" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/30 transition font-semibold">
+                    432 Hz Harmonic Pulse: OFF
+                </button>
+                <a href="https://fluidmotiontv.tech" class="px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:text-amber-400 transition">Tech Room</a>
+                <a href="https://dragon9.online" class="px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:text-amber-400 transition">Broadcast</a>
+            </div>
+        </header>
+
+        <!-- Center Hero Banner & Kombucha Easter Egg Toast -->
+        <div class="my-auto py-8 flex flex-col items-center text-center">
+            <div class="glass px-5 py-2 rounded-full mb-3 interactive">
+                <span class="text-xs font-bold tracking-widest uppercase text-amber-400">Super Puff & Cyber Dragon Welcome • "Viva La Resolucion"</span>
+            </div>
+            <p class="text-xs text-neutral-300 bg-neutral-950/60 px-4 py-1.5 rounded-full">
+                Drag to orbit 3D beach • Tap holographic pedestals or hunt for the hidden Kombucha bottle
+            </p>
+            <div id="easter-egg-banner" class="hidden mt-4 glass border-emerald-400 px-6 py-3 rounded-xl text-emerald-300 text-sm font-bold interactive">
+                🍹 Kombucha Easter Egg Found! +9 Deniro 9 (D9) Harmonic Bonus Unlocked!
+            </div>
+        </div>
+
+        <!-- Bottom Storefront Pedestals (Multiples of 3 & 9 -> fluidmotion.tv@gmail.com) -->
+        <section class="max-w-5xl w-full mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 interactive">
+                
+                <!-- Pedestal 1: $27 -->
+                <div class="glass rounded-2xl p-5 flex flex-col justify-between hover:border-amber-400/60 transition">
                     <div>
-                        <h3 class="text-lg font-bold text-amber-400">Distinguished Thoughts</h3>
-                        <p class="text-xs text-neutral-400 mt-1">Dr. Agonine Publication</p>
-                        <p class="text-2xl font-black mt-4">$27 <span class="text-xs font-normal text-neutral-500">NZD</span></p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] uppercase tracking-wider text-cyan-300 font-bold">Holographic eBook</span>
+                            <span class="text-[10px] font-mono text-amber-400">+27 D9</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mt-1">Distinguished Thoughts</h3>
+                        <p class="text-xs text-neutral-300">Authored by Dr. Agonine • The Future Fluid Media Framework</p>
+                        <p class="text-2xl font-black text-amber-400 mt-3">$27 <span class="text-xs font-normal text-neutral-400">NZD</span></p>
                     </div>
-                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="mt-6">
+                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="mt-4">
                         <input type="hidden" name="cmd" value="_xclick">
                         <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
                         <input type="hidden" name="item_name" value="Distinguished Thoughts - Dr. Agonine">
                         <input type="hidden" name="amount" value="27.00">
                         <input type="hidden" name="currency_code" value="NZD">
-                        <button type="submit" class="w-full py-2 px-4 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold rounded-lg transition text-sm">Buy via PayPal</button>
+                        <button type="submit" class="w-full py-2 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-extrabold rounded-xl transition text-xs uppercase tracking-wider">Acquire via PayPal</button>
                     </form>
                 </div>
 
-                <!-- Tier 2: $54 -->
-                <div class="bg-neutral-900/80 border border-amber-500/40 p-6 rounded-xl flex flex-col justify-between relative shadow-lg shadow-amber-500/5">
-                    <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-500 text-neutral-950 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Featured</span>
+                <!-- Pedestal 2: $54 -->
+                <div class="glass rounded-2xl p-5 flex flex-col justify-between border-amber-400/50 shadow-lg shadow-amber-500/10">
                     <div>
-                        <h3 class="text-lg font-bold text-amber-400">Angles and Daemons PWA</h3>
-                        <p class="text-xs text-neutral-400 mt-1">Interactive WebGL Comedy Novel</p>
-                        <p class="text-2xl font-black mt-4">$54 <span class="text-xs font-normal text-neutral-500">NZD</span></p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Interactive WebGL PWA</span>
+                            <span class="text-[10px] font-mono text-amber-400">+54 D9</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mt-1">Angles and Daemons</h3>
+                        <p class="text-xs text-neutral-300">3D Comedy Novel • Soundtrack by Dawn Rainstar Milazzo</p>
+                        <p class="text-2xl font-black text-amber-400 mt-3">$54 <span class="text-xs font-normal text-neutral-400">NZD</span></p>
                     </div>
-                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="mt-6">
+                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="mt-4">
                         <input type="hidden" name="cmd" value="_xclick">
                         <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
-                        <input type="hidden" name="item_name" value="Angles and Daemons PWA">
+                        <input type="hidden" name="item_name" value="Angles and Daemons Interactive PWA">
                         <input type="hidden" name="amount" value="54.00">
                         <input type="hidden" name="currency_code" value="NZD">
-                        <button type="submit" class="w-full py-2 px-4 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold rounded-lg transition text-sm">Buy via PayPal</button>
+                        <button type="submit" class="w-full py-2 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-extrabold rounded-xl transition text-xs uppercase tracking-wider">Acquire via PayPal</button>
                     </form>
                 </div>
 
-                <!-- Tier 3: $270 -->
-                <div class="bg-neutral-900/80 border border-neutral-800 p-6 rounded-xl flex flex-col justify-between">
+                <!-- Pedestal 3: $270 -->
+                <div class="glass rounded-2xl p-5 flex flex-col justify-between hover:border-amber-400/60 transition">
                     <div>
-                        <h3 class="text-lg font-bold text-amber-400">Sovereign Node Suite</h3>
-                        <p class="text-xs text-neutral-400 mt-1">Full Digital Vault & Code Hub</p>
-                        <p class="text-2xl font-black mt-4">$270 <span class="text-xs font-normal text-neutral-500">NZD</span></p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">Sovereign Ecosystem</span>
+                            <span class="text-[10px] font-mono text-amber-400">+270 D9</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mt-1">Sovereign Node & Board Pack</h3>
+                        <p class="text-xs text-neutral-300">Science & Hubboards 3D Configs + Full Vault Access</p>
+                        <p class="text-2xl font-black text-amber-400 mt-3">$270 <span class="text-xs font-normal text-neutral-400">NZD</span></p>
                     </div>
-                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="mt-6">
+                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="mt-4">
                         <input type="hidden" name="cmd" value="_xclick">
                         <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
-                        <input type="hidden" name="item_name" value="Sovereign Node Suite">
+                        <input type="hidden" name="item_name" value="Sovereign Node and Board Pack">
                         <input type="hidden" name="amount" value="270.00">
                         <input type="hidden" name="currency_code" value="NZD">
-                        <button type="submit" class="w-full py-2 px-4 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold rounded-lg transition text-sm">Buy via PayPal</button>
+                        <button type="submit" class="w-full py-2 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-extrabold rounded-xl transition text-xs uppercase tracking-wider">Acquire via PayPal</button>
                     </form>
                 </div>
-            </div>
-        </div>
-    </main>
 
-    <!-- Footer -->
-    <footer class="p-6 border-t border-neutral-800 text-center text-xs text-neutral-500">
-        © Fluid Motion TV • Zero-Data-Harvesting Sovereign Node • PayPal: fluidmotion.tv@gmail.com
-    </footer>
+            </div>
+
+            <footer class="mt-4 text-center text-[11px] text-neutral-400">
+                Zero-Data-Harvesting Sovereign Node • PayPal Verified: fluidmotion.tv@gmail.com • Dragon 9 Engine
+            </footer>
+        </section>
+    </div>
+
+    <script>
+        // --- 432 Hz Pythagorean Audio Engine (No continuous drone by default) ---
+        let audioCtx = null;
+        let isPlaying = false;
+        let pulseInterval = null;
+
+        function toggle432Audio() {
+            const btn = document.getElementById('audio-btn');
+            if (!isPlaying) {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                isPlaying = true;
+                btn.textContent = "432 Hz Harmonic Pulse: ON";
+                btn.classList.replace('text-emerald-300', 'text-amber-300');
+                playChime(432);
+                pulseInterval = setInterval(() => {
+                    const freqs = [432, 528, 324, 648]; // Pythagorean 3:2 / 4:3 intervals
+                    playChime(freqs[Math.floor(Math.random() * freqs.length)]);
+                }, 2700);
+            } else {
+                isPlaying = false;
+                clearInterval(pulseInterval);
+                btn.textContent = "432 Hz Harmonic Pulse: OFF";
+                btn.classList.replace('text-amber-300', 'text-emerald-300');
+            }
+        }
+
+        function playChime(freq) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.8);
+        }
+
+        // --- Three.js FlowTouch 3D Beachfront & Ferns & Flows Scene ---
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x0b172a);
+        scene.fog = new THREE.FogExp2(0x0b172a, 0.022);
+
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 4.5, 13);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        // Lighting (Bright, bouncy coastal sun + bioluminescent accents)
+        const hemiLight = new THREE.HemisphereLight(0xfff3d1, 0x1e3a5f, 1.3);
+        scene.add(hemiLight);
+
+        const dirLight = new THREE.DirectionalLight(0xffd27d, 1.4);
+        dirLight.position.set(10, 20, 10);
+        scene.add(dirLight);
+
+        // Black-Gold West Coast Sand (Tauranganui)
+        const sandGeo = new THREE.PlaneGeometry(80, 80, 32, 32);
+        const sandMat = new THREE.MeshStandardMaterial({ color: 0x26231f, roughness: 0.85 });
+        const sand = new THREE.Mesh(sandGeo, sandMat);
+        sand.rotation.x = -Math.PI / 2;
+        scene.add(sand);
+
+        // Glowing Ocean Horizon Plane
+        const oceanGeo = new THREE.PlaneGeometry(120, 40);
+        const oceanMat = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x0369a1, emissiveIntensity: 0.4, roughness: 0.2 });
+        const ocean = new THREE.Mesh(oceanGeo, oceanMat);
+        ocean.rotation.x = -Math.PI / 2;
+        ocean.position.set(0, 0.05, -28);
+        scene.add(ocean);
+
+        // Ferns & Flows 3x3 Portal Archway
+        const portalGroup = new THREE.Group();
+        const torusGeo = new THREE.TorusGeometry(3.4, 0.16, 16, 64);
+        const torusMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.7 });
+        const portalRing = new THREE.Mesh(torusGeo, torusMat);
+        portalRing.position.set(0, 3.6, -4);
+        portalGroup.add(portalRing);
+
+        // Super Puff & Cyber Dragon Guardian Orbs flanking entrance
+        const dragonMat1 = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.6 });
+        const dragonMat2 = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.6 });
+        const superPuff = new THREE.Mesh(new THREE.IcosahedronGeometry(0.85, 1), dragonMat1);
+        superPuff.position.set(-4.2, 3.8, -3.5);
+        const cyberDragon = new THREE.Mesh(new THREE.OctahedronGeometry(0.85, 1), dragonMat2);
+        cyberDragon.position.set(4.2, 3.8, -3.5);
+        portalGroup.add(superPuff, cyberDragon);
+        scene.add(portalGroup);
+
+        // 3 Holographic eBook Pedestals ($27, $54, $270)
+        const holograms = [];
+        const pedestalPositions = [-4, 0, 4];
+        const holoColors = [0x38bdf8, 0xfbbf24, 0x34d399];
+
+        pedestalPositions.forEach((xPos, idx) => {
+            const base = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.7, 0.9, 1.4, 18),
+                new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.3 })
+            );
+            base.position.set(xPos, 0.7, 1.5);
+            scene.add(base);
+
+            const bookHolo = new THREE.Mesh(
+                new THREE.BoxGeometry(0.9, 1.25, 0.18),
+                new THREE.MeshStandardMaterial({
+                    color: holoColors[idx],
+                    emissive: holoColors[idx],
+                    emissiveIntensity: 0.65,
+                    transparent: true,
+                    opacity: 0.85
+                })
+            );
+            bookHolo.position.set(xPos, 2.3, 1.5);
+            scene.add(bookHolo);
+            holograms.push(bookHolo);
+        });
+
+        // Science & Hubboards Bodyboard Display Rack (Right Beachfront)
+        const board1 = new THREE.Mesh(
+            new THREE.BoxGeometry(0.65, 1.5, 0.08),
+            new THREE.MeshStandardMaterial({ color: 0x06b6d4, roughness: 0.25 })
+        );
+        board1.position.set(6.8, 1.1, 0);
+        board1.rotation.set(-0.25, -0.4, 0.1);
+
+        const board2 = new THREE.Mesh(
+            new THREE.BoxGeometry(0.65, 1.5, 0.08),
+            new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.25 })
+        );
+        board2.position.set(7.6, 1.1, 0.6);
+        board2.rotation.set(-0.25, -0.5, -0.1);
+        scene.add(board1, board2);
+
+        // Hidden Kombucha Easter Egg Bottle (Behind Center Pedestal)
+        const kombuchaGroup = new THREE.Group();
+        const bottleBody = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.25, 0.28, 0.85, 16),
+            new THREE.MeshStandardMaterial({ color: 0xd97706, emissive: 0xb45309, emissiveIntensity: 0.5, transparent: true, opacity: 0.9 })
+        );
+        const bottleCap = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.14, 0.14, 0.2, 16),
+            new THREE.MeshStandardMaterial({ color: 0x10b981 })
+        );
+        bottleCap.position.y = 0.52;
+        kombuchaGroup.add(bottleBody, bottleCap);
+        kombuchaGroup.position.set(0, 0.5, -1.2);
+        kombuchaGroup.name = "kombucha_easter_egg";
+        scene.add(kombuchaGroup);
+
+        // Touch / Mouse Orbit & Raycaster for Kombucha Easter Egg
+        let isDragging = false;
+        let prevX = 0;
+        let cameraAngle = 0;
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+
+        function handleTap(clientX, clientY) {
+            pointer.x = (clientX / window.innerWidth) * 2 - 1;
+            pointer.y = -(clientY / window.innerHeight) * 2 + 1;
+            raycaster.setFromCamera(pointer, camera);
+            const hits = raycaster.intersectObjects(kombuchaGroup.children, true);
+            if (hits.length > 0) {
+                document.getElementById('easter-egg-banner').classList.remove('hidden');
+                if (audioCtx) playChime(528);
+            }
+        }
+
+        window.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            prevX = e.clientX;
+            handleTap(e.clientX, e.clientY);
+        });
+        window.addEventListener('pointermove', (e) => {
+            if (!isDragging) return;
+            const deltaX = e.clientX - prevX;
+            prevX = e.clientX;
+            cameraAngle -= deltaX * 0.006;
+            camera.position.x = Math.sin(cameraAngle) * 13;
+            camera.position.z = Math.cos(cameraAngle) * 13;
+            camera.lookAt(0, 2, 0);
+        });
+        window.addEventListener('pointerup', () => { isDragging = false; });
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Animation Loop
+        const clock = new THREE.Clock();
+        function animate() {
+            requestAnimationFrame(animate);
+            const t = clock.getElapsedTime();
+
+            portalRing.rotation.z = t * 0.25;
+            superPuff.position.y = 3.8 + Math.sin(t * 2.2) * 0.3;
+            superPuff.rotation.y = t * 0.8;
+            cyberDragon.position.y = 3.8 + Math.cos(t * 2.2) * 0.3;
+            cyberDragon.rotation.y = -t * 0.8;
+
+            holograms.forEach((holo, i) => {
+                holo.rotation.y = t * 0.9 + i;
+                holo.position.y = 2.3 + Math.sin(t * 2 + i) * 0.15;
+            });
+
+            kombuchaGroup.rotation.y = t * 1.5;
+            renderer.render(scene, camera);
+        }
+        animate();
+    </script>
 </body>
 </html>
