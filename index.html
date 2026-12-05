@@ -3,107 +3,177 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fluid Motion TV | West Coast NZ</title>
+    <title>Fluid Motion TV // FlowTouch</title>
     <style>
-        :root {
-            --bg: #07080c;
-            --surface: #10121a;
-            --border: #222634;
-            --accent: #00ffcc;
-            --text: #f4f4f8;
-            --muted: #8b90a0;
-        }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
-        header { display: flex; justify-content: space-between; align-items: center; padding: 24px 40px; border-bottom: 1px solid var(--border); background: var(--surface); }
-        .brand { font-size: 1.1rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); }
-        .location { font-size: 0.85rem; color: var(--muted); letter-spacing: 1px; }
+        body, html { width: 100%; height: 100%; overflow: hidden; background: #030407; color: #f0f0f5; }
+        #canvas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
         
-        main { flex: 1; max-width: 1100px; width: 100%; margin: 0 auto; padding: 60px 24px; display: grid; grid-template-columns: 1fr; gap: 48px; }
-        @media(min-width: 800px) { main { grid-template-columns: 1.2fr 1fr; align-items: center; } }
-        
-        .hero h1 { font-size: 2.8rem; font-weight: 800; line-height: 1.1; margin-bottom: 20px; letter-spacing: -1px; }
-        .hero p { color: var(--muted); font-size: 1.05rem; line-height: 1.6; margin-bottom: 32px; }
-        
-        .audio-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 24px; }
-        .audio-label { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); letter-spacing: 1px; margin-bottom: 8px; }
-        audio { width: 100%; filter: invert(1) hue-rotate(180deg); opacity: 0.85; height: 36px; }
+        .hud-top {
+            position: fixed; top: 20px; left: 24px; right: 24px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 10; pointer-events: none;
+        }
+        .brand { font-size: 1rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #00ffcc; background: rgba(10,12,18,0.8); padding: 10px 16px; border-radius: 6px; border: 1px solid #222638; pointer-events: auto; }
+        .location { font-size: 0.8rem; color: #8b90a0; background: rgba(10,12,18,0.8); padding: 10px 16px; border-radius: 6px; border: 1px solid #222638; pointer-events: auto; }
 
-        .store-stack { display: flex; flex-direction: column; gap: 20px; }
-        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.2s ease; }
-        .card:hover { border-color: var(--accent); }
-        .card-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 8px; }
-        .card-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-bottom: 24px; }
-        .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 18px; }
-        .price { font-size: 1.3rem; font-weight: 700; color: var(--accent); }
-        
-        .btn { background: var(--accent); color: #000; font-weight: 700; padding: 12px 24px; border-radius: 6px; border: none; cursor: pointer; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; transition: opacity 0.2s; }
+        .hud-store {
+            position: fixed; bottom: 24px; left: 24px; right: 24px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;
+            z-index: 10; max-width: 900px; margin: 0 auto; pointer-events: auto;
+        }
+        .product-card {
+            background: rgba(12, 15, 22, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid #222638;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            transition: border-color 0.2s;
+        }
+        .product-card:hover { border-color: #00ffcc; }
+        .p-title { font-size: 1rem; font-weight: 600; margin-bottom: 6px; color: #fff; }
+        .p-desc { font-size: 0.82rem; color: #8b90a0; margin-bottom: 16px; line-height: 1.4; }
+        .p-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #1c2030; padding-top: 12px; }
+        .price { font-size: 1.1rem; font-weight: 700; color: #00ffcc; }
+        .btn { background: #00ffcc; color: #030407; font-weight: 700; padding: 8px 16px; border-radius: 4px; border: none; cursor: pointer; font-size: 0.82rem; text-transform: uppercase; }
         .btn:hover { opacity: 0.85; }
 
-        footer { text-align: center; padding: 32px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.8rem; letter-spacing: 0.5px; }
+        .audio-dock {
+            position: fixed; top: 20px; right: 24px; z-index: 10; pointer-events: auto;
+            background: rgba(10,12,18,0.8); border: 1px solid #222638; border-radius: 6px; padding: 8px 12px;
+        }
+        audio { height: 28px; width: 200px; filter: invert(1) hue-rotate(180deg); }
     </style>
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
-    <header>
-        <div class="brand">Fluid Motion TV</div>
-        <div class="location">West Coast, NZ &bull; Tauranganui</div>
-    </header>
+    <div id="canvas-container"></div>
 
-    <main>
-        <div class="hero">
-            <h1>Precision Digital Media &amp; Architecture</h1>
-            <p>Self-contained frameworks, temporal Chronos suites, and curated digital publications. Tuned to 432 Hz harmonics with zero data harvesting.</p>
+    <div class="hud-top">
+        <div class="brand">Fluid Motion TV // FlowTouch</div>
+        <div class="location">West Coast, NZ</div>
+    </div>
+
+    <div class="audio-dock">
+        <audio controls loop>
+            <source src="audio/raw-power.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div class="hud-store">
+        <div class="product-card">
+            <div>
+                <div class="p-title">Distinguished Thoughts (Vol. I)</div>
+                <div class="p-desc">Architectural manifestos &amp; sovereign framework documents.</div>
+            </div>
+            <div class="p-footer">
+                <span class="price">$18 NZD</span>
+                <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+                    <input type="hidden" name="cmd" value="_xclick">
+                    <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                    <input type="hidden" name="item_name" value="Distinguished Thoughts Vol. I">
+                    <input type="hidden" name="amount" value="18.00">
+                    <input type="hidden" name="currency_code" value="NZD">
+                    <button type="submit" class="btn">Buy Now</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div>
+                <div class="p-title">Dragon 9 Chronos Suite</div>
+                <div class="p-desc">Invariant calendar PWA modules &amp; temporal engines.</div>
+            </div>
+            <div class="p-footer">
+                <span class="price">$54 NZD</span>
+                <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+                    <input type="hidden" name="cmd" value="_xclick">
+                    <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                    <input type="hidden" name="item_name" value="Dragon 9 Chronos Suite">
+                    <input type="hidden" name="amount" value="54.00">
+                    <input type="hidden" name="currency_code" value="NZD">
+                    <button type="submit" class="btn">Buy Now</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Minimal 3D Beachfront / Portal Environment in Three.js
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x030407, 0.035);
+
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 3, 10);
+        camera.lookAt(0, 1, 0);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        scene.add(ambientLight);
+
+        const pointLight = new THREE.PointLight(0x00ffcc, 2, 50);
+        pointLight.position.set(0, 8, 2);
+        scene.add(pointLight);
+
+        // Ground / Beach Plane
+        const planeGeo = new THREE.PlaneGeometry(100, 100, 32, 32);
+        const planeMat = new THREE.MeshStandardMaterial({ color: 0x0a0d14, roughness: 0.9, metalness: 0.1, wireframe: false });
+        const plane = new THREE.Mesh(planeGeo, planeMat);
+        plane.rotation.x = -Math.PI / 2;
+        scene.add(plane);
+
+        // Holographic Pedestals & Floating Crystals (representing books/assets)
+        const pedestals = [];
+        for (let i = -1; i <= 1; i += 2) {
+            const group = new THREE.Group();
             
-            <div class="audio-box">
-                <div class="audio-label">Harmonic Audio Stream // 432 Hz</div>
-                <audio controls>
-                    <source src="audio/raw-power.mp3" type="audio/mpeg">
-                    Your browser does not support the audio element.
-                </audio>
-            </div>
-        </div>
+            // Pedestal base
+            const baseGeo = new THREE.CylinderGeometry(0.8, 1, 1.5, 32);
+            const baseMat = new THREE.MeshStandardMaterial({ color: 0x141824, roughness: 0.4, metalness: 0.8 });
+            const base = new THREE.Mesh(baseGeo, baseMat);
+            base.position.y = 0.75;
+            group.add(base);
 
-        <div class="store-stack">
-            <div class="card">
-                <div>
-                    <div class="card-title">Distinguished Thoughts (Vol. I)</div>
-                    <div class="card-desc">Foundational architectural manifestos and sovereign system frameworks.</div>
-                </div>
-                <div class="card-footer">
-                    <span class="price">$18 NZD</span>
-                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
-                        <input type="hidden" name="cmd" value="_xclick">
-                        <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
-                        <input type="hidden" name="item_name" value="Distinguished Thoughts Vol. I">
-                        <input type="hidden" name="amount" value="18.00">
-                        <input type="hidden" name="currency_code" value="NZD">
-                        <button type="submit" class="btn">Buy Now</button>
-                    </form>
-                </div>
-            </div>
+            // Floating artifact
+            const artGeo = new THREE.OctahedronGeometry(0.5);
+            const artMat = new THREE.MeshStandardMaterial({ color: 0x00ffcc, roughness: 0.2, metalness: 0.9, emissive: 0x004433 });
+            const artifact = new THREE.Mesh(artGeo, artMat);
+            artifact.position.y = 2.4;
+            group.add(artifact);
+            pedestals.push(artifact);
 
-            <div class="card">
-                <div>
-                    <div class="card-title">Dragon 9 Chronos Suite</div>
-                    <div class="card-desc">Advanced invariant calendar PWA modules and temporal calculation engines.</div>
-                </div>
-                <div class="card-footer">
-                    <span class="price">$54 NZD</span>
-                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
-                        <input type="hidden" name="cmd" value="_xclick">
-                        <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
-                        <input type="hidden" name="item_name" value="Dragon 9 Chronos Suite">
-                        <input type="hidden" name="amount" value="54.00">
-                        <input type="hidden" name="currency_code" value="NZD">
-                        <button type="submit" class="btn">Buy Now</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </main>
+            group.position.set(i * 3.5, 0, -2);
+            scene.add(group);
+        }
 
-    <footer>
-        &copy; Fluid Motion TV &bull; Direct Secure P2P Checkout via PayPal
-    </footer>
+        // Animation Loop
+        let clock = new THREE.Clock();
+        function animate() {
+            requestAnimationFrame(animate);
+            const elapsedTime = clock.getElapsedTime();
+
+            pedestals.forEach((art, index) => {
+                art.rotation.y = elapsedTime * 0.5;
+                art.position.y = 2.4 + Math.sin(elapsedTime * 2 + index) * 0.15;
+            });
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
 </body>
 </html>
