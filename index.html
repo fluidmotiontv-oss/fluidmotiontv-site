@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Fluid Motion TV | Tokyo Node Shrine & 3D Mall Portal</title>
+    <title>Fluid Motion TV | Creator Xmas Kit & 3D Mall Portal</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
@@ -11,7 +11,7 @@
         #canvas-container { position: fixed; inset: 0; z-index: 0; }
         .ui-layer { position: relative; z-index: 10; pointer-events: none; }
         .interactive { pointer-events: auto; }
-        .glass { background: rgba(8, 14, 26, 0.85); backdrop-filter: blur(14px); border: 1px solid rgba(251, 191, 36, 0.35); }
+        .glass { background: rgba(8, 14, 26, 0.88); backdrop-filter: blur(14px); border: 1px solid rgba(251, 191, 36, 0.35); }
     </style>
 </head>
 <body class="text-white antialiased min-h-screen flex flex-col justify-between">
@@ -26,41 +26,33 @@
         <header class="glass rounded-2xl p-4 flex flex-wrap justify-between items-center gap-4 interactive">
             <div>
                 <div class="flex items-center gap-2">
-                    <span class="w-3 h-3 rounded-full bg-amber-400 animate-ping"></span>
-                    <h1 class="text-lg md:text-xl font-black tracking-wider text-amber-400">TOKYO NODE & DRAGON SHRINE</h1>
-                    <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">DRAGON 9 NODE</span>
+                    <span class="w-3 h-3 rounded-full bg-red-500 animate-ping"></span>
+                    <h1 class="text-lg md:text-xl font-black tracking-wider text-amber-400">CREATOR XMAS KIT & REPO 9</h1>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">SOVEREIGN NODE</span>
                 </div>
-                <p class="text-[11px] text-neutral-300 tracking-widest uppercase mt-0.5">West Coast, New Zealand • Aoi Shrine Link</p>
+                <p class="text-[11px] text-neutral-300 tracking-widest uppercase mt-0.5">West Coast, New Zealand • Peace to the World Edition</p>
             </div>
 
             <!-- Room Teleport Nav -->
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                <button onclick="teleportRoom('shrine')" class="room-btn px-3 py-1.5 rounded-lg bg-amber-500/30 border border-amber-400/65 text-amber-300 font-bold transition">0. Shrine Entrance</button>
+                <button onclick="teleportRoom('xmas')" class="room-btn px-3 py-1.5 rounded-lg bg-red-500/30 border border-red-400/65 text-red-300 font-bold transition">🎄 Xmas Kit ($3)</button>
+                <button onclick="teleportRoom('shrine')" class="room-btn px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:text-amber-400 transition">0. Shrine</button>
                 <button onclick="teleportRoom('fern')" class="room-btn px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:text-amber-400 transition">1. Fern Tunnel</button>
                 <button onclick="teleportRoom('spatial')" class="room-btn px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:text-amber-400 transition">2. 3D Spatial</button>
                 <button onclick="teleportRoom('music')" class="room-btn px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:text-amber-400 transition">3. 432Hz Audio</button>
                 <button onclick="teleportRoom('theater')" class="room-btn px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:text-amber-400 transition">4. Theater</button>
-                <button onclick="teleportRoom('maker')" class="room-btn px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:text-amber-400 transition">5. 3D Print</button>
-                <button onclick="teleportRoom('iot')" class="room-btn px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:text-amber-400 transition">6. IoT Mesh</button>
                 <button onclick="teleportRoom('upstairs')" class="room-btn px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:text-amber-400 transition">7. Upstairs Shop</button>
             </div>
         </header>
 
-        <!-- Dynamic Room Status Banner & Ritual Trigger -->
+        <!-- Dynamic Room Status Banner & Xmas Kit Highlight -->
         <div class="my-auto py-6 flex flex-col items-center text-center">
             <div id="room-badge" class="glass px-5 py-2 rounded-full mb-3 interactive">
-                <span class="text-xs font-bold tracking-widest uppercase text-amber-400">⛩️ Room 0: Tokyo Node & Fox Shrine • Ring the Bell & Clap 3 Times</span>
+                <span class="text-xs font-bold tracking-widest uppercase text-red-400">🎄 Creator Christmas Kit & Peace to the World • $3 Sovereign Access</span>
             </div>
             <p id="room-desc" class="text-xs text-neutral-300 bg-neutral-950/75 px-5 py-2 rounded-full max-w-xl">
-                Welcome to the sacred shrine entrance. Click the temple bell to ring it, light the incense, clap three times, and receive the blessing before entering the mall.
+                Featuring the Peace to the World 432Hz remix, holiday card PWA assets, and Grand Theft Repo 9 architecture kit!
             </p>
-            <div class="flex gap-3 mt-4 interactive">
-                <button onclick="performRitual('bell')" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold rounded-xl text-xs transition shadow-lg shadow-amber-500/20">🔔 Ring Temple Bell</button>
-                <button onclick="performRitual('clap')" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs transition">👏 Clap 3 Times</button>
-            </div>
-            <div id="ritual-status" class="hidden mt-3 text-xs text-amber-300 font-mono bg-neutral-900/90 px-4 py-1.5 rounded-lg border border-amber-500/30">
-                ✨ Purification complete. The Dragon & Fox guardians smile upon your journey!
-            </div>
             <div id="easter-egg-banner" class="hidden mt-3 glass border-emerald-400 px-6 py-3 rounded-xl text-emerald-300 text-sm font-bold interactive">
                 🍹 Kombucha Easter Egg Found! +9 Deniro 9 (D9) Harmonic Bonus Unlocked!
             </div>
@@ -68,111 +60,101 @@
 
         <!-- Bottom Storefront Tiers (Multiples of 3 & 9 -> fluidmotion.tv@gmail.com) -->
         <section class="max-w-5xl w-full mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 interactive">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 interactive">
                 
-                <!-- Tier 1: $27 -->
-                <div class="glass rounded-2xl p-5 flex flex-col justify-between hover:border-amber-400/60 transition">
+                <!-- Tier 0: $3 (Creator Xmas Kit) -->
+                <div class="glass rounded-2xl p-4 flex flex-col justify-between border-red-500/40 shadow-lg shadow-red-500/10">
                     <div>
                         <div class="flex justify-between items-center">
-                            <span class="text-[10px] uppercase tracking-wider text-cyan-300 font-bold">New Release eBook</span>
-                            <span class="text-[10px] font-mono text-amber-400">+27 D9</span>
+                            <span class="text-[9px] uppercase tracking-wider text-red-300 font-bold">Holiday Special</span>
+                            <span class="text-[9px] font-mono text-amber-400">+3 D9</span>
                         </div>
-                        <h3 class="text-lg font-bold text-white mt-1">Distinguished Thoughts</h3>
-                        <p class="text-xs text-neutral-300">Dr. Agonine • The Future Fluid Media Framework</p>
-                        <p class="text-2xl font-black text-amber-400 mt-3">$27 <span class="text-xs font-normal text-neutral-400">NZD</span></p>
+                        <h3 class="text-base font-bold text-white mt-1">Creator Xmas Kit</h3>
+                        <p class="text-[11px] text-neutral-300 mt-0.5">Peace to the World 432Hz remix + Holiday PWA card assets.</p>
+                        <p class="text-xl font-black text-amber-400 mt-2">$3 <span class="text-xs font-normal text-neutral-400">NZD</span></p>
                     </div>
-                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="mt-4">
+                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="mt-3">
+                        <input type="hidden" name="cmd" value="_xclick">
+                        <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                        <input type="hidden" name="item_name" value="Creator Xmas Kit - Peace to the World">
+                        <input type="hidden" name="amount" value="3.00">
+                        <input type="hidden" name="currency_code" value="NZD">
+                        <button type="submit" class="w-full py-2 bg-red-600 hover:bg-red-500 text-white font-extrabold rounded-xl transition text-[11px] uppercase tracking-wider">Get Xmas Kit ($3)</button>
+                    </form>
+                </div>
+
+                <!-- Tier 1: $27 -->
+                <div class="glass rounded-2xl p-4 flex flex-col justify-between hover:border-amber-400/60 transition">
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-[9px] uppercase tracking-wider text-cyan-300 font-bold">eBook</span>
+                            <span class="text-[9px] font-mono text-amber-400">+27 D9</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white mt-1">Distinguished Thoughts</h3>
+                        <p class="text-[11px] text-neutral-300 mt-0.5">Dr. Agonine • Fluid Media Framework</p>
+                        <p class="text-xl font-black text-amber-400 mt-2">$27 <span class="text-xs font-normal text-neutral-400">NZD</span></p>
+                    </div>
+                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="mt-3">
                         <input type="hidden" name="cmd" value="_xclick">
                         <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
                         <input type="hidden" name="item_name" value="Distinguished Thoughts - Dr. Agonine">
                         <input type="hidden" name="amount" value="27.00">
                         <input type="hidden" name="currency_code" value="NZD">
-                        <button type="submit" class="w-full py-2 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-extrabold rounded-xl transition text-xs uppercase tracking-wider">Buy via PayPal</button>
+                        <button type="submit" class="w-full py-2 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-extrabold rounded-xl transition text-[11px] uppercase tracking-wider">Buy ($27)</button>
                     </form>
                 </div>
 
                 <!-- Tier 2: $54 -->
-                <div class="glass rounded-2xl p-5 flex flex-col justify-between border-amber-400/50 shadow-lg shadow-amber-500/10">
+                <div class="glass rounded-2xl p-4 flex flex-col justify-between border-amber-400/50">
                     <div>
                         <div class="flex justify-between items-center">
-                            <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Interactive WebGL PWA</span>
-                            <span class="text-[10px] font-mono text-amber-400">+54 D9</span>
+                            <span class="text-[9px] uppercase tracking-wider text-amber-300 font-bold">Interactive PWA</span>
+                            <span class="text-[9px] font-mono text-amber-400">+54 D9</span>
                         </div>
-                        <h3 class="text-lg font-bold text-white mt-1">Angles & Daemons</h3>
-                        <p class="text-xs text-neutral-300">WebGL Novel • Soundtrack by Dawn Rainstar Milazzo</p>
-                        <p class="text-2xl font-black text-amber-400 mt-3">$54 <span class="text-xs font-normal text-neutral-400">NZD</span></p>
+                        <h3 class="text-base font-bold text-white mt-1">Angles & Daemons</h3>
+                        <p class="text-[11px] text-neutral-300 mt-0.5">WebGL Novel + Dawn Rainstar Milazzo audio</p>
+                        <p class="text-xl font-black text-amber-400 mt-2">$54 <span class="text-xs font-normal text-neutral-400">NZD</span></p>
                     </div>
-                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="mt-4">
+                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="mt-3">
                         <input type="hidden" name="cmd" value="_xclick">
                         <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
                         <input type="hidden" name="item_name" value="Angles and Daemons PWA">
                         <input type="hidden" name="amount" value="54.00">
                         <input type="hidden" name="currency_code" value="NZD">
-                        <button type="submit" class="w-full py-2 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-extrabold rounded-xl transition text-xs uppercase tracking-wider">Buy via PayPal</button>
+                        <button type="submit" class="w-full py-2 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-extrabold rounded-xl transition text-[11px] uppercase tracking-wider">Buy ($54)</button>
                     </form>
                 </div>
 
                 <!-- Tier 3: $270 -->
-                <div class="glass rounded-2xl p-5 flex flex-col justify-between hover:border-amber-400/60 transition">
+                <div class="glass rounded-2xl p-4 flex flex-col justify-between hover:border-amber-400/60 transition">
                     <div>
                         <div class="flex justify-between items-center">
-                            <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">Sovereign Node Suite</span>
-                            <span class="text-[10px] font-mono text-amber-400">+270 D9</span>
+                            <span class="text-[9px] uppercase tracking-wider text-emerald-300 font-bold">Grand Theft Repo 9</span>
+                            <span class="text-[9px] font-mono text-amber-400">+270 D9</span>
                         </div>
-                        <h3 class="text-lg font-bold text-white mt-1">Sovereign Vault & Mesh Pack</h3>
-                        <p class="text-xs text-neutral-300">Science & Hubboards 3D Configs + Full Vault Access</p>
-                        <p class="text-2xl font-black text-amber-400 mt-3">$270 <span class="text-xs font-normal text-neutral-400">NZD</span></p>
+                        <h3 class="text-base font-bold text-white mt-1">Sovereign Vault Kit</h3>
+                        <p class="text-[11px] text-neutral-300 mt-0.5">Master blueprints + Grand Theft Repo 9 architecture</p>
+                        <p class="text-xl font-black text-amber-400 mt-2">$270 <span class="text-xs font-normal text-neutral-400">NZD</span></p>
                     </div>
-                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="mt-4">
+                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="mt-3">
                         <input type="hidden" name="cmd" value="_xclick">
                         <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
-                        <input type="hidden" name="item_name" value="Sovereign Vault and Mesh Pack">
+                        <input type="hidden" name="item_name" value="Grand Theft Repo 9 Sovereign Vault Kit">
                         <input type="hidden" name="amount" value="270.00">
                         <input type="hidden" name="currency_code" value="NZD">
-                        <button type="submit" class="w-full py-2 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-extrabold rounded-xl transition text-xs uppercase tracking-wider">Buy via PayPal</button>
+                        <button type="submit" class="w-full py-2 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-extrabold rounded-xl transition text-[11px] uppercase tracking-wider">Buy ($270)</button>
                     </form>
                 </div>
 
             </div>
 
             <footer class="mt-4 text-center text-[11px] text-neutral-400">
-                Zero-Data-Harvesting Sovereign Node • PayPal Verified: fluidmotion.tv@gmail.com • Dragon 9 Mall
+                Zero-Data-Harvesting Sovereign Node • PayPal Verified: fluidmotion.tv@gmail.com • Dragon 9 Ecosystem
             </footer>
         </section>
     </div>
 
     <script>
-        // --- 432 Hz Pythagorean Audio & Bell Chime ---
-        let audioCtx = null;
-        function playChime(freq) {
-            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-            gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.5);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 2.5);
-        }
-
-        let ritualScore = { bell: false, clap: false };
-        function performRitual(action) {
-            ritualScore[action] = true;
-            if (action === 'bell') playChime(528);
-            if (action === 'clap') playChime(432);
-
-            if (ritualScore.bell && ritualScore.clap) {
-                document.getElementById('ritual-status').classList.remove('hidden');
-            } else {
-                document.getElementById('ritual-status').textContent = "Ritual in progress... Complete both the bell ring and three claps!";
-                document.getElementById('ritual-status').classList.remove('hidden');
-            }
-        }
-
-        // --- Three.js Scene Setup ---
         const container = document.getElementById('canvas-container');
         const scene = new THREE.Scene();
         scene.background = new THREE.Color(0x040812);
@@ -192,8 +174,8 @@
         dirLight.position.set(10, 25, 10);
         scene.add(dirLight);
 
-        // Room Groups
         const rooms = {
+            xmas: new THREE.Group(),
             shrine: new THREE.Group(),
             fern: new THREE.Group(),
             spatial: new THREE.Group(),
@@ -206,73 +188,26 @@
 
         Object.values(rooms).forEach(r => { r.visible = false; scene.add(r); });
 
-        // Room 0: Tokyo Node & Fox Shrine
-        const shrineFloor = new THREE.Mesh(new THREE.PlaneGeometry(25, 25), new THREE.MeshStandardMaterial({ color: 0x1e1b4b, roughness: 0.5 }));
-        shrineFloor.rotation.x = -Math.PI / 2;
-        rooms.shrine.add(shrineFloor);
+        // Room Xmas: Creator Xmas Kit & Peace to the World Display
+        const xmasFloor = new THREE.Mesh(new THREE.PlaneGeometry(25, 25), new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: 0.5 }));
+        xmasFloor.rotation.x = -Math.PI / 2;
+        rooms.xmas.add(xmasFloor);
 
-        // Torii Gate
-        const toriiMat = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.3 });
-        const postLeft = new THREE.Mesh(new THREE.BoxGeometry(0.5, 5, 0.5), toriiMat);
-        postLeft.position.set(-3, 2.5, -4);
-        const postRight = postLeft.clone();
-        postRight.position.x = 3;
-        const crossbar1 = new THREE.Mesh(new THREE.BoxGeometry(7, 0.5, 0.6), toriiMat);
-        crossbar1.position.set(0, 4.5, -4);
-        rooms.shrine.add(postLeft, postRight, crossbar1);
+        const giftBox = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.3 }));
+        giftBox.position.set(0, 1, 0);
+        const ribbon = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.3, 2.1), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.8 }));
+        ribbon.position.set(0, 1, 0);
+        rooms.xmas.add(giftBox, ribbon);
 
-        // Temple Bell (Suzu) & Fox Guardian Statues
-        const bell = new THREE.Mesh(new THREE.ConeGeometry(0.6, 1, 16), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.8, roughness: 0.2 }));
-        bell.position.set(0, 3.8, -3.8);
-        rooms.shrine.add(bell);
-
-        const foxMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.4 });
-        const foxLeft = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.5, 0.8), foxMat);
-        foxLeft.position.set(-2, 0.75, -2);
-        const foxRight = foxLeft.clone();
-        foxRight.position.x = 2;
-        rooms.shrine.add(foxLeft, foxRight);
-
-        // Room 1: Fern Tunnel & Aquarium Roof
-        const tunnelMat = new THREE.MeshStandardMaterial({ color: 0x065f46, roughness: 0.6 });
-        for (let i = -15; i <= 15; i += 3) {
-            const ring = new THREE.Mesh(new THREE.TorusGeometry(4.5, 0.4, 16, 32), tunnelMat);
-            ring.position.set(0, 3.5, i);
-            rooms.fern.add(ring);
-        }
-        const aquariumRoof = new THREE.Mesh(
-            new THREE.CylinderGeometry(4.8, 4.8, 32, 32, 1, true),
-            new THREE.MeshStandardMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.25, side: THREE.DoubleSide })
-        );
-        aquariumRoof.rotation.x = Math.PI / 2;
-        rooms.fern.add(aquariumRoof);
-
-        const superPuff = new THREE.Mesh(
-            new THREE.IcosahedronGeometry(0.9, 1),
-            new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.7 })
-        );
-        superPuff.position.set(0, 2.8, -4);
-        rooms.fern.add(superPuff);
-
-        // Hidden Kombucha Bottle in Fern Tunnel
-        const kombuchaGroup = new THREE.Group();
-        const bottleBody = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.2, 0.23, 0.7, 16),
-            new THREE.MeshStandardMaterial({ color: 0xd97706, emissive: 0xb45309, emissiveIntensity: 0.6 })
-        );
-        kombuchaGroup.add(bottleBody);
-        kombuchaGroup.position.set(2, 1.5, 3);
-        rooms.fern.add(kombuchaGroup);
-
-        // Other Rooms setup
-        ['spatial', 'music', 'theater', 'maker', 'iot', 'upstairs'].forEach((k, idx) => {
+        // Populate other rooms so teleport works
+        ['shrine', 'fern', 'spatial', 'music', 'theater', 'maker', 'iot', 'upstairs'].forEach((k) => {
             const floor = new THREE.Mesh(new THREE.PlaneGeometry(25, 25), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 }));
             floor.rotation.x = -Math.PI / 2;
             rooms[k].add(floor);
         });
 
-        // Default Room Active
-        rooms.shrine.visible = true;
+        // Default Active Room
+        rooms.xmas.visible = true;
 
         function teleportRoom(key) {
             Object.keys(rooms).forEach(k => { rooms[k].visible = (k === key); });
@@ -283,6 +218,7 @@
             btns.forEach(b => b.className = "room-btn px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:text-amber-400 transition");
 
             const titles = {
+                xmas: ['🎄 Creator Christmas Kit & Peace to the World • $3 Sovereign Access', 'Featuring the Peace to the World 432Hz remix, holiday card PWA assets, and Grand Theft Repo 9 architecture kit!'],
                 shrine: ['⛩️ Room 0: Tokyo Node & Fox Shrine • Ring the Bell & Clap 3 Times', 'Sacred shrine entrance with Torii gate, temple bell, and fox guardians.'],
                 fern: ['🌿 Room 1: Fern Tunnel & Aquarium Roof • "Viva La Resolucion"', 'Super Puff & Cyber Dragon welcoming visitors beneath the aquarium ceiling.'],
                 spatial: ['🏄 Room 2: 3D Spatial & Bodyboard Studio', 'Interactive Science & Hubboards bodyboard configurators.'],
@@ -293,33 +229,11 @@
                 upstairs: ['💎 Room 7: Upstairs Bargain Shop & New Releases', 'Holographic pedestals and tier products priced in multiples of 3 & 9.']
             };
 
-            badge.innerHTML = `<span class="text-xs font-bold tracking-widest uppercase text-amber-400">${titles[key][0]}</span>`;
+            badge.innerHTML = `<span class="text-xs font-bold tracking-widest uppercase text-red-400">${titles[key][0]}</span>`;
             desc.textContent = titles[key][1];
-            event.target.className = "room-btn px-3 py-1.5 rounded-lg bg-amber-500/30 border border-amber-400/65 text-amber-300 font-bold transition";
+            event.target.className = "room-btn px-3 py-1.5 rounded-lg bg-red-500/30 border border-red-400/65 text-red-300 font-bold transition";
             camera.position.set(0, 3, 14);
         }
-
-        // Raycasting for Easter Egg & Bell Ringing
-        const raycaster = new THREE.Raycaster();
-        const pointer = new THREE.Vector2();
-
-        window.addEventListener('pointerdown', (e) => {
-            pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
-            pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
-            raycaster.setFromCamera(pointer, camera);
-            
-            // Check bell click
-            const bellHits = raycaster.intersectObject(bell);
-            if (bellHits.length > 0) {
-                performRitual('bell');
-            }
-
-            // Check kombucha easter egg
-            const hits = raycaster.intersectObjects(kombuchaGroup.children);
-            if (hits.length > 0) {
-                document.getElementById('easter-egg-banner').classList.remove('hidden');
-            }
-        });
 
         window.addEventListener('resize', () => {
             camera.aspect = window.innerWidth / window.innerHeight;
@@ -331,9 +245,8 @@
         function animate() {
             requestAnimationFrame(animate);
             const t = clock.getElapsedTime();
-            superPuff.position.y = 2.8 + Math.sin(t * 2) * 0.25;
-            superPuff.rotation.y = t * 0.8;
-            kombuchaGroup.rotation.y = t * 1.5;
+            giftBox.rotation.y = t * 0.8;
+            ribbon.rotation.y = t * 0.8;
             renderer.render(scene, camera);
         }
         animate();
