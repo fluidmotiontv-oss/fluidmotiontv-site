@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fluid Motion TV // FlowTouch Shrine Storefront</title>
+<title>Fluid Motion TV // Beach Mall & Shrine Storefront</title>
 <style>
-    body { margin: 0; overflow: hidden; background: #05050a; font-family: system-ui, sans-serif; color: #fff; }
+    body { margin: 0; overflow: hidden; background: #030308; font-family: system-ui, sans-serif; color: #fff; }
     #canvas-container { width: 100vw; height: 100vh; display: block; }
     .hud-overlay { position: absolute; top: 20px; left: 20px; z-index: 10; pointer-events: none; }
     .hud-overlay h1 { margin: 0; font-size: 1.5rem; letter-spacing: 2px; text-transform: uppercase; color: #00ffcc; text-shadow: 0 0 10px rgba(0,255,204,0.5); }
     .hud-overlay p { margin: 5px 0 0; font-size: 0.85rem; color: #aaa; }
-    .nav-hub { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; gap: 15px; }
+    .nav-hub { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
     .nav-btn { background: rgba(0, 255, 204, 0.1); border: 1px solid #00ffcc; color: #00ffcc; padding: 10px 20px; border-radius: 4px; cursor: pointer; text-decoration: none; font-weight: bold; backdrop-filter: blur(5px); transition: all 0.3s; }
     .nav-btn:hover { background: #00ffcc; color: #000; box-shadow: 0 0 15px #00ffcc; }
 </style>
@@ -19,8 +19,8 @@
 </head>
 <body>
 <div class="hud-overlay">
-    <h1>Fluid Motion TV // Shrine Entrance</h1>
-    <p>West Coast, New Zealand (beach: Tauranganui) // FlowTouch 3D</p>
+    <h1>Fluid Motion TV // Beach Mall Complex</h1>
+    <p>West Coast, New Zealand (beach: Tauranganui) // FlowTouch 3D & Surf Pavilion</p>
 </div>
 
 <div id="canvas-container"></div>
@@ -33,76 +33,90 @@
 <script>
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x05050a, 0.012);
+    scene.fog = new THREE.FogExp2(0x030308, 0.010);
 
     const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.set(0, 6, 14);
+    camera.position.set(0, 8, 18);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(window.devicePixelRatio);
     container.appendChild(renderer.domElement);
 
-    const ambientLight = new THREE.AmbientLight(0x112233, 1.2);
+    const ambientLight = new THREE.AmbientLight(0x112244, 1.5);
     scene.add(ambientLight);
 
-    const dirLight = new THREE.DirectionalLight(0xff3366, 2.5);
-    dirLight.position.set(15, 25, 15);
+    const dirLight = new THREE.DirectionalLight(0x00ffcc, 2.0);
+    dirLight.position.set(20, 30, 20);
     scene.add(dirLight);
 
-    const pointLight = new THREE.PointLight(0x00ffcc, 4, 60);
-    pointLight.position.set(0, 4, -2);
-    scene.add(pointLight);
+    const neonLight = new THREE.PointLight(0xff00aa, 3, 50);
+    neonLight.position.set(0, 5, -2);
+    scene.add(neonLight);
 
-    const gridHelper = new THREE.GridHelper(100, 50, 0xff3366, 0x111122);
+    const gridHelper = new THREE.GridHelper(120, 60, 0x00ffcc, 0x111122);
     gridHelper.position.y = -2;
     scene.add(gridHelper);
 
-    // Shrine Torii Entrance Structure
+    // Shrine Torii Main Gate
     const toriiGroup = new THREE.Group();
     const postMat = new THREE.MeshStandardMaterial({ color: 0xcc2233, roughness: 0.4, metalness: 0.6 });
-    const leftPost = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 6, 16), postMat);
-    leftPost.position.set(-3, 1, -4);
-    const rightPost = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 6, 16), postMat);
-    rightPost.position.set(3, 1, -4);
+    const leftPost = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 7, 16), postMat);
+    leftPost.position.set(-4, 1.5, -6);
+    const rightPost = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 7, 16), postMat);
+    rightPost.position.set(4, 1.5, -6);
 
-    const crossbeam1 = new THREE.Mesh(new THREE.BoxGeometry(7.4, 0.4, 0.6), postMat);
-    crossbeam1.position.set(0, 3.8, -4);
-    const crossbeam2 = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.5, 0.8), postMat);
-    crossbeam2.position.set(0, 4.3, -4);
+    const cross1 = new THREE.Mesh(new THREE.BoxGeometry(9.4, 0.4, 0.6), postMat);
+    cross1.position.set(0, 4.5, -6);
+    const cross2 = new THREE.Mesh(new THREE.BoxGeometry(10.2, 0.5, 0.8), postMat);
+    cross2.position.set(0, 5.1, -6);
 
-    toriiGroup.add(leftPost, rightPost, crossbeam1, crossbeam2);
+    toriiGroup.add(leftPost, rightPost, cross1, cross2);
     scene.add(toriiGroup);
 
-    // Holographic Ebook Pedestals
-    const pedestalGeometry = new THREE.CylinderGeometry(1.2, 1.5, 0.8, 32);
-    const pedestalMaterial = new THREE.MeshStandardMaterial({ color: 0x111122, roughness: 0.3, metalness: 0.8 });
-    const hologramMaterial = new THREE.MeshBasicMaterial({ color: 0x00ffcc, wireframe: true, transparent: true, opacity: 0.7 });
+    // Beach Mall Pavilions (Left & Right Wings)
+    const pavilionMat = new THREE.MeshStandardMaterial({ color: 0x112233, roughness: 0.2, metalness: 0.9 });
+    
+    // Left Wing: Surf & Bodyboard Pavilion (Science, Hubboards, NMD, Dolphin)
+    const leftWing = new THREE.Mesh(new THREE.BoxGeometry(6, 4, 3), pavilionMat);
+    leftWing.position.set(-9, 0, -2);
+    scene.add(leftWing);
+
+    // Right Wing: Dr. Agonine Distinguished Thoughts Ebook Pavilion
+    const rightWing = new THREE.Mesh(new THREE.BoxGeometry(6, 4, 3), pavilionMat);
+    rightWing.position.set(9, 0, -2);
+    scene.add(rightWing);
+
+    // Central Holographic Pedestals & Ebooks
+    const pedestalGeometry = new THREE.CylinderGeometry(1.0, 1.2, 0.8, 32);
+    const pedestalMaterial = new THREE.MeshStandardMaterial({ color: 0x1a1a2e, roughness: 0.3, metalness: 0.8 });
+    const hologramMaterial = new THREE.MeshBasicMaterial({ color: 0x00ffcc, wireframe: true, transparent: true, opacity: 0.8 });
 
     const items = [];
-    for (let i = -1; i <= 1; i++) {
+    const positions = [-4, 0, 4];
+    positions.forEach((xPos, idx) => {
         const group = new THREE.Group();
         const pedestal = new THREE.Mesh(pedestalGeometry, pedestalMaterial);
         pedestal.position.y = -0.4;
         group.add(pedestal);
 
-        const holoObj = new THREE.Mesh(new THREE.BoxGeometry(1, 1.4, 0.2), hologramMaterial);
-        holoObj.position.y = 1.2;
+        const holoObj = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.6, 0.2), hologramMaterial);
+        holoObj.position.y = 1.4;
         group.add(holoObj);
 
-        group.position.set(i * 3.5, 0, 1);
+        group.position.set(xPos, 0, 1);
         scene.add(group);
         items.push(holoObj);
-    }
+    });
 
     // Cyber Dragon Guardian
     const dragonGroup = new THREE.Group();
-    const bodyGeo = new THREE.ConeGeometry(0.8, 3, 6);
+    const bodyGeo = new THREE.ConeGeometry(0.9, 3.5, 6);
     const dragonMat = new THREE.MeshStandardMaterial({ color: 0xff00aa, roughness: 0.2, metalness: 0.9 });
     const dragonBody = new THREE.Mesh(bodyGeo, dragonMat);
     dragonBody.rotation.x = Math.PI / 2;
     dragonGroup.add(dragonBody);
-    dragonGroup.position.set(0, 2, -5);
+    dragonGroup.position.set(0, 2.5, -4);
     scene.add(dragonGroup);
 
     let clock = new THREE.Clock();
@@ -112,7 +126,7 @@
 
         items.forEach((item, index) => {
             item.rotation.y = elapsedTime * 0.5 + index;
-            item.position.y = 1.2 + Math.sin(elapsedTime * 2 + index) * 0.15;
+            item.position.y = 1.4 + Math.sin(elapsedTime * 2 + index) * 0.15;
         });
 
         dragonGroup.rotation.y = elapsedTime * 0.3;
