@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fluid Motion TV // FlowTouch 3D</title>
+    <title>Fluid Motion TV | FlowTouch 3D Storefront</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body, html { width: 100%; height: 100%; overflow: hidden; background: #03060c; color: #f0f4f8; user-select: none; }
@@ -18,7 +18,7 @@
         }
         .hud-group { display: flex; align-items: center; gap: 10px; pointer-events: auto; }
         .pill {
-            background: rgba(8, 12, 20, 0.85);
+            background: rgba(8, 12, 20, 0.88);
             backdrop-filter: blur(12px);
             border: 1px solid #1e293b;
             border-radius: 6px;
@@ -28,22 +28,23 @@
         }
         .brand { font-weight: 800; text-transform: uppercase; color: #00ffcc; letter-spacing: 2px; }
         .location { color: #94a3b8; }
-        .lang-btn {
-            background: rgba(8, 12, 20, 0.85);
+        .nav-link, .lang-btn {
+            background: rgba(8, 12, 20, 0.88);
             border: 1px solid #00ffcc;
             color: #00ffcc;
             padding: 8px 12px;
             border-radius: 6px;
             font-size: 0.78rem;
             font-weight: 700;
+            text-decoration: none;
             cursor: pointer;
             transition: background 0.2s, color 0.2s;
         }
-        .lang-btn:hover { background: #00ffcc; color: #03060c; }
+        .nav-link:hover, .lang-btn:hover { background: #00ffcc; color: #03060c; }
 
         /* Audio Dock */
         .audio-dock {
-            background: rgba(8, 12, 20, 0.85);
+            background: rgba(8, 12, 20, 0.88);
             backdrop-filter: blur(12px);
             border: 1px solid #1e293b;
             border-radius: 6px;
@@ -51,20 +52,20 @@
             display: flex; align-items: center; gap: 10px;
         }
         .track-label { font-size: 0.72rem; color: #00ffcc; text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; }
-        audio { height: 26px; width: 180px; filter: invert(1) hue-rotate(180deg); opacity: 0.9; }
+        audio { height: 26px; width: 175px; filter: invert(1) hue-rotate(180deg); opacity: 0.92; }
 
         /* Storefront Cards */
         .hud-store {
-            position: fixed; bottom: 20px; left: 20px; right: 20px;
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;
-            z-index: 10; max-width: 1120px; margin: 0 auto; pointer-events: auto;
+            position: fixed; bottom: 18px; left: 20px; right: 20px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;
+            z-index: 10; max-width: 1200px; margin: 0 auto; pointer-events: auto;
         }
         .product-card {
-            background: rgba(8, 13, 22, 0.88);
+            background: rgba(8, 13, 22, 0.9);
             backdrop-filter: blur(14px);
             border: 1px solid #1e293b;
             border-radius: 10px;
-            padding: 18px;
+            padding: 16px;
             display: flex; flex-direction: column; justify-content: space-between;
             transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
             cursor: pointer;
@@ -72,28 +73,28 @@
         .product-card:hover, .product-card.active {
             border-color: #00ffcc;
             transform: translateY(-3px);
-            box-shadow: 0 8px 24px rgba(0, 255, 204, 0.12);
+            box-shadow: 0 8px 24px rgba(0, 255, 204, 0.14);
         }
-        .p-tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1.5px; color: #00ffcc; margin-bottom: 4px; font-weight: 700; }
-        .p-title { font-size: 1.02rem; font-weight: 700; margin-bottom: 6px; color: #fff; }
-        .p-desc { font-size: 0.8rem; color: #94a3b8; margin-bottom: 14px; line-height: 1.45; }
-        .p-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #1e293b; padding-top: 12px; }
-        .price { font-size: 1.12rem; font-weight: 800; color: #00ffcc; }
+        .p-tag { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 1.5px; color: #00ffcc; margin-bottom: 4px; font-weight: 700; }
+        .p-title { font-size: 0.98rem; font-weight: 700; margin-bottom: 6px; color: #fff; }
+        .p-desc { font-size: 0.78rem; color: #94a3b8; margin-bottom: 12px; line-height: 1.4; }
+        .p-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #1e293b; padding-top: 10px; }
+        .price { font-size: 1.08rem; font-weight: 800; color: #00ffcc; }
         .btn {
             background: #00ffcc; color: #03060c; font-weight: 800;
-            padding: 8px 16px; border-radius: 5px; border: none;
-            cursor: pointer; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px;
+            padding: 7px 14px; border-radius: 5px; border: none;
+            cursor: pointer; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px;
             transition: opacity 0.2s, transform 0.1s;
         }
         .btn:hover { opacity: 0.9; }
         .btn:active { transform: scale(0.97); }
 
-        /* Easter Egg Toast */
+        /* Kombucha Easter Egg Toast */
         #kombucha-toast {
-            position: fixed; top: 80px; left: 50%; transform: translateX(-50%);
-            background: rgba(0, 255, 204, 0.15); border: 1px solid #00ffcc;
-            color: #00ffcc; padding: 10px 20px; border-radius: 6px;
-            font-size: 0.82rem; font-weight: 700; letter-spacing: 1px;
+            position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
+            background: rgba(0, 255, 204, 0.16); border: 1px solid #00ffcc;
+            color: #00ffcc; padding: 9px 18px; border-radius: 6px;
+            font-size: 0.8rem; font-weight: 700; letter-spacing: 1px;
             z-index: 20; opacity: 0; pointer-events: none; transition: opacity 0.3s;
         }
     </style>
@@ -105,8 +106,8 @@
 
     <div class="hud-top">
         <div class="hud-group">
-            <div class="pill brand">Fluid Motion TV // FlowTouch</div>
-            <div class="pill location" data-en="West Coast, New Zealand (Tauranganui)" data-jp="ニュージーランド西海岸 (タウランガヌイ)">West Coast, New Zealand (Tauranganui)</div>
+            <div class="pill brand">Fluid Motion TV</div>
+            <div class="pill location" data-en="West Coast, New Zealand (beach: Tauranganui)" data-jp="ニュージーランド西海岸 (タウランガヌイ)">West Coast, New Zealand (beach: Tauranganui)</div>
         </div>
 
         <div class="hud-group">
@@ -116,37 +117,58 @@
                     <source src="audio/raw-power.mp3" type="audio/mpeg">
                 </audio>
             </div>
+            <a href="webgl.html" class="nav-link" data-en="WebGL Hub" data-jp="WebGL ハブ">WebGL Hub</a>
             <button class="lang-btn" id="lang-toggle">日本語 / EN</button>
         </div>
     </div>
 
     <div class="hud-store">
-        <!-- Product 1 -->
+        <!-- Tier 1: $9 NZD -->
         <div class="product-card" data-pedestal="0">
             <div>
                 <div class="p-tag" data-en="Digital Ebook // Dr. Agonine" data-jp="デジタル電子書籍 // Dr. Agonine">Digital Ebook // Dr. Agonine</div>
-                <div class="p-title" data-en="Distinguished Thoughts (Vol. I)" data-jp="卓越した思考 (第1巻)">Distinguished Thoughts (Vol. I)</div>
-                <div class="p-desc" data-en="Foundational architectural manifestos, harmonic frequency theory, and sovereign system design." data-jp="基礎的なアーキテクチャ宣言、調和周波数理論、およびソブリンシステム設計。">Foundational architectural manifestos, harmonic frequency theory, and sovereign system design.</div>
+                <div class="p-title" data-en="Distinguished Thoughts: Primer" data-jp="卓越した思考：入門編">Distinguished Thoughts: Primer</div>
+                <div class="p-desc" data-en="Core essays on harmonic frequency alignment, 432 Hz acoustics, and independent media craft." data-jp="調和周波数アライメント、432Hz音響、独立系メディア制作に関する核心エッセイ。">Core essays on harmonic frequency alignment, 432 Hz acoustics, and independent media craft.</div>
             </div>
             <div class="p-footer">
-                <span class="price">$18 NZD</span>
+                <span class="price">$9 NZD</span>
                 <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" onclick="event.stopPropagation();">
                     <input type="hidden" name="cmd" value="_xclick">
                     <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
-                    <input type="hidden" name="item_name" value="Distinguished Thoughts Vol. I - Dr. Agonine">
-                    <input type="hidden" name="amount" value="18.00">
+                    <input type="hidden" name="item_name" value="Distinguished Thoughts: Primer - Dr. Agonine">
+                    <input type="hidden" name="amount" value="9.00">
                     <input type="hidden" name="currency_code" value="NZD">
                     <button type="submit" class="btn" data-en="Buy Now" data-jp="今すぐ購入">Buy Now</button>
                 </form>
             </div>
         </div>
 
-        <!-- Product 2 -->
+        <!-- Tier 2: $27 NZD -->
         <div class="product-card" data-pedestal="1">
             <div>
-                <div class="p-tag" data-en="Temporal Framework // PWA" data-jp="時間フレームワーク // PWA">Temporal Framework // PWA</div>
+                <div class="p-tag" data-en="Digital Ebook // Dr. Agonine" data-jp="デジタル電子書籍 // Dr. Agonine">Digital Ebook // Dr. Agonine</div>
+                <div class="p-title" data-en="Distinguished Thoughts (Vol. I)" data-jp="卓越した思考 (第1巻)">Distinguished Thoughts (Vol. I)</div>
+                <div class="p-desc" data-en="Complete architectural manifestos, nonary time geometry, and sovereign system frameworks." data-jp="完全なアーキテクチャ宣言、9進法時間幾何学、およびソブリンシステムフレームワーク。">Complete architectural manifestos, nonary time geometry, and sovereign system frameworks.</div>
+            </div>
+            <div class="p-footer">
+                <span class="price">$27 NZD</span>
+                <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" onclick="event.stopPropagation();">
+                    <input type="hidden" name="cmd" value="_xclick">
+                    <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                    <input type="hidden" name="item_name" value="Distinguished Thoughts Vol. I - Dr. Agonine">
+                    <input type="hidden" name="amount" value="27.00">
+                    <input type="hidden" name="currency_code" value="NZD">
+                    <button type="submit" class="btn" data-en="Buy Now" data-jp="今すぐ購入">Buy Now</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tier 3: $54 NZD -->
+        <div class="product-card" data-pedestal="2">
+            <div>
+                <div class="p-tag" data-en="Software Package // Dragon 9" data-jp="ソフトウェアパッケージ // ドラゴン9">Software Package // Dragon 9</div>
                 <div class="p-title" data-en="Dragon 9 Chronos Suite" data-jp="ドラゴン9 クロノス・スイート">Dragon 9 Chronos Suite</div>
-                <div class="p-desc" data-en="36-clock nonary time engine, 54-minute harmonic hours, and 13-month invariant calendar modules." data-jp="36クロック9進法タイムエンジン、54分調和時間、13ヶ月不変カレンダーモジュール。">36-clock nonary time engine, 54-minute harmonic hours, and 13-month invariant calendar modules.</div>
+                <div class="p-desc" data-en="36-clock nonary time engine, 54-minute harmonic hours, and 13-month invariant calendar package." data-jp="36クロック9進法タイムエンジン、54分調和時間、13ヶ月不変カレンダーパッケージ。">36-clock nonary time engine, 54-minute harmonic hours, and 13-month invariant calendar package.</div>
             </div>
             <div class="p-footer">
                 <span class="price">$54 NZD</span>
@@ -161,19 +183,19 @@
             </div>
         </div>
 
-        <!-- Product 3 -->
-        <div class="product-card" data-pedestal="2">
+        <!-- Tier 4: $108 NZD -->
+        <div class="product-card" data-pedestal="3">
             <div>
                 <div class="p-tag" data-en="Complete Digital Bundle" data-jp="完全デジタルバンドル">Complete Digital Bundle</div>
-                <div class="p-title" data-en="Future Fluid Media Framework" data-jp="フューチャー・フルイド・メディア・フレームワーク">Future Fluid Media Framework</div>
-                <div class="p-desc" data-en="Full Distinguished Thoughts anthology, 432 Hz synthesis presets, and spatial WebGL architecture guides." data-jp="卓越した思考全集、432Hzシンセプリセット、空間WebGLアーキテクチャガイド。">Full Distinguished Thoughts anthology, 432 Hz synthesis presets, and spatial WebGL architecture guides.</div>
+                <div class="p-title" data-en="The Future Fluid Media Framework" data-jp="フューチャー・フルイド・メディア・フレームワーク">The Future Fluid Media Framework</div>
+                <div class="p-desc" data-en="Full Distinguished Thoughts anthology, 432 Hz synthesis presets, and spatial WebGL architecture." data-jp="卓越した思考全集、432Hzシンセプリセット、空間WebGLアーキテクチャ。">Full Distinguished Thoughts anthology, 432 Hz synthesis presets, and spatial WebGL architecture.</div>
             </div>
             <div class="p-footer">
                 <span class="price">$108 NZD</span>
                 <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" onclick="event.stopPropagation();">
                     <input type="hidden" name="cmd" value="_xclick">
                     <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
-                    <input type="hidden" name="item_name" value="Future Fluid Media Framework Complete">
+                    <input type="hidden" name="item_name" value="The Future Fluid Media Framework Complete">
                     <input type="hidden" name="amount" value="108.00">
                     <input type="hidden" name="currency_code" value="NZD">
                     <button type="submit" class="btn" data-en="Buy Now" data-jp="今すぐ購入">Buy Now</button>
@@ -183,7 +205,7 @@
     </div>
 
     <script>
-        // --- Localization Toggle (EN / JP) ---
+        // --- Bilingual EN / JP Toggle ---
         let currentLang = 'en';
         const langBtn = document.getElementById('lang-toggle');
         langBtn.addEventListener('click', () => {
@@ -197,12 +219,12 @@
         const container = document.getElementById('canvas-container');
         const scene = new THREE.Scene();
         scene.background = new THREE.Color(0x030712);
-        scene.fog = new THREE.FogExp2(0x030712, 0.022);
+        scene.fog = new THREE.FogExp2(0x030712, 0.02);
 
         const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 500);
-        let targetCamPos = new THREE.Vector3(0, 3.6, 11.5);
-        let targetLookAt = new THREE.Vector3(0, 1.4, -1.5);
-        let currentLookAt = new THREE.Vector3(0, 1.4, -1.5);
+        let targetCamPos = new THREE.Vector3(0, 3.8, 12.5);
+        let targetLookAt = new THREE.Vector3(0, 1.5, -1.5);
+        let currentLookAt = new THREE.Vector3(0, 1.5, -1.5);
         camera.position.copy(targetCamPos);
 
         const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
@@ -210,25 +232,25 @@
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         container.appendChild(renderer.domElement);
 
-        // Lighting (West Coast Twilight + Cyan Hologram Glow)
-        const hemiLight = new THREE.HemisphereLight(0x38bdf8, 0x0f172a, 0.9);
+        // Lighting
+        const hemiLight = new THREE.HemisphereLight(0x38bdf8, 0x0f172a, 0.95);
         scene.add(hemiLight);
 
         const dirLight = new THREE.DirectionalLight(0xf97316, 0.85);
-        dirLight.position.set(-15, 12, -25);
+        dirLight.position.set(-15, 14, -25);
         scene.add(dirLight);
 
-        const pointLight = new THREE.PointLight(0x00ffcc, 2.5, 30);
-        pointLight.position.set(0, 5, 0);
+        const pointLight = new THREE.PointLight(0x00ffcc, 2.5, 35);
+        pointLight.position.set(0, 5.5, 0);
         scene.add(pointLight);
 
-        // Beach Sand Plane (Foreground)
-        const sandGeo = new THREE.PlaneGeometry(140, 40, 64, 16);
+        // Beach Sand Plane
+        const sandGeo = new THREE.PlaneGeometry(160, 44, 64, 16);
         const sandPos = sandGeo.attributes.position;
         for (let i = 0; i < sandPos.count; i++) {
             const x = sandPos.getX(i);
             const y = sandPos.getY(i);
-            sandPos.setZ(i, Math.sin(x * 0.15) * 0.18 + Math.cos(y * 0.2) * 0.12);
+            sandPos.setZ(i, Math.sin(x * 0.14) * 0.16 + Math.cos(y * 0.2) * 0.12);
         }
         sandGeo.computeVertexNormals();
         const sandMat = new THREE.MeshStandardMaterial({ color: 0x111622, roughness: 0.92, metalness: 0.08 });
@@ -237,237 +259,54 @@
         beach.position.set(0, 0, 8);
         scene.add(beach);
 
-        // Animated Ocean Waves (Background)
-        const oceanGeo = new THREE.PlaneGeometry(180, 120, 96, 64);
+        // Animated Ocean Waves
+        const oceanGeo = new THREE.PlaneGeometry(190, 120, 96, 64);
         const oceanMat = new THREE.MeshStandardMaterial({
             color: 0x041e2e,
             emissive: 0x011622,
-            roughness: 0.22,
-            metalness: 0.85,
-            wireframe: false
+            roughness: 0.2,
+            metalness: 0.88
         });
         const ocean = new THREE.Mesh(oceanGeo, oceanMat);
         ocean.rotation.x = -Math.PI / 2;
-        ocean.position.set(0, -0.15, -62);
+        ocean.position.set(0, -0.15, -64);
         scene.add(ocean);
 
-        // Subtle Glowing Horizon Sun / Moon Disc
+        // Horizon Orb
         const horizonOrb = new THREE.Mesh(
-            new THREE.CircleGeometry(9, 48),
+            new THREE.CircleGeometry(10, 48),
             new THREE.MeshBasicMaterial({ color: 0x00ffcc, transparent: true, opacity: 0.14 })
         );
-        horizonOrb.position.set(0, 7, -95);
+        horizonOrb.position.set(0, 7.5, -98);
         scene.add(horizonOrb);
 
-        // 3 Holographic Display Pedestals
-        const pedestalPositions = [-4.2, 0, 4.2];
+        // 4 Holographic Display Pedestals
+        const pedestalPositions = [-5.4, -1.8, 1.8, 5.4];
         const artifacts = [];
-        const rings = [];
 
         pedestalPositions.forEach((xPos, idx) => {
             const group = new THREE.Group();
             group.position.set(xPos, 0, -1.5);
 
-            // Obsidian Pedestal Base
+            // Pedestal Base
             const base = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.85, 1.1, 1.4, 32),
+                new THREE.CylinderGeometry(0.8, 1.05, 1.4, 32),
                 new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.3, metalness: 0.85 })
             );
             base.position.y = 0.7;
             group.add(base);
 
-            // Neon Trim Ring
+            // Neon Ring
             const ring = new THREE.Mesh(
-                new THREE.TorusGeometry(0.92, 0.025, 16, 48),
+                new THREE.TorusGeometry(0.86, 0.025, 16, 48),
                 new THREE.MeshBasicMaterial({ color: 0x00ffcc })
             );
             ring.rotation.x = Math.PI / 2;
             ring.position.y = 1.42;
             group.add(ring);
-            rings.push(ring);
 
-            // Holographic Artifact (Tome / Chronos Polyhedron / Core)
+            // Holographic Display Object
             let geo;
-            if (idx === 0) geo = new THREE.BoxGeometry(0.75, 1.05, 0.18); // Ebook Tome
-            else if (idx === 1) geo = new THREE.IcosahedronGeometry(0.62, 0); // Chronos Geometry
-            else geo = new THREE.OctahedronGeometry(0.68, 0); // Framework Core
-
-            const holoMat = new THREE.MeshStandardMaterial({
-                color: 0x00ffcc,
-                emissive: 0x005544,
-                roughness: 0.15,
-                metalness: 0.9,
-                wireframe: idx === 1
-            });
-            const mesh = new THREE.Mesh(geo, holoMat);
-            mesh.position.y = 2.45;
-            mesh.userData = { pedestalIndex: idx };
-            group.add(mesh);
-            artifacts.push(mesh);
-
-            // Vertical Hologram Beam
-            const beam = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.75, 0.85, 1.8, 24, 1, true),
-                new THREE.MeshBasicMaterial({ color: 0x00ffcc, transparent: true, opacity: 0.06, side: THREE.DoubleSide })
-            );
-            beam.position.y = 2.3;
-            group.add(beam);
-
-            scene.add(group);
-        });
-
-        // Low-Poly Cyber Dragon Sentinel
-        const dragonGroup = new THREE.Group();
-        const dragonMat = new THREE.MeshStandardMaterial({ color: 0x00ffcc, emissive: 0x00332a, roughness: 0.3, metalness: 0.8 });
-        const dragonBody = new THREE.Mesh(new THREE.ConeGeometry(0.28, 1.4, 5), dragonMat);
-        dragonBody.rotation.x = Math.PI / 2;
-        dragonGroup.add(dragonBody);
-
-        const wingGeo = new THREE.BufferGeometry();
-        const wingVerts = new Float32Array([
-            0, 0, 0.2,   1.4, 0.3, -0.2,   0.2, 0, -0.5,
-            0, 0, 0.2,  -1.4, 0.3, -0.2,  -0.2, 0, -0.5
-        ]);
-        wingGeo.setAttribute('position', new THREE.BufferAttribute(wingVerts, 3));
-        wingGeo.computeVertexNormals();
-        const wings = new THREE.Mesh(wingGeo, new THREE.MeshBasicMaterial({ color: 0x00ffcc, wireframe: true }));
-        dragonGroup.add(wings);
-        scene.add(dragonGroup);
-
-        // Kombucha Easter Egg Object (Hidden inside scene, toggled via 'K' key)
-        const kombuchaBottle = new THREE.Group();
-        const bottleMesh = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.22, 0.25, 0.85, 16),
-            new THREE.MeshStandardMaterial({ color: 0xd97706, emissive: 0x78350f, roughness: 0.2 })
-        );
-        const capMesh = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.12, 0.12, 0.15, 16),
-            new THREE.MeshBasicMaterial({ color: 0x00ffcc })
-        );
-        capMesh.position.y = 0.5;
-        kombuchaBottle.add(bottleMesh, capMesh);
-        kombuchaBottle.position.set(0, 3.8, -1.5);
-        kombuchaBottle.visible = false;
-        scene.add(kombuchaBottle);
-
-        window.addEventListener('keydown', (e) => {
-            if (e.key.toLowerCase() === 'k') {
-                kombuchaBottle.visible = !kombuchaBottle.visible;
-                const toast = document.getElementById('kombucha-toast');
-                toast.style.opacity = kombuchaBottle.visible ? '1' : '0';
-            }
-        });
-
-        // Card & Pedestal Camera Focus
-        function focusPedestal(index) {
-            document.querySelectorAll('.product-card').forEach((c, i) => {
-                c.classList.toggle('active', i === index);
-            });
-            const x = pedestalPositions[index];
-            targetCamPos.set(x * 0.75, 2.9, 6.2);
-            targetLookAt.set(x, 2.0, -1.5);
-        }
-
-        document.querySelectorAll('.product-card').forEach((card) => {
-            card.addEventListener('click', () => {
-                const idx = parseInt(card.getAttribute('data-pedestal'), 10);
-                focusPedestal(idx);
-            });
-        });
-
-        // Mouse Drag Orbit & Click Raycast
-        let isDragging = false;
-        let prevMouse = { x: 0, y: 0 };
-        const raycaster = new THREE.Raycaster();
-        const mouse = new THREE.Vector2();
-
-        container.addEventListener('mousedown', (e) => {
-            isDragging = true;
-            prevMouse = { x: e.clientX, y: e.clientY };
-        });
-
-        window.addEventListener('mouseup', (e) => {
-            if (isDragging && Math.hypot(e.clientX - prevMouse.x, e.clientY - prevMouse.y) < 5) {
-                mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
-                mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
-                raycaster.setFromCamera(mouse, camera);
-                const hits = raycaster.intersectObjects(artifacts);
-                if (hits.length > 0) {
-                    focusPedestal(hits[0].object.userData.pedestalIndex);
-                } else {
-                    // Reset camera overview on empty beach click
-                    document.querySelectorAll('.product-card').forEach(c => c.classList.remove('active'));
-                    targetCamPos.set(0, 3.6, 11.5);
-                    targetLookAt.set(0, 1.4, -1.5);
-                }
-            }
-            isDragging = false;
-        });
-
-        window.addEventListener('mousemove', (e) => {
-            if (!isDragging) return;
-            const dx = (e.clientX - prevMouse.x) * 0.015;
-            const dy = (e.clientY - prevMouse.y) * 0.01;
-            targetCamPos.x = Math.max(-9, Math.min(9, targetCamPos.x - dx));
-            targetCamPos.y = Math.max(1.5, Math.min(7.5, targetCamPos.y + dy));
-            prevMouse = { x: e.clientX, y: e.clientY };
-        });
-
-        // Animation Loop
-        const clock = new THREE.Clock();
-        const oceanPos = oceanGeo.attributes.position;
-
-        function animate() {
-            requestAnimationFrame(animate);
-            const t = clock.getElapsedTime();
-
-            // Animate Ocean Swells
-            for (let i = 0; i < oceanPos.count; i++) {
-                const x = oceanPos.getX(i);
-                const y = oceanPos.getY(i);
-                const wave = Math.sin(x * 0.08 + t * 1.4) * 0.35 + Math.cos(y * 0.12 + t * 1.1) * 0.25;
-                oceanPos.setZ(i, wave);
-            }
-            oceanPos.needsUpdate = true;
-
-            // Animate Holographic Artifacts
-            artifacts.forEach((art, i) => {
-                art.rotation.y = t * 0.65 + i;
-                art.position.y = 2.45 + Math.sin(t * 2.2 + i * 1.5) * 0.14;
-            });
-
-            // Orbit Cyber Dragon Sentinel
-            const orbitRadius = 6.2;
-            dragonGroup.position.set(
-                Math.cos(t * 0.55) * orbitRadius,
-                4.3 + Math.sin(t * 2.5) * 0.35,
-                -1.5 + Math.sin(t * 0.55) * 3.2
-            );
-            dragonGroup.lookAt(
-                Math.cos((t + 0.1) * 0.55) * orbitRadius,
-                4.3 + Math.sin((t + 0.1) * 2.5) * 0.35,
-                -1.5 + Math.sin((t + 0.1) * 0.55) * 3.2
-            );
-
-            if (kombuchaBottle.visible) {
-                kombuchaBottle.rotation.y = t * 1.5;
-                kombuchaBottle.position.y = 3.8 + Math.sin(t * 3) * 0.15;
-            }
-
-            // Smooth Camera Interpolation
-            camera.position.lerp(targetCamPos, 0.06);
-            currentLookAt.lerp(targetLookAt, 0.06);
-            camera.lookAt(currentLookAt);
-
-            renderer.render(scene, camera);
-        }
-        animate();
-
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        });
-    </script>
-</body>
-</html>
+            if (idx === 0) geo = new THREE.BoxGeometry(0.65, 0.92, 0.14);
+            else if (idx === 1) geo = new THREE.BoxGeometry(0.75, 1.05, 0.2);
+            else if (idx === 2) geo = new THREE.IcosahedronGeometry(0
