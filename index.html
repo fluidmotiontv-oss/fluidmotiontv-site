@@ -1,181 +1,164 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fluid Motion TV // FlowTouch Master Storefront</title>
-<style>
-    body { margin: 0; overflow: hidden; background: #030308; font-family: system-ui, sans-serif; color: #fff; }
-    #canvas-container { width: 100vw; height: 100vh; display: block; }
-    .hud-overlay { position: absolute; top: 20px; left: 20px; z-index: 10; pointer-events: none; }
-    .hud-overlay h1 { margin: 0; font-size: 1.5rem; letter-spacing: 2px; text-transform: uppercase; color: #00ffcc; text-shadow: 0 0 10px rgba(0,255,204,0.5); }
-    .hud-overlay p { margin: 5px 0 0; font-size: 0.85rem; color: #aaa; }
-    .selector-panel { position: absolute; top: 20px; right: 20px; z-index: 10; background: rgba(10, 15, 25, 0.85); border: 1px solid #00ffcc; padding: 15px; border-radius: 8px; backdrop-filter: blur(10px); width: 280px; }
-    .selector-panel h3 { margin: 0 0 10px; font-size: 1rem; color: #00ffcc; text-transform: uppercase; }
-    .select-btn { display: block; width: 100%; background: rgba(0, 255, 204, 0.1); border: 1px solid #00ffcc; color: #00ffcc; padding: 8px 12px; margin-bottom: 8px; border-radius: 4px; cursor: pointer; font-weight: bold; text-align: left; transition: all 0.3s; }
-    .select-btn:hover, .select-btn.active { background: #00ffcc; color: #000; box-shadow: 0 0 12px #00ffcc; }
-    .nav-hub { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
-    .nav-btn { background: rgba(0, 255, 204, 0.1); border: 1px solid #00ffcc; color: #00ffcc; padding: 10px 20px; border-radius: 4px; cursor: pointer; text-decoration: none; font-weight: bold; backdrop-filter: blur(5px); transition: all 0.3s; }
-    .nav-btn:hover { background: #00ffcc; color: #000; box-shadow: 0 0 15px #00ffcc; }
-</style>
-<!-- Three.js CDN -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluid Motion TV // FlowTouch</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body, html { width: 100%; height: 100%; overflow: hidden; background: #030407; color: #f0f0f5; }
+        #canvas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+        
+        .hud-top {
+            position: fixed; top: 20px; left: 24px; right: 24px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 10; pointer-events: none;
+        }
+        .brand { font-size: 1rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #00ffcc; background: rgba(10,12,18,0.8); padding: 10px 16px; border-radius: 6px; border: 1px solid #222638; pointer-events: auto; }
+        .location { font-size: 0.8rem; color: #8b90a0; background: rgba(10,12,18,0.8); padding: 10px 16px; border-radius: 6px; border: 1px solid #222638; pointer-events: auto; }
+
+        .hud-store {
+            position: fixed; bottom: 24px; left: 24px; right: 24px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;
+            z-index: 10; max-width: 900px; margin: 0 auto; pointer-events: auto;
+        }
+        .product-card {
+            background: rgba(12, 15, 22, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid #222638;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            transition: border-color 0.2s;
+        }
+        .product-card:hover { border-color: #00ffcc; }
+        .p-title { font-size: 1rem; font-weight: 600; margin-bottom: 6px; color: #fff; }
+        .p-desc { font-size: 0.82rem; color: #8b90a0; margin-bottom: 16px; line-height: 1.4; }
+        .p-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #1c2030; padding-top: 12px; }
+        .price { font-size: 1.1rem; font-weight: 700; color: #00ffcc; }
+        .btn { background: #00ffcc; color: #030407; font-weight: 700; padding: 8px 16px; border-radius: 4px; border: none; cursor: pointer; font-size: 0.82rem; text-transform: uppercase; }
+        .btn:hover { opacity: 0.85; }
+
+        .audio-dock {
+            position: fixed; top: 20px; right: 24px; z-index: 10; pointer-events: auto;
+            background: rgba(10,12,18,0.8); border: 1px solid #222638; border-radius: 6px; padding: 8px 12px;
+        }
+        audio { height: 28px; width: 200px; filter: invert(1) hue-rotate(180deg); }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
-<div class="hud-overlay">
-    <h1>Fluid Motion TV // Master Storefront</h1>
-    <p>West Coast, New Zealand (beach: Tauranganui) // FlowTouch & Surf Pavilion</p>
-</div>
+    <div id="canvas-container"></div>
 
-<div class="selector-panel">
-    <h3>Surfboard Selector</h3>
-    <button class="select-btn active" onclick="switchBoard('science')">Science (Mike Stewart)</button>
-    <button class="select-btn" onclick="switchBoard('hubboards')">Hubboards (Jeff Hubbard)</button>
-    <button class="select-btn" onclick="switchBoard('nmd')">NMD (Nick Meseritz)</button>
-    <button class="select-btn" onclick="switchBoard('dolphin')">Dolphin (Japan)</button>
-</div>
+    <div class="hud-top">
+        <div class="brand">Fluid Motion TV // FlowTouch</div>
+        <div class="location">West Coast, NZ</div>
+    </div>
 
-<div id="canvas-container"></div>
+    <div class="audio-dock">
+        <audio controls loop>
+            <source src="audio/raw-power.mp3" type="audio/mpeg">
+        </audio>
+    </div>
 
-<div class="nav-hub">
-    <a href="webgl.html" class="nav-btn">WebGL Hub</a>
-    <a href="https://www.paypal.com/paypalme/fluidmotiontv" target="_blank" class="nav-btn">Secure PayPal ($3 - $5,400)</a>
-</div>
+    <div class="hud-store">
+        <div class="product-card">
+            <div>
+                <div class="p-title">Distinguished Thoughts (Vol. I)</div>
+                <div class="p-desc">Architectural manifestos &amp; sovereign framework documents.</div>
+            </div>
+            <div class="p-footer">
+                <span class="price">$18 NZD</span>
+                <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+                    <input type="hidden" name="cmd" value="_xclick">
+                    <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                    <input type="hidden" name="item_name" value="Distinguished Thoughts Vol. I">
+                    <input type="hidden" name="amount" value="18.00">
+                    <input type="hidden" name="currency_code" value="NZD">
+                    <button type="submit" class="btn">Buy Now</button>
+                </form>
+            </div>
+        </div>
 
-<script>
-    const container = document.getElementById('canvas-container');
-    const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x030308, 0.010);
+        <div class="product-card">
+            <div>
+                <div class="p-title">Dragon 9 Chronos Suite</div>
+                <div class="p-desc">Invariant calendar PWA modules &amp; temporal engines.</div>
+            </div>
+            <div class="p-footer">
+                <span class="price">$54 NZD</span>
+                <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+                    <input type="hidden" name="cmd" value="_xclick">
+                    <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                    <input type="hidden" name="item_name" value="Dragon 9 Chronos Suite">
+                    <input type="hidden" name="amount" value="54.00">
+                    <input type="hidden" name="currency_code" value="NZD">
+                    <button type="submit" class="btn">Buy Now</button>
+                </form>
+            </div>
+        </div>
+    </div>
 
-    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.set(0, 6, 16);
+    <script>
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x030407, 0.035);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(window.devicePixelRatio);
-    container.appendChild(renderer.domElement);
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 3, 10);
+        camera.lookAt(0, 1, 0);
 
-    const ambientLight = new THREE.AmbientLight(0x112244, 1.5);
-    scene.add(ambientLight);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
 
-    const dirLight = new THREE.DirectionalLight(0x00ffcc, 2.5);
-    dirLight.position.set(15, 25, 15);
-    scene.add(dirLight);
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        scene.add(ambientLight);
 
-    const gridHelper = new THREE.GridHelper(120, 60, 0x00ffcc, 0x111122);
-    gridHelper.position.y = -2;
-    scene.add(gridHelper);
+        const pointLight = new THREE.PointLight(0x00ffcc, 2, 50);
+        pointLight.position.set(0, 8, 2);
+        scene.add(pointLight);
 
-    // Shrine Torii Gate Entrance
-    const toriiGroup = new THREE.Group();
-    const postMat = new THREE.MeshStandardMaterial({ color: 0xcc2233, roughness: 0.4, metalness: 0.6 });
-    const leftPost = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 7, 16), postMat);
-    leftPost.position.set(-6, 1.5, -6);
-    const rightPost = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 7, 16), postMat);
-    rightPost.position.set(6, 1.5, -6);
+        const planeGeo = new THREE.PlaneGeometry(100, 100, 32, 32);
+        const planeMat = new THREE.MeshStandardMaterial({ color: 0x0a0d14, roughness: 0.9, metalness: 0.1 });
+        const plane = new THREE.Mesh(planeGeo, planeMat);
+        plane.rotation.x = -Math.PI / 2;
+        scene.add(plane);
 
-    const cross1 = new THREE.Mesh(new THREE.BoxGeometry(13.4, 0.4, 0.6), postMat);
-    cross1.position.set(0, 4.5, -6);
-    const cross2 = new THREE.Mesh(new THREE.BoxGeometry(14.2, 0.4, 0.6), postMat);
-    cross2.position.set(0, 5.1, -6);
+        const pedestals = [];
+        for (let i = -1; i <= 1; i += 2) {
+            const group = new THREE.Group();
+            const baseGeo = new THREE.CylinderGeometry(0.8, 1, 1.5, 32);
+            const baseMat = new THREE.MeshStandardMaterial({ color: 0x141824, roughness: 0.4, metalness: 0.8 });
+            const base = new THREE.Mesh(baseGeo, baseMat);
+            base.position.y = 0.75;
+            group.add(base);
 
-    toriiGroup.add(leftPost, rightPost, cross1, cross2);
-    scene.add(toriiGroup);
+            const artGeo = new THREE.OctahedronGeometry(0.5);
+            const artMat = new THREE.MeshStandardMaterial({ color: 0x00ffcc, roughness: 0.2, metalness: 0.9, emissive: 0x004433 });
+            const artifact = new THREE.Mesh(artGeo, artMat);
+            artifact.position.y = 2.4;
+            group.add(artifact);
+            pedestals.push(artifact);
 
-    // Surfboard Display Stand & Model Group
-    const boardGroup = new THREE.Group();
-    boardGroup.position.set(-4, 0, 0);
-    scene.add(boardGroup);
-
-    const standGeo = new THREE.CylinderGeometry(1.5, 1.8, 0.6, 32);
-    const standMat = new THREE.MeshStandardMaterial({ color: 0x1a1a2e, roughness: 0.3, metalness: 0.8 });
-    const stand = new THREE.Mesh(standGeo, standMat);
-    stand.position.y = -1.7;
-    boardGroup.add(stand);
-
-    let currentBoardMesh = null;
-
-    function createBoard(type) {
-        if (currentBoardMesh) boardGroup.remove(currentBoardMesh);
-
-        let color = 0x00ffcc;
-        if (type === 'science') color = 0x00ffcc;
-        else if (type === 'hubboards') color = 0xff00aa;
-        else if (type === 'nmd') color = 0x3388ff;
-        else if (type === 'dolphin') color = 0xffaa00;
-
-        const boardGeo = new THREE.BoxGeometry(1.8, 4.2, 0.3);
-        const boardMat = new THREE.MeshStandardMaterial({ color: color, roughness: 0.2, metalness: 0.8 });
-        currentBoardMesh = new THREE.Mesh(boardGeo, boardMat);
-        currentBoardMesh.rotation.x = 0.2;
-        boardGroup.add(currentBoardMesh);
-    }
-
-    createBoard('science');
-
-    window.switchBoard = function(type) {
-        document.querySelectorAll('.select-btn').forEach(btn => btn.classList.remove('active'));
-        event.target.classList.add('active');
-        createBoard(type);
-    };
-
-    // Holographic Ebook Pedestals (Right Wing)
-    const pedestalGeometry = new THREE.CylinderGeometry(1.0, 1.2, 0.8, 32);
-    const pedestalMaterial = new THREE.MeshStandardMaterial({ color: 0x1a1a2e, roughness: 0.3, metalness: 0.8 });
-    const hologramMaterial = new THREE.MeshBasicMaterial({ color: 0x00ffcc, wireframe: true, transparent: true, opacity: 0.8 });
-
-    const items = [];
-    const xPositions = [2, 6];
-    xPositions.forEach((xPos, idx) => {
-        const group = new THREE.Group();
-        const pedestal = new THREE.Mesh(pedestalGeometry, pedestalMaterial);
-        pedestal.position.y = -0.4;
-        group.add(pedestal);
-
-        const holoObj = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.6, 0.2), hologramMaterial);
-        holoObj.position.y = 1.4;
-        group.add(holoObj);
-
-        group.position.set(xPos, 0, 0);
-        scene.add(group);
-        items.push(holoObj);
-    });
-
-    // Cyber Dragon Guardian
-    const dragonGroup = new THREE.Group();
-    const bodyGeo = new THREE.ConeGeometry(0.9, 3.5, 6);
-    const dragonMat = new THREE.MeshStandardMaterial({ color: 0xff00aa, roughness: 0.2, metalness: 0.9 });
-    const dragonBody = new THREE.Mesh(bodyGeo, dragonMat);
-    dragonBody.rotation.x = Math.PI / 2;
-    dragonGroup.add(dragonBody);
-    dragonGroup.position.set(0, 2.5, -4);
-    scene.add(dragonGroup);
-
-    let clock = new THREE.Clock();
-    function animate() {
-        requestAnimationFrame(animate);
-        const elapsedTime = clock.getElapsedTime();
-
-        if (currentBoardMesh) {
-            currentBoardMesh.rotation.y = elapsedTime * 0.4;
-            currentBoardMesh.position.y = Math.sin(elapsedTime * 2) * 0.15;
+            group.position.set(i * 3.5, 0, -2);
+            scene.add(group);
         }
 
-        items.forEach((item, index) => {
-            item.rotation.y = elapsedTime * 0.5 + index;
-            item.position.y = 1.4 + Math.sin(elapsedTime * 2 + index) * 0.15;
-        });
+        let clock = new THREE.Clock();
+        function animate() {
+            requestAnimationFrame(animate);
+            const elapsedTime = clock.getElapsedTime();
 
-        dragonGroup.rotation.y = elapsedTime * 0.3;
-        renderer.render(scene, camera);
-    }
-    animate();
+            pedestals.forEach((art, index) => {
+                art.rotation.y = elapsedTime * 0.5;
+                art.position.y = 2.4 + Math.sin(elapsedTime * 2 + index) * 0.15;
+            });
 
-    window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-</script>
-</body>
-</html>
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera
