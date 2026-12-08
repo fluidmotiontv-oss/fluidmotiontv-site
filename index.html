@@ -221,11 +221,11 @@
           <button type="button" class="btn gold" id="spotBuyBtn">Buy via PayPal</button>
           <button type="button" class="btn emerald" id="spotCartBtn">+ Add to Cart</button>
           <button type="button" class="btn" id="spotSampleBtn">Read Excerpt</button>
-          <button type="button" class="btn" id="spotAllBtn">All 15 Tiers &rarr;</button>
+          <button type="button" class="btn" id="spotAllBtn">All 18 Tiers &rarr;</button>
         </div>
         <div class="spot-nav">
           <button type="button" class="btn" id="spotPrevBtn">&larr; Prev 3D Item</button>
-          <span id="spotIndexLabel">2 / 9</span>
+          <span id="spotIndexLabel">2 / 12</span>
           <button type="button" class="btn" id="spotNextBtn">Next 3D Item &rarr;</button>
         </div>
       </aside>
@@ -238,7 +238,9 @@
         <button type="button" class="btn" data-track="./audio/dawn-rainstar.mp3" data-title="Dawn Rainstar">Rainstar</button>
         <audio id="fmtvAudioDeck" controls preload="none" src="./audio/raw-power.mp3"></audio>
         <button type="button" class="btn emerald" id="synth432Btn">432Hz Synth: OFF</button>
-        <button type="button" class="btn" id="synth528Btn">528Hz</button>
+        <button type="button" class="btn" data-hz="528">528Hz</button>
+        <button type="button" class="btn" data-hz="648">648Hz</button>
+        <button type="button" class="btn" data-hz="864">864Hz</button>
       </div>
       <div class="telem-meta">
         <span id="obsTelem">West Coast NZ · LST --h --m --s</span> ·
@@ -262,7 +264,7 @@
     </div>
 
     <div class="drawer-tabs" id="drawerTabs">
-      <button type="button" class="btn active" data-tab="all">All Catalog (15)</button>
+      <button type="button" class="btn active" data-tab="all">All Catalog (18)</button>
       <button type="button" class="btn" data-tab="ebooks">eBooks ($3–$54)</button>
       <button type="button" class="btn" data-tab="datapacks">Data Packs ($9–$54)</button>
       <button type="button" class="btn" data-tab="suites">Sovereign Suites ($270–$5,400)</button>
@@ -293,8 +295,8 @@
       },
     });
 
-    // 3. Spotlight State (first 9 items correspond to 3D pedestals)
-    const showcaseProducts = PRODUCTS.slice(0, 9);
+    // 3. Spotlight State (first 12 items correspond to 3D pedestals)
+    const showcaseProducts = PRODUCTS.slice(0, 12);
     let spotIdx = 1; // Sovereign Vol 1 default
 
     function renderSpotlight(idx) {
@@ -333,6 +335,8 @@
         } else if (ud.type === 'zone') {
           const z = ZONES[ud.zoneIndex];
           hoverBadge.textContent = `Zone ${z.id} — ${z.name}`;
+        } else if (ud.type === 'geodetic') {
+          hoverBadge.textContent = `Geodetic Node: ${ud.node.name} (${ud.node.hz} Hz)`;
         }
       },
       onTelemetry: (t) => {
@@ -391,15 +395,16 @@
     });
 
     const synth432Btn = document.getElementById('synth432Btn');
-    const synth528Btn = document.getElementById('synth528Btn');
     synth432Btn.addEventListener('click', () => {
-      const on = engine.toggleHarmonicSynth(432);
+      const on = engine.toggleHarmonicSynth(432, false);
       synth432Btn.textContent = on ? '432Hz Synth: ON' : '432Hz Synth: OFF';
     });
-    synth528Btn.addEventListener('click', () => {
-      if (engine.synthPlaying) engine.toggleHarmonicSynth(528);
-      const on = engine.toggleHarmonicSynth(528);
-      synth432Btn.textContent = on ? '528Hz Synth: ON' : '432Hz Synth: OFF';
+    document.querySelectorAll('[data-hz]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const hz = Number(btn.dataset.hz);
+        const on = engine.toggleHarmonicSynth(hz, true);
+        synth432Btn.textContent = on ? `${hz}Hz Synth: ON` : '432Hz Synth: OFF';
+      });
     });
 
     // Cart & Zen

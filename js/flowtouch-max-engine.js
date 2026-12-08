@@ -2,6 +2,7 @@ import * as THREE from './three.module.js';
 import { LocalAudioShaderBus } from './audio-shader-bus.js';
 import { computeStarTelemetry } from './observatory-armillary.js';
 import { PRODUCTS, ZONES } from './catalog.js';
+import { GEODETIC_NODES, latLonToVector3 } from './geodetic-nodes.js';
 
 function createCloudTexture(size = 256) {
   const c = document.createElement('canvas');
@@ -462,7 +463,7 @@ export class FlowTouchMaxEngine {
 
     // 5. Interactive 3D Textured eBook & Data-Pack Pedestals
     const texLoader = new THREE.TextureLoader();
-    const showcaseProducts = PRODUCTS.slice(0, 9); // 5 eBooks + 4 Data Packs
+    const showcaseProducts = PRODUCTS.slice(0, 12); // 6 eBooks + 6 Data Packs
     this.productStations = [];
     this.clickableMeshes = [];
 
@@ -486,10 +487,10 @@ export class FlowTouchMaxEngine {
 
     showcaseProducts.forEach((prod, idx) => {
       const total = showcaseProducts.length;
-      const spreadAngle = ((idx - (total - 1) / 2) / (total - 1)) * Math.PI * 1.15;
-      const radius = 3.85;
+      const spreadAngle = ((idx - (total - 1) / 2) / (total - 1)) * Math.PI * 1.32;
+      const radius = 4.35;
       const x = Math.sin(spreadAngle) * radius;
-      const z = Math.cos(spreadAngle) * radius - 1.1;
+      const z = Math.cos(spreadAngle) * radius - 1.3;
 
       const grp = new THREE.Group();
       grp.position.set(x, 0, z);
@@ -634,6 +635,26 @@ export class FlowTouchMaxEngine {
       })
     );
     this.armillary.add(this.obsStar);
+
+    // Cathie Harmonic Geodetic Wireframe Earth Grid & Planetary Ley Nodes
+    const geoSphere = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.02, 1),
+      new THREE.MeshBasicMaterial({ color: 0x0ea5e9, wireframe: true, transparent: true, opacity: 0.28 })
+    );
+    this.armillary.add(geoSphere);
+
+    GEODETIC_NODES.forEach((node) => {
+      const p = latLonToVector3(node.lat, node.lon, 1.05);
+      const nMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(0.06, 12, 12),
+        new THREE.MeshBasicMaterial({ color: node.color })
+      );
+      nMesh.position.set(p.x, p.y, p.z);
+      nMesh.userData = { type: 'geodetic', node };
+      this.armillary.add(nMesh);
+      this.clickableMeshes.push(nMesh);
+    });
+
     this.obsGroup.add(this.armillary);
     this.scene.add(this.obsGroup);
 
@@ -724,6 +745,10 @@ export class FlowTouchMaxEngine {
         } else if (ud.type === 'zone') {
           this.focusZone(ud.zoneIndex);
           this.onSelectZone(ud.zoneIndex);
+        } else if (ud.type === 'geodetic') {
+          this.lat = ud.node.lat;
+          this.lon = ud.node.lon;
+          this.onHoverChange(ud);
         }
       }
     });
@@ -744,7 +769,7 @@ export class FlowTouchMaxEngine {
     this.bus.attachByIds(ids);
   }
 
-  toggleHarmonicSynth(freq = 432) {
+  toggleHarmonicSynth(freq = 432, forceOn = false) {
     const ctx = this.bus.ensureContext();
     if (!ctx || !this.bus.analyser) return false;
     if (this.synthPlaying) {
@@ -753,26 +778,42 @@ export class FlowTouchMaxEngine {
       });
       this.synthNodes = [];
       this.synthPlaying = false;
-      return false;
+      if (!forceOn) return false;
     }
     this.synthFreq = freq;
     const master = ctx.createGain();
-    master.gain.setValueAtTime(0.08, ctx.currentTime);
-    master.connect(this.bus.analyser);
+    master.gain.setValueAtTime(0.085, ctx.currentTime);
 
-    const ratios = [0.25, 0.5, 1.0, 1.5]; // Sub-octave, octave, fundamental (432/528), Pythagorean fifth
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(Math.min(2400, freq * 3.2), ctx.currentTime);
+    filter.Q.setValueAtTime(2.4, ctx.currentTime);
+
+    const delay = ctx.createDelay(1.0);
+    delay.delayTime.setValueAtTime(0.375, ctx.currentTime);
+    const delayFeedback = ctx.createGain();
+    delayFeedback.gain.setValueAtTime(0.28, ctx.currentTime);
+
+    master.connect(filter);
+    filter.connect(this.bus.analyser);
+    filter.connect(delay);
+    delay.connect(delayFeedback);
+    delayFeedback.connect(delay);
+    delay.connect(this.bus.analyser);
+
+    const ratios = [0.25, 0.5, 1.0, 1.5]; // Sub-octave, octave, fundamental, Pythagorean fifth
     ratios.forEach((ratio, i) => {
       const osc = ctx.createOscillator();
       const g = ctx.createGain();
       osc.type = i === 0 ? 'sine' : i === 2 ? 'triangle' : 'sine';
       osc.frequency.setValueAtTime(freq * ratio, ctx.currentTime);
-      g.gain.setValueAtTime(i === 0 ? 0.45 : 0.2 / (i + 1), ctx.currentTime);
+      g.gain.setValueAtTime(i === 0 ? 0.45 : 0.22 / (i + 1), ctx.currentTime);
       osc.connect(g);
       g.connect(master);
       osc.start();
       this.synthNodes.push(osc, g);
     });
-    this.synthNodes.push(master);
+    this.synthNodes.push(master, filter, delay, delayFeedback);
     this.synthPlaying = true;
     return true;
   }

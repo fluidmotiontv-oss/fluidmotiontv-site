@@ -102,6 +102,7 @@ export class StorefrontManager {
   openSampleModal(sampleId) {
     const sample = SAMPLES[sampleId];
     if (!sample) return;
+    this.activeSample = { id: sampleId, ...sample };
     document.getElementById('fmtvSampleTitle').textContent = sample.title;
     document.getElementById('fmtvSampleAuthor').textContent = sample.author;
     document.getElementById('fmtvSampleBody').textContent = sample.body;
@@ -312,6 +313,7 @@ export class StorefrontManager {
             <button type="button" class="fmtv-close-x" data-close="fmtvSampleModal">✕</button>
           </div>
           <div id="fmtvSampleBody" class="fmtv-sample-body"></div>
+          <button type="button" id="fmtvDownloadSampleBtn" class="fmtv-btn-cyan">Download Sample Manifest (.json)</button>
         </div>
       </div>
     `;
@@ -374,6 +376,32 @@ export class StorefrontManager {
         navigator.clipboard.writeText(this.lastReceipt).catch(() => {});
         document.getElementById('fmtvCopyReceiptBtn').textContent = 'Receipt Copied ✓';
       }
+    });
+
+    document.getElementById('fmtvDownloadSampleBtn').addEventListener('click', () => {
+      if (!this.activeSample) return;
+      const payload = JSON.stringify(
+        {
+          source: 'fluidmotiontv.site',
+          paypal_recipient: PAYPAL_BUSINESS,
+          sample_id: this.activeSample.id,
+          title: this.activeSample.title,
+          author: this.activeSample.author,
+          excerpt: this.activeSample.body,
+          exported_at: new Date().toISOString(),
+        },
+        null,
+        2
+      );
+      const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = this.activeSample.downloadName || `${this.activeSample.id}-preview.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
     });
 
     document.getElementById('fmtvMarkDoneBtn').addEventListener('click', () => {

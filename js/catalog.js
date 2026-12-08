@@ -70,6 +70,30 @@ export const PRODUCTS = [
     sampleId: 'sovereign-foundations',
   },
   {
+    id: 'ebook-super-puff',
+    category: 'ebooks',
+    kind: '3D Illustrated eBook',
+    sku: 'FMTV-EB-009-PUFF',
+    title: "Super Puff Tells the Time: It's Dragon 9",
+    author: "Leo's Sovereign 3D Book · Fluid Motion TV",
+    price: 9,
+    originalPrice: 27,
+    badge: '3D Book Edition · $9',
+    accent: '#38bdf8',
+    colorHex: 0x38bdf8,
+    cover: IMG_PATHS.eb1,
+    format: 'Interactive 3D HTML · PDF · EPUB',
+    pages: 'Illustrated 3D Edition',
+    tagline:
+      'Learn the 26×54m Dragon 9 solar clock and twin 18-minute Apex cycles through an interactive 3D storybook.',
+    deliverables: [
+      'Interactive 3D Browser Storybook (HTML5 + Three.js)',
+      'Printable PDF & EPUB Companion Edition',
+      'Dragon 9 54-Minute Hour & Apex Visual Guide',
+    ],
+    sampleId: 'super-puff',
+  },
+  {
     id: 'ebook-distinguished-complete',
     category: 'ebooks',
     kind: 'eBook',
@@ -238,6 +262,54 @@ export const PRODUCTS = [
       'White-Label Reskin Rights + Build Documentation',
     ],
     sampleId: 'datapack-specs',
+  },
+  {
+    id: 'pack-geodetic-grid',
+    category: 'datapacks',
+    kind: 'Geodetic Data Pack',
+    sku: 'FMTV-DP-018-GEO',
+    title: 'Harmonic Geodetic Earth Grid & Cathie Ley-Line Data Pack',
+    author: 'Harmonic Geodetic Field Lab',
+    price: 18,
+    originalPrice: 54,
+    badge: 'Planetary Grid · $18',
+    accent: '#22d3ee',
+    colorHex: 0x22d3ee,
+    cover: IMG_PATHS.eb2,
+    format: 'JSON · TypeScript · Physics Formulas',
+    pages: '10+ Planetary Nodes + Math',
+    tagline:
+      'Bruce Cathie 21,600 arc-minute Earth grid constants, 144,000 nm/grid-sec equations, and 10 planetary nodal coordinates.',
+    deliverables: [
+      'Complete GEODETIC_NODES Dataset (Auckland, Giza, Nazca, Rapa Nui, Kailash)',
+      'cathiePhysics.ts Unified Field & Reciprocal Mass Equations',
+      '3D Lat/Lon Spherical Projection & Observatory Telemetry Helpers',
+    ],
+    sampleId: 'geodetic-pack',
+  },
+  {
+    id: 'pack-repoman-pipeline',
+    category: 'datapacks',
+    kind: 'RepoMan Data Pack',
+    sku: 'FMTV-DP-027-REPO',
+    title: 'RepoMan Sovereign Pipeline & Nonary Clock Data Pack',
+    author: 'RepoMan Autonomous Agent (v2.4)',
+    price: 27,
+    originalPrice: 81,
+    badge: 'Automation Pack · $27',
+    accent: '#34d399',
+    colorHex: 0x34d399,
+    cover: IMG_PATHS.sov1,
+    format: 'TypeScript · JSON · Shell · MD',
+    pages: 'Engine + Ecosystem Registry',
+    tagline:
+      'Deterministic Dragon 9 Nonary Clock (S.NN.B.P), 8-interval 432 Hz Pythagorean scale, PR Triage Gate, and Ecosystem Registry.',
+    deliverables: [
+      'harmonicEngine.ts Pure Domain Core (Zero React/DOM dependencies)',
+      'ECOSYSTEM_REGISTRY & MASTER_INDEX.md Workspace Hub Schemas',
+      'Sovereign Git Sync & PR Protected-Boundary Triage Rules',
+    ],
+    sampleId: 'repoman-pack',
   },
 
   // --- SOVEREIGN SUITES & COMMERCIAL TIERS ($270 - $5400) ---
@@ -476,6 +548,47 @@ When your storefront runs offline as an installable PWA and renders at 60fps in 
 • Tauranganui & Native NZ Flora Pack ($18): Structured botanical & medicinal JSON/Markdown dataset plus exact 26×54m + twin 18m Apex solar day telemetry formulas.
 • FlowTouch GLSL Shader & Ocean Pack ($27): Production Three.js r169 4-octave Gerstner ocean shaders, holographic book pedestal shaders, procedural cloud/surface textures, and dual-pass bloom compositor.
 • AETHER9 Spatial Engine Pack ($54): Complete 14-zone topology, Observatory Sidereal Armillary math, and offline PWA storefront source.`,
+  },
+  'super-puff': {
+    title: "Super Puff Tells the Time: It's Dragon 9 — Excerpt",
+    author: "Leo's Sovereign 3D Book · Fluid Motion TV",
+    downloadName: 'super-puff-dragon9-preview.json',
+    body: `Meet Super Puff, the coastal timekeeper of Tauranganui!
+Instead of rushing through twenty-four 60-minute hours, Super Puff follows the 26 x 54-minute Dragon 9 solar day:
+- Thirteen 54-minute morning hours from 00:09 to 11:51
+- Midday Apex breather (11:51 to 12:09 — 18 minutes of pure stillness)
+- Thirteen 54-minute afternoon hours from 12:09 to 23:51
+- Midnight Apex breather (23:51 to 00:09 — 18 minutes under the stars)`,
+  },
+  'geodetic-pack': {
+    title: 'Harmonic Geodetic Earth Grid — Manifest & Constants',
+    author: 'Harmonic Geodetic Field Lab (cathiePhysics)',
+    downloadName: 'cathie-geodetic-sample.json',
+    body: `GEODETIC GRID CONSTANTS:
+- Circle Arc Minutes: 21,600 (360 deg x 60 min)
+- Earth Harmonic Radius: 3,437.74677 nautical miles
+- Cathie Grid Ratio: 9 / 8 (97,200 grid seconds / solar day)
+- Vacuum Light Grid Speed: 144,000 nm / grid-sec (Surface: 143,795.77)
+
+INCLUDED PLANETARY NODES:
+1. West Coast, NZ (Tauranganui) [-37.47, 174.71] · 432 Hz
+2. Auckland / Pukekohe Nexus [-37.20, 174.90] · 144 Hz
+3. Great Pyramid of Giza [29.9792, 31.1342] · 432 Hz
+4. Bermuda Triangle [25.00, -71.00] · 288 Hz
+5. Dragons Triangle [25.00, 137.00] · 288 Hz
+6. Stonehenge [51.1789, -1.8262] · 216 Hz
+7. Nazca Plateau [-14.73, -75.13] · 144 Hz
+8. Easter Island (Rapa Nui) [-27.1127, -109.3497] · 360 Hz`,
+  },
+  'repoman-pack': {
+    title: 'RepoMan Sovereign Pipeline & Nonary Clock — Manifest',
+    author: 'RepoMan Autonomous Agent (v2.4.0-dragon9)',
+    downloadName: 'repoman-nonary-sample.json',
+    body: `PURE DOMAIN CORE (harmonicEngine):
+- Base Frequency: 432 Hz Pythagorean Tuning
+- Pythagorean Scale: 432 (1:1), 486 (9:8), 546.75 (81:64), 576 (4:3), 648 (3:2), 729 (27:16), 820.125 (243:128), 864 (2:1)
+- Nonary Clock Format: S.NN.B.P (9 sectors x 81 nonads x 9 beats x 9 pulses per 86,400,000 ms solar day)
+- Protected Boundary Gate: Guards CNAME, .nojekyll, vault.json, INDEX.JSON, manifest_*.json, and .mp3 masters against accidental overwrite.`,
   },
 };
 
