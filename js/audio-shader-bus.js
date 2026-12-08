@@ -44,6 +44,7 @@ export class LocalAudioShaderBus {
     for (const id of ids) {
       const el = document.getElementById(id);
       if (el) {
+        this.attachAudioElement(el);
         el.addEventListener("play", () => this.attachAudioElement(el), { passive: true });
       }
     }
