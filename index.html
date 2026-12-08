@@ -6,12 +6,12 @@
   <title>Fluid Motion TV | FlowTouch 3D Beachfront &amp; Dragon 9</title>
   <style>
     :root {
-      --bg: #040913;
-      --panel: rgba(8, 19, 36, 0.88);
+      --bg: #040812;
+      --panel: rgba(8, 14, 26, 0.88);
       --border: rgba(56, 189, 248, 0.35);
       --accent: #38bdf8;
       --gold: #f59e0b;
-      --text: #e2e8f0;
+      --text: #f1f5f9;
       --muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -21,14 +21,14 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.5;
       min-height: 100vh;
-      padding-bottom: 48px;
+      padding-bottom: 56px;
     }
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(4, 9, 19, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(4, 8, 18, 0.94);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
       display: flex;
@@ -37,7 +37,7 @@
       align-items: center;
       justify-content: space-between;
     }
-    .brand { font-weight: 800; letter-spacing: 0.04em; color: var(--accent); }
+    .brand { font-weight: 800; letter-spacing: 0.04em; color: var(--accent); font-size: 14px; }
     .sub { font-size: 12px; color: var(--muted); }
     nav.zones { display: flex; flex-wrap: wrap; gap: 6px; }
     nav.zones button, .btn {
@@ -56,7 +56,7 @@
       border-color: var(--gold);
       color: #fde68a;
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 20px 16px; display: grid; gap: 18px; }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 16px; display: grid; gap: 18px; }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -65,15 +65,19 @@
     }
     h1 { font-size: 24px; margin-bottom: 6px; }
     h2 { font-size: 18px; color: var(--accent); margin-bottom: 10px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .tile {
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.75);
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 10px;
-      padding: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .tier { color: var(--gold); font-weight: 700; font-size: 14px; }
+    .tier { color: var(--gold); font-weight: 800; font-size: 15px; }
     label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
     select, input {
       width: 100%;
@@ -105,7 +109,7 @@
   <header>
     <div>
       <div class="brand" data-en="FLUID MOTION TV · WEST COAST, NEW ZEALAND (TAURANGANUI)" data-jp="フルイド・モーションTV · ニュージーランド西海岸（タウランガヌイ）">FLUID MOTION TV · WEST COAST, NEW ZEALAND (TAURANGANUI)</div>
-      <div class="sub" data-en="26x54m Dragon 9 Synchronise Time · 432Hz / 528Hz · Zero Tracking" data-jp="26×54分 ドラゴン9 同期時間 · 432Hz / 528Hz · トラッキングなし">26x54m Dragon 9 Synchronise Time · 432Hz / 528Hz · Zero Tracking</div>
+      <div class="sub" data-en="26x54m Dragon 9 Synchronise Time · 432Hz / 528Hz · APB &amp; Honolulu Bodyboard Hub" data-jp="26×54分 ドラゴン9 同期時間 · 432Hz / 528Hz · ホノルル・ボディボードハブ">26x54m Dragon 9 Synchronise Time · 432Hz / 528Hz · APB &amp; Honolulu Bodyboard Hub</div>
     </div>
     <nav class="zones" id="zoneNav">
       <button type="button" data-zone="welcome" class="active" data-en="1. Welcome &amp; Viva La Resolution" data-jp="1. ウェルカム＆ビバ・ラ・レゾリューション">1. Welcome &amp; Viva La Resolution</button>
@@ -123,18 +127,22 @@
   <main>
     <section class="card zone-panel" id="zone-welcome">
       <h1 data-en="Welcome — Viva La Resolution" data-jp="ウェルカム — ビバ・ラ・レゾリューション">Welcome — Viva La Resolution</h1>
-      <p class="sub" style="margin-bottom:14px;" data-en="Enter the sovereign West Coast, New Zealand beachfront world — built for independent creators, 432Hz harmonic flow, and local-first media." data-jp="ニュージーランド西海岸の独立クリエイターと432Hzハーモニック・ローカルファースト体験へようこそ。">Enter the sovereign West Coast, New Zealand beachfront world — built for independent creators, 432Hz harmonic flow, and local-first media.</p>
+      <p class="sub" style="margin-bottom:14px;" data-en="West Coast, New Zealand beachfront gateway — 432Hz harmonic flow, direct local MP3 streams, zero tracking, and multi-zone FlowTouch access." data-jp="ニュージーランド西海岸のビーチフロントゲートウェイ — 432Hzハーモニック、ローカルMP3、トラッキングなし。">West Coast, New Zealand beachfront gateway — 432Hz harmonic flow, direct local MP3 streams, zero tracking, and multi-zone FlowTouch access.</p>
       <div class="grid-2">
         <div class="tile">
-          <h2 data-en="Direct Local Audio Streams" data-jp="ローカル音声ストリーム">Direct Local Audio Streams</h2>
-          <p class="sub" style="margin-bottom:8px;">Raw Power — Raw Proof (35% default) &amp; Dawn Mix</p>
-          <audio id="rawPowerAudio" controls preload="none" style="width:100%;margin-bottom:8px;" src="audio/raw-power.mp3"></audio>
-          <audio id="dawnAudio" controls preload="none" style="width:100%;" src="audio/dawn1music.mp3"></audio>
+          <div>
+            <h2 data-en="Direct Local Audio Streams" data-jp="ローカル音声ストリーム">Direct Local Audio Streams</h2>
+            <p class="sub" style="margin-bottom:8px;">Raw Power — Raw Proof (35% default) &amp; Dawn Mix</p>
+            <audio id="rawPowerAudio" controls preload="none" style="width:100%;margin-bottom:8px;" src="audio/raw-power.mp3"></audio>
+            <audio id="dawnAudio" controls preload="none" style="width:100%;" src="audio/dawn1music.mp3"></audio>
+          </div>
         </div>
         <div class="tile">
-          <h2 data-en="Dragon 9 Live Clock Readout" data-jp="ドラゴン9 同期クロック">Dragon 9 Live Clock Readout</h2>
-          <p id="d9ClockDisplay" class="tier" style="font-size:18px;margin:8px 0;">Calculating 26x54m cycle...</p>
-          <p class="sub">Twin 18m Apex windows: 11:51–12:09 &amp; 23:51–00:09.</p>
+          <div>
+            <h2 data-en="Dragon 9 Live Clock Readout" data-jp="ドラゴン9 同期クロック">Dragon 9 Live Clock Readout</h2>
+            <p id="d9ClockDisplay" class="tier" style="font-size:18px;margin:8px 0;">Calculating 26x54m cycle...</p>
+            <p class="sub">Twin 18m Apex windows: 11:51–12:09 &amp; 23:51–00:09.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -143,44 +151,76 @@
       <h2 data-en="Tauranganui Beachfront Horizon" data-jp="タウランガヌイ・ビーチフロント">Tauranganui Beachfront Horizon</h2>
       <p class="sub" style="margin-bottom:12px;" data-en="West Coast, New Zealand swell lines, tide rhythm, and direct entry into the 3D spatial engine." data-jp="ニュージーランド西海岸のうねりと3D空間エンジンへのゲートウェイ。">West Coast, New Zealand swell lines, tide rhythm, and direct entry into the 3D spatial engine.</p>
       <div class="grid-3">
-        <div class="tile"><strong>Swell &amp; Drop-Knee Lineup</strong><p class="sub">West Coast bar &amp; beach break sessions tuned to 432Hz.</p></div>
-        <div class="tile"><strong>27-Agent Creative Roster</strong><p class="sub">Papa, Grandma, Nina, RepoMan, Aria, Blaze, Cipher &amp; Dash.</p></div>
-        <div class="tile"><strong>Spatial WebGL Viewer</strong><p class="sub"><a href="webgl.html" style="color:var(--accent);">Open webgl.html &rarr;</a></p></div>
+        <div class="tile"><div><strong>Swell &amp; Drop-Knee Lineup</strong><p class="sub">West Coast bar &amp; beach break sessions tuned to 432Hz.</p></div></div>
+        <div class="tile"><div><strong>27-Agent Creative Roster</strong><p class="sub">Papa, Grandma, Nina, RepoMan, Aria, Blaze, Cipher &amp; Dash.</p></div></div>
+        <div class="tile"><div><strong>Spatial WebGL Viewer</strong><p class="sub"><a href="webgl.html" style="color:var(--accent);">Open webgl.html &rarr;</a></p></div></div>
       </div>
     </section>
 
     <section class="card zone-panel hidden" id="zone-bodyboard">
-      <h2 data-en="Honolulu Bodyboard Shop &amp; Biometric Shaper Matcher" data-jp="ホノルル・ボディボードショップ＆シェイパー適合">Honolulu Bodyboard Shop &amp; Biometric Shaper Matcher</h2>
-      <p class="sub" style="margin-bottom:14px;" data-en="Featuring Jacob Romero's shop, Science Bodyboards (Mike Stewart), Hubboards (Jeff Hubbard), NMD (Nick Meseritz Designs), Dolphin bodyboards from Japan, and APB. Biometric rider-to-shaper matching concept credited to Jesa." data-jp="ジェイコブ・ロメロのショップ、Science（マイク・スチュワート）、Hubboards（ジェフ・ハバード）、NMD、日本のDolphin、APBを網羅。ライダー適合コンセプトはJesaにクレジット。">Featuring Jacob Romero's shop, Science Bodyboards (Mike Stewart), Hubboards (Jeff Hubbard), NMD (Nick Meseritz Designs), Dolphin bodyboards from Japan, and APB. Biometric rider-to-shaper matching concept credited to Jesa.</p>
-      <div class="grid-2">
+      <h2 data-en="Honolulu Bodyboard Shop &amp; APB Biometric Shaper Matcher" data-jp="ホノルル・ボディボードショップ＆APBシェイパー適合">Honolulu Bodyboard Shop &amp; APB Biometric Shaper Matcher</h2>
+      <p class="sub" style="margin-bottom:14px;" data-en="Supporting Mike Stewart, Jacob Romero, Hubboards (Jeff Hubbard), NMD (Nick Meseritz Designs), Dolphin bodyboards from Japan, and the Association for the Progression of Bodyboarding (APB). Biometric rider-to-shaper matching concept credited to Jesa." data-jp="マイク・スチュワート、ジェイコブ・ロメロ、Hubboards（ジェフ・ハバード）、NMD、日本のDolphin、APBをサポート。ライダー適合コンセプトはJesaにクレジット。">Supporting Mike Stewart, Jacob Romero, Hubboards (Jeff Hubbard), NMD (Nick Meseritz Designs), Dolphin bodyboards from Japan, and the Association for the Progression of Bodyboarding (APB). Biometric rider-to-shaper matching concept credited to Jesa.</p>
+
+      <div class="grid-3" style="margin-bottom:16px;">
         <div class="tile">
-          <h2 style="font-size:15px;">Featured Bodyboard Lines</h2>
-          <ul style="padding-left:18px;font-size:13px;display:grid;gap:6px;">
-            <li><strong>Jacob Romero Hawaii Shop</strong> — Honolulu showcase &amp; custom prone/DK lines</li>
-            <li><strong>Science Bodyboards (Mike Stewart)</strong> — High-speed hollow &amp; reef templates</li>
-            <li><strong>Hubboards (Jeff Hubbard)</strong> — All-around &amp; aerial progression shapes</li>
-            <li><strong>NMD (Nick Meseritz Designs)</strong> — Precision drop-knee &amp; pocket control</li>
-            <li><strong>Dolphin Bodyboards (Japan)</strong> — Japanese craftsmanship &amp; coastal shapes</li>
-            <li><strong>APB (Association of Professional Bodyboarding)</strong> — Tour archive &amp; performance specs</li>
-          </ul>
+          <div>
+            <span class="sub">PRO MODEL</span>
+            <h3>Science Mike 7-7 PP</h3>
+            <p class="sub">Mike Stewart signature template for speed &amp; projection.</p>
+            <div class="tier">$540</div>
+          </div>
+          <a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Science+Mike+7-7+PP+Bodyboard&amount=540.00&currency_code=USD">Buy via PayPal ($540)</a>
         </div>
         <div class="tile">
-          <h2 style="font-size:15px;">Biometric Rider-to-Shaper Matcher (Concept Credit: Jesa)</h2>
-          <label for="riderStance">Riding Stance</label>
-          <select id="riderStance">
-            <option value="dropknee">Drop-Knee (DK)</option>
-            <option value="prone">Prone / Barrel Hunter</option>
-            <option value="hybrid">Prone + DK Hybrid</option>
-          </select>
-          <label for="riderHeight">Rider Height (cm)</label>
-          <input id="riderHeight" type="number" value="178" min="130" max="220" />
-          <label for="wavePower">Wave Power</label>
-          <select id="wavePower">
-            <option value="punchy">Punchy Hollow / Beach &amp; Reef</option>
-            <option value="cruisy">Long Wall / Rolling Swell</option>
-          </select>
-          <button type="button" class="btn gold" id="matchShaperBtn">Calculate Shaper &amp; Board Match</button>
-          <p id="shaperResult" style="margin-top:10px;font-size:13px;color:#fde68a;"></p>
+          <div>
+            <span class="sub">PRO MODEL</span>
+            <h3>Hubboards Dubb Edition</h3>
+            <p class="sub">Jeff Hubbard high-performance contours &amp; aerial pop.</p>
+            <div class="tier">$270</div>
+          </div>
+          <a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Hubboards+Dubb+Edition+Bodyboard&amount=270.00&currency_code=USD">Buy via PayPal ($270)</a>
+        </div>
+        <div class="tile">
+          <div>
+            <span class="sub">HAWAIIAN LEGACY</span>
+            <h3>Jacob Romero Signature</h3>
+            <p class="sub">Honolulu shop &amp; No. 6 bat-tail high-flyer line (with NMD &amp; Dolphin Japan).</p>
+            <div class="tier">$270</div>
+          </div>
+          <a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Jacob+Romero+Signature+Bodyboard&amount=270.00&currency_code=USD">Buy via PayPal ($270)</a>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="tile">
+          <div>
+            <h2 style="font-size:15px;">APB &amp; Shaper Lineup</h2>
+            <ul style="padding-left:18px;font-size:13px;display:grid;gap:6px;">
+              <li><strong>Association for the Progression of Bodyboarding (APB)</strong> — Global tour &amp; progression</li>
+              <li><strong>Science Bodyboards (Mike Stewart)</strong> — Hollow reef &amp; barrel templates</li>
+              <li><strong>Hubboards (Jeff Hubbard)</strong> — Aerial &amp; high-performance shapes</li>
+              <li><strong>Jacob Romero Hawaii Shop</strong> — Honolulu flagship &amp; signature shapes</li>
+              <li><strong>NMD (Nick Meseritz Designs) &amp; Dolphin Bodyboards (Japan)</strong> — DK &amp; coastal craft</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tile">
+          <div>
+            <h2 style="font-size:15px;">Biometric Rider-to-Shaper Matcher (Concept Credit: Jesa)</h2>
+            <label for="riderHeight">Rider Height (cm)</label>
+            <input id="riderHeight" type="number" value="178" min="130" max="220" />
+            <label for="riderWeight">Rider Weight (kg)</label>
+            <input id="riderWeight" type="number" value="75" min="35" max="150" />
+            <label for="riderStyle">Primary Skill &amp; Wave Style</label>
+            <select id="riderStyle">
+              <option value="heavy">Heavy Slab / Pipeline Chargers (High Speed / Pro)</option>
+              <option value="aerial">High-Flying Airs &amp; Recoil (Jacob Romero Style)</option>
+              <option value="dropknee">Drop-Knee &amp; Carving Transitions</option>
+              <option value="allround">All-Rounder / Everyday Progression</option>
+            </select>
+            <button type="button" class="btn gold" id="matchShaperBtn">Find Shaper Match &amp; Board Recommendation</button>
+            <p id="matchResult" style="margin-top:10px;font-size:13px;color:#fde68a;"></p>
+          </div>
         </div>
       </div>
     </section>
@@ -189,9 +229,9 @@
       <h2 data-en="Surfboard Shop" data-jp="サーフボードショップ">Surfboard Shop</h2>
       <p class="sub" style="margin-bottom:12px;" data-en="West Coast twin-fin, performance thruster, and long-glide hulls paired with biometric wave-energy profiles." data-jp="西海岸のツインフィン・パフォーマンス＆クルーズボード。">West Coast twin-fin, performance thruster, and long-glide hulls paired with biometric wave-energy profiles.</p>
       <div class="grid-3">
-        <div class="tile"><strong>Tauranganui Twin-Keel</strong><p class="sub">Fast down-the-line trim for hollow West Coast banks.</p></div>
-        <div class="tile"><strong>Dragon 9 Performance Short</strong><p class="sub">Responsive rocker and rail release for steep sections.</p></div>
-        <div class="tile"><strong>9'2&quot; Sunset Glide</strong><p class="sub">Early wave entry and smooth noseride stability.</p></div>
+        <div class="tile"><div><strong>Tauranganui Twin-Keel</strong><p class="sub">Fast down-the-line trim for hollow West Coast banks.</p></div></div>
+        <div class="tile"><div><strong>Dragon 9 Performance Short</strong><p class="sub">Responsive rocker and rail release for steep sections.</p></div></div>
+        <div class="tile"><div><strong>9'2&quot; Sunset Glide</strong><p class="sub">Early wave entry and smooth noseride stability.</p></div></div>
       </div>
     </section>
 
@@ -200,21 +240,27 @@
       <p class="sub" style="margin-bottom:14px;" data-en="Ebooks &amp; software packages by Dr. Agonine (Distinguished Thoughts) and Fluid Motion TV in harmonic tiers ($3 to $5,400) routed to fluidmotion.tv@gmail.com." data-jp="Dr. Agonine（Distinguished Thoughts）およびFluid Motion TVのデジタル作品・ソフトウェア（$3〜$5,400、fluidmotion.tv@gmail.com）。">Ebooks &amp; software packages by Dr. Agonine (Distinguished Thoughts) and Fluid Motion TV in harmonic tiers ($3 to $5,400) routed to fluidmotion.tv@gmail.com.</p>
       <div class="grid-3">
         <div class="tile">
-          <div class="tier">$3 · Tier 3</div>
-          <strong>Distinguished Thoughts Vol. I (Ebook)</strong>
-          <p class="sub" style="margin:6px 0 10px;">Dr. Agonine field notes &amp; aphorisms.</p>
+          <div>
+            <div class="tier">$3 · Tier 3</div>
+            <strong>Distinguished Thoughts Vol. I (Ebook)</strong>
+            <p class="sub">Dr. Agonine field notes &amp; aphorisms.</p>
+          </div>
           <a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Distinguished+Thoughts+Vol+1+Ebook&amount=3.00&currency_code=USD">PayPal $3</a>
         </div>
         <div class="tile">
-          <div class="tier">$54 · Tier 54</div>
-          <strong>Dragon 9 Chronos &amp; Harmonic Pack</strong>
-          <p class="sub" style="margin:6px 0 10px;">26x54m clock &amp; 432Hz tuning toolkit.</p>
+          <div>
+            <div class="tier">$54 · Tier 54</div>
+            <strong>Dragon 9 Chronos &amp; Harmonic Pack</strong>
+            <p class="sub">26x54m clock &amp; 432Hz tuning toolkit.</p>
+          </div>
           <a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Dragon+9+Chronos+Harmonic+Pack&amount=54.00&currency_code=USD">PayPal $54</a>
         </div>
         <div class="tile">
-          <div class="tier">$540 · Tier 540</div>
-          <strong>FlowTouch Spatial Studio Suite</strong>
-          <p class="sub" style="margin:6px 0 10px;">3D beachfront &amp; biometric shaper bundle.</p>
+          <div>
+            <div class="tier">$540 · Tier 540</div>
+            <strong>FlowTouch Spatial Studio Suite</strong>
+            <p class="sub">3D beachfront &amp; biometric shaper bundle.</p>
+          </div>
           <a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=FlowTouch+Spatial+Studio+Suite&amount=540.00&currency_code=USD">PayPal $540</a>
         </div>
       </div>
@@ -247,16 +293,28 @@
     });
 
     document.getElementById("matchShaperBtn").addEventListener("click", () => {
-      const stance = document.getElementById("riderStance").value;
-      const height = Number(document.getElementById("riderHeight").value) || 178;
-      const power = document.getElementById("wavePower").value;
-      const lenIn = Math.round((height * 0.235) * 10) / 10;
-      let rec = "Science Bodyboards (Mike Stewart) prone template";
-      if (stance === "dropknee") rec = "NMD (Nick Meseritz Designs) & Dolphin Japan DK profile";
-      else if (stance === "hybrid") rec = "Hubboards (Jeff Hubbard) or Jacob Romero Hawaii Shop hybrid";
-      if (power === "cruisy") rec += " with relaxed flex for long rolling walls";
-      document.getElementById("shaperResult").textContent =
-        `Target length ~${lenIn}" · Match: ${rec} (Concept credit: Jesa).`;
+      const h = Number(document.getElementById("riderHeight").value);
+      const w = Number(document.getElementById("riderWeight").value);
+      const style = document.getElementById("riderStyle").value;
+      const out = document.getElementById("matchResult");
+      if (!h || !w) {
+        out.textContent = "Please enter both height (cm) and weight (kg) for shaper matching.";
+        return;
+      }
+      let board = 'Science Mike 7-7 PP 42"';
+      let note = "Tuned for heavy water projection and speed (Mike Stewart / APB lineage).";
+      if (style === "aerial") {
+        board = 'Jacob Romero Signature No. 6 Bat Tail 41.5"';
+        note = "Optimized for explosive airs, recoil, and pocket snaps (Hubboards / Jacob Romero).";
+      } else if (style === "dropknee") {
+        board = 'NMD / Dolphin Japan Drop-Knee Shape 42.5"';
+        note = "Built for drop-knee stance balance and carving transitions.";
+      } else if (style === "allround") {
+        board = 'Hubboards Dubb Edition / All-Rounder 41.5"';
+        note = "Versatile everyday progression across beach and reef breaks.";
+      }
+      const lenIn = Math.round((h * 0.235) * 10) / 10;
+      out.textContent = `Match (${h}cm / ${w}kg · ~${lenIn}" target): ${board} — ${note} (Concept credit: Jesa).`;
     });
 
     function tickD9() {
