@@ -360,5 +360,52 @@
       requestAnimationFrame(draw2d);
     }
   </script>
+<!-- FMTV_WORLD_ENVIRONMENT_ENGINE -->
+<script type="module">
+  import * as THREE from './js/three.module.js';
+  import { LocalAudioShaderBus } from './js/audio-shader-bus.js';
+  import { buildWorldEnvironment } from './js/world-environment-engine.js';
+
+  const canvas = document.getElementById('fmtv-world-canvas') || (() => {
+    const c = document.createElement('canvas');
+    c.id = 'fmtv-world-canvas';
+    c.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:5;';
+    document.body.prepend(c);
+    return c;
+  })();
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 200);
+  camera.position.set(0, 2.2, 8.5);
+  camera.lookAt(0, 0.5, -10);
+
+  const bus = new LocalAudioShaderBus(256);
+  bus.attachByIds(['rawPowerAudio', 'dawnAudio']);
+  const world = buildWorldEnvironment(scene, bus.uniforms);
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  const t0 = performance.now();
+  let prev = t0;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (now - prev) / 1000);
+    const elapsed = (now - t0) / 1000;
+    prev = now;
+    const u = bus.update(elapsed, dt);
+    world.update(elapsed, u);
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+</script>
+
 </body>
 </html>
