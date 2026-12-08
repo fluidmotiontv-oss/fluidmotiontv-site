@@ -1,463 +1,610 @@
 <!DOCTYPE html>
-<html lang="en"><!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fluid Motion TV &bull; 3D Cyber-Tiki Tunnel & Waves Masterclass</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --neon-cyan: #00f3ff;
-            --neon-magenta: #ff007f;
-            --neon-purple: #9d00ff;
-            --tiki-gold: #ffb700;
-            --dark-bg: #010104;
-            --glass-bg: rgba(10, 10, 25, 0.85);
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body, html {
-            width: 100%; height: 100%;
-            overflow: hidden;
-            background-color: var(--dark-bg);
-            font-family: 'Rajdhani', sans-serif;
-            color: #fff;
-        }
-        #webgl-container {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            z-index: 1;
-        }
-        .ui-overlay {
-            position: relative;
-            z-index: 10;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 20px;
-            pointer-events: none;
-        }
-        header, .interactive-zone, footer {
-            pointer-events: auto;
-        }
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--glass-bg);
-            border: 1px solid rgba(0, 243, 255, 0.4);
-            padding: 14px 24px;
-            border-radius: 12px;
-            backdrop-filter: blur(12px);
-            box-shadow: 0 0 25px rgba(0, 243, 255, 0.15);
-        }
-        .brand-box h1 {
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 900;
-            font-size: 1.4rem;
-            letter-spacing: 2px;
-            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-magenta), var(--tiki-gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 20px rgba(0,243,255,0.4);
-        }
-        .node-tag {
-            font-size: 0.75rem;
-            color: var(--tiki-gold);
-            letter-spacing: 1px;
-            font-family: 'Orbitron', sans-serif;
-        }
-        .nav-links {
-            display: flex;
-            gap: 12px;
-        }
-        .nav-links a {
-            color: var(--neon-cyan);
-            text-decoration: none;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.8rem;
-            padding: 8px 14px;
-            border: 1px solid var(--neon-cyan);
-            border-radius: 6px;
-            background: rgba(0,243,255,0.1);
-            transition: all 0.3s ease;
-        }
-        .nav-links a:hover {
-            background: var(--neon-cyan);
-            color: var(--dark-bg);
-            box-shadow: 0 0 15px var(--neon-cyan);
-        }
-        .main-controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            width: 100%;
-        }
-        .controls-panel, .shop-panel {
-            background: var(--glass-bg);
-            border: 1px solid rgba(0, 243, 255, 0.3);
-            border-radius: 12px;
-            padding: 18px;
-            backdrop-filter: blur(12px);
-            box-shadow: 0 0 30px rgba(157,0,255,0.25);
-            max-width: 360px;
-            width: 100%;
-        }
-        .controls-panel h2, .shop-panel h2 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1rem;
-            margin-bottom: 10px;
-            color: var(--neon-cyan);
-            border-bottom: 1px solid rgba(0,243,255,0.2);
-            padding-bottom: 6px;
-        }
-        .audio-player {
-            width: 100%;
-            margin-bottom: 12px;
-            accent-color: var(--neon-magenta);
-        }
-        .playlist-info {
-            font-size: 0.8rem;
-            color: var(--tiki-gold);
-            font-family: 'Orbitron', sans-serif;
-            margin-bottom: 8px;
-        }
-        .btn-group {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-        button {
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--neon-purple), var(--neon-magenta));
-            border: none;
-            color: #fff;
-            padding: 10px;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            font-size: 0.8rem;
-        }
-        button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 15px var(--neon-magenta);
-        }
-        .shop-items {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            max-height: 200px;
-            overflow-y: auto;
-        }
-        .shop-item {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 6px;
-            padding: 8px 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .shop-item h3 { font-size: 0.85rem; font-family: 'Orbitron', sans-serif; color: #fff; }
-        .shop-item p { font-size: 0.75rem; color: rgba(255,255,255,0.6); }
-        .price-tag { font-family: 'Orbitron', sans-serif; color: var(--tiki-gold); font-size: 0.8rem; font-weight: 700; }
-        .buy-btn { background: linear-gradient(135deg, #00f3ff, #0066ff); font-size: 0.7rem; padding: 5px 10px; }
-        footer {
-            text-align: center;
-            font-size: 0.8rem;
-            color: rgba(255,255,255,0.6);
-            background: var(--glass-bg);
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid rgba(0,243,255,0.2);
-        }
-        footer a { color: var(--neon-cyan); text-decoration: none; }
-    </style>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Fluid Motion TV · FlowTouch 3D Spatial Storefront | eBooks &amp; Data Packs</title>
+  <meta name="description" content="Fluid Motion TV (fluidmotiontv.site) — Maximised FlowTouch 3D spatial world, Dr. Agonine's Distinguished Thoughts eBooks, Sovereign Data Packs, 432Hz/528Hz audio, and Dragon 9 26x54m time." />
+  <meta name="theme-color" content="#040812" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./fluidmotiontv-site (1)/assets/icons/favicon-32.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #040812;
+      --panel: rgba(7, 14, 28, 0.84);
+      --border: rgba(56, 189, 248, 0.36);
+      --cyan: #38bdf8;
+      --neon: #00f0ff;
+      --gold: #fbbf24;
+      --emerald: #34d399;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 1; touch-action: none; }
+
+    .hud-layer {
+      position: fixed; inset: 0; z-index: 20; pointer-events: none;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 12px; gap: 10px;
+      transition: opacity 0.28s ease;
+    }
+    body.zen-mode .hud-layer > *:not(.zen-restore-bar) { opacity: 0; pointer-events: none !important; }
+    .zen-restore-bar {
+      display: none; position: fixed; top: 12px; right: 12px; z-index: 60; pointer-events: auto;
+    }
+    body.zen-mode .zen-restore-bar { display: block; }
+
+    .glass {
+      pointer-events: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    header.top-hud {
+      padding: 10px 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand {
+      font-weight: 900; font-size: 13px; letter-spacing: 0.06em; color: var(--neon);
+      cursor: pointer; user-select: none;
+    }
+    .brand-sub { font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .d9-pill {
+      color: var(--gold); font-weight: 800; font-family: ui-monospace, SFMono-Regular, monospace;
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 2px 8px; border-radius: 999px; font-size: 11px;
+    }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .btn {
+      cursor: pointer; border: 1px solid var(--border);
+      background: rgba(14, 116, 144, 0.25); color: var(--text);
+      border-radius: 9px; padding: 6px 10px; font-size: 11.5px; font-weight: 700;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+      transition: all 0.18s ease;
+    }
+    .btn:hover { background: rgba(56, 189, 248, 0.28); border-color: var(--neon); transform: translateY(-1px); }
+    .btn.active { background: rgba(0, 240, 255, 0.24); border-color: var(--neon); color: #cffafe; }
+    .btn.gold {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.35), rgba(251, 191, 36, 0.2));
+      border-color: var(--gold); color: #fef3c7;
+    }
+    .btn.emerald {
+      background: rgba(16, 185, 129, 0.22); border-color: var(--emerald); color: #d1fae5;
+    }
+
+    .mid-row {
+      flex: 1; min-height: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
+      pointer-events: none;
+    }
+
+    .spotlight-card {
+      width: 340px; max-width: calc(100vw - 24px); padding: 14px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .spot-head { display: flex; gap: 11px; align-items: center; }
+    .spot-cover {
+      width: 64px; height: 84px; object-fit: cover; border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.45); flex-shrink: 0;
+    }
+    .spot-kind { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--neon); font-weight: 800; }
+    .spot-title { font-size: 14px; font-weight: 800; line-height: 1.25; margin: 2px 0; }
+    .spot-price { font-size: 17px; font-weight: 900; color: var(--gold); }
+    .spot-price span { font-size: 11px; color: var(--muted); text-decoration: line-through; font-weight: 500; margin-left: 6px; }
+    .spot-desc { font-size: 12px; color: #cbd5e1; line-height: 1.42; }
+    .spot-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .spot-nav { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+
+    .hover-badge {
+      position: fixed; top: 82px; left: 50%; transform: translateX(-50%); z-index: 25;
+      pointer-events: none; padding: 6px 14px; border-radius: 999px;
+      background: rgba(6, 14, 28, 0.9); border: 1px solid var(--neon);
+      font-size: 12px; font-weight: 700; color: #e0f2fe; display: none;
+    }
+
+    .bottom-hud {
+      padding: 10px 14px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .audio-deck { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .audio-deck audio { height: 30px; max-width: 220px; accent-color: var(--neon); }
+    .telem-meta { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11px; color: #cbd5e1; }
+
+    /* CATALOG DRAWER */
+    .catalog-drawer {
+      position: fixed; inset: 12px; z-index: 50; display: none; flex-direction: column;
+      background: rgba(5, 11, 24, 0.96); border: 1px solid var(--border); border-radius: 16px;
+      backdrop-filter: blur(18px); padding: 18px; overflow: hidden;
+    }
+    .catalog-drawer.open { display: flex; }
+    .drawer-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      padding-bottom: 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .drawer-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+    .drawer-scroll { flex: 1; overflow-y: auto; padding-right: 4px; }
+    .prod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; }
+    .prod-card {
+      background: rgba(12, 22, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.26);
+      border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .prod-card-top { display: flex; gap: 10px; }
+    .prod-card img { width: 66px; height: 90px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14); flex-shrink: 0; }
+    .prod-list { list-style: none; font-size: 11.5px; color: #cbd5e1; display: grid; gap: 4px; }
+    .prod-list li::before { content: "◆ "; color: var(--neon); font-size: 9px; }
+
+    .shaper-box {
+      background: rgba(12, 22, 42, 0.85); border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px; padding: 14px; margin-top: 12px;
+    }
+    .shaper-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 10px 0; }
+    .shaper-inputs label { font-size: 11px; color: var(--muted); display: block; margin-bottom: 4px; }
+    .shaper-inputs input, .shaper-inputs select {
+      width: 100%; padding: 7px 9px; border-radius: 7px; border: 1px solid var(--border);
+      background: #040a17; color: var(--text); font-size: 13px;
+    }
+
+    #kombucha-toast {
+      display: none; position: fixed; bottom: 78px; left: 16px; z-index: 80;
+      background: #082f49; border: 1px solid var(--gold); color: #fef08a;
+      padding: 10px 14px; border-radius: 10px; font-size: 12px; font-weight: 800;
+    }
+
+    @media (max-width: 760px) {
+      .spotlight-card { width: 100%; }
+      .audio-deck audio { max-width: 165px; }
+    }
+  </style>
 </head>
 <body>
-    <div id="webgl-container"></div>
-    
-    <div class="ui-overlay">
-        <header>
-            <div class="brand-box">
-                <h1>FLUID MOTION TV</h1>
-                <div class="node-tag">RAW POWER &bull; RAW PROOF</div>
-            </div>
-            <div class="nav-links">
-                <a href="https://dragon9.online" target="_blank">Dragon Nine Online</a>
-                <a href="#shop" onclick="alert('Exploring 3D Cyber-Tiki Merch Hub!');">Shop Hub</a>
-            </div>
-        </header>
+  <canvas id="stage"></canvas>
+  <div id="hoverBadge" class="hover-badge"></div>
 
-        <div class="main-controls">
-            <div class="controls-panel">
-                <h2>3D TUNNEL & WAVE LAB</h2>
-                <div class="playlist-info" id="now-playing">Now Playing: Raw Power</div>
-                <audio id="audio" class="audio-player" controls crossorigin="anonymous">
-                    <source src="raw_power.mp3" type="audio/mp3">
-                    Your browser does not support the audio element.
-                </audio>
-                <div class="btn-group">
-                    <button id="btn-mode">Morph 3D</button>
-                    <button id="btn-next">Next Track</button>
-                </div>
-            </div>
+  <div class="zen-restore-bar">
+    <button type="button" class="btn gold" id="exitZenBtn">Show HUD</button>
+  </div>
 
-            <div class="shop-panel">
-                <h2>3D MERCH SHOP HUB</h2>
-                <div class="shop-items">
-                    <div class="shop-item">
-                        <div>
-                            <h3>Cyber-Tiki 3D Hoodie</h3>
-                            <p>Neon embroidered fleece</p>
-                        </div>
-                        <div>
-                            <div class="price-tag">$65.00</div>
-                            <button class="buy-btn" onclick="alert('Purchased Cyber-Tiki Hoodie!');">Buy</button>
-                        </div>
-                    </div>
-                    <div class="shop-item">
-                        <div>
-                            <h3>Raw Proof Vinyl LP</h3>
-                            <p>Stoner Hip Hop Mix</p>
-                        </div>
-                        <div>
-                            <div class="price-tag">$35.00</div>
-                            <button class="buy-btn" onclick="alert('Purchased Raw Proof Vinyl!');">Buy</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <div class="hud-layer">
+    <header class="glass top-hud">
+      <div>
+        <div class="brand" id="brandTrigger"
+          data-en="FLUID MOTION TV · WEST COAST, NEW ZEALAND (TAURANGANUI)"
+          data-jp="フルイド・モーションTV · ニュージーランド西海岸（タウランガヌイ）">
+          FLUID MOTION TV · WEST COAST, NEW ZEALAND (TAURANGANUI)
         </div>
+        <div class="brand-sub">
+          <span class="d9-pill" id="d9ClockDisplay">D9 SYNC 432Hz</span>
+          <span id="subTagline"
+            data-en="Click any 3D eBook or Data Pack crystal · Drag to orbit · Zero tracking"
+            data-jp="3D電子書籍・データパックをクリック · ドラッグで回転 · トラッキングなし">
+            Click any 3D eBook or Data Pack crystal · Drag to orbit · Zero tracking
+          </span>
+        </div>
+      </div>
 
-        <footer>
-            Fluid Motion TV &bull; Master Hub &bull; <a href="https://dragon9.online" target="_blank">Dragon Nine Online</a>
-        </footer>
+      <div class="toolbar">
+        <button type="button" class="btn gold" id="openCatalogBtn">eBooks &amp; Data Packs Store</button>
+        <a class="btn emerald" href="./store.html">Full Catalog Page</a>
+        <button type="button" class="btn" id="camShowcaseBtn" data-cam="showcase">3D Stage</button>
+        <button type="button" class="btn" id="camOceanBtn" data-cam="ocean">Ocean</button>
+        <button type="button" class="btn" id="camObsBtn" data-cam="observatory">Observatory</button>
+        <button type="button" class="btn" id="camZonesBtn" data-cam="zones">14 Zones</button>
+        <button type="button" class="btn" id="qualityBtn" title="Cycle Graphics Fidelity">GFX: ULTRA</button>
+        <button type="button" class="btn" id="langBtn">EN / 日本語</button>
+        <button type="button" class="btn" id="zenBtn">Zen View</button>
+        <button type="button" class="btn gold" id="openCartBtn">Cart (<span id="cartCount">0</span>)</button>
+      </div>
+    </header>
+
+    <div class="mid-row">
+      <aside class="glass spotlight-card" aria-label="Featured 3D Product Spotlight">
+        <div class="spot-head">
+          <img id="spotCover" class="spot-cover" src="./fm-storefront-pwa/src/assets/images/sovereign_tier1_cover_1790840939593.jpg" alt="Product cover" />
+          <div>
+            <div class="spot-kind" id="spotKind">eBook · Dr. Agonine / Collective</div>
+            <div class="spot-title" id="spotTitle">Guide to Sovereign Media: Vol. 1</div>
+            <div class="spot-price" id="spotPrice">US$9 <span>US$27</span></div>
+          </div>
+        </div>
+        <p class="spot-desc" id="spotDesc"></p>
+        <div class="spot-actions">
+          <button type="button" class="btn gold" id="spotBuyBtn">Buy via PayPal</button>
+          <button type="button" class="btn emerald" id="spotCartBtn">+ Add to Cart</button>
+          <button type="button" class="btn" id="spotSampleBtn">Read Excerpt</button>
+          <button type="button" class="btn" id="spotAllBtn">All 15 Tiers &rarr;</button>
+        </div>
+        <div class="spot-nav">
+          <button type="button" class="btn" id="spotPrevBtn">&larr; Prev 3D Item</button>
+          <span id="spotIndexLabel">2 / 9</span>
+          <button type="button" class="btn" id="spotNextBtn">Next 3D Item &rarr;</button>
+        </div>
+      </aside>
     </div>
 
-    <script>
-        // Dual-Track Audio Playlist
-        const playlist = [
-            { src: "raw_power.mp3", title: "Raw Power" },
-            { src: "20260724 - Gypsy Children of smoke Vol. 2 (Cypress Hill Inspired) Stoner hip hop mix [bI8T0YQSqgY].m4a", title: "Gypsy Children of Smoke" }
-        ];
-        let currentTrackIndex = 0;
-        const audio = document.getElementById('audio');
-        const nowPlayingEl = document.getElementById('now-playing');
+    <footer class="glass bottom-hud">
+      <div class="audio-deck">
+        <button type="button" class="btn active" data-track="./audio/raw-power.mp3" data-title="Raw Power — Raw Proof (35%)">Raw Power</button>
+        <button type="button" class="btn" data-track="./audio/dawn1music.mp3" data-title="Dawn (432Hz Ambient)">Dawn</button>
+        <button type="button" class="btn" data-track="./audio/dawn-rainstar.mp3" data-title="Dawn Rainstar">Rainstar</button>
+        <audio id="fmtvAudioDeck" controls preload="none" src="./audio/raw-power.mp3"></audio>
+        <button type="button" class="btn emerald" id="synth432Btn">432Hz Synth: OFF</button>
+        <button type="button" class="btn" id="synth528Btn">528Hz</button>
+      </div>
+      <div class="telem-meta">
+        <span id="obsTelem">West Coast NZ · LST --h --m --s</span> ·
+        <a href="./webgl.html" style="color:var(--cyan);text-decoration:none;font-weight:700;">14-Zone Observatory</a> ·
+        <a href="https://dragon9.online" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;font-weight:700;">dragon9.online</a>
+      </div>
+    </footer>
+  </div>
 
-        function loadTrack(index) {
-            currentTrackIndex = index % playlist.length;
-            audio.src = playlist[currentTrackIndex].src;
-            nowPlayingEl.textContent = "Now Playing: " + playlist[currentTrackIndex].title;
-            audio.play().catch(e => console.log("Autoplay waiting for interaction"));
-        }
+  <!-- FULL STOREFRONT & 14-ZONE DRAWER -->
+  <section id="catalogDrawer" class="catalog-drawer" aria-label="eBooks, Data Packs, and 14-Zone Storefront">
+    <div class="drawer-head">
+      <div>
+        <h2 style="font-size:19px;color:var(--neon);">Fluid Motion TV — eBooks, Data Packs &amp; Sovereign Suites</h2>
+        <p style="font-size:12px;color:var(--muted);">All USD pricing in multiples of 3 &amp; 9 ($3–$5,400) · Instant PayPal checkout to <code style="color:var(--gold);">fluidmotion.tv@gmail.com</code> · Mints Deniro 9 reward entry</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="btn gold" id="drawerCartBtn">View Cart (<span id="drawerCartCount">0</span>)</button>
+        <button type="button" class="btn" id="closeCatalogBtn">Close ✕</button>
+      </div>
+    </div>
 
-        audio.addEventListener('ended', () => {
-            loadTrack(currentTrackIndex + 1);
-        });
+    <div class="drawer-tabs" id="drawerTabs">
+      <button type="button" class="btn active" data-tab="all">All Catalog (15)</button>
+      <button type="button" class="btn" data-tab="ebooks">eBooks ($3–$54)</button>
+      <button type="button" class="btn" data-tab="datapacks">Data Packs ($9–$54)</button>
+      <button type="button" class="btn" data-tab="suites">Sovereign Suites ($270–$5,400)</button>
+      <button type="button" class="btn" data-tab="bodyboards">Honolulu Bodyboards &amp; Shaper</button>
+      <button type="button" class="btn" data-tab="zones">14-Zone Complex</button>
+    </div>
 
-        document.getElementById('btn-next').addEventListener('click', () => {
-            loadTrack(currentTrackIndex + 1);
-        });
+    <div class="drawer-scroll" id="drawerContent"></div>
+  </section>
 
-        // --- TRUE 3D THREE.JS WEBGL SETUP WITH TUNNEL & OCEAN WAVES ---
-        const container = document.getElementById('webgl-container');
-        const scene = new THREE.Scene();
-        scene.fog = new THREE.FogExp2(0x010104, 0.025);
+  <div id="kombucha-toast" data-secret="432HZ-KOMBUCHA-DRAGON9">432HZ KOMBUCHA BREW UNLOCKED // DRAGON 9</div>
 
-        const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 1000);
-        camera.position.set(0, 3, 10);
+  <script type="module">
+    import { getDragon9Time } from './js/dragon9-clock.js';
+    import { PRODUCTS, BODYBOARDS, ZONES } from './js/catalog.js';
+    import { FlowTouchMaxEngine } from './js/flowtouch-max-engine.js';
+    import { StorefrontManager } from './js/storefront-ui.js';
 
-        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        container.appendChild(renderer.domElement);
+    // 1. Audio Deck default 35% volume for Raw Power by Raw Proof
+    const audioEl = document.getElementById('fmtvAudioDeck');
+    audioEl.volume = 0.35;
 
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
-        scene.add(ambientLight);
+    // 2. Storefront & Cart Manager
+    const store = new StorefrontManager({
+      onCartChange: (_cart, c) => {
+        document.getElementById('cartCount').textContent = String(c);
+        document.getElementById('drawerCartCount').textContent = String(c);
+      },
+    });
 
-        const pointLight1 = new THREE.PointLight(0x00f3ff, 4, 60);
-        pointLight1.position.set(0, 5, 5);
-        scene.add(pointLight1);
+    // 3. Spotlight State (first 9 items correspond to 3D pedestals)
+    const showcaseProducts = PRODUCTS.slice(0, 9);
+    let spotIdx = 1; // Sovereign Vol 1 default
 
-        const pointLight2 = new THREE.PointLight(0xff007f, 4, 60);
-        pointLight2.position.set(0, -5, -5);
-        scene.add(pointLight2);
-
-        // 1. 3D Cyber Tunnel (Nested Glowing Rings)
-        const tunnelGroup = new THREE.Group();
-        scene.add(tunnelGroup);
-        const ringCount = 20;
-        const rings = [];
-        for (let i = 0; i < ringCount; i++) {
-            const ringGeo = new THREE.TorusGeometry(6, 0.15, 16, 100);
-            const ringMat = new THREE.MeshStandardMaterial({
-                color: i % 2 === 0 ? 0x00f3ff : 0xff007f,
-                emissive: i % 2 === 0 ? 0x00f3ff : 0xff007f,
-                emissiveIntensity: 0.6,
-                roughness: 0.1
-            });
-            const ring = new THREE.Mesh(ringGeo, ringMat);
-            ring.position.z = -i * 3;
-            tunnelGroup.add(ring);
-            rings.push(ring);
-        }
-
-        // 2. Center 3D Audio-Reactive Torus Knot Core
-        const coreGroup = new THREE.Group();
-        scene.add(coreGroup);
-
-        const geometry = new THREE.TorusKnotGeometry(2.2, 0.6, 128, 32);
-        const material = new THREE.MeshStandardMaterial({
-            color: 0xffb700,
-            roughness: 0.2,
-            metalness: 0.8,
-            wireframe: false
-        });
-        const coreMesh = new THREE.Mesh(geometry, material);
-        coreGroup.add(coreMesh);
-
-        // 3. Audio-Reactive Ocean Waves (Grid Plane at the bottom)
-        const waveWidth = 40;
-        const waveHeight = 40;
-        const waveSegments = 40;
-        const waveGeo = new THREE.PlaneGeometry(waveWidth, waveHeight, waveSegments, waveSegments);
-        waveGeo.rotateX(-Math.PI / 2);
-        const waveMat = new THREE.MeshStandardMaterial({
-            color: 0x9d00ff,
-            wireframe: true,
-            roughness: 0.3,
-            metalness: 0.8
-        });
-        const waveMesh = new THREE.Mesh(waveGeo, waveMat);
-        waveMesh.position.y = -4;
-        scene.add(waveMesh);
-
-        // Audio Analyser
-        let audioCtx, analyser, dataArray;
-        let isAudioInitialized = false;
-
-        function initAudio() {
-            if (isAudioInitialized) return;
-            try {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                analyser = audioCtx.createAnalyser();
-                const source = audioCtx.createMediaElementSource(audio);
-                source.connect(analyser);
-                analyser.connect(audioCtx.destination);
-                analyser.fftSize = 256;
-                dataArray = new Uint8Array(analyser.frequencyBinCount);
-                isAudioInitialized = true;
-            } catch(e) {
-                console.log("Audio waiting for user interaction", e);
-            }
-        }
-
-        audio.addEventListener('play', () => {
-            initAudio();
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-        });
-
-        let mode = 0;
-        document.getElementById('btn-mode').addEventListener('click', () => {
-            mode = (mode + 1) % 3;
-            if (mode === 0) {
-                material.wireframe = false;
-                material.color.setHex(0xffb700);
-            } else if (mode === 1) {
-                material.wireframe = true;
-                material.color.setHex(0x00f3ff);
-            } else {
-                material.wireframe = false;
-                material.color.setHex(0xff007f);
-            }
-        });
-
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        });
-
-        let clock = new THREE.Clock();
-
-        function animate() {
-            requestAnimationFrame(animate);
-
-            let elapsedTime = clock.getElapsedTime();
-            let bass = 50;
-
-            if (analyser && isAudioInitialized) {
-                analyser.getByteFrequencyData(dataArray);
-                bass = dataArray[2] || 50;
-            }
-
-            // Animate Core Torus Knot to Bass
-            let bassScale = 1 + (bass / 100);
-            coreMesh.scale.set(bassScale, bassScale, bassScale);
-            coreMesh.rotation.x = elapsedTime * 0.4;
-            coreMesh.rotation.y = elapsedTime * 0.6;
-
-            // Animate Tunnel forward effect
-            rings.forEach((ring, idx) => {
-                ring.position.z += 0.08 + (bass * 0.001);
-                if (ring.position.z > 5) {
-                    ring.position.z = -ringCount * 3 + 5;
-                }
-                ring.rotation.z = elapsedTime * 0.2 + idx;
-            });
-
-            // Animate Ocean Waves with Bass Reaction
-            const pos = waveGeo.attributes.position;
-            for (let i = 0; i < pos.count; i++) {
-                const u = pos.getX(i);
-                const v = pos.getZ(i);
-                const waveHeightVal = Math.sin(u * 0.4 + elapsedTime * 2) * Math.cos(v * 0.4 + elapsedTime * 2) * (0.8 + bass * 0.02);
-                pos.setY(i, waveHeightVal);
-            }
-            pos.needsUpdate = true;
-
-            renderer.render(scene, camera);
-        }
-        animate();
-    </script>
-</body>
-</html>
-
-            let bassScale = 1 + (bass / 120);
-            coreMesh.scale.set(bassScale, bassScale, bassScale);
-
-            coreMesh.rotation.x = elapsedTime * 0.4;
-            coreMesh.rotation.y = elapsedTime * 0.6;
-
-            wireMesh.rotation.y = -elapsedTime * 0.3;
-            wireMesh.rotation.z = elapsedTime * 0.2;
-
-            group.rotation.y = Math.sin(elapsedTime * 0.5) * 0.3;
-
-            const positions = particleGeo.attributes.position.array;
-            for(let i = 1; i < particleCount * 3; i += 1) {
-                positions[i] -= 0.05;
-                if (positions[i] < -10) positions[i] = 10;
-            }
-            particleGeo.attributes.position.needsUpdate = true;
-
-            renderer.render(scene, camera);
-        }
-        animate();
-    </script>
-</body>
-</html>
-
-        renderer.render(scene, camera);
+    function renderSpotlight(idx) {
+      spotIdx = (idx + showcaseProducts.length) % showcaseProducts.length;
+      const p = showcaseProducts[spotIdx];
+      document.getElementById('spotCover').src = p.cover;
+      document.getElementById('spotKind').textContent = `${p.kind} · ${p.format}`;
+      document.getElementById('spotTitle').textContent = p.title;
+      document.getElementById('spotPrice').innerHTML = `US$${p.price} <span>US$${p.originalPrice}</span>`;
+      document.getElementById('spotDesc').textContent = `${p.author} — ${p.tagline}`;
+      document.getElementById('spotIndexLabel').textContent = `${spotIdx + 1} / ${showcaseProducts.length}`;
     }
-    animate();
-</script>
+
+    // 4. Launch Maximised 3D Engine
+    const hoverBadge = document.getElementById('hoverBadge');
+    const engine = new FlowTouchMaxEngine(document.getElementById('stage'), {
+      quality: 'ultra',
+      onSelectProduct: (prod) => {
+        const foundIdx = showcaseProducts.findIndex((x) => x.id === prod.id);
+        if (foundIdx >= 0) renderSpotlight(foundIdx);
+      },
+      onSelectZone: (zIdx) => {
+        const z = ZONES[zIdx];
+        hoverBadge.style.display = 'block';
+        hoverBadge.textContent = `Zone ${z.id}: ${z.name} — ${z.desc}`;
+        setTimeout(() => { hoverBadge.style.display = 'none'; }, 3600);
+      },
+      onHoverChange: (ud) => {
+        if (!ud) {
+          hoverBadge.style.display = 'none';
+          return;
+        }
+        hoverBadge.style.display = 'block';
+        if (ud.type === 'product') {
+          hoverBadge.textContent = `${ud.product.title} · US$${ud.product.price} (Click to focus)`;
+        } else if (ud.type === 'zone') {
+          const z = ZONES[ud.zoneIndex];
+          hoverBadge.textContent = `Zone ${z.id} — ${z.name}`;
+        }
+      },
+      onTelemetry: (t) => {
+        document.getElementById('obsTelem').textContent =
+          `West Coast NZ · LST ${t.lstHMS} · Alt ${t.altDeg.toFixed(1)}° · Az ${t.azDeg.toFixed(1)}°`;
+      },
+    });
+    engine.attachAudioIds(['fmtvAudioDeck']);
+    renderSpotlight(spotIdx);
+
+    // Spotlight controls
+    document.getElementById('spotPrevBtn').addEventListener('click', () => {
+      renderSpotlight(spotIdx - 1);
+      engine.focusProduct(spotIdx);
+    });
+    document.getElementById('spotNextBtn').addEventListener('click', () => {
+      renderSpotlight(spotIdx + 1);
+      engine.focusProduct(spotIdx);
+    });
+    document.getElementById('spotBuyBtn').addEventListener('click', () => store.buyNow(showcaseProducts[spotIdx]));
+    document.getElementById('spotCartBtn').addEventListener('click', () => {
+      store.addItem(showcaseProducts[spotIdx]);
+      store.openCartModal();
+    });
+    document.getElementById('spotSampleBtn').addEventListener('click', () => {
+      store.openSampleModal(showcaseProducts[spotIdx].sampleId);
+    });
+
+    // Camera Presets
+    document.querySelectorAll('[data-cam]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        engine.setCameraPreset(btn.dataset.cam);
+      });
+    });
+
+    // Quality Toggle
+    const qualities = ['ultra', 'balanced', 'lite'];
+    let qIdx = 0;
+    const qBtn = document.getElementById('qualityBtn');
+    qBtn.addEventListener('click', () => {
+      qIdx = (qIdx + 1) % qualities.length;
+      const mode = qualities[qIdx];
+      engine.setQuality(mode);
+      qBtn.textContent = `GFX: ${mode.toUpperCase()}`;
+    });
+
+    // Audio Track Buttons & 432Hz / 528Hz Synth
+    document.querySelectorAll('[data-track]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-track]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        audioEl.src = btn.dataset.track;
+        audioEl.volume = btn.dataset.track.includes('raw-power') ? 0.35 : 0.65;
+        audioEl.play().catch(() => {});
+      });
+    });
+
+    const synth432Btn = document.getElementById('synth432Btn');
+    const synth528Btn = document.getElementById('synth528Btn');
+    synth432Btn.addEventListener('click', () => {
+      const on = engine.toggleHarmonicSynth(432);
+      synth432Btn.textContent = on ? '432Hz Synth: ON' : '432Hz Synth: OFF';
+    });
+    synth528Btn.addEventListener('click', () => {
+      if (engine.synthPlaying) engine.toggleHarmonicSynth(528);
+      const on = engine.toggleHarmonicSynth(528);
+      synth432Btn.textContent = on ? '528Hz Synth: ON' : '432Hz Synth: OFF';
+    });
+
+    // Cart & Zen
+    document.getElementById('openCartBtn').addEventListener('click', () => store.openCartModal());
+    document.getElementById('drawerCartBtn').addEventListener('click', () => store.openCartModal());
+    document.getElementById('zenBtn').addEventListener('click', () => document.body.classList.add('zen-mode'));
+    document.getElementById('exitZenBtn').addEventListener('click', () => document.body.classList.remove('zen-mode'));
+
+    // Language Toggle EN / JP
+    let lang = 'en';
+    document.getElementById('langBtn').addEventListener('click', () => {
+      lang = lang === 'en' ? 'jp' : 'en';
+      document.querySelectorAll('[data-en]').forEach((el) => {
+        if (el.dataset[lang]) el.textContent = el.dataset[lang];
+      });
+    });
+
+    // Kombucha Easter Egg (5 brand clicks)
+    let brandClicks = 0;
+    document.getElementById('brandTrigger').addEventListener('click', () => {
+      brandClicks += 1;
+      if (brandClicks >= 5) {
+        document.getElementById('kombucha-toast').style.display = 'block';
+      }
+    });
+
+    // Dragon 9 26x54m + Twin 18m Apex Clock
+    const clockEl = document.getElementById('d9ClockDisplay');
+    const updateClock = () => {
+      clockEl.textContent = getDragon9Time(new Date()).label;
+    };
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Drawer Rendering
+    const drawer = document.getElementById('catalogDrawer');
+    const drawerContent = document.getElementById('drawerContent');
+    let activeTab = 'all';
+
+    function renderDrawerTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('#drawerTabs [data-tab]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+
+      if (tab === 'bodyboards') {
+        drawerContent.innerHTML = `
+          <div class="prod-grid">
+            ${BODYBOARDS.map(
+              (b) => `
+              <div class="prod-card">
+                <div>
+                  <div class="spot-kind" style="color:${b.accent};">Honolulu Bodyboard Shop</div>
+                  <h3 style="font-size:15px;margin:4px 0;">${b.title}</h3>
+                  <p style="font-size:12px;color:#cbd5e1;">${b.subtitle}</p>
+                  <div style="font-size:20px;font-weight:900;color:var(--gold);margin-top:8px;">US$${b.price}</div>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="btn gold bb-buy" data-bb="${b.id}">PayPal $${b.price}</button>
+                  <button type="button" class="btn emerald bb-cart" data-bb="${b.id}">+ Cart</button>
+                </div>
+              </div>`
+            ).join('')}
+          </div>
+          <div class="shaper-box">
+            <h3 style="font-size:15px;color:var(--gold);">Biometric Rider-to-Shaper Matcher (Concept Credit: Jesa)</h3>
+            <p style="font-size:12px;color:var(--muted);">Supporting Mike Stewart, Jacob Romero, Hubboards (Jeff Hubbard), NMD (Nick Meseritz Designs), Dolphin Japan &amp; APB.</p>
+            <div class="shaper-inputs">
+              <div><label for="rH">Height (cm)</label><input id="rH" type="number" value="178" /></div>
+              <div><label for="rW">Weight (kg)</label><input id="rW" type="number" value="75" /></div>
+              <div>
+                <label for="rS">Wave / Riding Style</label>
+                <select id="rS">
+                  <option value="heavy">Heavy Slab / Pro</option>
+                  <option value="aerial">High-Flying Airs (Jacob Romero Style)</option>
+                  <option value="dropknee">Drop-Knee (NMD / Dolphin Japan)</option>
+                  <option value="allround">All-Rounder (Hubboards)</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="btn gold" id="calcMatchBtn">Calculate Board Match</button>
+            <p id="matchOut" style="margin-top:8px;font-size:13px;color:#fde68a;"></p>
+          </div>
+        `;
+        drawerContent.querySelectorAll('.bb-buy').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const b = BODYBOARDS.find((x) => x.id === btn.dataset.bb);
+            if (b) store.buyNow({ id: b.id, sku: b.id.toUpperCase(), title: b.title, price: b.price, kind: 'Bodyboard' });
+          });
+        });
+        drawerContent.querySelectorAll('.bb-cart').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const b = BODYBOARDS.find((x) => x.id === btn.dataset.bb);
+            if (b) {
+              store.addItem({ id: b.id, sku: b.id.toUpperCase(), title: b.title, price: b.price, kind: 'Bodyboard' });
+              store.openCartModal();
+            }
+          });
+        });
+        document.getElementById('calcMatchBtn').addEventListener('click', () => {
+          const h = Number(document.getElementById('rH').value);
+          const w = Number(document.getElementById('rW').value);
+          const s = document.getElementById('rS').value;
+          const out = document.getElementById('matchOut');
+          if (!h || !w) { out.textContent = 'Please enter height and weight.'; return; }
+          let board = 'Science Mike 7-7 PP 42"';
+          if (s === 'aerial') board = 'Jacob Romero Signature No. 6 Bat Tail 41.5"';
+          else if (s === 'dropknee') board = 'NMD / Dolphin Japan Drop-Knee Shape 42.5"';
+          else if (s === 'allround') board = 'Hubboards Dubb Edition / All-Rounder 41.5"';
+          const lenIn = Math.round(h * 0.235 * 10) / 10;
+          out.textContent = `Match (${h}cm / ${w}kg · ~${lenIn}" target): ${board} (Concept credit: Jesa).`;
+        });
+        return;
+      }
+
+      if (tab === 'zones') {
+        drawerContent.innerHTML = `
+          <div class="prod-grid">
+            ${ZONES.map(
+              (z, i) => `
+              <div class="prod-card">
+                <div>
+                  <div class="spot-kind">Zone ${z.id} of 14</div>
+                  <h3 style="font-size:15px;margin:4px 0;">${z.name}</h3>
+                  <p style="font-size:12px;color:#cbd5e1;">${z.desc}</p>
+                </div>
+                <button type="button" class="btn gold zone-focus" data-z="${i}">Fly Camera to Zone ${z.id}</button>
+              </div>`
+            ).join('')}
+          </div>
+        `;
+        drawerContent.querySelectorAll('.zone-focus').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const zi = Number(btn.dataset.z);
+            drawer.classList.remove('open');
+            engine.focusZone(zi);
+          });
+        });
+        return;
+      }
+
+      const filtered = tab === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === tab);
+      drawerContent.innerHTML = `
+        <div class="prod-grid">
+          ${filtered
+            .map(
+              (p) => `
+            <div class="prod-card">
+              <div>
+                <div class="prod-card-top">
+                  <img src="${p.cover}" alt="${p.title}" loading="lazy" />
+                  <div>
+                    <div class="spot-kind" style="color:${p.accent};">${p.badge}</div>
+                    <h3 style="font-size:14px;line-height:1.28;margin:3px 0;">${p.title}</h3>
+                    <div style="font-size:11px;color:var(--muted);">${p.author} · ${p.format}</div>
+                    <div style="font-size:18px;font-weight:900;color:var(--gold);margin-top:4px;">US$${p.price} <span style="font-size:11px;color:var(--muted);text-decoration:line-through;font-weight:400;">US$${p.originalPrice}</span></div>
+                  </div>
+                </div>
+                <p style="font-size:12px;color:#cbd5e1;margin:8px 0;">${p.tagline}</p>
+                <ul class="prod-list">${p.deliverables.map((d) => `<li>${d}</li>`).join('')}</ul>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <button type="button" class="btn gold p-buy" data-id="${p.id}">PayPal $${p.price}</button>
+                <button type="button" class="btn emerald p-cart" data-id="${p.id}">+ Add to Cart</button>
+                <button type="button" class="btn p-sample" data-sample="${p.sampleId}" style="grid-column:1 / -1;">Preview Excerpt / Specs</button>
+              </div>
+            </div>`
+            )
+            .join('')}
+        </div>
+      `;
+
+      drawerContent.querySelectorAll('.p-buy').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = PRODUCTS.find((x) => x.id === btn.dataset.id);
+          if (item) store.buyNow(item);
+        });
+      });
+      drawerContent.querySelectorAll('.p-cart').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = PRODUCTS.find((x) => x.id === btn.dataset.id);
+          if (item) {
+            store.addItem(item);
+            store.openCartModal();
+          }
+        });
+      });
+      drawerContent.querySelectorAll('.p-sample').forEach((btn) => {
+        btn.addEventListener('click', () => store.openSampleModal(btn.dataset.sample));
+      });
+    }
+
+    document.querySelectorAll('#drawerTabs [data-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => renderDrawerTab(btn.dataset.tab));
+    });
+
+    document.getElementById('openCatalogBtn').addEventListener('click', () => {
+      renderDrawerTab(activeTab);
+      drawer.classList.add('open');
+    });
+    document.getElementById('spotAllBtn').addEventListener('click', () => {
+      renderDrawerTab('all');
+      drawer.classList.add('open');
+    });
+    document.getElementById('closeCatalogBtn').addEventListener('click', () => drawer.classList.remove('open'));
+  </script>
 </body>
 </html>
