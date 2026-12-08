@@ -104,7 +104,7 @@
   <div class="hud">
     <div class="panel">
       <div><strong>FlowTouch 3D · 14-Zone Spatial Map</strong> · West Coast, NZ (Tauranganui)</div>
-      <div class="muted">Drag to orbit · Scroll/pinch to zoom · <span id="d9Clock" class="gold-text">SYNC 432Hz</span></div>
+      <div class="muted">Click node or bar · Drag to orbit · Scroll/pinch to zoom · <span id="d9Clock" class="gold-text">SYNC 432Hz</span></div>
     </div>
     <div class="panel" style="display:flex;gap:8px;align-items:center;">
       <button type="button" class="btn" id="pulseBtn">Pulse Field</button>
@@ -119,7 +119,7 @@
           <span id="activeZoneTitle" class="gold-text">Zone 1 — Entrance</span>
           <span id="activeZoneDesc" class="muted" style="margin-left:8px;">Outer arrival gate · Zero tracking · 432Hz/528Hz</span>
         </div>
-        <a id="zoneStoreLink" class="btn" href="index.html">Open Zone in Storefront &rarr;</a>
+        <a id="zoneStoreLink" class="btn" href="index.html">Open Storefront &rarr;</a>
       </div>
       <div class="zone-strip" id="zoneStrip"></div>
     </div>
@@ -149,6 +149,7 @@
     let pitch = 0.35;
     let dist = 9.5;
     let dragging = false;
+    let moved = false;
     let lastX = 0;
     let lastY = 0;
 
@@ -190,14 +191,18 @@
 
     canvas.addEventListener("pointerdown", (e) => {
       dragging = true;
+      moved = false;
       lastX = e.clientX;
       lastY = e.clientY;
     });
     window.addEventListener("pointerup", () => { dragging = false; });
     window.addEventListener("pointermove", (e) => {
       if (!dragging) return;
-      yaw += (e.clientX - lastX) * 0.008;
-      pitch = Math.max(-1.1, Math.min(1.1, pitch + (e.clientY - lastY) * 0.008));
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+      yaw += dx * 0.008;
+      pitch = Math.max(-1.1, Math.min(1.1, pitch + dy * 0.008));
       lastX = e.clientX;
       lastY = e.clientY;
     });
@@ -243,6 +248,9 @@
       );
       scene.add(hub);
 
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+
       const nodeMeshes = ZONES.map((z, idx) => {
         const [x, y, zPos] = getNodePos(idx, ZONES.length);
         const mesh = new THREE.Mesh(
@@ -254,8 +262,21 @@
           })
         );
         mesh.position.set(x, y, zPos);
+        mesh.userData.zoneIndex = idx;
         scene.add(mesh);
         return mesh;
+      });
+
+      canvas.addEventListener("pointerup", (e) => {
+        if (moved) return;
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(nodeMeshes, false);
+        if (hits.length > 0) {
+          selectZone(hits[0].object.userData.zoneIndex);
+        }
       });
 
       const grid = new THREE.GridHelper(18, 14, 0x38bdf8, 0x1e293b);
@@ -293,9 +314,15 @@
       requestAnimationFrame(render);
     } else {
       const ctx = canvas.getContext("2d");
+      let projected = [];
       function resize2d() { canvas.width = innerWidth; canvas.height = innerHeight; }
       window.addEventListener("resize", resize2d);
       resize2d();
+      canvas.addEventListener("pointerup", (e) => {
+        if (moved) return;
+        const hit = projected.find((p) => Math.hypot(p.x - e.clientX, p.y - e.clientY) <= p.r + 8);
+        if (hit) selectZone(hit.idx);
+      });
       function draw2d(t) {
         requestAnimationFrame(draw2d);
         const s = (t || 0) * 0.001;
@@ -305,7 +332,7 @@
         const cx = canvas.width / 2;
         const cy = canvas.height / 2 - 20;
         const rad = Math.min(cx, cy) * 0.58 * (9.5 / dist);
-        ZONES.forEach((z, idx) => {
+        projected = ZONES.map((z, idx) => {
           const ang = (idx / ZONES.length) * Math.PI * 2 + yaw * 0.35;
           const x = cx + Math.cos(ang) * rad;
           const y = cy + Math.sin(ang) * rad * Math.cos(pitch * 0.6);
@@ -314,6 +341,7 @@
           ctx.beginPath();
           ctx.arc(x, y, r + Math.sin(s * 2 + idx) * 1.5, 0, Math.PI * 2);
           ctx.fill();
+          return { idx, x, y, r };
         });
       }
       requestAnimationFrame(draw2d);
