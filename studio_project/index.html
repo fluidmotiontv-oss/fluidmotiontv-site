@@ -2,441 +2,384 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Fluid Motion TV — FlowTouch 3D Beachfront Storefront, Dragon 9 Temporal Framework, and Sovereign Media." />
-  <title>Fluid Motion TV | FlowTouch 3D Beachfront &amp; Dragon 9</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Fluid Motion TV | FlowTouch 3D 14-Zone World</title>
   <style>
     :root {
-      --bg-deep: #050b14;
-      --bg-panel: rgba(10, 22, 38, 0.84);
-      --accent-cyan: #38bdf8;
-      --accent-gold: #f59e0b;
-      --accent-emerald: #10b981;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border-glow: rgba(56, 189, 248, 0.28);
+      --bg: #040812;
+      --panel: rgba(8, 14, 26, 0.9);
+      --border: rgba(56, 189, 248, 0.35);
+      --accent: #38bdf8;
+      --gold: #f59e0b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: radial-gradient(circle at top, #0b1d33 0%, var(--bg-deep) 70%);
-      color: var(--text-main);
+      background: radial-gradient(circle at top, #0b1f3a 0%, var(--bg) 65%);
+      color: var(--text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.55;
+      line-height: 1.5;
       min-height: 100vh;
+      padding-bottom: 56px;
     }
     header {
       position: sticky;
       top: 0;
       z-index: 20;
+      background: rgba(4, 8, 18, 0.95);
       backdrop-filter: blur(12px);
-      background: rgba(5, 11, 20, 0.88);
-      border-bottom: 1px solid var(--border-glow);
-      padding: 0.9rem 1.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .brand { display: flex; flex-direction: column; }
-    .brand-title { font-weight: 700; letter-spacing: 0.06em; color: var(--accent-cyan); font-size: 1.15rem; }
-    .brand-sub { font-size: 0.8rem; color: var(--text-muted); }
-    nav { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
-    nav a, nav button {
-      color: var(--text-main);
-      background: rgba(15, 32, 54, 0.8);
-      border: 1px solid var(--border-glow);
-      border-radius: 6px;
-      padding: 0.42rem 0.8rem;
-      text-decoration: none;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-    nav a:hover, nav button:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
-    .hero {
-      max-width: 1180px;
-      margin: 1.5rem auto;
-      padding: 0 1.25rem;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 1.25rem;
+      gap: 10px;
     }
-    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
-    .stage-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-glow);
-      border-radius: 14px;
-      padding: 1rem;
-      position: relative;
-      overflow: hidden;
-    }
-    canvas#flowtouch-stage {
-      width: 100%;
-      height: 360px;
-      display: block;
-      border-radius: 10px;
-      background: linear-gradient(180deg, #071629 0%, #0d2b45 55%, #123c52 100%);
-      cursor: grab;
-    }
-    .stage-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.6rem;
-      margin-top: 0.75rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-    .pill-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .pill-btn {
-      background: rgba(20, 42, 68, 0.9);
-      color: var(--text-main);
-      border: 1px solid var(--border-glow);
-      border-radius: 999px;
-      padding: 0.3rem 0.75rem;
-      font-size: 0.8rem;
+    .top-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .brand { font-weight: 800; letter-spacing: 0.04em; color: var(--accent); font-size: 14px; cursor: pointer; }
+    .sub { font-size: 12px; color: var(--muted); }
+    nav.zones { display: flex; flex-wrap: wrap; gap: 6px; }
+    nav.zones button, .btn {
       cursor: pointer;
+      background: rgba(14, 116, 144, 0.28);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
     }
-    .pill-btn.active, .pill-btn:hover {
-      background: rgba(56, 189, 248, 0.2);
-      border-color: var(--accent-cyan);
-      color: #fff;
+    nav.zones button.active, .btn.gold {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--gold);
+      color: #fde68a;
     }
-    .panel {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-glow);
+    main { max-width: 1180px; margin: 0 auto; padding: 20px 16px; display: grid; gap: 18px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1.15rem;
+      padding: 18px;
+    }
+    h1 { font-size: 24px; margin-bottom: 6px; }
+    h2 { font-size: 18px; color: var(--accent); margin-bottom: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .tile {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .clock-readout {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 1.25rem;
-      color: var(--accent-gold);
+    .tier { color: var(--gold); font-weight: 800; font-size: 15px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    select, input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #061021;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    #kombucha-toast {
+      display: none;
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 40;
+      background: #082f49;
+      border: 1px solid var(--gold);
+      color: #fef08a;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12px;
       font-weight: 700;
     }
-    .meta-line { font-size: 0.85rem; color: var(--text-muted); }
-    .section {
-      max-width: 1180px;
-      margin: 1.5rem auto;
-      padding: 0 1.25rem;
-    }
-    .section-title { font-size: 1.25rem; margin-bottom: 0.85rem; color: var(--accent-cyan); }
-    .pedestal-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-    }
-    .pedestal {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-glow);
-      border-radius: 12px;
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-    .holo-tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-emerald);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      border-radius: 4px;
-      padding: 0.12rem 0.45rem;
-      width: fit-content;
-    }
-    .price-tier { font-size: 1.15rem; font-weight: 700; color: var(--accent-gold); }
-    .buy-btn {
-      display: inline-block;
-      text-align: center;
-      text-decoration: none;
-      background: linear-gradient(90deg, #0284c7, #0ea5e9);
-      color: #fff;
-      font-weight: 600;
-      padding: 0.5rem 0.85rem;
-      border-radius: 8px;
-      font-size: 0.88rem;
-    }
-    .buy-btn:hover { filter: brightness(1.1); }
-    .audio-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.65rem;
-      margin-top: 0.4rem;
-    }
-    footer {
-      max-width: 1180px;
-      margin: 2.5rem auto 1.5rem;
-      padding: 1rem 1.25rem;
-      border-top: 1px solid var(--border-glow);
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-    .kombucha-note {
-      display: none;
-      margin-top: 0.65rem;
-      padding: 0.65rem 0.85rem;
-      border-radius: 8px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #a7f3d0;
-      font-size: 0.84rem;
-    }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">
-      <span class="brand-title" data-i18n="brand">FLUID MOTION TV</span>
-      <span class="brand-sub" data-i18n="region">West Coast, New Zealand &bull; FlowTouch &amp; Dragon 9</span>
+    <div class="top-bar">
+      <div>
+        <div class="brand" data-en="FLUID MOTION TV · WEST COAST, NEW ZEALAND (TAURANGANUI)" data-jp="フルイド・モーションTV · ニュージーランド西海岸（タウランガヌイ）">FLUID MOTION TV · WEST COAST, NEW ZEALAND (TAURANGANUI)</div>
+        <div class="sub" data-en="14-Zone FlowTouch World · 26x54m Dragon 9 Synchronise Time · 432Hz / 528Hz · Zero Tracking" data-jp="14ゾーン FlowTouch ワールド · 26×54分 ドラゴン9 同期時間 · 432Hz / 528Hz · トラッキングなし">14-Zone FlowTouch World · 26x54m Dragon 9 Synchronise Time · 432Hz / 528Hz · Zero Tracking</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="btn" id="langBtn">EN / 日本語</button>
+        <a class="btn gold" href="webgl.html" data-en="Launch 3D Engine" data-jp="3Dエンジン起動">Launch 3D Engine</a>
+      </div>
     </div>
-    <nav aria-label="Primary Navigation">
-      <a href="#pedestals" data-i18n="navShop">Holographic Pedestals</a>
-      <a href="#shaper-bay" data-i18n="navBay">Surf &amp; Bodyboard Bay</a>
-      <a href="webgl.html" data-i18n="navWebgl">WebGL Hub</a>
-      <button type="button" id="langToggle">日本語 / EN</button>
+    <nav class="zones" id="zoneNav">
+      <button type="button" data-zone="entrance" class="active">1. Entrance</button>
+      <button type="button" data-zone="foyer">2. Foyer</button>
+      <button type="button" data-zone="elevator">3. Elevator Bay</button>
+      <button type="button" data-zone="welcome">4. Welcome &amp; Viva La Resolution</button>
+      <button type="button" data-zone="beachfront">5. Beachfront</button>
+      <button type="button" data-zone="bodyboard">6. Honolulu Bodyboard Shop</button>
+      <button type="button" data-zone="surfboard">7. Surfboard Shop</button>
+      <button type="button" data-zone="cafe">8. Cafe</button>
+      <button type="button" data-zone="bargain">9. Bargain Shop</button>
+      <button type="button" data-zone="private">10. Private Shops</button>
+      <button type="button" data-zone="music">11. Music Shop</button>
+      <button type="button" data-zone="library">12. Library</button>
+      <button type="button" data-zone="medical">13. Medical Center</button>
+      <button type="button" data-zone="theater">14. Theater</button>
     </nav>
   </header>
 
-  <section class="hero">
-    <div class="stage-card">
-      <canvas id="flowtouch-stage" width="760" height="360" aria-label="FlowTouch 3D Beachfront Holographic Pedestal Stage"></canvas>
-      <div class="stage-controls">
-        <div class="pill-group" role="group" aria-label="Pedestal Selection">
-          <button type="button" class="pill-btn active" data-pedestal="0">Pedestal I: Ebooks</button>
-          <button type="button" class="pill-btn" data-pedestal="1">Pedestal II: Software</button>
-          <button type="button" class="pill-btn" data-pedestal="2">Pedestal III: Framework</button>
-        </div>
-        <span id="stage-status">Active Pedestal: I &bull; Click pedestal 3x for culture</span>
+  <main>
+    <section class="card zone-panel" id="zone-entrance">
+      <h1 data-en="Zone 1 — Entrance" data-jp="ゾーン1 — エントランス">Zone 1 — Entrance</h1>
+      <p class="sub" style="margin-bottom:14px;" data-en="Outer arrival threshold for the West Coast, New Zealand beachfront complex — local-first, zero tracking, no public currency balances." data-jp="ニュージーランド西海岸ビーチフロント複合施設のエントランス — ローカルファースト・トラッキングなし。">Outer arrival threshold for the West Coast, New Zealand beachfront complex — local-first, zero tracking, no public currency balances.</p>
+      <div class="grid-3">
+        <div class="tile"><div><strong>Harmonic Gate</strong><p class="sub">432Hz &amp; 528Hz Pythagorean alignment on arrival.</p></div></div>
+        <div class="tile"><div><strong>Privacy Standard</strong><p class="sub">Zero data harvesting; all checkouts route to fluidmotion.tv@gmail.com.</p></div></div>
+        <div class="tile"><div><strong>3D Spatial View</strong><p class="sub"><a href="webgl.html" style="color:var(--accent);">Open webgl.html &rarr;</a></p></div></div>
       </div>
-      <div id="kombucha-easter-egg" class="kombucha-note" role="status">
-        <strong>Kombucha Culture Reserve Found:</strong> Fermenting 432 Hz SCOBY batch active in the beachfront cellar — West Coast, New Zealand.
+    </section>
+
+    <section class="card zone-panel hidden" id="zone-foyer">
+      <h2>Zone 2 — Foyer</h2>
+      <p class="sub" style="margin-bottom:12px;">Central reception lobby linking all 14 zones, live 26×54m Dragon 9 clock readout, and EN/JP language toggle.</p>
+      <div class="grid-2">
+        <div class="tile"><div><strong>Dragon 9 Synchronise Time</strong><p id="d9ClockDisplay" class="tier">Calculating 26x54m cycle...</p><p class="sub">Twin 18m Apex windows: 11:51–12:09 &amp; 23:51–00:09.</p></div></div>
+        <div class="tile"><div><strong>11 Harmonic Tiers Active</strong><p class="sub">$3, $9, $18, $27, $54, $270, $540, $810, $1800, $2700, $5400 routed strictly to fluidmotion.tv@gmail.com.</p></div></div>
       </div>
-    </div>
+    </section>
 
-    <aside class="panel">
-      <div>
-        <div class="meta-line" data-i18n="clockLabel">Dragon 9 Solar Clock (26 &times; 54m + Twin 18m Apex &bull; 432 Hz)</div>
-        <div id="d9-clock" class="clock-readout">D9-H00:00 [432Hz Flow]</div>
-        <div id="d9-utc" class="meta-line">UTC sync loading...</div>
+    <section class="card zone-panel hidden" id="zone-elevator">
+      <h2>Zone 3 — Elevator Bay (Future Expansion)</h2>
+      <p class="sub" style="margin-bottom:12px;">Reserved vertical lift shaft and expansion bay for future upper/lower deck levels across the Dragon 9 spatial build.</p>
+      <div class="tile"><div><strong>Lift Shaft Status: Standby / Expansion Ready</strong><p class="sub">Structured for future multi-deck vertical travel without altering existing zone routing.</p></div></div>
+    </section>
+
+    <section class="card zone-panel hidden" id="zone-welcome">
+      <h2>Zone 4 — Welcome &amp; Viva La Resolution</h2>
+      <p class="sub" style="margin-bottom:12px;">Opening declaration for independent creators, coastal rhythm, and sovereign media.</p>
+      <div class="tile"><div><strong>Viva La Resolution</strong><p class="sub">Built for sovereign creative work, direct local audio, and open multi-zone exploration.</p></div></div>
+    </section>
+
+    <section class="card zone-panel hidden" id="zone-beachfront">
+      <h2>Zone 5 — Beachfront (Tauranganui)</h2>
+      <p class="sub" style="margin-bottom:12px;">West Coast, New Zealand ocean horizon, swell lines, and direct FlowTouch 3D launch.</p>
+      <div class="grid-2">
+        <div class="tile"><div><strong>Coastal Lineup</strong><p class="sub">West Coast swell &amp; drop-knee session framing.</p></div></div>
+        <div class="tile"><div><strong>3D Engine</strong><p class="sub"><a href="webgl.html" style="color:var(--accent);">Launch FlowTouch 3D &rarr;</a></p></div></div>
       </div>
+    </section>
 
-      <div>
-        <div class="meta-line" data-i18n="audioLabel">Repository Audio Deck (Local MP3 Playback)</div>
-        <div class="audio-bar">
-          <button type="button" class="pill-btn" id="playRawPower">Raw Power (MP3)</button>
-          <button type="button" class="pill-btn" id="playDawnMix">Dawn Mix (MP3)</button>
-          <button type="button" class="pill-btn" id="stopAudio">Stop</button>
+    <section class="card zone-panel hidden" id="zone-bodyboard">
+      <h2>Zone 6 — Honolulu Bodyboard Shop &amp; Biometric Shaper Matcher</h2>
+      <p class="sub" style="margin-bottom:14px;">Supporting Mike Stewart, Jacob Romero, Hubboards (Jeff Hubbard), NMD (Nick Meseritz Designs), Dolphin bodyboards from Japan, and APB. Biometric rider-to-shaper matching concept credited to Jesa.</p>
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="tile">
+          <div>
+            <span class="sub">PRO MODEL</span>
+            <strong>Science Mike 7-7 PP</strong>
+            <p class="sub">Mike Stewart signature template.</p>
+            <div class="tier">$540</div>
+          </div>
+          <a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Science+Mike+7-7+PP+Bodyboard&amount=540.00&currency_code=USD">Buy via PayPal ($540)</a>
         </div>
-        <div id="audio-status" class="meta-line" style="margin-top:0.35rem;">Ready — direct local MP3 stream</div>
-        <audio id="repo-audio" preload="none"></audio>
+        <div class="tile">
+          <div>
+            <span class="sub">PRO MODEL</span>
+            <strong>Hubboards Dubb Edition</strong>
+            <p class="sub">Jeff Hubbard high-performance line.</p>
+            <div class="tier">$270</div>
+          </div>
+          <a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Hubboards+Dubb+Edition+Bodyboard&amount=270.00&currency_code=USD">Buy via PayPal ($270)</a>
+        </div>
+        <div class="tile">
+          <div>
+            <span class="sub">HAWAIIAN LEGACY</span>
+            <strong>Jacob Romero Signature</strong>
+            <p class="sub">Honolulu shop + NMD &amp; Dolphin Japan + APB.</p>
+            <div class="tier">$270</div>
+          </div>
+          <a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Jacob+Romero+Signature+Bodyboard&amount=270.00&currency_code=USD">Buy via PayPal ($270)</a>
+        </div>
       </div>
-
-      <div>
-        <div class="meta-line" data-i18n="nodeLabel">Sovereign Architecture</div>
-        <p class="meta-line">
-          PG-by-default &bull; Zero tracking &bull; Zero data harvesting. Authored under <strong>The Future Fluid Media Framework</strong> and <strong>Distinguished Thoughts</strong> by <strong>Dr. Agonine</strong>.
-        </p>
+      <div class="tile">
+        <div>
+          <h2 style="font-size:15px;">Biometric Rider-to-Shaper Matcher (Concept Credit: Jesa)</h2>
+          <div class="grid-3">
+            <div><label for="riderHeight">Height (cm)</label><input id="riderHeight" type="number" value="178" /></div>
+            <div><label for="riderWeight">Weight (kg)</label><input id="riderWeight" type="number" value="75" /></div>
+            <div>
+              <label for="riderStyle">Wave / Riding Style</label>
+              <select id="riderStyle">
+                <option value="heavy">Heavy Slab / Pro</option>
+                <option value="aerial">High-Flying Airs (Jacob Romero Style)</option>
+                <option value="dropknee">Drop-Knee (NMD / Dolphin Japan)</option>
+                <option value="allround">All-Rounder (Hubboards)</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn gold" id="matchShaperBtn">Calculate Match</button>
+          <p id="matchResult" style="margin-top:10px;font-size:13px;color:#fde68a;"></p>
+        </div>
       </div>
-    </aside>
-  </section>
+    </section>
 
-  <section id="pedestals" class="section">
-    <h2 class="section-title" data-i18n="shopHeading">Holographic Pedestals — Digital Ebooks &amp; Software Packages</h2>
-    <div class="pedestal-grid">
-      <article class="pedestal">
-        <div>
-          <span class="holo-tag">Digital Edition</span>
-          <h3 style="margin-top:0.5rem;">Distinguished Thoughts — Edition I</h3>
-          <p class="meta-line" style="margin-top:0.35rem;">Philosophical essays and field notes by Dr. Agonine across West Coast, New Zealand and coastal rhythms.</p>
-        </div>
-        <div>
-          <div class="price-tier">$9 USD</div>
-          <a class="buy-btn" href="mailto:fluidmotion.tv@gmail.com?subject=Order%20-%20Distinguished%20Thoughts%20(%249)">Acquire via fluidmotion.tv@gmail.com</a>
-        </div>
-      </article>
+    <section class="card zone-panel hidden" id="zone-surfboard">
+      <h2>Zone 7 — Surfboard Shop</h2>
+      <p class="sub" style="margin-bottom:12px;">Twin-fin, performance thruster, and long-glide hulls matched to rider and wave energy.</p>
+      <div class="grid-3">
+        <div class="tile"><div><strong>West Coast Twin-Keel</strong><p class="sub">Fast down-the-line trim and release.</p></div></div>
+        <div class="tile"><div><strong>Performance Thruster</strong><p class="sub">Responsive rocker for steep pocket turns.</p></div></div>
+        <div class="tile"><div><strong>Long-Glide Hull</strong><p class="sub">Smooth trim on rolling swells.</p></div></div>
+      </div>
+    </section>
 
-      <article class="pedestal">
-        <div>
-          <span class="holo-tag">Software Suite</span>
-          <h3 style="margin-top:0.5rem;">FlowTouch Spatial &amp; Chronos Pack</h3>
-          <p class="meta-line" style="margin-top:0.35rem;">Standalone Three.js spatial modules and 26-segment / 54-minute harmonic clock utilities (no raw repo dumps).</p>
-        </div>
-        <div>
-          <div class="price-tier">$81 USD</div>
-          <a class="buy-btn" href="mailto:fluidmotion.tv@gmail.com?subject=Order%20-%20FlowTouch%20Spatial%20Pack%20(%2481)">Acquire via fluidmotion.tv@gmail.com</a>
-        </div>
-      </article>
+    <section class="card zone-panel hidden" id="zone-cafe">
+      <h2>Zone 8 — Cafe</h2>
+      <p class="sub" style="margin-bottom:12px;">Coastal refreshment stop &amp; seasonal culinary notes (including Japanese shaved ice / sundaes &amp; winter oden inspirations).</p>
+      <div class="grid-2">
+        <div class="tile"><div><strong>Summer &amp; Warm Sessions</strong><p class="sub">Chilled refreshers, shaved ice &amp; sundae pairings.</p></div></div>
+        <div class="tile"><div><strong>Cool &amp; Winter Sessions</strong><p class="sub">Warm broths, oden &amp; herbal brews.</p></div></div>
+      </div>
+    </section>
 
-      <article class="pedestal">
-        <div>
-          <span class="holo-tag">Full Studio License</span>
-          <h3 style="margin-top:0.5rem;">Future Fluid Media Framework Suite</h3>
-          <p class="meta-line" style="margin-top:0.35rem;">Complete digital library and media engine bundle in harmonic 3/9 increments up to the $5,400 sovereign tier.</p>
-        </div>
-        <div>
-          <div class="price-tier">$5,400 USD</div>
-          <a class="buy-btn" href="mailto:fluidmotion.tv@gmail.com?subject=Order%20-%20Future%20Fluid%20Media%20Framework%20(%245400)">Acquire via fluidmotion.tv@gmail.com</a>
-        </div>
-      </article>
-    </div>
-  </section>
+    <section class="card zone-panel hidden" id="zone-bargain">
+      <h2>Zone 9 — Bargain Shop &amp; Full 11-Tier Harmonic Catalog ($3 – $5,400)</h2>
+      <p class="sub" style="margin-bottom:14px;">All 11 harmonic tiers ($3, $9, $18, $27, $54, $270, $540, $810, $1800, $2700, $5400) routed strictly to fluidmotion.tv@gmail.com.</p>
+      <div class="grid-3">
+        <div class="tile"><div><div class="tier">$3 · Tier 3</div><strong>Distinguished Thoughts Pocket Note</strong><p class="sub">Dr. Agonine entry edition.</p></div><a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+3+Distinguished+Thoughts+Note&amount=3.00&currency_code=USD">PayPal $3</a></div>
+        <div class="tile"><div><div class="tier">$9 · Tier 9</div><strong>432Hz Field Study Edition</strong><p class="sub">Harmonic tuning &amp; notes.</p></div><a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+9+432Hz+Field+Study&amount=9.00&currency_code=USD">PayPal $9</a></div>
+        <div class="tile"><div><div class="tier">$18 · Tier 18</div><strong>Apex 18m Rhythm Ebook</strong><p class="sub">18-minute cycle &amp; coastal notes.</p></div><a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+18+Apex+Rhythm+Ebook&amount=18.00&currency_code=USD">PayPal $18</a></div>
+        <div class="tile"><div><div class="tier">$27 · Tier 27</div><strong>Dragon 9 Creator Workbook</strong><p class="sub">Essays &amp; workflow guide.</p></div><a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+27+Creator+Workbook&amount=27.00&currency_code=USD">PayPal $27</a></div>
+        <div class="tile"><div><div class="tier">$54 · Tier 54</div><strong>54-Minute Hour Chronos Pack</strong><p class="sub">26x54m clock &amp; reference suite.</p></div><a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+54+Chronos+Pack&amount=54.00&currency_code=USD">PayPal $54</a></div>
+        <div class="tile"><div><div class="tier">$270 · Tier 270</div><strong>Fluid Media Studio Pack</strong><p class="sub">Ebooks &amp; interactive tools.</p></div><a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+270+Fluid+Media+Pack&amount=270.00&currency_code=USD">PayPal $270</a></div>
+        <div class="tile"><div><div class="tier">$540 · Tier 540</div><strong>FlowTouch Spatial Studio Suite</strong><p class="sub">3D beachfront &amp; shaper module.</p></div><a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+540+FlowTouch+Suite&amount=540.00&currency_code=USD">PayPal $540</a></div>
+        <div class="tile"><div><div class="tier">$810 · Tier 810</div><strong>Multi-Zone Production Suite</strong><p class="sub">Expanded spatial &amp; audio toolkit.</p></div><a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+810+Production+Suite&amount=810.00&currency_code=USD">PayPal $810</a></div>
+        <div class="tile"><div><div class="tier">$1,800 · Tier 1800</div><strong>Regional Node &amp; Archive Kit</strong><p class="sub">Full library &amp; node templates.</p></div><a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+1800+Regional+Node+Kit&amount=1800.00&currency_code=USD">PayPal $1800</a></div>
+        <div class="tile"><div><div class="tier">$2,700 · Tier 2700</div><strong>Enterprise Sovereign Suite</strong><p class="sub">Complete 14-zone &amp; media package.</p></div><a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+2700+Enterprise+Suite&amount=2700.00&currency_code=USD">PayPal $2700</a></div>
+        <div class="tile"><div><div class="tier">$5,400 · Tier 5400</div><strong>Sovereign Master License</strong><p class="sub">Top harmonic tier license.</p></div><a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+5400+Master+License&amount=5400.00&currency_code=USD">PayPal $5400</a></div>
+      </div>
+    </section>
 
-  <section id="shaper-bay" class="section">
-    <h2 class="section-title" data-i18n="bayHeading">Honolulu &amp; Coastal Craft Showcase</h2>
-    <div class="pedestal">
-      <p class="meta-line">
-        Featuring <strong>Jacob Romero</strong>&rsquo;s shop showcase, <strong>Science Bodyboards</strong> (Mike Stewart), <strong>Hubboards</strong> (Jeff Hubbard), <strong>NMD</strong> (Nick Meseritz Designs), <strong>Dolphin</strong> bodyboards from Japan, <strong>Association of Professional Bodyboarding (APB)</strong> highlights, and biometric rider-to-shaper matching credited to <strong>Jesa</strong> alongside collaborators including <strong>Dawn Rainstar Milazzo</strong>.
-      </p>
-    </div>
-  </section>
+    <section class="card zone-panel hidden" id="zone-private">
+      <h2>Zone 10 — Private Shops</h2>
+      <p class="sub" style="margin-bottom:12px;">Dedicated private rooms for bespoke editions and studio software routed to fluidmotion.tv@gmail.com.</p>
+      <div class="grid-3">
+        <div class="tile"><div><div class="tier">$810 · Tier 810</div><strong>Private Studio Room</strong></div><a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Private+Shop+Tier+810&amount=810.00&currency_code=USD">PayPal $810</a></div>
+        <div class="tile"><div><div class="tier">$2,700 · Tier 2700</div><strong>Private Archive Edition</strong></div><a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Private+Shop+Tier+2700&amount=2700.00&currency_code=USD">PayPal $2700</a></div>
+        <div class="tile"><div><div class="tier">$5,400 · Tier 5400</div><strong>Private Sovereign Suite</strong></div><a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Private+Shop+Tier+5400&amount=5400.00&currency_code=USD">PayPal $5400</a></div>
+      </div>
+    </section>
 
-  <footer>
-    <span>Fluid Motion TV &bull; West Coast, New Zealand</span>
-    <span>Checkout &amp; Inquiries: <a href="mailto:fluidmotion.tv@gmail.com" style="color:var(--accent-cyan);">fluidmotion.tv@gmail.com</a></span>
-  </footer>
+    <section class="card zone-panel hidden" id="zone-music">
+      <h2>Zone 11 — Music Shop</h2>
+      <p class="sub" style="margin-bottom:12px;">432Hz &amp; 528Hz audio releases linked directly to local repository MP3 tracks (no Spotify embeds).</p>
+      <div class="grid-2">
+        <div class="tile">
+          <div><strong>Raw Power — Raw Proof (35% default)</strong></div>
+          <audio id="rawPowerAudio" controls preload="none" style="width:100%;" src="./audio/raw-power.mp3"></audio>
+        </div>
+        <div class="tile">
+          <div><strong>Dawn Mix</strong></div>
+          <audio id="dawnAudio" controls preload="none" style="width:100%;" src="./audio/dawn1music.mp3"></audio>
+        </div>
+      </div>
+    </section>
+
+    <section class="card zone-panel hidden" id="zone-library">
+      <h2>Zone 12 — Library</h2>
+      <p class="sub" style="margin-bottom:12px;">Dr. Agonine's <em>Distinguished Thoughts</em> ebooks, native NZ flora/medicinal reference notes, and archive index.</p>
+      <div class="grid-2">
+        <div class="tile"><div><strong>Distinguished Thoughts (Dr. Agonine)</strong><p class="sub">Philosophical essays &amp; notes on holographic pedestals.</p></div></div>
+        <div class="tile"><div><strong>Native NZ Flora &amp; Medicinal Notes</strong><p class="sub">Botanical name &amp; medicinal reference archive.</p></div></div>
+      </div>
+    </section>
+
+    <section class="card zone-panel hidden" id="zone-medical">
+      <h2>Zone 13 — Medical Center</h2>
+      <p class="sub" style="margin-bottom:12px;">Dedicated medical &amp; wellness app showcase space (separate from the Theater).</p>
+      <div class="grid-2">
+        <div class="tile"><div><strong>Doctor &amp; Wellness Apps</strong><p class="sub">Interactive health &amp; clinical reference modules.</p></div></div>
+        <div class="tile"><div><strong>Biometric &amp; Recovery Notes</strong><p class="sub">Rider recovery &amp; ergonomic wellness tools.</p></div></div>
+      </div>
+    </section>
+
+    <section class="card zone-panel hidden" id="zone-theater">
+      <h2>Zone 14 — Theater</h2>
+      <p class="sub" style="margin-bottom:12px;">Dedicated screening &amp; media theater space for surf sessions, animations, and 432Hz audiovisual works.</p>
+      <div class="grid-2">
+        <div class="tile"><div><strong>Surf &amp; Coastal Screenings</strong><p class="sub">West Coast sessions &amp; visual reels.</p></div></div>
+        <div class="tile"><div><strong>3D &amp; Animation Stage</strong><p class="sub">Blender, Three.js &amp; Dragon 9 visual screenings.</p></div></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="kombucha-toast" data-secret="432HZ-KOMBUCHA-DRAGON9">432HZ KOMBUCHA BREW UNLOCKED // DRAGON 9</div>
 
   <script>
-    (function () {
-      const canvas = document.getElementById("flowtouch-stage");
-      const ctx = canvas.getContext("2d");
-      const statusEl = document.getElementById("stage-status");
-      const eggEl = document.getElementById("kombucha-easter-egg");
-      const pills = Array.from(document.querySelectorAll(".pill-btn[data-pedestal]"));
+    const rawAudio = document.getElementById("rawPowerAudio");
+    if (rawAudio) rawAudio.volume = 0.35;
 
-      let activePedestal = 0;
-      let eggClicks = 0;
-      let tick = 0;
+    const buttons = document.querySelectorAll("#zoneNav button");
+    const panels = document.querySelectorAll(".zone-panel");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.zone;
+        panels.forEach((p) => p.classList.toggle("hidden", p.id !== "zone-" + target));
+      });
+    });
 
-      const labels = [
-        "Pedestal I: Ebooks ($3–$81 tiers)",
-        "Pedestal II: Software Packages",
-        "Pedestal III: Future Fluid Media Framework ($5,400 tier)"
-      ];
+    let lang = "en";
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "en" ? "jp" : "en";
+      document.querySelectorAll("[data-en]").forEach((el) => {
+        if (el.dataset[lang]) el.textContent = el.dataset[lang];
+      });
+    });
 
-      function selectPedestal(idx) {
-        activePedestal = idx;
-        pills.forEach((b, i) => b.classList.toggle("active", i === idx));
-        statusEl.textContent = "Active: " + labels[idx] + " • Click canvas for culture";
+    document.getElementById("matchShaperBtn").addEventListener("click", () => {
+      const h = Number(document.getElementById("riderHeight").value);
+      const w = Number(document.getElementById("riderWeight").value);
+      const style = document.getElementById("riderStyle").value;
+      const out = document.getElementById("matchResult");
+      if (!h || !w) {
+        out.textContent = "Please enter both height (cm) and weight (kg).";
+        return;
       }
+      let board = 'Science Mike 7-7 PP 42"';
+      if (style === "aerial") board = 'Jacob Romero Signature No. 6 Bat Tail 41.5"';
+      else if (style === "dropknee") board = 'NMD / Dolphin Japan Drop-Knee Shape 42.5"';
+      else if (style === "allround") board = 'Hubboards Dubb Edition / All-Rounder 41.5"';
+      const lenIn = Math.round((h * 0.235) * 10) / 10;
+      out.textContent = `Match (${h}cm / ${w}kg · ~${lenIn}" target): ${board} (Concept credit: Jesa).`;
+    });
 
-      pills.forEach((btn) => {
-        btn.addEventListener("click", () => selectPedestal(Number(btn.dataset.pedestal)));
-      });
+    function tickD9() {
+      const now = new Date();
+      const mins = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+      const slot = 1440 / 26;
+      const h = Math.floor(mins / slot) + 1;
+      const m = Math.floor(((mins % slot) / slot) * 54);
+      document.getElementById("d9ClockDisplay").textContent =
+        `Dragon 9 Hour ${String(h).padStart(2, "0")} · ${String(m).padStart(2, "0")}' / 54' (432Hz)`;
+    }
+    tickD9();
+    setInterval(tickD9, 1000);
 
-      canvas.addEventListener("click", () => {
-        eggClicks += 1;
-        if (eggClicks >= 3) {
-          eggEl.style.display = "block";
-        }
-      });
-
-      function drawStage() {
-        tick += 0.025;
-        const w = canvas.width;
-        const h = canvas.height;
-        ctx.clearRect(0, 0, w, h);
-
-        // Horizon & ocean wave
-        ctx.fillStyle = "rgba(56, 189, 248, 0.14)";
-        ctx.beginPath();
-        ctx.moveTo(0, h * 0.65);
-        for (let x = 0; x <= w; x += 20) {
-          const y = h * 0.65 + Math.sin(x * 0.015 + tick) * 10;
-          ctx.lineTo(x, y);
-        }
-        ctx.lineTo(w, h);
-        ctx.lineTo(0, h);
-        ctx.closePath();
-        ctx.fill();
-
-        // Three holographic pedestals
-        const positions = [w * 0.22, w * 0.5, w * 0.78];
-        positions.forEach((px, idx) => {
-          const isSelected = idx === activePedestal;
-          const baseY = h * 0.82;
-          ctx.fillStyle = isSelected ? "rgba(56, 189, 248, 0.35)" : "rgba(148, 163, 184, 0.22)";
-          ctx.fillRect(px - 42, baseY - 24, 84, 24);
-
-          const floatY = baseY - 78 + Math.sin(tick + idx) * 7;
-          ctx.strokeStyle = isSelected ? "#f59e0b" : "#38bdf8";
-          ctx.lineWidth = isSelected ? 2.5 : 1.5;
-          ctx.strokeRect(px - 30, floatY - 36, 60, 44);
-        });
-
-        requestAnimationFrame(drawStage);
+    let brandClicks = 0;
+    document.querySelector(".brand").addEventListener("click", () => {
+      brandClicks += 1;
+      if (brandClicks >= 5) {
+        document.getElementById("kombucha-toast").style.display = "block";
       }
-      drawStage();
-
-      // Dragon 9 clock (26 x 54m + twin 18m Apex anchored at 432 Hz)
-      function updateDragon9Clock() {
-        const now = new Date();
-        const solarMin = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
-        const shifted = (solarMin - 9.0 + 1440.0) % 1440.0;
-        const d9Hour = Math.min(Math.floor(shifted / 54.0) + 1, 26);
-        const d9Min = Math.floor(shifted % 54.0);
-        const isApex = (d9Min >= 18 && d9Min < 36);
-        const phase = isApex ? "18m Apex Intermission" : "432Hz Flow";
-        document.getElementById("d9-clock").textContent =
-          `D9-H${String(d9Hour).padStart(2, "0")}:${String(d9Min).padStart(2, "0")} [${phase}]`;
-        document.getElementById("d9-utc").textContent = "UTC: " + now.toISOString().replace("T", " ").slice(0, 19) + "Z";
-      }
-      updateDragon9Clock();
-      setInterval(updateDragon9Clock, 1000);
-
-      // Local repository MP3 playback (no Spotify, no microphone)
-      const audioEl = document.getElementById("repo-audio");
-      const audioStatus = document.getElementById("audio-status");
-      document.getElementById("playRawPower").addEventListener("click", () => {
-        audioEl.src = "assets/audio/raw-power.mp3";
-        audioEl.play().catch(() => {});
-        audioStatus.textContent = "Streaming local repo MP3: assets/audio/raw-power.mp3";
-      });
-      document.getElementById("playDawnMix").addEventListener("click", () => {
-        audioEl.src = "assets/audio/dawn1music.mp3";
-        audioEl.play().catch(() => {});
-        audioStatus.textContent = "Streaming local repo MP3: assets/audio/dawn1music.mp3";
-      });
-      document.getElementById("stopAudio").addEventListener("click", () => {
-        audioEl.pause();
-        audioEl.currentTime = 0;
-        audioStatus.textContent = "Stopped — local MP3 deck idle";
-      });
-
-      // Bilingual EN / JA toggle
-      let jp = false;
-      const i18nMap = {
-        brand: ["FLUID MOTION TV", "フルイド・モーション・TV"],
-        region: ["West Coast, New Zealand • FlowTouch & Dragon 9", "ニュージーランド西海岸 • FlowTouch & Dragon 9"],
-        navShop: ["Holographic Pedestals", "ホログラフィック展示台"],
-        navBay: ["Surf & Bodyboard Bay", "サーフ＆ボディボード展示"],
-        navWebgl: ["WebGL Hub", "WebGLハブ"],
-        clockLabel: ["Dragon 9 Solar Clock (26 × 54m + Twin 18m Apex • 432 Hz)", "Dragon 9 ソーラー時計（26×54分＋18分アペックス • 432Hz）"],
-        audioLabel: ["Repository Audio Deck (Local MP3 Playback)", "リポジトリ音源デッキ（ローカルMP3再生）"],
-        nodeLabel: ["Sovereign Architecture", "ソブリン設計"],
-        shopHeading: ["Holographic Pedestals — Digital Ebooks & Software Packages", "ホログラフィック展示台 — 電子書籍＆ソフトウェア"],
-        bayHeading: ["Honolulu & Coastal Craft Showcase", "ホノルル＆沿岸クラフトショーケース"]
-      };
-      document.getElementById("langToggle").addEventListener("click", () => {
-        jp = !jp;
-        document.documentElement.lang = jp ? "ja" : "en";
-        document.querySelectorAll("[data-i18n]").forEach((el) => {
-          const key = el.getAttribute("data-i18n");
-          if (i18nMap[key]) el.textContent = i18nMap[key][jp ? 1 : 0];
-        });
-      });
-    })();
+    });
   </script>
 </body>
 </html>
