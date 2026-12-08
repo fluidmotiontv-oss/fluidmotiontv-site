@@ -407,5 +407,167 @@
   requestAnimationFrame(frame);
 </script>
 
+<!-- FMTV_OBSERVATORY_ARMILLARY_UPGRADE -->
+<style id="fmtv-obs-style">
+  #fmtv-obs-hud {
+    position: fixed;
+    left: 14px;
+    bottom: 14px;
+    z-index: 30;
+    width: 300px;
+    max-width: calc(100vw - 28px);
+    background: rgba(8, 15, 28, 0.88);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: #e2e8f0;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 12px;
+    backdrop-filter: blur(8px);
+  }
+  #fmtv-obs-hud h3 {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    color: #fbbf24;
+  }
+  #fmtv-obs-hud .fmtv-obs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin: 8px 0;
+  }
+  #fmtv-obs-hud label {
+    font-size: 10px;
+    color: #94a3b8;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  #fmtv-obs-hud input {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    color: #f8fafc;
+    border-radius: 5px;
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+  #fmtv-obs-hud .fmtv-obs-meta {
+    color: #cbd5e1;
+    line-height: 1.38;
+    font-size: 11px;
+  }
+  #fmtv-obs-hud .fmtv-obs-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  #fmtv-obs-hud button {
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    color: #fef3c7;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  #fmtv-obs-hud button:hover {
+    background: rgba(245, 158, 11, 0.32);
+  }
+</style>
+<div id="fmtv-obs-hud" aria-label="Observatory Star Telemetry and Armillary Deck">
+  <h3>Observatory &amp; Armillary Globe</h3>
+  <div class="fmtv-obs-grid">
+    <label>Latitude (deg)
+      <input id="fmtv-lat" type="number" step="0.01" value="-37.47" />
+    </label>
+    <label>Longitude (deg)
+      <input id="fmtv-lon" type="number" step="0.01" value="174.71" />
+    </label>
+  </div>
+  <div class="fmtv-obs-meta" id="fmtv-telem-readout">LST: --h --m --s · Alt: --° · Az: --°</div>
+  <div class="fmtv-obs-actions">
+    <button type="button" id="fmtv-deck-toggle">Upper Deck / Elevator View</button>
+    <button type="button" id="fmtv-loc-wc">West Coast NZ</button>
+  </div>
+</div>
+<script type="module">
+  import * as THREE from './js/three.module.js';
+  import { LocalAudioShaderBus } from './js/audio-shader-bus.js';
+  import { buildObservatoryAndArmillary } from './js/observatory-armillary.js';
+
+  const obsCanvas = document.createElement('canvas');
+  obsCanvas.id = 'fmtv-obs-canvas';
+  obsCanvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9;';
+  document.body.appendChild(obsCanvas);
+
+  const renderer = new THREE.WebGLRenderer({ canvas: obsCanvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 200);
+
+  let upperDeckActive = false;
+  const coastCamPos = new THREE.Vector3(0, 2.2, 8.5);
+  const coastCamLook = new THREE.Vector3(0, 0.5, -10);
+  const obsCamPos = new THREE.Vector3(0, 14.3, -2.6);
+  const obsCamLook = new THREE.Vector3(0, 12.7, -10);
+  camera.position.copy(coastCamPos);
+  camera.lookAt(coastCamLook);
+
+  const bus = new LocalAudioShaderBus(256);
+  bus.attachByIds(['rawPowerAudio', 'dawnAudio']);
+  const obs = buildObservatoryAndArmillary(scene, bus.uniforms);
+
+  const latInput = document.getElementById('fmtv-lat');
+  const lonInput = document.getElementById('fmtv-lon');
+  const telemEl = document.getElementById('fmtv-telem-readout');
+  const deckBtn = document.getElementById('fmtv-deck-toggle');
+  const wcBtn = document.getElementById('fmtv-loc-wc');
+
+  deckBtn.addEventListener('click', () => {
+    upperDeckActive = !upperDeckActive;
+    deckBtn.textContent = upperDeckActive ? 'Return to Coastal Deck' : 'Upper Deck / Elevator View';
+  });
+
+  wcBtn.addEventListener('click', () => {
+    latInput.value = '-37.47';
+    lonInput.value = '174.71';
+  });
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  const t0 = performance.now();
+  let prev = t0;
+  function step(now) {
+    requestAnimationFrame(step);
+    const dt = Math.min(0.05, (now - prev) / 1000);
+    const elapsed = (now - t0) / 1000;
+    prev = now;
+
+    const u = bus.update(elapsed, dt);
+    const lat = parseFloat(latInput.value);
+    const lon = parseFloat(lonInput.value);
+    const safeLat = Number.isFinite(lat) ? THREE.MathUtils.clamp(lat, -90, 90) : -37.47;
+    const safeLon = Number.isFinite(lon) ? THREE.MathUtils.clamp(lon, -180, 180) : 174.71;
+
+    const telem = obs.update(new Date(), safeLat, safeLon, u);
+    telemEl.textContent = `LST: ${telem.lstHMS} · Alt: ${telem.altDeg.toFixed(1)}° · Az: ${telem.azDeg.toFixed(1)}°`;
+
+    const targetPos = upperDeckActive ? obsCamPos : coastCamPos;
+    const targetLook = upperDeckActive ? obsCamLook : coastCamLook;
+    camera.position.lerp(targetPos, 0.08);
+    camera.lookAt(targetLook);
+
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(step);
+</script>
+
 </body>
 </html>
