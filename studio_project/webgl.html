@@ -812,5 +812,199 @@ I would like to order: ${item.title} (${item.tier}).
   requestAnimationFrame(animate);
 </script>
 
+<!-- FMTV_CHRISTMAS_SPECIALS_SHOWCASE -->
+<style id="fmtv-xmas-style">
+  #fmtv-xmas-panel {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 33;
+    width: 300px;
+    max-width: calc(100vw - 28px);
+    background: rgba(8, 15, 28, 0.9);
+    border: 1px solid rgba(52, 211, 153, 0.5);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: #f8fafc;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 12px;
+    backdrop-filter: blur(8px);
+  }
+  #fmtv-xmas-panel h3 {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    color: #34d399;
+  }
+  #fmtv-xmas-panel .fmtv-xmas-desc {
+    color: #cbd5e1;
+    font-size: 11px;
+    line-height: 1.38;
+    margin-bottom: 8px;
+  }
+  #fmtv-xmas-panel .fmtv-xmas-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  #fmtv-xmas-panel button, #fmtv-xmas-panel a.fmtv-xmas-buy {
+    background: rgba(52, 211, 153, 0.18);
+    border: 1px solid rgba(52, 211, 153, 0.55);
+    color: #ecfdf5;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 11px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  #fmtv-xmas-panel button:hover, #fmtv-xmas-panel a.fmtv-xmas-buy:hover {
+    background: rgba(52, 211, 153, 0.34);
+  }
+</style>
+<div id="fmtv-xmas-panel" aria-label="Christmas Specials Showcase">
+  <h3>Christmas Specials · Harmonic Editions</h3>
+  <div class="fmtv-xmas-desc" id="fmtv-xmas-detail"></div>
+  <div class="fmtv-xmas-row">
+    <button type="button" id="fmtv-xmas-prev">Prev Special</button>
+    <button type="button" id="fmtv-xmas-next">Next Special</button>
+    <a class="fmtv-xmas-buy" id="fmtv-xmas-link" href="mailto:fluidmotion.tv@gmail.com">Claim Special</a>
+  </div>
+</div>
+<script type="module">
+  import * as THREE from './js/three.module.js';
+  import { LocalAudioShaderBus } from './js/audio-shader-bus.js';
+
+  const XMAS_SPECIALS = [
+    {
+      tier: '$9',
+      name: 'Summer Solstice Surf & Sound Card',
+      note: 'Festive holographic edition · West Coast NZ & 432Hz audio bundle',
+      color: 0x34d399
+    },
+    {
+      tier: '$18',
+      name: 'Holiday Codex & Distinguished Thoughts',
+      note: 'Seasonal edition · Dr. Agonine notes & coastal horizon visuals',
+      color: 0xfbbf24
+    },
+    {
+      tier: '$54',
+      name: 'Creator Holiday Spatial Bundle',
+      note: 'Holographic pedestal + shader studio guide for creators',
+      color: 0x38bdf8
+    },
+    {
+      tier: '$540',
+      name: 'Grand Holiday Compendium Edition',
+      note: 'Full multi-zone edition across all 14 Fluid Motion zones',
+      color: 0xf43f5e
+    }
+  ];
+
+  const xmasCanvas = document.createElement('canvas');
+  xmasCanvas.id = 'fmtv-xmas-canvas';
+  xmasCanvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:16;';
+  document.body.appendChild(xmasCanvas);
+
+  const renderer = new THREE.WebGLRenderer({ canvas: xmasCanvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+  camera.position.set(0, 1.5, 6.8);
+  camera.lookAt(0, 0.8, 0);
+
+  const bus = new LocalAudioShaderBus(256);
+  bus.attachByIds(['rawPowerAudio', 'dawnAudio']);
+
+  const uniforms = {
+    uTime: bus.uniforms.uTime,
+    uBass: bus.uniforms.uBass,
+    uHigh: bus.uniforms.uHigh,
+    uColor: { value: new THREE.Color(XMAS_SPECIALS[0].color) }
+  };
+
+  const beaconMat = new THREE.ShaderMaterial({
+    uniforms,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    vertexShader: `
+      uniform float uTime;
+      uniform float uBass;
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        vec3 p = position * (1.0 + sin(uTime * 3.0 + position.y * 4.0) * 0.04 + uBass * 0.14);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform float uBass;
+      uniform float uHigh;
+      uniform vec3 uColor;
+      varying vec2 vUv;
+      void main() {
+        float pulse = 0.55 + 0.35 * sin(uTime * 6.0 + vUv.y * 12.0) + uBass * 0.4 + uHigh * 0.25;
+        vec3 warmAccent = vec3(1.0, 0.88, 0.55);
+        vec3 col = mix(uColor, warmAccent, clamp(uHigh * 0.4 + 0.15, 0.0, 0.65));
+        gl_FragColor = vec4(col * (1.0 + uBass * 0.6), clamp(pulse * 0.55, 0.08, 0.85));
+      }
+    `
+  });
+
+  // Festive crystalline star/orb above the showcase stage
+  const holidayStar = new THREE.Mesh(new THREE.OctahedronGeometry(0.52, 1), beaconMat);
+  holidayStar.position.set(0, 2.35, -0.5);
+  scene.add(holidayStar);
+
+  const detailEl = document.getElementById('fmtv-xmas-detail');
+  const linkEl = document.getElementById('fmtv-xmas-link');
+  const prevBtn = document.getElementById('fmtv-xmas-prev');
+  const nextBtn = document.getElementById('fmtv-xmas-next');
+
+  let cur = 0;
+  function showSpecial(i) {
+    cur = (i + XMAS_SPECIALS.length) % XMAS_SPECIALS.length;
+    const sp = XMAS_SPECIALS[cur];
+    uniforms.uColor.value.setHex(sp.color);
+    detailEl.textContent = `${sp.name} (${sp.tier}) · ${sp.note} · Direct order: fluidmotion.tv@gmail.com`;
+    const subj = encodeURIComponent(`Christmas Special [${sp.tier}]: ${sp.name}`);
+    const body = encodeURIComponent(`Hi Fluid Motion TV,
+
+I would like to claim the Christmas Special: ${sp.name} (${sp.tier}).
+`);
+    linkEl.href = `mailto:fluidmotion.tv@gmail.com?subject=${subj}&body=${body}`;
+    linkEl.textContent = `Claim (${sp.tier})`;
+  }
+
+  prevBtn.addEventListener('click', () => showSpecial(cur - 1));
+  nextBtn.addEventListener('click', () => showSpecial(cur + 1));
+  showSpecial(0);
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  const t0 = performance.now();
+  let prev = t0;
+  function renderLoop(now) {
+    requestAnimationFrame(renderLoop);
+    const dt = Math.min(0.05, (now - prev) / 1000);
+    const elapsed = (now - t0) / 1000;
+    prev = now;
+    const u = bus.update(elapsed, dt);
+    holidayStar.rotation.y = elapsed * 0.7 + u.uBass.value * 1.1;
+    holidayStar.rotation.z = Math.sin(elapsed * 1.6) * 0.25;
+    holidayStar.scale.setScalar(1.0 + u.uBass.value * 0.25);
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(renderLoop);
+</script>
+
 </body>
 </html>
