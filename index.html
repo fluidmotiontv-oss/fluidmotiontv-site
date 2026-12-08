@@ -1,463 +1,301 @@
 <!DOCTYPE html>
-<html lang="en"><!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fluid Motion TV &bull; 3D Cyber-Tiki Tunnel & Waves Masterclass</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --neon-cyan: #00f3ff;
-            --neon-magenta: #ff007f;
-            --neon-purple: #9d00ff;
-            --tiki-gold: #ffb700;
-            --dark-bg: #010104;
-            --glass-bg: rgba(10, 10, 25, 0.85);
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body, html {
-            width: 100%; height: 100%;
-            overflow: hidden;
-            background-color: var(--dark-bg);
-            font-family: 'Rajdhani', sans-serif;
-            color: #fff;
-        }
-        #webgl-container {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            z-index: 1;
-        }
-        .ui-overlay {
-            position: relative;
-            z-index: 10;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 20px;
-            pointer-events: none;
-        }
-        header, .interactive-zone, footer {
-            pointer-events: auto;
-        }
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--glass-bg);
-            border: 1px solid rgba(0, 243, 255, 0.4);
-            padding: 14px 24px;
-            border-radius: 12px;
-            backdrop-filter: blur(12px);
-            box-shadow: 0 0 25px rgba(0, 243, 255, 0.15);
-        }
-        .brand-box h1 {
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 900;
-            font-size: 1.4rem;
-            letter-spacing: 2px;
-            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-magenta), var(--tiki-gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 20px rgba(0,243,255,0.4);
-        }
-        .node-tag {
-            font-size: 0.75rem;
-            color: var(--tiki-gold);
-            letter-spacing: 1px;
-            font-family: 'Orbitron', sans-serif;
-        }
-        .nav-links {
-            display: flex;
-            gap: 12px;
-        }
-        .nav-links a {
-            color: var(--neon-cyan);
-            text-decoration: none;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.8rem;
-            padding: 8px 14px;
-            border: 1px solid var(--neon-cyan);
-            border-radius: 6px;
-            background: rgba(0,243,255,0.1);
-            transition: all 0.3s ease;
-        }
-        .nav-links a:hover {
-            background: var(--neon-cyan);
-            color: var(--dark-bg);
-            box-shadow: 0 0 15px var(--neon-cyan);
-        }
-        .main-controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            width: 100%;
-        }
-        .controls-panel, .shop-panel {
-            background: var(--glass-bg);
-            border: 1px solid rgba(0, 243, 255, 0.3);
-            border-radius: 12px;
-            padding: 18px;
-            backdrop-filter: blur(12px);
-            box-shadow: 0 0 30px rgba(157,0,255,0.25);
-            max-width: 360px;
-            width: 100%;
-        }
-        .controls-panel h2, .shop-panel h2 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1rem;
-            margin-bottom: 10px;
-            color: var(--neon-cyan);
-            border-bottom: 1px solid rgba(0,243,255,0.2);
-            padding-bottom: 6px;
-        }
-        .audio-player {
-            width: 100%;
-            margin-bottom: 12px;
-            accent-color: var(--neon-magenta);
-        }
-        .playlist-info {
-            font-size: 0.8rem;
-            color: var(--tiki-gold);
-            font-family: 'Orbitron', sans-serif;
-            margin-bottom: 8px;
-        }
-        .btn-group {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-        button {
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--neon-purple), var(--neon-magenta));
-            border: none;
-            color: #fff;
-            padding: 10px;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            font-size: 0.8rem;
-        }
-        button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 15px var(--neon-magenta);
-        }
-        .shop-items {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            max-height: 200px;
-            overflow-y: auto;
-        }
-        .shop-item {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 6px;
-            padding: 8px 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .shop-item h3 { font-size: 0.85rem; font-family: 'Orbitron', sans-serif; color: #fff; }
-        .shop-item p { font-size: 0.75rem; color: rgba(255,255,255,0.6); }
-        .price-tag { font-family: 'Orbitron', sans-serif; color: var(--tiki-gold); font-size: 0.8rem; font-weight: 700; }
-        .buy-btn { background: linear-gradient(135deg, #00f3ff, #0066ff); font-size: 0.7rem; padding: 5px 10px; }
-        footer {
-            text-align: center;
-            font-size: 0.8rem;
-            color: rgba(255,255,255,0.6);
-            background: var(--glass-bg);
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid rgba(0,243,255,0.2);
-        }
-        footer a { color: var(--neon-cyan); text-decoration: none; }
-    </style>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fluid Motion TV | FlowTouch 3D 14-Zone World</title>
+  <style>
+    :root {
+      --bg: #070b12;
+      --panel: rgba(13, 20, 34, 0.9);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #eef3fb;
+      --muted: #9eb0c9;
+      --accent: #38bdf8;
+      --gold: #f5b942;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 24px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.04em; color: var(--gold); }
+    .sub { color: var(--muted); font-size: 0.9rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.gold {
+      background: var(--gold);
+      color: #0b0e14;
+      border-color: var(--gold);
+    }
+    main { max-width: 1160px; margin: 0 auto; padding: 28px 24px 64px; }
+    .hero {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(245, 185, 66, 0.08));
+      margin-bottom: 28px;
+    }
+    .hero h1 { font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: 10px; }
+    .zone-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .zone-pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+    }
+    .zone-pill:hover { color: var(--text); border-color: var(--accent); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel);
+    }
+    .zone-tag { color: var(--accent); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+    .tier { color: var(--gold); font-weight: 700; font-size: 0.85rem; margin-bottom: 4px; }
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel);
+      margin-bottom: 28px;
+    }
+    audio { max-width: 100%; height: 36px; }
+    h2 { font-size: 1.25rem; margin: 28px 0 14px; color: var(--accent); }
+  </style>
 </head>
-<body>
-    <div id="webgl-container"></div>
-    
-    <div class="ui-overlay">
-        <header>
-            <div class="brand-box">
-                <h1>FLUID MOTION TV</h1>
-                <div class="node-tag">RAW POWER &bull; RAW PROOF</div>
-            </div>
-            <div class="nav-links">
-                <a href="https://dragon9.online" target="_blank">Dragon Nine Online</a>
-                <a href="#shop" onclick="alert('Exploring 3D Cyber-Tiki Merch Hub!');">Shop Hub</a>
-            </div>
-        </header>
+<body id="top">
+  <header>
+    <div>
+      <div class="brand" data-en="FLUID MOTION TV · DRAGON 9" data-jp="フルイドモーションTV · ドラゴン9">FLUID MOTION TV · DRAGON 9</div>
+      <div class="sub" data-en="West Coast, New Zealand · FlowTouch 3D 14-Zone Storefront" data-jp="ニュージーランド西海岸 · FlowTouch 3D 14ゾーンストアフロント">West Coast, New Zealand · FlowTouch 3D 14-Zone Storefront</div>
+    </div>
+    <div class="actions">
+      <a class="btn gold" href="webgl.html" data-en="Launch 3D Engine" data-jp="3Dエンジン起動">Launch 3D Engine</a>
+      <button class="btn" id="langBtn" type="button">日本語 / EN</button>
+    </div>
+  </header>
 
-        <div class="main-controls">
-            <div class="controls-panel">
-                <h2>3D TUNNEL & WAVE LAB</h2>
-                <div class="playlist-info" id="now-playing">Now Playing: Raw Power</div>
-                <audio id="audio" class="audio-player" controls crossorigin="anonymous">
-                    <source src="raw_power.mp3" type="audio/mp3">
-                    Your browser does not support the audio element.
-                </audio>
-                <div class="btn-group">
-                    <button id="btn-mode">Morph 3D</button>
-                    <button id="btn-next">Next Track</button>
-                </div>
-            </div>
+  <main>
+    <section class="hero" id="zone-01">
+      <div class="zone-tag">Zone 01 · West Coast Beachfront Entry</div>
+      <h1 data-en="14-Zone 3D Beachfront Storefront &amp; Harmonic Editions" data-jp="14ゾーン3Dビーチフロントストア＆ハーモニックエディション">14-Zone 3D Beachfront Storefront &amp; Harmonic Editions</h1>
+      <p class="sub" data-en="Holographic pedestals presenting ebooks, creative editions, and coastal showcases across all 14 zones of the FlowTouch world." data-jp="FlowTouchワールドの全14ゾーンで電子書籍・作品集・コースタルショーケースを展示するホログラフィック台座。">Holographic pedestals presenting ebooks, creative editions, and coastal showcases across all 14 zones of the FlowTouch world.</p>
+    </section>
 
-            <div class="shop-panel">
-                <h2>3D MERCH SHOP HUB</h2>
-                <div class="shop-items">
-                    <div class="shop-item">
-                        <div>
-                            <h3>Cyber-Tiki 3D Hoodie</h3>
-                            <p>Neon embroidered fleece</p>
-                        </div>
-                        <div>
-                            <div class="price-tag">$65.00</div>
-                            <button class="buy-btn" onclick="alert('Purchased Cyber-Tiki Hoodie!');">Buy</button>
-                        </div>
-                    </div>
-                    <div class="shop-item">
-                        <div>
-                            <h3>Raw Proof Vinyl LP</h3>
-                            <p>Stoner Hip Hop Mix</p>
-                        </div>
-                        <div>
-                            <div class="price-tag">$35.00</div>
-                            <button class="buy-btn" onclick="alert('Purchased Raw Proof Vinyl!');">Buy</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <nav class="zone-nav" aria-label="14 Zones">
+      <a class="zone-pill" href="#zone-01">01 Beachfront</a>
+      <a class="zone-pill" href="#zone-02">02 Pedestals</a>
+      <a class="zone-pill" href="#zone-03">03 Tiers $3–$54</a>
+      <a class="zone-pill" href="#zone-04">04 Tiers $270–$5400</a>
+      <a class="zone-pill" href="#zone-05">05 Audio Deck</a>
+      <a class="zone-pill" href="#zone-06">06 Distinguished Thoughts</a>
+      <a class="zone-pill" href="#zone-07">07 Chronos</a>
+      <a class="zone-pill" href="#zone-08">08 Bodyboards</a>
+      <a class="zone-pill" href="#zone-09">09 Shaper Bay</a>
+      <a class="zone-pill" href="#zone-10">10 Aoi Tokyo</a>
+      <a class="zone-pill" href="#zone-11">11 Flora &amp; Field</a>
+      <a class="zone-pill" href="#zone-12">12 WebGL Hub</a>
+      <a class="zone-pill" href="#zone-13">13 Privacy Vault</a>
+      <a class="zone-pill" href="#zone-14">14 Guardian</a>
+    </nav>
 
-        <footer>
-            Fluid Motion TV &bull; Master Hub &bull; <a href="https://dragon9.online" target="_blank">Dragon Nine Online</a>
-        </footer>
+    <h2>All 14 FlowTouch Zones</h2>
+    <div class="grid">
+      <div class="tile" id="zone-02">
+        <div><div class="zone-tag">Zone 02 · Holographic Ebook Pedestals</div><strong>Digital Ebooks &amp; Pedestal Displays</strong><p class="sub">Holographic pedestals presenting digital ebooks and creative editions.</p></div>
+      </div>
+      <div class="tile" id="zone-03">
+        <div><div class="zone-tag">Zone 03 · Harmonic Tiers ($3–$54)</div><strong>Entry &amp; Rhythm Editions</strong><p class="sub">$3, $9, $18, $27, and $54 tiers routed to fluidmotion.tv@gmail.com.</p></div>
+      </div>
+      <div class="tile" id="zone-04">
+        <div><div class="zone-tag">Zone 04 · Patron &amp; Archive ($270–$5400)</div><strong>Upper Harmonic Editions</strong><p class="sub">$270, $540, $810, $1800, $2700, and $5400 editions.</p></div>
+      </div>
+      <div class="tile" id="zone-05">
+        <div><div class="zone-tag">Zone 05 · 432 Hz &amp; 528 Hz Sound Deck</div><strong>Repository MP3 Stream</strong><p class="sub">Direct playback of dawn1music.mp3 and raw-power.mp3.</p></div>
+      </div>
+      <div class="tile" id="zone-06">
+        <div><div class="zone-tag">Zone 06 · Distinguished Thoughts</div><strong>Dr. Agonine Editions</strong><p class="sub">Philosophical notes, essays, and compiled ebooks.</p></div>
+      </div>
+      <div class="tile" id="zone-07">
+        <div><div class="zone-tag">Zone 07 · Dragon 9 Chronos</div><strong>54-Minute Hour &amp; Apex</strong><p class="sub">Reference zone for 54-minute hours and 18-minute Apex windows.</p></div>
+      </div>
+      <div class="tile" id="zone-08">
+        <div><div class="zone-tag">Zone 08 · Honolulu &amp; Bodyboards</div><strong>Science, Hubboards, NMD, Dolphin &amp; APB</strong><p class="sub">Bodyboard showcases including Mike Stewart, Jeff Hubbard, Nick Meseritz, Dolphin, APB, and Jacob Romero.</p></div>
+      </div>
+      <div class="tile" id="zone-09">
+        <div><div class="zone-tag">Zone 09 · Biometric Shaper Bay</div><strong>Rider-to-Shaper Showcase</strong><p class="sub">Interactive board and rider matching showcase.</p></div>
+      </div>
+      <div class="tile" id="zone-10">
+        <div><div class="zone-tag">Zone 10 · Aoi Tokyo Showcase</div><strong data-en="Aoi Tokyo &amp; Seasonal Editions" data-jp="青井・東京＆シーズンエディション">Aoi Tokyo &amp; Seasonal Editions</strong><p class="sub" data-en="Bilingual English/Japanese showcase for Tokyo visitors." data-jp="東京の訪問者向け日英バイリンガルショーケース。">Bilingual English/Japanese showcase for Tokyo visitors.</p></div>
+      </div>
+      <div class="tile" id="zone-11">
+        <div><div class="zone-tag">Zone 11 · Native Flora &amp; Field Notes</div><strong>Coastal &amp; Botanical Notes</strong><p class="sub">West Coast observations and native plant reference notes.</p></div>
+      </div>
+      <div class="tile" id="zone-12">
+        <div><div class="zone-tag">Zone 12 · 3D Spatial Engine</div><strong>FlowTouch WebGL World</strong><p class="sub"><a href="webgl.html" style="color:var(--accent);">Launch webgl.html &rarr;</a></p></div>
+      </div>
+      <div class="tile" id="zone-13">
+        <div><div class="zone-tag">Zone 13 · Zero-Tracking Privacy Vault</div><strong>Privacy &amp; Checkout Standard</strong><p class="sub">Zero data harvesting; all checkouts route strictly to fluidmotion.tv@gmail.com.</p></div>
+      </div>
+      <div class="tile" id="zone-14">
+        <div><div class="zone-tag">Zone 14 · Dragon 9 Guardian</div><strong>Sanctum &amp; Return</strong><p class="sub"><a href="#top" style="color:var(--accent);">Return to Top &uarr;</a> · <a href="webgl.html" style="color:var(--accent);">Open 3D Engine &rarr;</a></p></div>
+      </div>
     </div>
 
-    <script>
-        // Dual-Track Audio Playlist
-        const playlist = [
-            { src: "raw_power.mp3", title: "Raw Power" },
-            { src: "20260724 - Gypsy Children of smoke Vol. 2 (Cypress Hill Inspired) Stoner hip hop mix [bI8T0YQSqgY].m4a", title: "Gypsy Children of Smoke" }
-        ];
-        let currentTrackIndex = 0;
-        const audio = document.getElementById('audio');
-        const nowPlayingEl = document.getElementById('now-playing');
+    <section class="audio-bar">
+      <div>
+        <strong>dawn1music.mp3</strong>
+        <div><audio controls preload="metadata" src="./audio/dawn1music.mp3"></audio></div>
+      </div>
+      <div>
+        <strong>raw-power.mp3</strong>
+        <div><audio controls preload="metadata" src="./audio/raw-power.mp3"></audio></div>
+      </div>
+    </section>
 
-        function loadTrack(index) {
-            currentTrackIndex = index % playlist.length;
-            audio.src = playlist[currentTrackIndex].src;
-            nowPlayingEl.textContent = "Now Playing: " + playlist[currentTrackIndex].title;
-            audio.play().catch(e => console.log("Autoplay waiting for interaction"));
+    <h2>Featured Coastal &amp; Bodyboard Editions</h2>
+    <div class="grid">
+      <div class="tile">
+        <div>
+          <div class="tier">$540 · Tier 540</div>
+          <strong>Science Mike 7-7 PP Bodyboard Showcase</strong>
+          <p class="sub">Holographic pedestal edition &amp; coastal notes.</p>
+        </div>
+        <a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Science+Mike+7-7+PP+Bodyboard&amount=540.00&currency_code=USD">Buy via PayPal ($540)</a>
+      </div>
+      <div class="tile">
+        <div>
+          <div class="tier">$270 · Tier 270</div>
+          <strong>Hubboards Dubb Edition Bodyboard Showcase</strong>
+          <p class="sub">Holographic pedestal edition &amp; rider specs.</p>
+        </div>
+        <a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Hubboards+Dubb+Edition+Bodyboard&amount=270.00&currency_code=USD">Buy via PayPal ($270)</a>
+      </div>
+      <div class="tile">
+        <div>
+          <div class="tier">$270 · Tier 270</div>
+          <strong>Jacob Romero Signature Bodyboard Showcase</strong>
+          <p class="sub">Holographic pedestal edition &amp; wave notes.</p>
+        </div>
+        <a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Jacob+Romero+Signature+Bodyboard&amount=270.00&currency_code=USD">Buy via PayPal ($270)</a>
+      </div>
+    </div>
+
+    <h2>All 11 Harmonic Tiers ($3 – $5,400)</h2>
+    <p class="sub" style="margin-bottom:14px;">All 11 harmonic tiers ($3, $9, $18, $27, $54, $270, $540, $810, $1800, $2700, $5400) routed strictly to fluidmotion.tv@gmail.com.</p>
+    <div class="grid">
+      <div class="tile">
+        <div><div class="tier">$3 · Tier 3</div><strong>Distinguished Thoughts Pocket Note</strong><p class="sub">Dr. Agonine entry edition.</p></div>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+3+Distinguished+Thoughts+Note&amount=3.00&currency_code=USD">PayPal $3</a>
+      </div>
+      <div class="tile">
+        <div><div class="tier">$9 · Tier 9</div><strong>432Hz Field Study Edition</strong><p class="sub">Harmonic tuning &amp; notes.</p></div>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+9+432Hz+Field+Study&amount=9.00&currency_code=USD">PayPal $9</a>
+      </div>
+      <div class="tile">
+        <div><div class="tier">$18 · Tier 18</div><strong>Apex 18m Rhythm Ebook</strong><p class="sub">18-minute cycle &amp; coastal notes.</p></div>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+18+Apex+Rhythm+Ebook&amount=18.00&currency_code=USD">PayPal $18</a>
+      </div>
+      <div class="tile">
+        <div><div class="tier">$27 · Tier 27</div><strong>Dragon 9 Creator Workbook</strong><p class="sub">Essays &amp; workflow guide.</p></div>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+27+Creator+Workbook&amount=27.00&currency_code=USD">PayPal $27</a>
+      </div>
+      <div class="tile">
+        <div><div class="tier">$54 · Tier 54</div><strong>54-Minute Hour Chronos Pack</strong><p class="sub">54-minute hour clock &amp; reference suite.</p></div>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+54+Chronos+Pack&amount=54.00&currency_code=USD">PayPal $54</a>
+      </div>
+      <div class="tile">
+        <div><div class="tier">$270 · Tier 270</div><strong>FlowTouch Pedestal Ebook Suite</strong><p class="sub">Holographic showcase &amp; field essays.</p></div>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+270+FlowTouch+Ebook+Suite&amount=270.00&currency_code=USD">PayPal $270</a>
+      </div>
+      <div class="tile">
+        <div><div class="tier">$540 · Tier 540</div><strong>14-Zone World Archive Edition</strong><p class="sub">Complete digital edition &amp; notes.</p></div>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+540+Archive+Edition&amount=540.00&currency_code=USD">PayPal $540</a>
+      </div>
+      <div class="tile">
+        <div><div class="tier">$810 · Tier 810</div><strong>Distinguished Thoughts Complete Ebook</strong><p class="sub">Dr. Agonine full compiled edition.</p></div>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+810+Distinguished+Thoughts+Complete&amount=810.00&currency_code=USD">PayPal $810</a>
+      </div>
+      <div class="tile">
+        <div><div class="tier">$1800 · Tier 1800</div><strong>Harmonic Media &amp; Audio Collection</strong><p class="sub">432Hz editions &amp; visual monographs.</p></div>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+1800+Media+Collection&amount=1800.00&currency_code=USD">PayPal $1800</a>
+      </div>
+      <div class="tile">
+        <div><div class="tier">$2700 · Tier 2700</div><strong>Dragon 9 Patron Edition</strong><p class="sub">Full ebook library &amp; custom edition.</p></div>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+2700+Patron+Edition&amount=2700.00&currency_code=USD">PayPal $2700</a>
+      </div>
+      <div class="tile">
+        <div><div class="tier">$5400 · Tier 5400</div><strong>Master Harmonic Library Edition</strong><p class="sub">Complete digital catalog &amp; special releases.</p></div>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+5400+Master+Library&amount=5400.00&currency_code=USD">PayPal $5400</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("langBtn");
+      var mode = "en";
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        mode = mode === "en" ? "jp" : "en";
+        var els = document.querySelectorAll("[data-en][data-jp]");
+        for (var i = 0; i < els.length; i++) {
+          els[i].textContent = els[i].getAttribute(mode === "jp" ? "data-jp" : "data-en");
         }
-
-        audio.addEventListener('ended', () => {
-            loadTrack(currentTrackIndex + 1);
-        });
-
-        document.getElementById('btn-next').addEventListener('click', () => {
-            loadTrack(currentTrackIndex + 1);
-        });
-
-        // --- TRUE 3D THREE.JS WEBGL SETUP WITH TUNNEL & OCEAN WAVES ---
-        const container = document.getElementById('webgl-container');
-        const scene = new THREE.Scene();
-        scene.fog = new THREE.FogExp2(0x010104, 0.025);
-
-        const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 1000);
-        camera.position.set(0, 3, 10);
-
-        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        container.appendChild(renderer.domElement);
-
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
-        scene.add(ambientLight);
-
-        const pointLight1 = new THREE.PointLight(0x00f3ff, 4, 60);
-        pointLight1.position.set(0, 5, 5);
-        scene.add(pointLight1);
-
-        const pointLight2 = new THREE.PointLight(0xff007f, 4, 60);
-        pointLight2.position.set(0, -5, -5);
-        scene.add(pointLight2);
-
-        // 1. 3D Cyber Tunnel (Nested Glowing Rings)
-        const tunnelGroup = new THREE.Group();
-        scene.add(tunnelGroup);
-        const ringCount = 20;
-        const rings = [];
-        for (let i = 0; i < ringCount; i++) {
-            const ringGeo = new THREE.TorusGeometry(6, 0.15, 16, 100);
-            const ringMat = new THREE.MeshStandardMaterial({
-                color: i % 2 === 0 ? 0x00f3ff : 0xff007f,
-                emissive: i % 2 === 0 ? 0x00f3ff : 0xff007f,
-                emissiveIntensity: 0.6,
-                roughness: 0.1
-            });
-            const ring = new THREE.Mesh(ringGeo, ringMat);
-            ring.position.z = -i * 3;
-            tunnelGroup.add(ring);
-            rings.push(ring);
-        }
-
-        // 2. Center 3D Audio-Reactive Torus Knot Core
-        const coreGroup = new THREE.Group();
-        scene.add(coreGroup);
-
-        const geometry = new THREE.TorusKnotGeometry(2.2, 0.6, 128, 32);
-        const material = new THREE.MeshStandardMaterial({
-            color: 0xffb700,
-            roughness: 0.2,
-            metalness: 0.8,
-            wireframe: false
-        });
-        const coreMesh = new THREE.Mesh(geometry, material);
-        coreGroup.add(coreMesh);
-
-        // 3. Audio-Reactive Ocean Waves (Grid Plane at the bottom)
-        const waveWidth = 40;
-        const waveHeight = 40;
-        const waveSegments = 40;
-        const waveGeo = new THREE.PlaneGeometry(waveWidth, waveHeight, waveSegments, waveSegments);
-        waveGeo.rotateX(-Math.PI / 2);
-        const waveMat = new THREE.MeshStandardMaterial({
-            color: 0x9d00ff,
-            wireframe: true,
-            roughness: 0.3,
-            metalness: 0.8
-        });
-        const waveMesh = new THREE.Mesh(waveGeo, waveMat);
-        waveMesh.position.y = -4;
-        scene.add(waveMesh);
-
-        // Audio Analyser
-        let audioCtx, analyser, dataArray;
-        let isAudioInitialized = false;
-
-        function initAudio() {
-            if (isAudioInitialized) return;
-            try {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                analyser = audioCtx.createAnalyser();
-                const source = audioCtx.createMediaElementSource(audio);
-                source.connect(analyser);
-                analyser.connect(audioCtx.destination);
-                analyser.fftSize = 256;
-                dataArray = new Uint8Array(analyser.frequencyBinCount);
-                isAudioInitialized = true;
-            } catch(e) {
-                console.log("Audio waiting for user interaction", e);
-            }
-        }
-
-        audio.addEventListener('play', () => {
-            initAudio();
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-        });
-
-        let mode = 0;
-        document.getElementById('btn-mode').addEventListener('click', () => {
-            mode = (mode + 1) % 3;
-            if (mode === 0) {
-                material.wireframe = false;
-                material.color.setHex(0xffb700);
-            } else if (mode === 1) {
-                material.wireframe = true;
-                material.color.setHex(0x00f3ff);
-            } else {
-                material.wireframe = false;
-                material.color.setHex(0xff007f);
-            }
-        });
-
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        });
-
-        let clock = new THREE.Clock();
-
-        function animate() {
-            requestAnimationFrame(animate);
-
-            let elapsedTime = clock.getElapsedTime();
-            let bass = 50;
-
-            if (analyser && isAudioInitialized) {
-                analyser.getByteFrequencyData(dataArray);
-                bass = dataArray[2] || 50;
-            }
-
-            // Animate Core Torus Knot to Bass
-            let bassScale = 1 + (bass / 100);
-            coreMesh.scale.set(bassScale, bassScale, bassScale);
-            coreMesh.rotation.x = elapsedTime * 0.4;
-            coreMesh.rotation.y = elapsedTime * 0.6;
-
-            // Animate Tunnel forward effect
-            rings.forEach((ring, idx) => {
-                ring.position.z += 0.08 + (bass * 0.001);
-                if (ring.position.z > 5) {
-                    ring.position.z = -ringCount * 3 + 5;
-                }
-                ring.rotation.z = elapsedTime * 0.2 + idx;
-            });
-
-            // Animate Ocean Waves with Bass Reaction
-            const pos = waveGeo.attributes.position;
-            for (let i = 0; i < pos.count; i++) {
-                const u = pos.getX(i);
-                const v = pos.getZ(i);
-                const waveHeightVal = Math.sin(u * 0.4 + elapsedTime * 2) * Math.cos(v * 0.4 + elapsedTime * 2) * (0.8 + bass * 0.02);
-                pos.setY(i, waveHeightVal);
-            }
-            pos.needsUpdate = true;
-
-            renderer.render(scene, camera);
-        }
-        animate();
-    </script>
-</body>
-</html>
-
-            let bassScale = 1 + (bass / 120);
-            coreMesh.scale.set(bassScale, bassScale, bassScale);
-
-            coreMesh.rotation.x = elapsedTime * 0.4;
-            coreMesh.rotation.y = elapsedTime * 0.6;
-
-            wireMesh.rotation.y = -elapsedTime * 0.3;
-            wireMesh.rotation.z = elapsedTime * 0.2;
-
-            group.rotation.y = Math.sin(elapsedTime * 0.5) * 0.3;
-
-            const positions = particleGeo.attributes.position.array;
-            for(let i = 1; i < particleCount * 3; i += 1) {
-                positions[i] -= 0.05;
-                if (positions[i] < -10) positions[i] = 10;
-            }
-            particleGeo.attributes.position.needsUpdate = true;
-
-            renderer.render(scene, camera);
-        }
-        animate();
-    </script>
-</body>
-</html>
-
-        renderer.render(scene, camera);
-    }
-    animate();
-</script>
+      });
+    })();
+  </script>
 </body>
 </html>
