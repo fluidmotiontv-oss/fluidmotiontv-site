@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Fluid Motion TV | FlowTouch 3D 14-Zone Spatial Map</title>
+  <title>Fluid Motion TV | FlowTouch 3D 14-Zone Spatial World</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -103,8 +103,8 @@
 
   <div class="hud">
     <div class="panel">
-      <div><strong>FlowTouch 3D · 14-Zone Spatial Map</strong> · West Coast, NZ (Tauranganui)</div>
-      <div class="muted">Click node or bar · Drag to orbit · Scroll/pinch to zoom · <span id="d9Clock" class="gold-text">SYNC 432Hz</span></div>
+      <div><strong>FlowTouch 3D · 14-Zone Spatial World</strong> · West Coast, NZ (Tauranganui)</div>
+      <div class="muted">Hosted on GitHub · Click landmark or bar · Drag to orbit · <span id="d9Clock" class="gold-text">SYNC 432Hz</span></div>
     </div>
     <div class="panel" style="display:flex;gap:8px;align-items:center;">
       <button type="button" class="btn" id="pulseBtn">Pulse Field</button>
@@ -119,7 +119,7 @@
           <span id="activeZoneTitle" class="gold-text">Zone 1 — Entrance</span>
           <span id="activeZoneDesc" class="muted" style="margin-left:8px;">Outer arrival gate · Zero tracking · 432Hz/528Hz</span>
         </div>
-        <a id="zoneStoreLink" class="btn" href="index.html">Open Storefront &rarr;</a>
+        <a class="btn" href="index.html">Open Storefront &rarr;</a>
       </div>
       <div class="zone-strip" id="zoneStrip"></div>
     </div>
@@ -127,27 +127,27 @@
 
   <script type="module">
     const ZONES = [
-      { id: 1, name: "Entrance", desc: "Outer arrival threshold · West Coast, NZ · Zero tracking", color: 0x38bdf8 },
-      { id: 2, name: "Foyer", desc: "Central lobby · Bilingual EN/JP & 26x54m Dragon 9 clock", color: 0x38bdf8 },
-      { id: 3, name: "Elevator Bay", desc: "Reserved vertical lift bay for future deck expansion", color: 0xf59e0b },
-      { id: 4, name: "Welcome & Viva La Resolution", desc: "Opening declaration · Direct local MP3s · Kombucha easter egg", color: 0x22d3ee },
-      { id: 5, name: "Beachfront", desc: "Tauranganui ocean horizon · Swell & coastal rhythm", color: 0x0ea5e9 },
-      { id: 6, name: "Honolulu Bodyboard Shop", desc: "Mike Stewart, Jacob Romero, Hubboards, NMD, Dolphin JP, APB & Jesa matcher", color: 0xf59e0b },
-      { id: 7, name: "Surfboard Shop", desc: "Twin-fin, performance thruster & long-glide hulls", color: 0x38bdf8 },
-      { id: 8, name: "Cafe", desc: "Coastal refreshments & seasonal culinary menu", color: 0xfbbf24 },
-      { id: 9, name: "Bargain Shop", desc: "Harmonic tiers $3–$27 routed to fluidmotion.tv@gmail.com", color: 0x34d399 },
-      { id: 10, name: "Private Shops", desc: "Dedicated tiers $54–$5,400 routed to fluidmotion.tv@gmail.com", color: 0xf59e0b },
-      { id: 11, name: "Music Shop", desc: "432Hz / 528Hz releases & local repository MP3 audio", color: 0xa78bfa },
-      { id: 12, name: "Library", desc: "Dr. Agonine Distinguished Thoughts & native NZ flora archive", color: 0x38bdf8 },
-      { id: 13, name: "Medical Center", desc: "Doctor & clinical wellness apps showcase", color: 0x2dd4bf },
-      { id: 14, name: "Theater", desc: "Dedicated media & audiovisual screening stage", color: 0xf472b6 }
+      { id: 1, name: "Entrance", desc: "Outer arrival threshold · West Coast, NZ · Zero tracking", color: 0x38bdf8, shape: "arch" },
+      { id: 2, name: "Foyer", desc: "Central lobby · Bilingual EN/JP & 26x54m Dragon 9 clock", color: 0x38bdf8, shape: "pedestal" },
+      { id: 3, name: "Elevator Bay", desc: "Reserved vertical lift shaft for future deck expansion", color: 0xf59e0b, shape: "shaft" },
+      { id: 4, name: "Welcome & Viva La Resolution", desc: "Opening declaration · Direct local MP3s · Kombucha easter egg", color: 0x22d3ee, shape: "beacon" },
+      { id: 5, name: "Beachfront", desc: "Tauranganui ocean horizon · Swell & coastal wave deck", color: 0x0ea5e9, shape: "wave" },
+      { id: 6, name: "Honolulu Bodyboard Shop", desc: "Mike Stewart, Jacob Romero, Hubboards, NMD, Dolphin JP, APB & Jesa matcher", color: 0xf59e0b, shape: "board" },
+      { id: 7, name: "Surfboard Shop", desc: "Twin-fin, performance thruster & long-glide hulls", color: 0x38bdf8, shape: "board" },
+      { id: 8, name: "Cafe", desc: "Coastal refreshments & seasonal culinary menu", color: 0xfbbf24, shape: "pedestal" },
+      { id: 9, name: "Bargain Shop", desc: "Harmonic tiers $3–$27 routed to fluidmotion.tv@gmail.com", color: 0x34d399, shape: "pedestal" },
+      { id: 10, name: "Private Shops", desc: "Dedicated tiers $54–$5,400 routed to fluidmotion.tv@gmail.com", color: 0xf59e0b, shape: "vault" },
+      { id: 11, name: "Music Shop", desc: "432Hz / 528Hz releases & local repository MP3 audio", color: 0xa78bfa, shape: "ring" },
+      { id: 12, name: "Library", desc: "Dr. Agonine Distinguished Thoughts & native NZ flora archive", color: 0x38bdf8, shape: "monolith" },
+      { id: 13, name: "Medical Center", desc: "Doctor & clinical wellness apps showcase", color: 0x2dd4bf, shape: "beacon" },
+      { id: 14, name: "Theater", desc: "Dedicated media & audiovisual screening stage", color: 0xf472b6, shape: "stage" }
     ];
 
     let selectedIdx = 0;
     let pulse = 0;
     let yaw = 0.25;
     let pitch = 0.35;
-    let dist = 9.5;
+    let dist = 10.5;
     let dragging = false;
     let moved = false;
     let lastX = 0;
@@ -161,8 +161,8 @@
 
     function getNodePos(idx, total) {
       const angle = (idx / total) * Math.PI * 2;
-      const radius = 4.2;
-      return [Math.cos(angle) * radius, (idx % 3 - 1) * 0.45, Math.sin(angle) * radius];
+      const radius = 4.6;
+      return [Math.cos(angle) * radius, (idx % 3 - 1) * 0.4, Math.sin(angle) * radius];
     }
 
     function selectZone(idx) {
@@ -208,7 +208,7 @@
     });
     canvas.addEventListener("wheel", (e) => {
       e.preventDefault();
-      dist = Math.max(4.5, Math.min(18, dist + e.deltaY * 0.004));
+      dist = Math.max(4.5, Math.min(19, dist + e.deltaY * 0.004));
     }, { passive: false });
 
     function tickClock() {
@@ -223,10 +223,23 @@
     setInterval(tickClock, 1000);
 
     let THREE = null;
-    try {
-      THREE = await import("https://unpkg.com/three@0.169.0/build/three.module.js");
-    } catch (_) {
-      THREE = null;
+    for (const url of ["./js/three.module.js", "https://unpkg.com/three@0.169.0/build/three.module.js"]) {
+      try {
+        THREE = await import(url);
+        if (THREE) break;
+      } catch (_) {}
+    }
+
+    function makeLandmark(T, shape, color) {
+      const mat = new T.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.35, roughness: 0.35 });
+      if (shape === "arch" || shape === "ring") return new T.Mesh(new T.TorusGeometry(0.32, 0.09, 14, 28), mat);
+      if (shape === "pedestal") return new T.Mesh(new T.CylinderGeometry(0.26, 0.34, 0.55, 18), mat);
+      if (shape === "shaft") return new T.Mesh(new T.BoxGeometry(0.34, 1.15, 0.34), mat);
+      if (shape === "monolith") return new T.Mesh(new T.BoxGeometry(0.32, 0.85, 0.16), mat);
+      if (shape === "vault") return new T.Mesh(new T.DodecahedronGeometry(0.34, 0), mat);
+      if (shape === "board") return new T.Mesh(new T.CapsuleGeometry(0.14, 0.55, 6, 12), mat);
+      if (shape === "stage") return new T.Mesh(new T.ConeGeometry(0.38, 0.65, 4), mat);
+      return new T.Mesh(new T.OctahedronGeometry(0.34, 0), mat);
     }
 
     if (THREE) {
@@ -234,13 +247,21 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       const scene = new THREE.Scene();
       scene.background = new THREE.Color(0x040812);
-      scene.fog = new THREE.FogExp2(0x040812, 0.035);
+      scene.fog = new THREE.FogExp2(0x040812, 0.032);
       const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
 
-      scene.add(new THREE.AmbientLight(0x38bdf8, 1.0));
-      const pLight = new THREE.PointLight(0xf59e0b, 3.0, 28);
+      scene.add(new THREE.AmbientLight(0x38bdf8, 1.1));
+      const pLight = new THREE.PointLight(0xf59e0b, 3.2, 30);
       pLight.position.set(0, 6, 0);
       scene.add(pLight);
+
+      const oceanDeck = new THREE.Mesh(
+        new THREE.CircleGeometry(7.2, 48),
+        new THREE.MeshStandardMaterial({ color: 0x072540, roughness: 0.25, metalness: 0.4 })
+      );
+      oceanDeck.rotation.x = -Math.PI / 2;
+      oceanDeck.position.y = -2.2;
+      scene.add(oceanDeck);
 
       const hub = new THREE.Mesh(
         new THREE.OctahedronGeometry(1.15, 1),
@@ -253,14 +274,7 @@
 
       const nodeMeshes = ZONES.map((z, idx) => {
         const [x, y, zPos] = getNodePos(idx, ZONES.length);
-        const mesh = new THREE.Mesh(
-          new THREE.SphereGeometry(0.28, 20, 20),
-          new THREE.MeshStandardMaterial({
-            color: z.color,
-            emissive: z.color,
-            emissiveIntensity: 0.35
-          })
-        );
+        const mesh = makeLandmark(THREE, z.shape, z.color);
         mesh.position.set(x, y, zPos);
         mesh.userData.zoneIndex = idx;
         scene.add(mesh);
@@ -274,13 +288,11 @@
         pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
         raycaster.setFromCamera(pointer, camera);
         const hits = raycaster.intersectObjects(nodeMeshes, false);
-        if (hits.length > 0) {
-          selectZone(hits[0].object.userData.zoneIndex);
-        }
+        if (hits.length > 0) selectZone(hits[0].object.userData.zoneIndex);
       });
 
       const grid = new THREE.GridHelper(18, 14, 0x38bdf8, 0x1e293b);
-      grid.position.y = -2.2;
+      grid.position.y = -2.19;
       scene.add(grid);
 
       function resize() {
@@ -300,8 +312,9 @@
 
         nodeMeshes.forEach((m, i) => {
           const active = i === selectedIdx;
-          const targetScale = active ? 1.55 + pulse * 0.35 : 1.0;
+          const targetScale = active ? 1.5 + pulse * 0.35 : 1.0;
           m.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.15);
+          m.rotation.y = s * 0.7 + i;
           m.position.y = getNodePos(i, ZONES.length)[1] + Math.sin(s * 2 + i) * 0.12;
         });
 
@@ -331,7 +344,7 @@
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         const cx = canvas.width / 2;
         const cy = canvas.height / 2 - 20;
-        const rad = Math.min(cx, cy) * 0.58 * (9.5 / dist);
+        const rad = Math.min(cx, cy) * 0.58 * (10.5 / dist);
         projected = ZONES.map((z, idx) => {
           const ang = (idx / ZONES.length) * Math.PI * 2 + yaw * 0.35;
           const x = cx + Math.cos(ang) * rad;
