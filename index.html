@@ -48,13 +48,14 @@
       font-size: 12px;
       font-weight: 600;
       text-decoration: none;
+      display: inline-block;
     }
     nav.zones button.active, .btn.gold {
       background: rgba(245, 158, 11, 0.22);
       border-color: var(--gold);
       color: #fde68a;
     }
-    main { max-width: 1160px; margin: 0 auto; padding: 20px 16px; display: grid; gap: 18px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 20px 16px; display: grid; gap: 18px; }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -73,7 +74,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
     .tier { color: var(--gold); font-weight: 800; font-size: 15px; }
     label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
@@ -149,7 +150,7 @@
       <p class="sub" style="margin-bottom:12px;">Central reception lobby linking all 14 zones, live 26×54m Dragon 9 clock readout, and EN/JP language toggle.</p>
       <div class="grid-2">
         <div class="tile"><div><strong>Dragon 9 Synchronise Time</strong><p id="d9ClockDisplay" class="tier">Calculating 26x54m cycle...</p><p class="sub">Twin 18m Apex windows: 11:51–12:09 &amp; 23:51–00:09.</p></div></div>
-        <div class="tile"><div><strong>Zone Directory</strong><p class="sub">Entrance, Foyer, Elevator Bay, Welcome / Viva La Resolution, Beachfront, Honolulu Bodyboard Shop, Surfboard Shop, Cafe, Bargain Shop, Private Shops, Music Shop, Library, Medical Center, Theater.</p></div></div>
+        <div class="tile"><div><strong>11 Harmonic Tiers Active</strong><p class="sub">$3, $9, $18, $27, $54, $270, $540, $810, $1800, $2700, $5400 routed strictly to fluidmotion.tv@gmail.com.</p></div></div>
       </div>
     </section>
 
@@ -248,22 +249,30 @@
     </section>
 
     <section class="card zone-panel hidden" id="zone-bargain">
-      <h2>Zone 9 — Bargain Shop (Harmonic Tiers $3 – $27)</h2>
-      <p class="sub" style="margin-bottom:12px;">Entry-level harmonic tiers in multiples of 3 and 9 routed to fluidmotion.tv@gmail.com.</p>
+      <h2>Zone 9 — Bargain Shop &amp; Full 11-Tier Harmonic Catalog ($3 – $5,400)</h2>
+      <p class="sub" style="margin-bottom:14px;">All 11 harmonic tiers ($3, $9, $18, $27, $54, $270, $540, $810, $1800, $2700, $5400) routed strictly to fluidmotion.tv@gmail.com.</p>
       <div class="grid-3">
-        <div class="tile"><div><div class="tier">$3 · Tier 3</div><strong>Entry Note / Ebook</strong></div><a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Bargain+Tier+3&amount=3.00&currency_code=USD">PayPal $3</a></div>
-        <div class="tile"><div><div class="tier">$9 · Tier 9</div><strong>Harmonic Starter Pack</strong></div><a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Bargain+Tier+9&amount=9.00&currency_code=USD">PayPal $9</a></div>
-        <div class="tile"><div><div class="tier">$27 · Tier 27</div><strong>Creator Field Pack</strong></div><a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Bargain+Tier+27&amount=27.00&currency_code=USD">PayPal $27</a></div>
+        <div class="tile"><div><div class="tier">$3 · Tier 3</div><strong>Distinguished Thoughts Pocket Note</strong><p class="sub">Dr. Agonine entry edition.</p></div><a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+3+Distinguished+Thoughts+Note&amount=3.00&currency_code=USD">PayPal $3</a></div>
+        <div class="tile"><div><div class="tier">$9 · Tier 9</div><strong>432Hz Field Study Edition</strong><p class="sub">Harmonic tuning &amp; notes.</p></div><a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+9+432Hz+Field+Study&amount=9.00&currency_code=USD">PayPal $9</a></div>
+        <div class="tile"><div><div class="tier">$18 · Tier 18</div><strong>Apex 18m Rhythm Ebook</strong><p class="sub">18-minute cycle &amp; coastal notes.</p></div><a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+18+Apex+Rhythm+Ebook&amount=18.00&currency_code=USD">PayPal $18</a></div>
+        <div class="tile"><div><div class="tier">$27 · Tier 27</div><strong>Dragon 9 Creator Workbook</strong><p class="sub">Essays &amp; workflow guide.</p></div><a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+27+Creator+Workbook&amount=27.00&currency_code=USD">PayPal $27</a></div>
+        <div class="tile"><div><div class="tier">$54 · Tier 54</div><strong>54-Minute Hour Chronos Pack</strong><p class="sub">26x54m clock &amp; reference suite.</p></div><a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+54+Chronos+Pack&amount=54.00&currency_code=USD">PayPal $54</a></div>
+        <div class="tile"><div><div class="tier">$270 · Tier 270</div><strong>Fluid Media Studio Pack</strong><p class="sub">Ebooks &amp; interactive tools.</p></div><a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+270+Fluid+Media+Pack&amount=270.00&currency_code=USD">PayPal $270</a></div>
+        <div class="tile"><div><div class="tier">$540 · Tier 540</div><strong>FlowTouch Spatial Studio Suite</strong><p class="sub">3D beachfront &amp; shaper module.</p></div><a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+540+FlowTouch+Suite&amount=540.00&currency_code=USD">PayPal $540</a></div>
+        <div class="tile"><div><div class="tier">$810 · Tier 810</div><strong>Multi-Zone Production Suite</strong><p class="sub">Expanded spatial &amp; audio toolkit.</p></div><a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+810+Production+Suite&amount=810.00&currency_code=USD">PayPal $810</a></div>
+        <div class="tile"><div><div class="tier">$1,800 · Tier 1800</div><strong>Regional Node &amp; Archive Kit</strong><p class="sub">Full library &amp; node templates.</p></div><a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+1800+Regional+Node+Kit&amount=1800.00&currency_code=USD">PayPal $1800</a></div>
+        <div class="tile"><div><div class="tier">$2,700 · Tier 2700</div><strong>Enterprise Sovereign Suite</strong><p class="sub">Complete 14-zone &amp; media package.</p></div><a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+2700+Enterprise+Suite&amount=2700.00&currency_code=USD">PayPal $2700</a></div>
+        <div class="tile"><div><div class="tier">$5,400 · Tier 5400</div><strong>Sovereign Master License</strong><p class="sub">Top harmonic tier license.</p></div><a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Tier+5400+Master+License&amount=5400.00&currency_code=USD">PayPal $5400</a></div>
       </div>
     </section>
 
     <section class="card zone-panel hidden" id="zone-private">
-      <h2>Zone 10 — Private Shops (Harmonic Tiers $54 – $5,400)</h2>
-      <p class="sub" style="margin-bottom:12px;">Dedicated studio &amp; spatial software tiers routed to fluidmotion.tv@gmail.com.</p>
+      <h2>Zone 10 — Private Shops</h2>
+      <p class="sub" style="margin-bottom:12px;">Dedicated private rooms for bespoke editions and studio software routed to fluidmotion.tv@gmail.com.</p>
       <div class="grid-3">
-        <div class="tile"><div><div class="tier">$54 · Tier 54</div><strong>Dragon 9 Chronos Pack</strong></div><a class="btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Private+Tier+54&amount=54.00&currency_code=USD">PayPal $54</a></div>
-        <div class="tile"><div><div class="tier">$540 · Tier 540</div><strong>FlowTouch Studio Edition</strong></div><a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Private+Tier+540&amount=540.00&currency_code=USD">PayPal $540</a></div>
-        <div class="tile"><div><div class="tier">$5,400 · Tier 5400</div><strong>Sovereign Spatial License</strong></div><a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Private+Tier+5400&amount=5400.00&currency_code=USD">PayPal $5400</a></div>
+        <div class="tile"><div><div class="tier">$810 · Tier 810</div><strong>Private Studio Room</strong></div><a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Private+Shop+Tier+810&amount=810.00&currency_code=USD">PayPal $810</a></div>
+        <div class="tile"><div><div class="tier">$2,700 · Tier 2700</div><strong>Private Archive Edition</strong></div><a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Private+Shop+Tier+2700&amount=2700.00&currency_code=USD">PayPal $2700</a></div>
+        <div class="tile"><div><div class="tier">$5,400 · Tier 5400</div><strong>Private Sovereign Suite</strong></div><a class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Private+Shop+Tier+5400&amount=5400.00&currency_code=USD">PayPal $5400</a></div>
       </div>
     </section>
 
