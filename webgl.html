@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Fluid Motion TV | FlowTouch 3D 14-Zone Spatial World</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #040812;
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      touch-action: none;
+    }
+    #stage { position: fixed; inset: 0; width: 100%; height: 100%; }
+    .hud {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .panel {
+      pointer-events: auto;
+      background: rgba(8, 14, 26, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 8px 12px;
+      backdrop-filter: blur(10px);
+      font-size: 12px;
+    }
+    .btn {
+      cursor: pointer;
+      background: rgba(14, 116, 144, 0.35);
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn.gold {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: #f59e0b;
+      color: #fde68a;
+    }
+    .dock {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 20;
+      display: grid;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .dock-inner {
+      pointer-events: auto;
+      background: rgba(8, 14, 26, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 10px 12px;
+      backdrop-filter: blur(12px);
+    }
+    .zone-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .zbtn {
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.9);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .zbtn.active {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: #38bdf8;
+      color: #7dd3fc;
+    }
+    .gold-text { color: #fbbf24; font-weight: 800; }
+    .muted { color: #94a3b8; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+
+  <div class="hud">
+    <div class="panel">
+      <div><strong>FlowTouch 3D · 14-Zone Spatial World</strong> · West Coast, NZ (Tauranganui)</div>
+      <div class="muted">Hosted on GitHub · Click landmark or bar · Drag to orbit · <span id="d9Clock" class="gold-text">SYNC 432Hz</span></div>
+    </div>
+    <div class="panel" style="display:flex;gap:8px;align-items:center;">
+      <button type="button" class="btn" id="pulseBtn">Pulse Field</button>
+      <a class="btn gold" href="index.html">14-Zone Storefront</a>
+    </div>
+  </div>
+
+  <div class="dock">
+    <div class="dock-inner">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <span id="activeZoneTitle" class="gold-text">Zone 1 — Entrance</span>
+          <span id="activeZoneDesc" class="muted" style="margin-left:8px;">Outer arrival gate · Zero tracking · 432Hz/528Hz</span>
+        </div>
+        <a class="btn" href="index.html">Open Storefront &rarr;</a>
+      </div>
+      <div class="zone-strip" id="zoneStrip"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    const ZONES = [
+      { id: 1, name: "Entrance", desc: "Outer arrival threshold · West Coast, NZ · Zero tracking", color: 0x38bdf8, shape: "arch" },
+      { id: 2, name: "Foyer", desc: "Central lobby · Bilingual EN/JP & 26x54m Dragon 9 clock", color: 0x38bdf8, shape: "pedestal" },
+      { id: 3, name: "Elevator Bay", desc: "Reserved vertical lift shaft for future deck expansion", color: 0xf59e0b, shape: "shaft" },
+      { id: 4, name: "Welcome & Viva La Resolution", desc: "Opening declaration · Direct local MP3s · Kombucha easter egg", color: 0x22d3ee, shape: "beacon" },
+      { id: 5, name: "Beachfront", desc: "Tauranganui ocean horizon · Swell & coastal wave deck", color: 0x0ea5e9, shape: "wave" },
+      { id: 6, name: "Honolulu Bodyboard Shop", desc: "Mike Stewart, Jacob Romero, Hubboards, NMD, Dolphin JP, APB & Jesa matcher", color: 0xf59e0b, shape: "board" },
+      { id: 7, name: "Surfboard Shop", desc: "Twin-fin, performance thruster & long-glide hulls", color: 0x38bdf8, shape: "board" },
+      { id: 8, name: "Cafe", desc: "Coastal refreshments & seasonal culinary menu", color: 0xfbbf24, shape: "pedestal" },
+      { id: 9, name: "Bargain Shop", desc: "Harmonic tiers $3–$27 routed to fluidmotion.tv@gmail.com", color: 0x34d399, shape: "pedestal" },
+      { id: 10, name: "Private Shops", desc: "Dedicated tiers $54–$5,400 routed to fluidmotion.tv@gmail.com", color: 0xf59e0b, shape: "vault" },
+      { id: 11, name: "Music Shop", desc: "432Hz / 528Hz releases & local repository MP3 audio", color: 0xa78bfa, shape: "ring" },
+      { id: 12, name: "Library", desc: "Dr. Agonine Distinguished Thoughts & native NZ flora archive", color: 0x38bdf8, shape: "monolith" },
+      { id: 13, name: "Medical Center", desc: "Doctor & clinical wellness apps showcase", color: 0x2dd4bf, shape: "beacon" },
+      { id: 14, name: "Theater", desc: "Dedicated media & audiovisual screening stage", color: 0xf472b6, shape: "stage" }
+    ];
+
+    let selectedIdx = 0;
+    let pulse = 0;
+    let yaw = 0.25;
+    let pitch = 0.35;
+    let dist = 10.5;
+    let dragging = false;
+    let moved = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    const canvas = document.getElementById("stage");
+    const strip = document.getElementById("zoneStrip");
+    const titleEl = document.getElementById("activeZoneTitle");
+    const descEl = document.getElementById("activeZoneDesc");
+    const clockEl = document.getElementById("d9Clock");
+
+    function getNodePos(idx, total) {
+      const angle = (idx / total) * Math.PI * 2;
+      const radius = 4.6;
+      return [Math.cos(angle) * radius, (idx % 3 - 1) * 0.4, Math.sin(angle) * radius];
+    }
+
+    function selectZone(idx) {
+      selectedIdx = idx;
+      pulse = 0.85;
+      const z = ZONES[idx];
+      titleEl.textContent = `Zone ${z.id} — ${z.name}`;
+      descEl.textContent = z.desc;
+      document.querySelectorAll(".zbtn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      const [nx, ny, nz] = getNodePos(idx, ZONES.length);
+      yaw = -Math.atan2(nx, nz) + 0.35;
+      pitch = Math.max(-0.6, Math.min(0.9, 0.32 + ny * 0.1));
+    }
+
+    ZONES.forEach((z, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "zbtn" + (idx === 0 ? " active" : "");
+      btn.textContent = `${z.id}. ${z.name}`;
+      btn.addEventListener("click", () => selectZone(idx));
+      strip.appendChild(btn);
+    });
+    selectZone(0);
+
+    document.getElementById("pulseBtn").addEventListener("click", () => { pulse = 1.0; });
+
+    canvas.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      moved = false;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    window.addEventListener("pointerup", () => { dragging = false; });
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+      yaw += dx * 0.008;
+      pitch = Math.max(-1.1, Math.min(1.1, pitch + dy * 0.008));
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      dist = Math.max(4.5, Math.min(19, dist + e.deltaY * 0.004));
+    }, { passive: false });
+
+    function tickClock() {
+      const now = new Date();
+      const mins = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+      const slot = 1440 / 26;
+      const h = Math.floor(mins / slot) + 1;
+      const m = Math.floor(((mins % slot) / slot) * 54);
+      clockEl.textContent = `D9 H${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")} · 432Hz`;
+    }
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    let THREE = null;
+    for (const url of ["./js/three.module.js", "https://unpkg.com/three@0.169.0/build/three.module.js"]) {
+      try {
+        THREE = await import(url);
+        if (THREE) break;
+      } catch (_) {}
+    }
+
+    function makeLandmark(T, shape, color) {
+      const mat = new T.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.35, roughness: 0.35 });
+      if (shape === "arch" || shape === "ring") return new T.Mesh(new T.TorusGeometry(0.32, 0.09, 14, 28), mat);
+      if (shape === "pedestal") return new T.Mesh(new T.CylinderGeometry(0.26, 0.34, 0.55, 18), mat);
+      if (shape === "shaft") return new T.Mesh(new T.BoxGeometry(0.34, 1.15, 0.34), mat);
+      if (shape === "monolith") return new T.Mesh(new T.BoxGeometry(0.32, 0.85, 0.16), mat);
+      if (shape === "vault") return new T.Mesh(new T.DodecahedronGeometry(0.34, 0), mat);
+      if (shape === "board") return new T.Mesh(new T.CapsuleGeometry(0.14, 0.55, 6, 12), mat);
+      if (shape === "stage") return new T.Mesh(new T.ConeGeometry(0.38, 0.65, 4), mat);
+      return new T.Mesh(new T.OctahedronGeometry(0.34, 0), mat);
+    }
+
+    if (THREE) {
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x040812);
+      scene.fog = new THREE.FogExp2(0x040812, 0.032);
+      const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+
+      scene.add(new THREE.AmbientLight(0x38bdf8, 1.1));
+      const pLight = new THREE.PointLight(0xf59e0b, 3.2, 30);
+      pLight.position.set(0, 6, 0);
+      scene.add(pLight);
+
+      const oceanDeck = new THREE.Mesh(
+        new THREE.CircleGeometry(7.2, 48),
+        new THREE.MeshStandardMaterial({ color: 0x072540, roughness: 0.25, metalness: 0.4 })
+      );
+      oceanDeck.rotation.x = -Math.PI / 2;
+      oceanDeck.position.y = -2.2;
+      scene.add(oceanDeck);
+
+      const hub = new THREE.Mesh(
+        new THREE.OctahedronGeometry(1.15, 1),
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, wireframe: true })
+      );
+      scene.add(hub);
+
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+
+      const nodeMeshes = ZONES.map((z, idx) => {
+        const [x, y, zPos] = getNodePos(idx, ZONES.length);
+        const mesh = makeLandmark(THREE, z.shape, z.color);
+        mesh.position.set(x, y, zPos);
+        mesh.userData.zoneIndex = idx;
+        scene.add(mesh);
+        return mesh;
+      });
+
+      canvas.addEventListener("pointerup", (e) => {
+        if (moved) return;
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(nodeMeshes, false);
+        if (hits.length > 0) selectZone(hits[0].object.userData.zoneIndex);
+      });
+
+      const grid = new THREE.GridHelper(18, 14, 0x38bdf8, 0x1e293b);
+      grid.position.y = -2.19;
+      scene.add(grid);
+
+      function resize() {
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      function render(t) {
+        requestAnimationFrame(render);
+        const s = (t || 0) * 0.001;
+        pulse = Math.max(0, pulse - 0.015);
+        hub.rotation.y = s * 0.4;
+        hub.scale.setScalar(1 + Math.sin(s * 2) * 0.05 + pulse * 0.2);
+
+        nodeMeshes.forEach((m, i) => {
+          const active = i === selectedIdx;
+          const targetScale = active ? 1.5 + pulse * 0.35 : 1.0;
+          m.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.15);
+          m.rotation.y = s * 0.7 + i;
+          m.position.y = getNodePos(i, ZONES.length)[1] + Math.sin(s * 2 + i) * 0.12;
+        });
+
+        camera.position.x = dist * Math.cos(pitch) * Math.sin(yaw);
+        camera.position.y = dist * Math.sin(pitch);
+        camera.position.z = dist * Math.cos(pitch) * Math.cos(yaw);
+        camera.lookAt(0, 0, 0);
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(render);
+    } else {
+      const ctx = canvas.getContext("2d");
+      let projected = [];
+      function resize2d() { canvas.width = innerWidth; canvas.height = innerHeight; }
+      window.addEventListener("resize", resize2d);
+      resize2d();
+      canvas.addEventListener("pointerup", (e) => {
+        if (moved) return;
+        const hit = projected.find((p) => Math.hypot(p.x - e.clientX, p.y - e.clientY) <= p.r + 8);
+        if (hit) selectZone(hit.idx);
+      });
+      function draw2d(t) {
+        requestAnimationFrame(draw2d);
+        const s = (t || 0) * 0.001;
+        pulse = Math.max(0, pulse - 0.015);
+        ctx.fillStyle = "#040812";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2 - 20;
+        const rad = Math.min(cx, cy) * 0.58 * (10.5 / dist);
+        projected = ZONES.map((z, idx) => {
+          const ang = (idx / ZONES.length) * Math.PI * 2 + yaw * 0.35;
+          const x = cx + Math.cos(ang) * rad;
+          const y = cy + Math.sin(ang) * rad * Math.cos(pitch * 0.6);
+          const r = idx === selectedIdx ? 12 + pulse * 5 : 7;
+          ctx.fillStyle = idx === selectedIdx ? "#fbbf24" : "#38bdf8";
+          ctx.beginPath();
+          ctx.arc(x, y, r + Math.sin(s * 2 + idx) * 1.5, 0, Math.PI * 2);
+          ctx.fill();
+          return { idx, x, y, r };
+        });
+      }
+      requestAnimationFrame(draw2d);
+    }
+  </script>
+<!-- FMTV_WORLD_ENVIRONMENT_ENGINE -->
+<script type="module">
+  import * as THREE from './js/three.module.js';
+  import { LocalAudioShaderBus } from './js/audio-shader-bus.js';
+  import { buildWorldEnvironment } from './js/world-environment-engine.js';
+
+  const canvas = document.getElementById('fmtv-world-canvas') || (() => {
+    const c = document.createElement('canvas');
+    c.id = 'fmtv-world-canvas';
+    c.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:5;';
+    document.body.prepend(c);
+    return c;
+  })();
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 200);
+  camera.position.set(0, 2.2, 8.5);
+  camera.lookAt(0, 0.5, -10);
+
+  const bus = new LocalAudioShaderBus(256);
+  bus.attachByIds(['rawPowerAudio', 'dawnAudio']);
+  const world = buildWorldEnvironment(scene, bus.uniforms);
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  const t0 = performance.now();
+  let prev = t0;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (now - prev) / 1000);
+    const elapsed = (now - t0) / 1000;
+    prev = now;
+    const u = bus.update(elapsed, dt);
+    world.update(elapsed, u);
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+</script>
+
+<!-- FMTV_OBSERVATORY_ARMILLARY_UPGRADE -->
+<style id="fmtv-obs-style">
+  #fmtv-obs-hud {
+    position: fixed;
+    left: 14px;
+    bottom: 14px;
+    z-index: 30;
+    width: 300px;
+    max-width: calc(100vw - 28px);
+    background: rgba(8, 15, 28, 0.88);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: #e2e8f0;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 12px;
+    backdrop-filter: blur(8px);
+  }
+  #fmtv-obs-hud h3 {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    color: #fbbf24;
+  }
+  #fmtv-obs-hud .fmtv-obs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin: 8px 0;
+  }
+  #fmtv-obs-hud label {
+    font-size: 10px;
+    color: #94a3b8;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  #fmtv-obs-hud input {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    color: #f8fafc;
+    border-radius: 5px;
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+  #fmtv-obs-hud .fmtv-obs-meta {
+    color: #cbd5e1;
+    line-height: 1.38;
+    font-size: 11px;
+  }
+  #fmtv-obs-hud .fmtv-obs-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  #fmtv-obs-hud button {
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    color: #fef3c7;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  #fmtv-obs-hud button:hover {
+    background: rgba(245, 158, 11, 0.32);
+  }
+</style>
+<div id="fmtv-obs-hud" aria-label="Observatory Star Telemetry and Armillary Deck">
+  <h3>Observatory &amp; Armillary Globe</h3>
+  <div class="fmtv-obs-grid">
+    <label>Latitude (deg)
+      <input id="fmtv-lat" type="number" step="0.01" value="-37.47" />
+    </label>
+    <label>Longitude (deg)
+      <input id="fmtv-lon" type="number" step="0.01" value="174.71" />
+    </label>
+  </div>
+  <div class="fmtv-obs-meta" id="fmtv-telem-readout">LST: --h --m --s · Alt: --° · Az: --°</div>
+  <div class="fmtv-obs-actions">
+    <button type="button" id="fmtv-deck-toggle">Upper Deck / Elevator View</button>
+    <button type="button" id="fmtv-loc-wc">West Coast NZ</button>
+  </div>
+</div>
+<script type="module">
+  import * as THREE from './js/three.module.js';
+  import { LocalAudioShaderBus } from './js/audio-shader-bus.js';
+  import { buildObservatoryAndArmillary } from './js/observatory-armillary.js';
+
+  const obsCanvas = document.createElement('canvas');
+  obsCanvas.id = 'fmtv-obs-canvas';
+  obsCanvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9;';
+  document.body.appendChild(obsCanvas);
+
+  const renderer = new THREE.WebGLRenderer({ canvas: obsCanvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 200);
+
+  let upperDeckActive = false;
+  const coastCamPos = new THREE.Vector3(0, 2.2, 8.5);
+  const coastCamLook = new THREE.Vector3(0, 0.5, -10);
+  const obsCamPos = new THREE.Vector3(0, 14.3, -2.6);
+  const obsCamLook = new THREE.Vector3(0, 12.7, -10);
+  camera.position.copy(coastCamPos);
+  camera.lookAt(coastCamLook);
+
+  const bus = new LocalAudioShaderBus(256);
+  bus.attachByIds(['rawPowerAudio', 'dawnAudio']);
+  const obs = buildObservatoryAndArmillary(scene, bus.uniforms);
+
+  const latInput = document.getElementById('fmtv-lat');
+  const lonInput = document.getElementById('fmtv-lon');
+  const telemEl = document.getElementById('fmtv-telem-readout');
+  const deckBtn = document.getElementById('fmtv-deck-toggle');
+  const wcBtn = document.getElementById('fmtv-loc-wc');
+
+  deckBtn.addEventListener('click', () => {
+    upperDeckActive = !upperDeckActive;
+    deckBtn.textContent = upperDeckActive ? 'Return to Coastal Deck' : 'Upper Deck / Elevator View';
+  });
+
+  wcBtn.addEventListener('click', () => {
+    latInput.value = '-37.47';
+    lonInput.value = '174.71';
+  });
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  const t0 = performance.now();
+  let prev = t0;
+  function step(now) {
+    requestAnimationFrame(step);
+    const dt = Math.min(0.05, (now - prev) / 1000);
+    const elapsed = (now - t0) / 1000;
+    prev = now;
+
+    const u = bus.update(elapsed, dt);
+    const lat = parseFloat(latInput.value);
+    const lon = parseFloat(lonInput.value);
+    const safeLat = Number.isFinite(lat) ? THREE.MathUtils.clamp(lat, -90, 90) : -37.47;
+    const safeLon = Number.isFinite(lon) ? THREE.MathUtils.clamp(lon, -180, 180) : 174.71;
+
+    const telem = obs.update(new Date(), safeLat, safeLon, u);
+    telemEl.textContent = `LST: ${telem.lstHMS} · Alt: ${telem.altDeg.toFixed(1)}° · Az: ${telem.azDeg.toFixed(1)}°`;
+
+    const targetPos = upperDeckActive ? obsCamPos : coastCamPos;
+    const targetLook = upperDeckActive ? obsCamLook : coastCamLook;
+    camera.position.lerp(targetPos, 0.08);
+    camera.lookAt(targetLook);
+
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(step);
+</script>
+
+<!-- FMTV_3D_HOLOGRAPHIC_PEDESTALS_3_TO_5400 -->
+<style id="fmtv-pedestal-hud-style">
+  #fmtv-pedestal-hud {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    z-index: 32;
+    width: 310px;
+    max-width: calc(100vw - 28px);
+    background: rgba(8, 15, 28, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: #e2e8f0;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 12px;
+    backdrop-filter: blur(8px);
+  }
+  #fmtv-pedestal-hud h3 {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    color: #38bdf8;
+  }
+  #fmtv-pedestal-hud select {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.92);
+    color: #f8fafc;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 11px;
+    margin-bottom: 8px;
+  }
+  #fmtv-pedestal-hud .fmtv-ped-meta {
+    color: #cbd5e1;
+    font-size: 11px;
+    line-height: 1.38;
+    margin-bottom: 8px;
+  }
+  #fmtv-pedestal-hud .fmtv-ped-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  #fmtv-pedestal-hud button, #fmtv-pedestal-hud a.fmtv-ped-order {
+    background: rgba(56, 189, 248, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    color: #f8fafc;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 11px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  #fmtv-pedestal-hud button:hover, #fmtv-pedestal-hud a.fmtv-ped-order:hover {
+    background: rgba(56, 189, 248, 0.34);
+  }
+</style>
+<div id="fmtv-pedestal-hud" aria-label="3D Holographic Book Pedestals ($3 to $5,400)">
+  <h3>Holographic Book Pedestals ($3 – $5,400)</h3>
+  <select id="fmtv-tier-select" aria-label="Select Harmonic Book Tier"></select>
+  <div class="fmtv-ped-meta" id="fmtv-ped-summary"></div>
+  <div class="fmtv-ped-row">
+    <button type="button" id="fmtv-ped-prev">Prev</button>
+    <button type="button" id="fmtv-ped-next">Next</button>
+    <a class="fmtv-ped-order" id="fmtv-ped-buy" href="mailto:fluidmotion.tv@gmail.com">Order Direct</a>
+  </div>
+</div>
+<script type="module">
+  import * as THREE from './js/three.module.js';
+  import { LocalAudioShaderBus } from './js/audio-shader-bus.js';
+
+  const HARMONIC_BOOKS = [
+    { tier: '$3', title: 'Spark Note Edition', desc: 'Entry holographic pocket folio · Harmonic Tier $3', color: 0x34d399 },
+    { tier: '$9', title: 'Harmonic Codex I', desc: '432Hz / 528Hz & Dragon 9 field notes · Harmonic Tier $9', color: 0x38bdf8 },
+    { tier: '$18', title: 'Distinguished Thoughts', desc: 'Dr. Agonine reflections & West Coast NZ notes · Harmonic Tier $18', color: 0x22d3ee },
+    { tier: '$27', title: 'Coastal & Swell Almanac', desc: 'Ocean observation & wave harmonics · Harmonic Tier $27', color: 0x60a5fa },
+    { tier: '$54', title: 'Spatial & Mesh Manual', desc: 'Local-first 3D storefronts & WebGL shaders · Harmonic Tier $54', color: 0xa78bfa },
+    { tier: '$108', title: 'Observatory Star Atlas', desc: 'Sidereal alignment & armillary geometry · Harmonic Tier $108', color: 0xc084fc },
+    { tier: '$216', title: 'Botanical & Flora Ledger', desc: 'Native flora & acoustic study edition · Harmonic Tier $216', color: 0x2dd4bf },
+    { tier: '$540', title: 'Studio & Shader Monograph', desc: 'Full 3D scene & audio shader architecture · Harmonic Tier $540', color: 0xfbbf24 },
+    { tier: '$1,080', title: 'Collector Folio Volume', desc: 'Extended edition across all 14 zones · Harmonic Tier $1,080', color: 0xf59e0b },
+    { tier: '$2,700', title: 'Archival Suite Edition', desc: 'Complete spatial & creative library bundle · Harmonic Tier $2,700', color: 0xf97316 },
+    { tier: '$5,400', title: 'Sovereign Master Compendium', desc: 'Full Dragon 9 & Fluid Motion book suite · Harmonic Tier $5,400', color: 0xf43f5e }
+  ];
+
+  const pedCanvas = document.createElement('canvas');
+  pedCanvas.id = 'fmtv-pedestal-canvas';
+  pedCanvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:14;';
+  document.body.appendChild(pedCanvas);
+
+  const renderer = new THREE.WebGLRenderer({ canvas: pedCanvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 120);
+  camera.position.set(0, 1.8, 7.6);
+  camera.lookAt(0, 0.7, 0);
+
+  const bus = new LocalAudioShaderBus(256);
+  bus.attachByIds(['rawPowerAudio', 'dawnAudio']);
+
+  const uniforms = {
+    uTime: bus.uniforms.uTime,
+    uBass: bus.uniforms.uBass,
+    uMid: bus.uniforms.uMid,
+    uHigh: bus.uniforms.uHigh,
+    uColor: { value: new THREE.Color(HARMONIC_BOOKS[1].color) }
+  };
+
+  const holoShaderMat = new THREE.ShaderMaterial({
+    uniforms,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    vertexShader: `
+      uniform float uTime;
+      uniform float uBass;
+      uniform float uMid;
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        vec3 p = position;
+        float shimmer = sin(p.y * 14.0 - uTime * 4.2) * (0.02 + uMid * 0.05);
+        p.x += shimmer + cos(p.x * 6.0 + uTime * 2.5) * uBass * 0.04;
+        p.z += sin(p.z * 6.0 - uTime * 2.5) * uBass * 0.04;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform float uBass;
+      uniform float uHigh;
+      uniform vec3 uColor;
+      varying vec2 vUv;
+      void main() {
+        float scan = 0.62 + 0.38 * sin(vUv.y * 54.0 - uTime * 8.5);
+        float rim = smoothstep(0.0, 0.22, vUv.x) * smoothstep(1.0, 0.78, vUv.x);
+        float glow = 0.45 + uBass * 0.45 + uHigh * 0.25;
+        vec3 col = mix(uColor, vec3(0.95, 0.99, 1.0), clamp(uHigh * 0.35 + uBass * 0.25, 0.0, 0.6));
+        gl_FragColor = vec4(col * (1.0 + uBass * 0.75), clamp(scan * (0.3 + 0.7 * rim) * glow, 0.1, 0.92));
+      }
+    `
+  });
+
+  // Build 3 pedestal stations across the showcase stage
+  const stations = [];
+  const xOffsets = [-2.3, 0, 2.3];
+  xOffsets.forEach((xPos, i) => {
+    const grp = new THREE.Group();
+    const isCenter = i === 1;
+    grp.position.set(xPos, isCenter ? 0.15 : -0.15, isCenter ? 0.6 : -0.8);
+
+    const base = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.82, 1.02, 0.32, 32),
+      new THREE.MeshBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.78 })
+    );
+    base.position.y = -0.35;
+    grp.add(base);
+
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.88, 1.0, 48), holoShaderMat);
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.y = -0.18;
+    grp.add(ring);
+
+    const book = new THREE.Mesh(
+      new THREE.BoxGeometry(isCenter ? 1.25 : 0.96, isCenter ? 1.72 : 1.35, 0.24, 10, 20, 4),
+      holoShaderMat
+    );
+    book.position.y = isCenter ? 0.85 : 0.66;
+    grp.add(book);
+
+    scene.add(grp);
+    stations.push({ grp, book, ring, isCenter });
+  });
+
+  const selectEl = document.getElementById('fmtv-tier-select');
+  const summaryEl = document.getElementById('fmtv-ped-summary');
+  const buyEl = document.getElementById('fmtv-ped-buy');
+  const prevBtn = document.getElementById('fmtv-ped-prev');
+  const nextBtn = document.getElementById('fmtv-ped-next');
+
+  HARMONIC_BOOKS.forEach((item, index) => {
+    const opt = document.createElement('option');
+    opt.value = String(index);
+    opt.textContent = `${item.tier} — ${item.title}`;
+    selectEl.appendChild(opt);
+  });
+
+  let activeIdx = 1; // Default to $9 Harmonic Codex I
+  function selectBook(i) {
+    activeIdx = (i + HARMONIC_BOOKS.length) % HARMONIC_BOOKS.length;
+    const item = HARMONIC_BOOKS[activeIdx];
+    selectEl.value = String(activeIdx);
+    uniforms.uColor.value.setHex(item.color);
+    summaryEl.textContent = `${item.title} (${item.tier}) · ${item.desc} · Order via fluidmotion.tv@gmail.com`;
+    const subj = encodeURIComponent(`Fluid Motion Book Order [${item.tier}]: ${item.title}`);
+    const body = encodeURIComponent(`Hello Fluid Motion TV,
+
+I would like to order: ${item.title} (${item.tier}).
+`);
+    buyEl.href = `mailto:fluidmotion.tv@gmail.com?subject=${subj}&body=${body}`;
+    buyEl.textContent = `Order ${item.tier}`;
+  }
+
+  selectEl.addEventListener('change', () => selectBook(parseInt(selectEl.value, 10) || 0));
+  prevBtn.addEventListener('click', () => selectBook(activeIdx - 1));
+  nextBtn.addEventListener('click', () => selectBook(activeIdx + 1));
+  selectBook(activeIdx);
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  const t0 = performance.now();
+  let prev = t0;
+  function animate(now) {
+    requestAnimationFrame(animate);
+    const dt = Math.min(0.05, (now - prev) / 1000);
+    const elapsed = (now - t0) / 1000;
+    prev = now;
+
+    const u = bus.update(elapsed, dt);
+    const bass = u.uBass.value;
+    const mid = u.uMid.value;
+
+    stations.forEach((st, idx) => {
+      const baseScale = st.isCenter ? 1.0 : 0.86;
+      const pulse = baseScale + bass * (st.isCenter ? 0.16 : 0.10);
+      st.book.scale.set(pulse, 1.0 + mid * 0.08, pulse);
+      st.book.rotation.y = elapsed * (0.5 + idx * 0.15) + bass * 0.9;
+      st.book.position.y = (st.isCenter ? 0.85 : 0.66) + Math.sin(elapsed * 2.1 + idx) * 0.07 + bass * 0.12;
+      st.ring.scale.setScalar(1.0 + bass * 0.2);
+    });
+
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(animate);
+</script>
+
+<!-- FMTV_CHRISTMAS_SPECIALS_SHOWCASE -->
+<style id="fmtv-xmas-style">
+  #fmtv-xmas-panel {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 33;
+    width: 300px;
+    max-width: calc(100vw - 28px);
+    background: rgba(8, 15, 28, 0.9);
+    border: 1px solid rgba(52, 211, 153, 0.5);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: #f8fafc;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 12px;
+    backdrop-filter: blur(8px);
+  }
+  #fmtv-xmas-panel h3 {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    color: #34d399;
+  }
+  #fmtv-xmas-panel .fmtv-xmas-desc {
+    color: #cbd5e1;
+    font-size: 11px;
+    line-height: 1.38;
+    margin-bottom: 8px;
+  }
+  #fmtv-xmas-panel .fmtv-xmas-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  #fmtv-xmas-panel button, #fmtv-xmas-panel a.fmtv-xmas-buy {
+    background: rgba(52, 211, 153, 0.18);
+    border: 1px solid rgba(52, 211, 153, 0.55);
+    color: #ecfdf5;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 11px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  #fmtv-xmas-panel button:hover, #fmtv-xmas-panel a.fmtv-xmas-buy:hover {
+    background: rgba(52, 211, 153, 0.34);
+  }
+</style>
+<div id="fmtv-xmas-panel" aria-label="Christmas Specials Showcase">
+  <h3>Christmas Specials · Harmonic Editions</h3>
+  <div class="fmtv-xmas-desc" id="fmtv-xmas-detail"></div>
+  <div class="fmtv-xmas-row">
+    <button type="button" id="fmtv-xmas-prev">Prev Special</button>
+    <button type="button" id="fmtv-xmas-next">Next Special</button>
+    <a class="fmtv-xmas-buy" id="fmtv-xmas-link" href="mailto:fluidmotion.tv@gmail.com">Claim Special</a>
+  </div>
+</div>
+<script type="module">
+  import * as THREE from './js/three.module.js';
+  import { LocalAudioShaderBus } from './js/audio-shader-bus.js';
+
+  const XMAS_SPECIALS = [
+    {
+      tier: '$9',
+      name: 'Summer Solstice Surf & Sound Card',
+      note: 'Festive holographic edition · West Coast NZ & 432Hz audio bundle',
+      color: 0x34d399
+    },
+    {
+      tier: '$18',
+      name: 'Holiday Codex & Distinguished Thoughts',
+      note: 'Seasonal edition · Dr. Agonine notes & coastal horizon visuals',
+      color: 0xfbbf24
+    },
+    {
+      tier: '$54',
+      name: 'Creator Holiday Spatial Bundle',
+      note: 'Holographic pedestal + shader studio guide for creators',
+      color: 0x38bdf8
+    },
+    {
+      tier: '$540',
+      name: 'Grand Holiday Compendium Edition',
+      note: 'Full multi-zone edition across all 14 Fluid Motion zones',
+      color: 0xf43f5e
+    }
+  ];
+
+  const xmasCanvas = document.createElement('canvas');
+  xmasCanvas.id = 'fmtv-xmas-canvas';
+  xmasCanvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:16;';
+  document.body.appendChild(xmasCanvas);
+
+  const renderer = new THREE.WebGLRenderer({ canvas: xmasCanvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+  camera.position.set(0, 1.5, 6.8);
+  camera.lookAt(0, 0.8, 0);
+
+  const bus = new LocalAudioShaderBus(256);
+  bus.attachByIds(['rawPowerAudio', 'dawnAudio']);
+
+  const uniforms = {
+    uTime: bus.uniforms.uTime,
+    uBass: bus.uniforms.uBass,
+    uHigh: bus.uniforms.uHigh,
+    uColor: { value: new THREE.Color(XMAS_SPECIALS[0].color) }
+  };
+
+  const beaconMat = new THREE.ShaderMaterial({
+    uniforms,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    vertexShader: `
+      uniform float uTime;
+      uniform float uBass;
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        vec3 p = position * (1.0 + sin(uTime * 3.0 + position.y * 4.0) * 0.04 + uBass * 0.14);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform float uBass;
+      uniform float uHigh;
+      uniform vec3 uColor;
+      varying vec2 vUv;
+      void main() {
+        float pulse = 0.55 + 0.35 * sin(uTime * 6.0 + vUv.y * 12.0) + uBass * 0.4 + uHigh * 0.25;
+        vec3 warmAccent = vec3(1.0, 0.88, 0.55);
+        vec3 col = mix(uColor, warmAccent, clamp(uHigh * 0.4 + 0.15, 0.0, 0.65));
+        gl_FragColor = vec4(col * (1.0 + uBass * 0.6), clamp(pulse * 0.55, 0.08, 0.85));
+      }
+    `
+  });
+
+  // Festive crystalline star/orb above the showcase stage
+  const holidayStar = new THREE.Mesh(new THREE.OctahedronGeometry(0.52, 1), beaconMat);
+  holidayStar.position.set(0, 2.35, -0.5);
+  scene.add(holidayStar);
+
+  const detailEl = document.getElementById('fmtv-xmas-detail');
+  const linkEl = document.getElementById('fmtv-xmas-link');
+  const prevBtn = document.getElementById('fmtv-xmas-prev');
+  const nextBtn = document.getElementById('fmtv-xmas-next');
+
+  let cur = 0;
+  function showSpecial(i) {
+    cur = (i + XMAS_SPECIALS.length) % XMAS_SPECIALS.length;
+    const sp = XMAS_SPECIALS[cur];
+    uniforms.uColor.value.setHex(sp.color);
+    detailEl.textContent = `${sp.name} (${sp.tier}) · ${sp.note} · Direct order: fluidmotion.tv@gmail.com`;
+    const subj = encodeURIComponent(`Christmas Special [${sp.tier}]: ${sp.name}`);
+    const body = encodeURIComponent(`Hi Fluid Motion TV,
+
+I would like to claim the Christmas Special: ${sp.name} (${sp.tier}).
+`);
+    linkEl.href = `mailto:fluidmotion.tv@gmail.com?subject=${subj}&body=${body}`;
+    linkEl.textContent = `Claim (${sp.tier})`;
+  }
+
+  prevBtn.addEventListener('click', () => showSpecial(cur - 1));
+  nextBtn.addEventListener('click', () => showSpecial(cur + 1));
+  showSpecial(0);
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  const t0 = performance.now();
+  let prev = t0;
+  function renderLoop(now) {
+    requestAnimationFrame(renderLoop);
+    const dt = Math.min(0.05, (now - prev) / 1000);
+    const elapsed = (now - t0) / 1000;
+    prev = now;
+    const u = bus.update(elapsed, dt);
+    holidayStar.rotation.y = elapsed * 0.7 + u.uBass.value * 1.1;
+    holidayStar.rotation.z = Math.sin(elapsed * 1.6) * 0.25;
+    holidayStar.scale.setScalar(1.0 + u.uBass.value * 0.25);
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(renderLoop);
+</script>
+
+</body>
+</html>
