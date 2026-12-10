@@ -1,4 +1,3 @@
-cd ~/studio_project && [ -f index.html ] && cp index.html "index.html.bak.$(date +%Y%m%d_%H%M%S)" ; cat <<'EOF' > index.html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -112,8 +111,9 @@ cd ~/studio_project && [ -f index.html ] && cp index.html "index.html.bak.$(date
         <div class="brand" data-en="FLUID MOTION TV · WEST COAST, NEW ZEALAND (TAURANGANUI)" data-jp="フルイド・モーションTV · ニュージーランド西海岸（タウランガヌイ）">FLUID MOTION TV · WEST COAST, NEW ZEALAND (TAURANGANUI)</div>
         <div class="sub" data-en="14-Zone FlowTouch World · 26x54m Dragon 9 Synchronise Time · 432Hz / 528Hz · Zero Tracking" data-jp="14ゾーン FlowTouch ワールド · 26×54分 ドラゴン9 同期時間 · 432Hz / 528Hz · トラッキングなし">14-Zone FlowTouch World · 26x54m Dragon 9 Synchronise Time · 432Hz / 528Hz · Zero Tracking</div>
       </div>
-      <div style="display:flex;gap:8px;align-items:center;">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
         <button type="button" class="btn" id="langBtn">EN / 日本語</button>
+        <a class="btn" href="aetheria.html" data-en="Aetheria 3D Books" data-jp="Aetheria 3D書籍">Aetheria 3D Books</a>
         <a class="btn gold" href="webgl.html" data-en="Launch 3D Engine" data-jp="3Dエンジン起動">Launch 3D Engine</a>
       </div>
     </div>
@@ -132,7 +132,6 @@ cd ~/studio_project && [ -f index.html ] && cp index.html "index.html.bak.$(date
       <button type="button" data-zone="library">12. Library</button>
       <button type="button" data-zone="medical">13. Medical Center</button>
       <button type="button" data-zone="theater">14. Theater</button>
-      <button type="button" data-zone="bobbys-tyres">15. Bobby's Tyres</button>
     </nav>
   </header>
 
@@ -143,13 +142,13 @@ cd ~/studio_project && [ -f index.html ] && cp index.html "index.html.bak.$(date
       <div class="grid-3">
         <div class="tile"><div><strong>Harmonic Gate</strong><p class="sub">432Hz &amp; 528Hz Pythagorean alignment on arrival.</p></div></div>
         <div class="tile"><div><strong>Privacy Standard</strong><p class="sub">Zero data harvesting; all checkouts route to fluidmotion.tv@gmail.com.</p></div></div>
-        <div class="tile"><div><strong>3D Spatial View</strong><p class="sub"><a href="webgl.html" style="color:var(--accent);">Open webgl.html &rarr;</a></p></div></div>
+        <div class="tile"><div><strong>3D Spatial View</strong><p class="sub"><a href="webgl.html" style="color:var(--accent);">Open FlowTouch 3D &rarr;</a> · <a href="aetheria.html" style="color:var(--gold);">Aetheria 3D Books &amp; StrataMesh &rarr;</a></p></div></div>
       </div>
     </section>
 
     <section class="card zone-panel hidden" id="zone-foyer">
       <h2>Zone 2 — Foyer</h2>
-      <p class="sub" style="margin-bottom:12px;">Central reception lobby linking all zones, live 26×54m Dragon 9 clock readout, and EN/JP language toggle.</p>
+      <p class="sub" style="margin-bottom:12px;">Central reception lobby linking all 14 zones, live 26×54m Dragon 9 clock readout, and EN/JP language toggle.</p>
       <div class="grid-2">
         <div class="tile"><div><strong>Dragon 9 Synchronise Time</strong><p id="d9ClockDisplay" class="tier">Calculating 26x54m cycle...</p><p class="sub">Twin 18m Apex windows: 11:51–12:09 &amp; 23:51–00:09.</p></div></div>
         <div class="tile"><div><strong>11 Harmonic Tiers Active</strong><p class="sub">$3, $9, $18, $27, $54, $270, $540, $810, $1800, $2700, $5400 routed strictly to fluidmotion.tv@gmail.com.</p></div></div>
@@ -283,11 +282,17 @@ cd ~/studio_project && [ -f index.html ] && cp index.html "index.html.bak.$(date
       <p class="sub" style="margin-bottom:12px;">432Hz &amp; 528Hz audio releases linked directly to local repository MP3 tracks (no Spotify embeds).</p>
       <div class="grid-2">
         <div class="tile">
-          <div><strong>Raw Power — Raw Proof (35% default)</strong></div>
+          <div>
+            <strong>Raw Power — Raw Proof (35% default)</strong>
+            <p class="sub">Local repo track · 432Hz / 528Hz studio playback.</p>
+          </div>
           <audio id="rawPowerAudio" controls preload="none" style="width:100%;" src="audio/raw-power.mp3"></audio>
         </div>
         <div class="tile">
-          <div><strong>Dawn Mix</strong></div>
+          <div>
+            <strong>Peace to the World (432Hz Remix) — Dawn Rainstar Milazzo</strong>
+            <p class="sub">Written by Valemma Wright · Performed by Cameron Barclay · Local repo MP3.</p>
+          </div>
           <audio id="dawnAudio" controls preload="none" style="width:100%;" src="audio/dawn1music.mp3"></audio>
         </div>
       </div>
@@ -297,7 +302,7 @@ cd ~/studio_project && [ -f index.html ] && cp index.html "index.html.bak.$(date
       <h2>Zone 12 — Library</h2>
       <p class="sub" style="margin-bottom:12px;">Dr. Agonine's <em>Distinguished Thoughts</em> ebooks, native NZ flora/medicinal reference notes, and archive index.</p>
       <div class="grid-2">
-        <div class="tile"><div><strong>Distinguished Thoughts (Dr. Agonine)</strong><p class="sub">Philosophical essays &amp; notes on holographic pedestals.</p></div></div>
+        <div class="tile"><div><strong>Distinguished Thoughts (Dr. Agonine)</strong><p class="sub">Philosophical essays &amp; notes on holographic pedestals. <a href="aetheria.html" style="color:var(--gold);">Open Aetheria 3D Books &rarr;</a></p></div></div>
         <div class="tile"><div><strong>Native NZ Flora &amp; Medicinal Notes</strong><p class="sub">Botanical name &amp; medicinal reference archive.</p></div></div>
       </div>
     </section>
@@ -319,31 +324,6 @@ cd ~/studio_project && [ -f index.html ] && cp index.html "index.html.bak.$(date
         <div class="tile"><div><strong>3D &amp; Animation Stage</strong><p class="sub">Blender, Three.js &amp; Dragon 9 visual screenings.</p></div></div>
       </div>
     </section>
-
-    <section class="card zone-panel hidden" id="zone-bobbys-tyres">
-      <h2 data-en="Room 15 — Bobby's Tyres &amp; Tyremax 3D (1 Madill Street, Tuakau)" data-jp="ルーム15 — ボビーズ・タイアーズ＆タイヤマックス3D（トゥアカウ・マディル通り1番地）">Room 15 — Bobby's Tyres &amp; Tyremax 3D (1 Madill Street, Tuakau)</h2>
-      <p class="sub" style="margin-bottom:14px;">Glenn &amp; Noah · <strong>1 Madill Street, Tuakau, Waikato</strong> · Tyremax showcase ($3,500 NZD contra).</p>
-      <div class="grid-2">
-        <div class="tile">
-          <canvas id="tyremaxCanvas" width="440" height="300" style="width:100%;height:auto;border-radius:8px;background:#050811;border:1px solid var(--border);"></canvas>
-        </div>
-        <div class="tile">
-          <div>
-            <label for="tyreSpokes">Spoke Count: <span id="tyreSpokeVal" class="tier">9</span></label>
-            <input id="tyreSpokes" type="range" min="5" max="12" value="9" oninput="document.getElementById('tyreSpokeVal').textContent=this.value;drawTyremaxRoom()" />
-            <label for="tyreRpm">Spin Speed (RPM): <span id="tyreRpmVal" class="tier">27</span></label>
-            <input id="tyreRpm" type="range" min="0" max="108" step="9" value="27" oninput="document.getElementById('tyreRpmVal').textContent=this.value" />
-            <label for="tyreRimColor">Rim Accent</label>
-            <select id="tyreRimColor" onchange="drawTyremaxRoom()">
-              <option value="#38bdf8">Sky Cyan</option>
-              <option value="#f59e0b">Amber Gold</option>
-              <option value="#e2e8f0">Brushed Alloy</option>
-            </select>
-            <p class="sub">Bobby's Tyres · 1 Madill Street, Tuakau, Waikato · $3,500 NZD Contra</p>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <div id="kombucha-toast" data-secret="432HZ-KOMBUCHA-DRAGON9">432HZ KOMBUCHA BREW UNLOCKED // DRAGON 9</div>
@@ -360,7 +340,6 @@ cd ~/studio_project && [ -f index.html ] && cp index.html "index.html.bak.$(date
         btn.classList.add("active");
         const target = btn.dataset.zone;
         panels.forEach((p) => p.classList.toggle("hidden", p.id !== "zone-" + target));
-        if (target === "bobbys-tyres") drawTyremaxRoom();
       });
     });
 
@@ -389,49 +368,6 @@ cd ~/studio_project && [ -f index.html ] && cp index.html "index.html.bak.$(date
       out.textContent = `Match (${h}cm / ${w}kg · ~${lenIn}" target): ${board} (Concept credit: Jesa).`;
     });
 
-    let tyreAngle = 0;
-    function drawTyremaxRoom() {
-      const canvas = document.getElementById("tyremaxCanvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      const spokes = Number(document.getElementById("tyreSpokes")?.value) || 9;
-      const color = document.getElementById("tyreRimColor")?.value || "#38bdf8";
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.save();
-      ctx.translate(canvas.width / 2, canvas.height / 2);
-      ctx.rotate(tyreAngle);
-      ctx.beginPath();
-      ctx.arc(0, 0, 118, 0, Math.PI * 2);
-      ctx.fillStyle = "#111827";
-      ctx.fill();
-      ctx.lineWidth = 8;
-      ctx.strokeStyle = "#1e293b";
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(0, 0, 82, 0, Math.PI * 2);
-      ctx.fillStyle = "#060a14";
-      ctx.fill();
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = color;
-      ctx.stroke();
-      for (let i = 0; i < spokes; i++) {
-        const a = (i / spokes) * Math.PI * 2;
-        ctx.beginPath();
-        ctx.moveTo(Math.cos(a) * 20, Math.sin(a) * 20);
-        ctx.lineTo(Math.cos(a) * 78, Math.sin(a) * 78);
-        ctx.lineWidth = 7;
-        ctx.strokeStyle = color;
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-    setInterval(() => {
-      const rpm = Number(document.getElementById("tyreRpm")?.value) || 0;
-      tyreAngle += rpm * 0.0015;
-      const panel = document.getElementById("zone-bobbys-tyres");
-      if (panel && !panel.classList.contains("hidden")) drawTyremaxRoom();
-    }, 30);
-
     function tickD9() {
       const now = new Date();
       const mins = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
@@ -454,5 +390,3 @@ cd ~/studio_project && [ -f index.html ] && cp index.html "index.html.bak.$(date
   </script>
 </body>
 </html>
-EOF
-git add index.html && git commit -m "Add Bobby's Tyres / Tyremax room to 14-zone index.html" && git push origin main
