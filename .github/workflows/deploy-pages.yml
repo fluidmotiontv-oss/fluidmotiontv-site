@@ -1,0 +1,52 @@
+name: Deploy Fluid Motion TV Site to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Assemble curated public storefront artifact
+        run: |
+          mkdir -p _site
+          for f in CNAME .nojekyll index.html webgl.html aetheria.html stratamesh-snapshot.json store.html manifest.json sanctuary-bg.png; do
+            [ -f "$f" ] && cp -f "$f" _site/
+          done
+          touch _site/.nojekyll
+          for d in js audio ebooks origami54 protocol; do
+            [ -d "$d" ] && cp -r "$d" _site/
+          done
+          du -sh _site
+          ls -la _site
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
