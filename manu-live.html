@@ -263,6 +263,33 @@
       border: 1px solid rgba(56,189,248,0.18); font-size: 12.5px;
     }
 
+    /* Judge 27-Point Harmonic Scorecard Modal */
+    .judge-modal {
+      display: none; position: fixed; inset: 0; z-index: 50;
+      background: rgba(2,11,20,0.82); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .judge-modal.open { display: flex; }
+    .judge-card {
+      width: 100%; max-width: 440px; border-radius: 18px; padding: 18px 20px;
+      background: linear-gradient(155deg, #071d32, #030c17); border: 2px solid var(--gold);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+    }
+    .slider-row { margin: 10px 0; }
+    .slider-row label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 800; color: #e2e8f0; margin-bottom: 4px; }
+    .slider-row input[type=range] { width: 100%; accent-color: var(--gold); }
+    .judge-total {
+      text-align: center; padding: 10px; border-radius: 11px; margin: 12px 0;
+      background: rgba(251,191,36,0.14); border: 1px solid var(--gold);
+      font-size: 24px; font-weight: 900; color: var(--gold);
+    }
+    .lb-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+    .vid-preview {
+      width: 100%; max-height: 170px; border-radius: 10px; background: #000;
+      border: 1px solid var(--aqua); margin-top: 8px; display: none;
+    }
+    .capture-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+
     footer { text-align: center; font-size: 11.5px; color: #94a3b8; margin-top: 12px; padding-bottom: 12px; }
   </style>
 </head>
@@ -502,12 +529,22 @@
               <input id="titleInput" maxlength="80" placeholder="e.g. Massive splash off the top wharf!" />
             </div>
 
-            <label class="drop-zone" for="videoFileInput">
-              <div style="font-size:24px;margin-bottom:4px;">📹</div>
-              <div id="fileLabel" style="font-weight:800;font-size:13.5px;color:#fff;">Tap to Record or Choose Video from Phone</div>
-              <div style="font-size:11px;color:#94a3b8;margin-top:3px;">MP4 / MOV / WebM · Auto-thumbnail + 720p FastStart for instant TV playback</div>
-              <input id="videoFileInput" type="file" accept="video/*" style="display:none;" />
-            </label>
+            <div class="capture-row">
+              <label class="drop-zone" for="cameraFileInput" style="margin-bottom:0;padding:12px 8px;border-color:rgba(251,191,36,0.55);background:rgba(251,191,36,0.08);">
+                <div style="font-size:22px;margin-bottom:2px;">🎥</div>
+                <div style="font-weight:800;font-size:12.5px;color:#fef3c7;">Film Jump Now</div>
+                <div style="font-size:10px;color:#94a3b8;">Opens Phone Camera</div>
+                <input id="cameraFileInput" type="file" accept="video/*" capture="environment" style="display:none;" />
+              </label>
+              <label class="drop-zone" for="videoFileInput" style="margin-bottom:0;padding:12px 8px;">
+                <div style="font-size:22px;margin-bottom:2px;">📁</div>
+                <div style="font-weight:800;font-size:12.5px;color:#fff;">Pick From Gallery</div>
+                <div style="font-size:10px;color:#94a3b8;">MP4 / MOV / WebM</div>
+                <input id="videoFileInput" type="file" accept="video/*" style="display:none;" />
+              </label>
+            </div>
+            <div id="fileLabel" style="font-size:11.5px;color:var(--aqua);font-weight:700;margin-bottom:6px;text-align:center;">Up to 95 MB · Auto-thumbnail + 720p FastStart for TV playback</div>
+            <video id="uploadPreview" class="vid-preview" controls playsinline muted></video>
 
             <div style="padding:11px 12px;border-radius:11px;margin-bottom:12px;background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.34);">
               <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:12px;color:#e0faff;font-weight:700;margin:0;">
@@ -532,13 +569,32 @@
         </section>
 
         <section class="card">
-          <h2><span>🏆 Biggest Splash Leaderboard</span><span style="font-size:11px;color:var(--gold);">Crowd Cheers</span></h2>
+          <h2><span>🏆 Wharf Leaderboards</span><span style="font-size:11px;color:var(--gold);">Cheers &amp; 27-Pt Judges</span></h2>
           <div class="stat-strip">
             <div class="stat-box"><div class="stat-val" id="stClips">0</div><div class="stat-lbl">Jumps Live</div></div>
             <div class="stat-box"><div class="stat-val" id="stSplashes" style="color:var(--aqua);">0</div><div class="stat-lbl">Total Cheers</div></div>
             <div class="stat-box"><div class="stat-val" id="stLoop" style="color:var(--emerald);">0s</div><div class="stat-lbl">Loop Length</div></div>
           </div>
+          <div class="lb-tabs">
+            <button type="button" class="fpill active" id="tabCrowdBtn">💦 Crowd Splash Cheers</button>
+            <button type="button" class="fpill" id="tabJudgeBtn">⚖️ Judges Score (/27)</button>
+          </div>
           <div class="clip-list" id="leaderList" style="max-height:240px;"></div>
+        </section>
+
+        <section class="card" style="border-color:rgba(251,191,36,0.5);background:linear-gradient(155deg,rgba(45,27,5,0.55),rgba(7,21,36,0.92));">
+          <h2><span>🏪 Local Shops Backing Deniro 9</span><span id="shopCountBadge" style="font-size:11px;color:var(--gold);">50/50 Pioneers</span></h2>
+          <p style="margin:0 0 9px;font-size:12px;color:#e2e8f0;line-height:1.45;">
+            Got a local dairy, coffee cart, or takeaways to try half cash / half Deniro 9? Put them up live here &amp; on the Big Screen TV so the whole wharf backs them!
+          </p>
+          <form id="shopForm" style="display:grid;gap:6px;margin-bottom:10px;">
+            <input id="shopNameInput" maxlength="54" placeholder="Local Shop / Business Name" required style="padding:8px 10px;border-radius:8px;border:1px solid #3b4b63;background:#04101d;color:#fff;font-size:12px;" />
+            <input id="shopDealInput" maxlength="120" placeholder="Deal (e.g. 50/50 Cash + D9 on Coffee &amp; Hot Chips!)" required style="padding:8px 10px;border-radius:8px;border:1px solid #3b4b63;background:#04101d;color:#fff;font-size:12px;" />
+            <button type="submit" class="btn gold" style="justify-content:center;padding:8px 12px;font-size:12px;">🏪 Shout Out D9 Pioneer Shop</button>
+          </form>
+          <div id="shopList" class="clip-list" style="max-height:175px;">
+            <div style="color:#94a3b8;font-size:11.5px;padding:4px;">First local shop to back 50/50 Deniro 9 trade goes top of the board &amp; Big Screen TV!</div>
+          </div>
         </section>
 
         <section class="card" style="border-color:rgba(0,229,255,0.45);">
@@ -563,6 +619,32 @@
     </footer>
   </div>
 
+  <!-- OFFICIAL 27-POINT HARMONIC MANU JUDGE SCORECARD MODAL -->
+  <div class="judge-modal" id="judgeModal">
+    <div class="judge-card">
+      <h2 style="margin:0 0 6px;color:var(--gold);font-size:16px;">⚖️ Official Manu Judge Scorecard (3 × 9 = 27)</h2>
+      <div id="judgeClipName" style="font-size:12.5px;color:#cbd5e1;margin-bottom:10px;">--</div>
+      <div class="slider-row">
+        <label><span>🔊 Boom (Sound / Crack)</span><span id="valBoom" style="color:var(--gold);">7 / 9</span></label>
+        <input id="slBoom" type="range" min="1" max="9" value="7" />
+      </div>
+      <div class="slider-row">
+        <label><span>🌊 Splash Height (Plume)</span><span id="valSplash" style="color:var(--aqua);">7 / 9</span></label>
+        <input id="slSplash" type="range" min="1" max="9" value="7" />
+      </div>
+      <div class="slider-row">
+        <label><span>🤸 Form, V-Shape &amp; Aroha</span><span id="valForm" style="color:var(--emerald);">7 / 9</span></label>
+        <input id="slForm" type="range" min="1" max="9" value="7" />
+      </div>
+      <div class="judge-total" id="judgeTotalVal">21 / 27</div>
+      <input id="judgeNameInput" maxlength="32" placeholder="Judge Name (e.g. Hailz · Wharf Judge)" style="width:100%;padding:8px 10px;border-radius:9px;border:1px solid #334155;background:#04101d;color:#fff;font-size:12.5px;margin-bottom:10px;" />
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" class="btn danger" id="judgeCancelBtn" style="padding:8px 14px;font-size:12.5px;">Cancel</button>
+        <button type="button" class="btn emerald" id="judgeSaveBtn" style="padding:8px 16px;font-size:12.5px;">✅ Seal Judge Score</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const IS_LOCAL = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
     const API_BASE = IS_LOCAL ? '' : 'https://api.fluidmotiontv.tech';
@@ -570,7 +652,13 @@
 
     let clips = [];
     let leaderboard = [];
+    let judgeLeaderboard = [];
     let shoutouts = [];
+    let d9Shops = [];
+    let lbMode = 'crowd';
+    let pendingDeepClipId = new URLSearchParams(location.search).get('clip') || '';
+    let selectedUploadFile = null;
+    let scoringClipId = null;
     let activeFilter = 'ALL';
     let winnersLoopOnly = false;
     let currentIndex = -1;
@@ -643,8 +731,9 @@
 
       document.getElementById('clipPosBug').textContent = `${winnersLoopOnly ? '🏆 ' : ''}JUMP ${safe + 1} / ${pool.length}`;
       const awardTag = (clip.awards && clip.awards.length) ? (' 🏆 ' + clip.awards.map(a => `${a.label} (+${a.d9} D9)`).join(' · ')) : '';
+      const scoreTag = clip.judgeScore ? ` · ⚖️ ${clip.judgeScore.total}/27 (B${clip.judgeScore.boom} S${clip.judgeScore.splash} F${clip.judgeScore.form})` : '';
       document.getElementById('ltTitle').textContent = (clip.featured ? '⭐ ' : '') + clip.title + awardTag;
-      document.getElementById('ltSub').textContent = `${clip.jumper} · ${clip.style} · ${clip.sizeMB} MB${clip.optimized ? ' · HD FastStart' : ''}`;
+      document.getElementById('ltSub').textContent = `${clip.jumper} · ${clip.style}${scoreTag} · ${clip.sizeMB} MB${clip.optimized ? ' · HD FastStart' : ''}`;
       document.getElementById('ltSplashes').textContent = `💦 ${clip.splashes}`;
       renderLists();
     }
@@ -680,15 +769,17 @@
             ? `<img class="clip-thumb" src="${mediaUrlFor(c.thumbUrl)}" alt="" loading="lazy" />`
             : `<div class="clip-thumb-ph">💦</div>`;
           const awardBadges = (c.awards || []).map(a => `<span style="display:inline-block;margin-left:5px;padding:1px 6px;border-radius:99px;background:rgba(251,191,36,0.22);border:1px solid #fbbf24;color:#fde68a;font-size:10px;font-weight:800;">🏆 ${esc(a.label)} +${a.d9} D9</span>`).join('');
+          const judgeBadge = c.judgeScore ? `<span style="display:inline-block;margin-left:5px;padding:1px 6px;border-radius:99px;background:rgba(0,229,255,0.18);border:1px solid #00e5ff;color:#e0faff;font-size:10px;font-weight:800;">⚖️ ${c.judgeScore.total}/27</span>` : '';
           row.innerHTML = `
             ${thumbHtml}
             <div class="clip-meta">
-              <div class="clip-title">${c.id === currentClipId ? '▶ ' : ''}${c.featured ? '⭐ ' : ''}${esc(c.title)}${awardBadges}</div>
+              <div class="clip-title">${c.id === currentClipId ? '▶ ' : ''}${c.featured ? '⭐ ' : ''}${esc(c.title)}${judgeBadge}${awardBadges}</div>
               <div class="clip-sub">${esc(c.jumper)} · ${esc(c.style)} · ${c.durationSec}s · 💦 ${c.splashes}</div>
             </div>
             <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
               <button type="button" class="btn splash" style="padding:5px 9px;font-size:11px;" data-cheer="${c.id}">💦 ${c.splashes}</button>
-              ${isOrganiserUnlocked ? `<button type="button" class="btn" style="padding:4px 8px;font-size:11px;border-color:#fbbf24;color:#fde68a;" data-award="${c.id}" title="Award Deniro 9 (D9)">🏆 D9</button><button type="button" class="btn" style="padding:4px 8px;font-size:11px;" data-feat="${c.id}">⭐</button><button type="button" class="btn danger" data-del="${c.id}">🗑️</button>` : ''}
+              <button type="button" class="btn" style="padding:4px 7px;font-size:11px;" data-share-clip="${c.id}" title="Share direct link to this jump">🔗</button>
+              ${isOrganiserUnlocked ? `<button type="button" class="btn" style="padding:4px 8px;font-size:11px;border-color:#00e5ff;color:#e0faff;" data-score="${c.id}" title="Score /27">⚖️ /27</button><button type="button" class="btn" style="padding:4px 8px;font-size:11px;border-color:#fbbf24;color:#fde68a;" data-award="${c.id}" title="Award Deniro 9 (D9)">🏆 D9</button><button type="button" class="btn" style="padding:4px 8px;font-size:11px;" data-feat="${c.id}">⭐</button><button type="button" class="btn danger" data-del="${c.id}">🗑️</button>` : ''}
             </div>
           `;
           row.onclick = (e) => {
@@ -701,20 +792,29 @@
       }
 
       const lBox = document.getElementById('leaderList');
-      if (!leaderboard.length) {
-        lBox.innerHTML = '<div style="color:#94a3b8;font-size:12px;padding:6px;">Cheer your favourite bombs to crown the Wharf Champion!</div>';
+      const lbItems = lbMode === 'judge' ? judgeLeaderboard : leaderboard;
+      if (!lbItems.length) {
+        lBox.innerHTML = lbMode === 'judge'
+          ? '<div style="color:#94a3b8;font-size:12px;padding:6px;">No judge scores sealed yet — Wharf Judges score Boom / Splash / Form out of 27!</div>'
+          : '<div style="color:#94a3b8;font-size:12px;padding:6px;">Cheer your favourite bombs to crown the Wharf Champion!</div>';
       } else {
         lBox.innerHTML = '';
-        leaderboard.forEach((c, rank) => {
+        lbItems.forEach((c, rank) => {
           const row = document.createElement('div');
           row.className = 'clip-row';
           const medal = rank === 0 ? '🥇' : (rank === 1 ? '🥈' : (rank === 2 ? '🥉' : `#${rank + 1}`));
+          const rightEl = lbMode === 'judge' && c.judgeScore
+            ? `<span style="padding:5px 9px;border-radius:9px;background:rgba(0,229,255,0.18);border:1px solid #00e5ff;color:#e0faff;font-weight:900;font-size:12px;">⚖️ ${c.judgeScore.total}/27</span>`
+            : `<button type="button" class="btn splash" style="padding:5px 9px;font-size:11px;" data-cheer="${c.id}">💦 ${c.splashes}</button>`;
+          const subLine = lbMode === 'judge' && c.judgeScore
+            ? `Boom ${c.judgeScore.boom}/9 · Splash ${c.judgeScore.splash}/9 · Form ${c.judgeScore.form}/9 · ${esc(c.title)}`
+            : esc(c.title);
           row.innerHTML = `
             <div class="clip-meta">
               <div class="clip-title">${medal} ${esc(c.jumper)} — ${esc(c.style)}</div>
-              <div class="clip-sub">${esc(c.title)}</div>
+              <div class="clip-sub">${subLine}</div>
             </div>
-            <button type="button" class="btn splash" style="padding:5px 9px;font-size:11px;" data-cheer="${c.id}">💦 ${c.splashes}</button>
+            ${rightEl}
           `;
           row.onclick = (e) => {
             if (e.target.closest('button')) return;
@@ -728,6 +828,12 @@
       document.querySelectorAll('[data-cheer]').forEach(btn => {
         btn.onclick = (e) => { e.stopPropagation(); cheerClip(btn.dataset.cheer, '💦'); };
       });
+      document.querySelectorAll('[data-share-clip]').forEach(btn => {
+        btn.onclick = (e) => { e.stopPropagation(); shareSingleClip(btn.dataset.shareClip); };
+      });
+      document.querySelectorAll('[data-score]').forEach(btn => {
+        btn.onclick = (e) => { e.stopPropagation(); openJudgeModal(btn.dataset.score); };
+      });
       document.querySelectorAll('[data-del]').forEach(btn => {
         btn.onclick = (e) => { e.stopPropagation(); deleteClip(btn.dataset.del); };
       });
@@ -737,6 +843,28 @@
       document.querySelectorAll('[data-award]').forEach(btn => {
         btn.onclick = (e) => { e.stopPropagation(); awardClipD9(btn.dataset.award); };
       });
+    }
+
+    function renderD9Shops() {
+      const box = document.getElementById('shopList');
+      document.getElementById('shopCountBadge').textContent = d9Shops.length ? `${d9Shops.length} Pioneer Shop(s)` : '50/50 Pioneers';
+      if (!d9Shops.length) {
+        box.innerHTML = '<div style="color:#94a3b8;font-size:11.5px;padding:4px;">First local shop to back 50/50 Deniro 9 trade goes top of the board &amp; Big Screen TV!</div>';
+      } else {
+        box.innerHTML = d9Shops.map(s => `
+          <div class="shout-row" style="border-color:rgba(251,191,36,0.35);">
+            <div>
+              <div style="font-weight:900;color:var(--gold);font-size:12.5px;">🏪 ${esc(s.name)} ${s.verified ? '<span style="color:#34d399;font-size:10.5px;">✓ VERIFIED D9 PIONEER</span>' : ''}</div>
+              <div style="color:#e2e8f0;font-size:11.5px;margin-top:2px;">${esc(s.deal)}</div>
+            </div>
+            ${isOrganiserUnlocked ? `<button type="button" class="btn danger" style="padding:2px 6px;font-size:10px;" data-del-shop="${s.id}">✕</button>` : ''}
+          </div>
+        `).join('');
+        document.querySelectorAll('[data-del-shop]').forEach(btn => {
+          btn.onclick = () => deleteShop(btn.dataset.delShop);
+        });
+      }
+      updateTvTicker();
     }
 
     function renderShoutouts() {
@@ -760,8 +888,14 @@
 
     function updateTvTicker() {
       const parts = [];
+      if (judgeLeaderboard.length) {
+        parts.push('⚖️ JUDGES TOP: ' + judgeLeaderboard.slice(0, 3).map((c, i) => `#${i + 1} ${c.jumper} (${c.judgeScore.total}/27)`).join(' · '));
+      }
       if (leaderboard.length) {
-        parts.push('🏆 TOP SPLASHES: ' + leaderboard.slice(0, 3).map((c, i) => `#${i + 1} ${c.jumper} (${c.splashes} 💦)`).join(' · '));
+        parts.push('🏆 CROWD SPLASHES: ' + leaderboard.slice(0, 3).map((c, i) => `#${i + 1} ${c.jumper} (${c.splashes} 💦)`).join(' · '));
+      }
+      if (d9Shops.length) {
+        parts.push('🏪 BACKING 50/50 DENIRO 9: ' + d9Shops.slice(0, 4).map(s => `${s.name} (${s.deal})`).join('  •  '));
       }
       if (shoutouts.length) {
         parts.push('📣 WHARF SHOUTOUTS: ' + shoutouts.slice(0, 4).map(s => `${s.tag} ${s.author}: "${s.message}"`).join('  •  '));
@@ -777,7 +911,9 @@
         const d = await r.json();
         clips = d.clips || [];
         leaderboard = d.leaderboard || [];
+        judgeLeaderboard = d.judgeLeaderboard || [];
         shoutouts = d.shoutouts || [];
+        d9Shops = d.d9Shops || [];
 
         // Live MC Announcement Banner & Heat
         const banner = document.getElementById('mcBanner');
@@ -815,10 +951,15 @@
           : 'Live broadcast ready · Waiting for first jump';
 
         renderShoutouts();
+        renderD9Shops();
 
         const pool = getActivePlaylist();
         if (!pool.length) {
           playClipIndex(0);
+        } else if (pendingDeepClipId && pool.some(c => c.id === pendingDeepClipId)) {
+          const idx = pool.findIndex(c => c.id === pendingDeepClipId);
+          pendingDeepClipId = '';
+          playClipIndex(idx, 0);
         } else if (syncToLive || currentIndex < 0 || !pool.some(c => c.id === currentClipId)) {
           const cur = (!winnersLoopOnly && d.liveCursor) ? d.liveCursor : { index: 0, offsetSec: 0 };
           playClipIndex(cur.index, cur.offsetSec);
@@ -871,6 +1012,120 @@
       });
       if (r.ok) fetchChannel(false);
     }
+
+    async function deleteShop(id) {
+      const r = await fetch(`${API_BASE}/api/v1/manu/shops/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        headers: organiserPin ? { 'X-Organiser-Pin': organiserPin } : {}
+      });
+      if (r.ok) fetchChannel(false);
+    }
+
+    async function shareSingleClip(id) {
+      const clip = clips.find(c => c.id === id);
+      const url = `${SHARE_URL}?clip=${encodeURIComponent(id)}`;
+      const title = clip ? `${clip.jumper}'s ${clip.style} · Port Waikato Manu Live` : 'Port Waikato Wharf Manu Bomb';
+      if (navigator.share) {
+        try { await navigator.share({ title, text: 'Watch this Manu Bomb off Port Waikato Wharf & tap Splash Cheer!', url }); return; } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        alert('✅ Direct jump link copied! Paste into Messenger, TikTok, or text:\n' + url);
+      } catch (_) {
+        prompt('Copy direct jump link:', url);
+      }
+    }
+
+    // 27-Point Harmonic Judge Scorecard Modal
+    const slBoom = document.getElementById('slBoom');
+    const slSplash = document.getElementById('slSplash');
+    const slForm = document.getElementById('slForm');
+    function refreshJudgeSliders() {
+      const b = Number(slBoom.value), s = Number(slSplash.value), f = Number(slForm.value);
+      document.getElementById('valBoom').textContent = `${b} / 9`;
+      document.getElementById('valSplash').textContent = `${s} / 9`;
+      document.getElementById('valForm').textContent = `${f} / 9`;
+      document.getElementById('judgeTotalVal').textContent = `${b + s + f} / 27`;
+    }
+    [slBoom, slSplash, slForm].forEach(el => el.oninput = refreshJudgeSliders);
+
+    function openJudgeModal(id) {
+      const clip = clips.find(c => c.id === id);
+      if (!clip) return;
+      scoringClipId = id;
+      document.getElementById('judgeClipName').textContent = `${clip.jumper} — ${clip.style} ("${clip.title}")`;
+      if (clip.judgeScore) {
+        slBoom.value = clip.judgeScore.boom;
+        slSplash.value = clip.judgeScore.splash;
+        slForm.value = clip.judgeScore.form;
+      } else {
+        slBoom.value = 7; slSplash.value = 7; slForm.value = 7;
+      }
+      refreshJudgeSliders();
+      document.getElementById('judgeModal').classList.add('open');
+    }
+    document.getElementById('judgeCancelBtn').onclick = () => {
+      document.getElementById('judgeModal').classList.remove('open');
+      scoringClipId = null;
+    };
+    document.getElementById('judgeSaveBtn').onclick = async () => {
+      if (!scoringClipId) return;
+      const r = await fetch(`${API_BASE}/api/v1/manu/score/${encodeURIComponent(scoringClipId)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...(organiserPin ? { 'X-Organiser-Pin': organiserPin } : {}) },
+        body: JSON.stringify({
+          boom: Number(slBoom.value),
+          splash: Number(slSplash.value),
+          form: Number(slForm.value),
+          judge: document.getElementById('judgeNameInput').value.trim() || 'Wharf Judge'
+        })
+      });
+      if (!r.ok) {
+        const d = await r.json().catch(() => ({}));
+        alert(d.error || 'Could not seal score (check Organiser PIN).');
+        return;
+      }
+      document.getElementById('judgeModal').classList.remove('open');
+      spawnSplashFx('⚖️', 6);
+      fetchChannel(false);
+    };
+
+    // Leaderboard Tabs (Crowd Cheers vs 27-Point Judges)
+    document.getElementById('tabCrowdBtn').onclick = () => {
+      lbMode = 'crowd';
+      document.getElementById('tabCrowdBtn').classList.add('active');
+      document.getElementById('tabJudgeBtn').classList.remove('active');
+      renderLists();
+    };
+    document.getElementById('tabJudgeBtn').onclick = () => {
+      lbMode = 'judge';
+      document.getElementById('tabJudgeBtn').classList.add('active');
+      document.getElementById('tabCrowdBtn').classList.remove('active');
+      renderLists();
+    };
+
+    // Local 50/50 Deniro 9 Pioneer Shop Form
+    document.getElementById('shopForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('shopNameInput').value.trim();
+      const deal = document.getElementById('shopDealInput').value.trim();
+      if (name.length < 2) return;
+      try {
+        const r = await fetch(`${API_BASE}/api/v1/manu/shops`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...(organiserPin ? { 'X-Organiser-Pin': organiserPin } : {}) },
+          body: JSON.stringify({ name, deal, area: 'Port Waikato' })
+        });
+        if (r.ok) {
+          const d = await r.json();
+          document.getElementById('shopNameInput').value = '';
+          document.getElementById('shopDealInput').value = '';
+          d9Shops = d.shops || d9Shops;
+          renderD9Shops();
+          spawnSplashFx('🪙', 6);
+        }
+      } catch (_) {}
+    };
 
     async function awardClipD9(id) {
       const choice = prompt(
@@ -970,20 +1225,30 @@
       btn.disabled = false;
     };
 
-    // Upload Handler with Live Mobile Progress Bar
+    // Upload Handler with Live Camera Capture, Instant Video Preview & Mobile Progress Bar
     const fileInput = document.getElementById('videoFileInput');
-    fileInput.onchange = () => {
-      const f = fileInput.files[0];
+    const camInput = document.getElementById('cameraFileInput');
+    const previewVid = document.getElementById('uploadPreview');
+    let previewObjUrl = null;
+
+    function handleSelectedFile(f) {
       if (!f) return;
+      selectedUploadFile = f;
       const mb = (f.size / (1024 * 1024)).toFixed(1);
-      document.getElementById('fileLabel').textContent = `Selected: ${f.name} (${mb} MB)`;
-    };
+      document.getElementById('fileLabel').textContent = `✅ Ready: ${f.name} (${mb} MB)`;
+      if (previewObjUrl) URL.revokeObjectURL(previewObjUrl);
+      previewObjUrl = URL.createObjectURL(f);
+      previewVid.src = previewObjUrl;
+      previewVid.style.display = 'block';
+    }
+    fileInput.onchange = () => handleSelectedFile(fileInput.files[0]);
+    camInput.onchange = () => handleSelectedFile(camInput.files[0]);
 
     document.getElementById('uploadForm').onsubmit = (e) => {
       e.preventDefault();
-      const file = fileInput.files[0];
+      const file = selectedUploadFile || fileInput.files[0] || camInput.files[0];
       const msg = document.getElementById('uploadMsg');
-      if (!file) { msg.textContent = 'Please tap above to pick or record a video first!'; return; }
+      if (!file) { msg.textContent = 'Please tap Film Jump Now or Pick From Gallery first!'; return; }
       if (file.size > 95 * 1024 * 1024) { msg.textContent = 'Clip is over 95 MB — trim it down to the jump & splash and try again!'; return; }
 
       const jumper = document.getElementById('jumperInput').value.trim() || 'Wharf Jumper';
@@ -1036,7 +1301,11 @@
           msg.textContent = '💦 ' + (data.message || 'Live in the Master Broadcast Loop!') + meshTag;
           document.getElementById('titleInput').value = '';
           fileInput.value = '';
-          document.getElementById('fileLabel').textContent = 'Tap to Record or Choose Another Video';
+          camInput.value = '';
+          selectedUploadFile = null;
+          previewVid.style.display = 'none';
+          previewVid.removeAttribute('src');
+          document.getElementById('fileLabel').textContent = 'Up to 95 MB · Ready for your next Manu Bomb!';
           spawnSplashFx('💣', 8);
           await fetchChannel(false);
           fetchMeshStats();
@@ -1129,6 +1398,7 @@
         syncOrgUI();
         renderLists();
         renderShoutouts();
+        renderD9Shops();
       }
     };
 
