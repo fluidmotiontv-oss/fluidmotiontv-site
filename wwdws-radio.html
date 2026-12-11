@@ -289,7 +289,7 @@
     // === STATE ===
     let allTracks = [];
     let filteredTracks = [];
-    let activeChannel = 'stillforms';
+    let activeChannel = IS_LOCAL ? 'stillforms' : 'all';
     let currentIndex = -1;
     let currentTrack = null;
     let isShuffle = true;
