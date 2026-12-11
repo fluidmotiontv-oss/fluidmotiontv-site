@@ -7,7 +7,7 @@
   <style>
     :root {
       --bg: #020b14;
-      --panel: rgba(7, 21, 36, 0.9);
+      --panel: rgba(7, 21, 36, 0.92);
       --aqua: #00e5ff;
       --foam: #7dd3fc;
       --gold: #fbbf24;
@@ -24,12 +24,12 @@
         var(--bg);
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     }
-    .wrap { max-width: 1220px; margin: 0 auto; }
+    .wrap { max-width: 1240px; margin: 0 auto; }
 
     .topbar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 14px 18px; border-radius: 16px; margin-bottom: 16px;
-      background: rgba(4, 15, 28, 0.92); border: 1px solid var(--border);
+      padding: 14px 18px; border-radius: 16px; margin-bottom: 14px;
+      background: rgba(4, 15, 28, 0.94); border: 1px solid var(--border);
       backdrop-filter: blur(14px);
     }
     .brand { font-size: 19px; font-weight: 900; letter-spacing: 0.5px; color: #fff; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -49,6 +49,20 @@
     }
     .nav a:hover, .nav button:hover { border-color: var(--aqua); color: #fff; background: rgba(0,229,255,0.2); }
     .nav button.gold { border-color: var(--gold); color: #fef3c7; background: rgba(251,191,36,0.2); }
+
+    /* Live MC Announcement Breaking Banner */
+    .mc-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 11px 16px; border-radius: 13px; margin-bottom: 14px;
+      background: linear-gradient(90deg, rgba(244,63,94,0.28), rgba(251,191,36,0.26), rgba(0,229,255,0.2));
+      border: 1.5px solid var(--gold); color: #fff; font-weight: 800; font-size: 14px;
+      box-shadow: 0 0 24px rgba(251,191,36,0.24);
+    }
+    .mc-banner.active { display: flex; }
+    .mc-badge {
+      padding: 3px 9px; border-radius: 999px; background: var(--gold); color: #020b14;
+      font-size: 10.5px; font-weight: 900; letter-spacing: 0.9px; text-transform: uppercase;
+    }
 
     .grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; align-items: start; }
     @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
@@ -88,42 +102,106 @@
     .standby p { margin: 0; font-size: 13px; color: #cbd5e1; max-width: 440px; line-height: 1.5; }
 
     .overlay-top {
-      position: absolute; top: 10px; left: 10px; right: 10px; z-index: 5;
+      position: absolute; top: 10px; left: 10px; right: 10px; z-index: 6;
       display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none;
     }
     .bug {
-      background: rgba(2, 11, 20, 0.78); border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(2, 11, 20, 0.8); border: 1px solid rgba(255,255,255,0.18);
       padding: 5px 10px; border-radius: 9px; font-size: 11px; font-weight: 800; backdrop-filter: blur(8px);
     }
     .overlay-bottom {
-      position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 5;
+      position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 6;
       display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; pointer-events: none;
     }
     .lower-third {
-      background: linear-gradient(90deg, rgba(2,11,20,0.92), rgba(7,28,48,0.72));
-      border-left: 4px solid var(--gold); padding: 8px 12px; border-radius: 8px; max-width: 78%;
+      background: linear-gradient(90deg, rgba(2,11,20,0.92), rgba(7,28,48,0.75));
+      border-left: 4px solid var(--gold); padding: 8px 12px; border-radius: 8px; max-width: 74%;
     }
     .lt-title { font-size: 14px; font-weight: 900; color: #fff; }
     .lt-sub { font-size: 11px; color: var(--foam); margin-top: 2px; }
+
+    /* Floating Splash Particles Layer */
+    .fx-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 8; }
+    .splash-float {
+      position: absolute; bottom: 14%; font-size: 28px; user-select: none;
+      animation: floatUp 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      filter: drop-shadow(0 0 8px rgba(0,229,255,0.65));
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.7) rotate(-8deg); opacity: 0; }
+      18% { opacity: 1; transform: translateY(-22px) scale(1.25) rotate(6deg); }
+      100% { transform: translateY(-210px) scale(0.95) rotate(-12deg); opacity: 0; }
+    }
+
+    /* TV / Projector Kiosk Overlay (only shown in TV Mode) */
+    .tv-qr-card {
+      display: none; position: absolute; top: 54px; right: 14px; z-index: 9;
+      background: rgba(255,255,255,0.96); color: #020b14; border-radius: 14px; padding: 10px;
+      width: 146px; text-align: center; box-shadow: 0 12px 32px rgba(0,0,0,0.65);
+      border: 2px solid var(--gold);
+    }
+    .tv-qr-card svg { width: 118px; height: 118px; display: block; margin: 0 auto; }
+    .tv-qr-card .lbl { font-size: 10.5px; font-weight: 900; margin-top: 5px; line-height: 1.2; }
+    .tv-ticker {
+      display: none; position: absolute; left: 0; right: 0; bottom: 0; z-index: 9;
+      background: linear-gradient(90deg, rgba(2,11,20,0.95), rgba(7,28,48,0.92));
+      border-top: 2px solid var(--aqua); padding: 9px 16px; font-size: 15px; font-weight: 800; color: #f8fafc;
+      white-space: nowrap; overflow: hidden;
+    }
+    .tv-exit-btn {
+      display: none; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 12;
+      padding: 6px 14px; border-radius: 999px; border: 1px solid var(--coral);
+      background: rgba(2,11,20,0.85); color: #ffe4e6; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    body.tv-mode { padding: 0; overflow: hidden; background: #000; }
+    body.tv-mode .topbar, body.tv-mode .org-bar, body.tv-mode .controls-bar, body.tv-mode footer,
+    body.tv-mode .hide-in-tv { display: none !important; }
+    body.tv-mode .wrap { max-width: 100vw; }
+    body.tv-mode .grid { display: block; }
+    body.tv-mode .card.stage-card { margin: 0; padding: 0; border: none; border-radius: 0; background: #000; }
+    body.tv-mode .card.stage-card h2 { display: none; }
+    body.tv-mode .stage { width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; border: none; }
+    body.tv-mode .overlay-bottom { bottom: 52px; }
+    body.tv-mode .tv-qr-card, body.tv-mode .tv-ticker, body.tv-mode .tv-exit-btn { display: block; }
+    body.tv-mode .mc-banner.active {
+      position: fixed; top: 14px; left: 16px; right: 174px; z-index: 11; margin: 0;
+    }
 
     .controls-bar {
       display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
       margin-top: 12px;
     }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
     .btn {
-      padding: 9px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+      padding: 8px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer;
       border: 1px solid var(--border); background: rgba(14, 116, 144, 0.25); color: #f8fafc;
-      font-family: inherit; transition: all 0.14s;
+      font-family: inherit; transition: all 0.14s; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
     }
     .btn:hover { border-color: var(--aqua); background: rgba(0,229,255,0.22); color: #fff; }
     .btn.splash {
-      border-color: var(--gold); background: linear-gradient(135deg, rgba(251,191,36,0.28), rgba(244,63,94,0.28));
+      border-color: var(--gold); background: linear-gradient(135deg, rgba(251,191,36,0.3), rgba(244,63,94,0.3));
       color: #fef3c7; font-size: 13px;
     }
     .btn.splash:hover { box-shadow: 0 0 18px rgba(251,191,36,0.45); transform: scale(1.03); }
     .btn.emerald { border-color: var(--emerald); background: rgba(16,185,129,0.26); color: #ecfdf5; }
+    .btn.gold { border-color: var(--gold); background: rgba(251,191,36,0.22); color: #fef3c7; }
     .btn.danger { border-color: var(--coral); background: rgba(244,63,94,0.22); color: #ffe4e6; padding: 4px 8px; font-size: 11px; }
+
+    /* Reaction strip & AI MC Box */
+    .hype-box {
+      margin-top: 10px; padding: 10px 13px; border-radius: 11px;
+      background: linear-gradient(120deg, rgba(0,229,255,0.09), rgba(251,191,36,0.08));
+      border: 1px solid rgba(0,229,255,0.3); font-size: 12.5px; color: #e0faff; line-height: 1.45;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+
+    /* Filter Pills */
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .fpill {
+      padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; cursor: pointer;
+      border: 1px solid rgba(148,163,184,0.3); background: rgba(4,15,28,0.8); color: #cbd5e1; font-family: inherit;
+    }
+    .fpill.active { border-color: var(--gold); background: rgba(251,191,36,0.22); color: #fef3c7; }
 
     /* Upload Form */
     .field { margin-bottom: 10px; }
@@ -133,29 +211,32 @@
       background: #04101d; color: #f8fafc; font-size: 13.5px; font-family: inherit;
     }
     .drop-zone {
-      display: block; text-align: center; padding: 18px 14px; border-radius: 12px; cursor: pointer;
+      display: block; text-align: center; padding: 16px 14px; border-radius: 12px; cursor: pointer;
       border: 2px dashed rgba(0, 229, 255, 0.48); background: rgba(0, 229, 255, 0.06);
       margin-bottom: 12px; transition: all 0.15s;
     }
     .drop-zone:hover { border-color: var(--gold); background: rgba(251, 191, 36, 0.09); }
-    .progress-wrap {
-      height: 10px; border-radius: 99px; background: #0c2238; overflow: hidden; margin-top: 10px; display: none;
-    }
-    .progress-fill {
-      height: 100%; width: 0%; background: linear-gradient(90deg, var(--aqua), var(--gold), var(--coral));
-      transition: width 0.15s ease;
-    }
+    .progress-wrap { height: 10px; border-radius: 99px; background: #0c2238; overflow: hidden; margin-top: 10px; display: none; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--aqua), var(--gold), var(--coral)); transition: width 0.15s ease; }
     .status-msg { font-size: 12px; color: var(--foam); margin-top: 8px; min-height: 18px; }
 
-    /* Queue & Leaderboard */
-    .clip-list { display: flex; flex-direction: column; gap: 8px; max-height: 420px; overflow-y: auto; }
+    /* Queue, Thumbnails & Leaderboard */
+    .clip-list { display: flex; flex-direction: column; gap: 8px; max-height: 430px; overflow-y: auto; }
     .clip-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 12px; border-radius: 11px; background: rgba(4, 15, 28, 0.8);
+      padding: 9px 11px; border-radius: 11px; background: rgba(4, 15, 28, 0.84);
       border: 1px solid rgba(148,163,184,0.18); cursor: pointer; transition: all 0.14s;
     }
     .clip-row:hover { border-color: var(--aqua); background: rgba(12, 35, 58, 0.85); }
-    .clip-row.playing { border-color: var(--gold); background: rgba(251, 191, 36, 0.12); }
+    .clip-row.playing { border-color: var(--gold); background: rgba(251, 191, 36, 0.13); }
+    .clip-thumb {
+      width: 66px; height: 42px; border-radius: 7px; object-fit: cover; background: #071b2e;
+      border: 1px solid rgba(0,229,255,0.28); flex-shrink: 0;
+    }
+    .clip-thumb-ph {
+      width: 66px; height: 42px; border-radius: 7px; display: grid; place-items: center; font-size: 18px;
+      background: linear-gradient(135deg, #07223a, #030e1a); border: 1px solid rgba(0,229,255,0.25); flex-shrink: 0;
+    }
     .clip-meta { min-width: 0; flex: 1; }
     .clip-title { font-size: 13px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .clip-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
@@ -164,12 +245,23 @@
     .stat-val { font-size: 20px; font-weight: 900; color: var(--gold); }
     .stat-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: #94a3b8; margin-top: 2px; }
 
+    /* Organiser Desk */
     .org-bar {
-      display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px;
-      background: rgba(244, 63, 94, 0.12); border: 1px solid rgba(244, 63, 94, 0.4);
+      display: none; margin-bottom: 14px; padding: 14px 16px; border-radius: 14px;
+      background: rgba(244, 63, 94, 0.11); border: 1.5px solid rgba(244, 63, 94, 0.45);
       font-size: 12px; color: #ffe4e6;
     }
-    .org-bar.open { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .org-bar.open { display: block; }
+    .org-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    @media (max-width: 780px) { .org-grid { grid-template-columns: 1fr; } }
+    .org-panel { background: rgba(4,15,28,0.8); border: 1px solid rgba(251,113,133,0.3); border-radius: 10px; padding: 10px 12px; }
+
+    /* Shoutout Feed */
+    .shout-row {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+      padding: 8px 10px; border-radius: 9px; background: rgba(4,15,28,0.78);
+      border: 1px solid rgba(56,189,248,0.18); font-size: 12.5px;
+    }
 
     footer { text-align: center; font-size: 11.5px; color: #94a3b8; margin-top: 12px; padding-bottom: 12px; }
   </style>
@@ -186,46 +278,91 @@
       </div>
       <nav class="nav">
         <a href="./d9-claim.html" style="border-color:#fbbf24;background:rgba(251,191,36,0.24);color:#fef3c7;">✍️ Sign 9,054 D9</a>
-        <button type="button" class="gold" id="shareBtn">🔗 Share Channel Link</button>
-        <a href="./manu-poster.html" style="border-color:#34d399;color:#d1fae5;">📱 QR Poster</a>
+        <button type="button" class="gold" id="shareBtn">🔗 Share Link</button>
+        <a href="./manu-poster.html" style="border-color:#34d399;color:#d1fae5;">📱 3-QR Poster</a>
         <button type="button" id="tvBtn">📺 Big Screen TV Mode</button>
         <button type="button" id="orgToggleBtn">🛡️ Organiser</button>
         <a href="./webgl.html?view=beach-screen" style="border-color:#38bdf8;color:#e0faff;">🏔️ 3D Beach Screen</a>
-        <a href="./xmas-packs.html">🎄 Xmas Packs</a>
-        <a href="./index.html">🐉 Fluid Motion TV</a>
+        <a href="./gallery.html">🖼️ Gallery</a>
+        <a href="./index.html">🐉 Home</a>
       </nav>
     </header>
 
+    <!-- LIVE BREAKING MC ANNOUNCEMENT BANNER -->
+    <div class="mc-banner" id="mcBanner">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="mc-badge">📢 WHARF MC LIVE</span>
+        <span id="mcBannerText"></span>
+      </div>
+      <span id="mcHeatBadge" style="font-size:11.5px;color:#fef3c7;opacity:0.9;"></span>
+    </div>
+
+    <!-- ORGANISER COMMAND DESK -->
     <div class="org-bar" id="orgBar">
-      <span>🛡️ <strong>Organiser Moderation Mode:</strong> Enter PIN to unlock Feature / Remove controls on clips.</span>
-      <div style="display:flex;gap:6px;align-items:center;">
-        <input id="orgPinInput" type="password" placeholder="Organiser PIN" style="padding:6px 9px;border-radius:8px;border:1px solid #fb7185;background:#04101d;color:#fff;width:130px;" />
-        <button type="button" class="btn emerald" id="orgUnlockBtn" style="padding:6px 10px;">Unlock</button>
-        <span id="orgStatus" style="font-size:11px;"></span>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+        <span>🛡️ <strong>Hailz &amp; Crew Organiser Desk:</strong> Unlock with PIN to push live MC banners, award Deniro 9, feature/remove clips &amp; compile the Master Highlight Montage.</span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <input id="orgPinInput" type="password" placeholder="Organiser PIN" style="padding:6px 9px;border-radius:8px;border:1px solid #fb7185;background:#04101d;color:#fff;width:130px;" />
+          <button type="button" class="btn emerald" id="orgUnlockBtn" style="padding:6px 10px;">Unlock</button>
+          <span id="orgStatus" style="font-size:11px;font-weight:800;"></span>
+        </div>
+      </div>
+
+      <div class="org-grid" id="orgControls" style="display:none;">
+        <div class="org-panel">
+          <div style="font-weight:800;color:var(--gold);margin-bottom:6px;">📢 Push Live MC Banner &amp; Heat Status</div>
+          <input id="mcHeatInput" maxlength="64" placeholder="Heat label (e.g. HEAT 2 · OPEN MANU BOMBS)" style="width:100%;padding:7px 9px;border-radius:8px;border:1px solid #334155;background:#04101d;color:#fff;margin-bottom:6px;font-size:12px;" />
+          <input id="mcTextInput" maxlength="180" placeholder="Announcement (e.g. Sausage sizzle & 9,054 D9 table open!)" style="width:100%;padding:7px 9px;border-radius:8px;border:1px solid #334155;background:#04101d;color:#fff;margin-bottom:7px;font-size:12px;" />
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn gold" id="pushMcBtn" style="padding:6px 10px;font-size:11.5px;">📢 Push Live Banner</button>
+            <button type="button" class="btn danger" id="clearMcBtn" style="padding:6px 10px;font-size:11.5px;">Clear Banner</button>
+          </div>
+        </div>
+        <div class="org-panel">
+          <div style="font-weight:800;color:var(--aqua);margin-bottom:6px;">🎬 Master Highlight Montage &amp; Big Screen Controls</div>
+          <div id="montageStatusTxt" style="font-size:11.5px;color:#cbd5e1;margin-bottom:8px;">Ready to stitch top 10 jumps into 1 downloadable HD highlight reel!</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn emerald" id="buildMontageBtn" style="padding:6px 10px;font-size:11.5px;">🎬 Build Highlight Montage</button>
+            <a class="btn gold" id="downloadMontageBtn" href="#" target="_blank" style="display:none;padding:6px 10px;font-size:11.5px;">⬇️ Watch / Download Reel</a>
+            <button type="button" class="btn" id="winnersLoopBtn" style="padding:6px 10px;font-size:11.5px;">🏆 Loop Winners Only: OFF</button>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="grid">
       <!-- LEFT: MASTER LOOPING BROADCAST -->
       <div>
-        <section class="card">
+        <section class="card stage-card">
           <h2>
             <span>📺 Master Looping Broadcast</span>
             <span id="loopMeta" style="font-size:11px;color:#94a3b8;">Syncing channel...</span>
           </h2>
 
           <div class="stage" id="stageEl">
+            <button type="button" class="tv-exit-btn" id="tvExitBtn">✕ Exit Big Screen TV Mode (Esc)</button>
+            <div class="fx-layer" id="fxLayer"></div>
+
             <div class="overlay-top">
-              <div class="bug" style="color:var(--aqua);">💦 PORT WAIKATO MANU LIVE</div>
+              <div class="bug" style="color:var(--aqua);">💦 PORT WAIKATO MANU LIVE · <span id="heatBug" style="color:var(--gold);">OPEN WHARF</span></div>
               <div class="bug" id="clipPosBug">STANDBY</div>
+            </div>
+
+            <!-- Corner Scan QR shown automatically in Big Screen TV / Projector Mode -->
+            <div class="tv-qr-card">
+              <svg viewBox="0 0 33 33" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="0" y="0" width="33" height="33" fill="#ffffff"/>
+                <path style="stroke:#000000" transform="translate(2,2.5)" d="M0,0h1M1,0h1M2,0h1M3,0h1M4,0h1M5,0h1M6,0h1M10,0h1M12,0h1M13,0h1M19,0h1M20,0h1M22,0h1M23,0h1M24,0h1M25,0h1M26,0h1M27,0h1M28,0h1M0,1h1M6,1h1M10,1h1M11,1h1M12,1h1M13,1h1M14,1h1M15,1h1M16,1h1M17,1h1M18,1h1M22,1h1M28,1h1M0,2h1M2,2h1M3,2h1M4,2h1M6,2h1M8,2h1M10,2h1M15,2h1M16,2h1M19,2h1M20,2h1M22,2h1M24,2h1M25,2h1M26,2h1M28,2h1M0,3h1M2,3h1M3,3h1M4,3h1M6,3h1M8,3h1M9,3h1M10,3h1M13,3h1M14,3h1M15,3h1M17,3h1M19,3h1M22,3h1M24,3h1M25,3h1M26,3h1M28,3h1M0,4h1M2,4h1M3,4h1M4,4h1M6,4h1M8,4h1M10,4h1M11,4h1M13,4h1M16,4h1M17,4h1M18,4h1M19,4h1M22,4h1M24,4h1M25,4h1M26,4h1M28,4h1M0,5h1M6,5h1M8,5h1M9,5h1M11,5h1M15,5h1M18,5h1M22,5h1M28,5h1M0,6h1M1,6h1M2,6h1M3,6h1M4,6h1M5,6h1M6,6h1M8,6h1M10,6h1M12,6h1M14,6h1M16,6h1M18,6h1M20,6h1M22,6h1M23,6h1M24,6h1M25,6h1M26,6h1M27,6h1M28,6h1M8,7h1M9,7h1M11,7h1M12,7h1M16,7h1M19,7h1M20,7h1M0,8h1M2,8h1M3,8h1M4,8h1M5,8h1M6,8h1M9,8h1M10,8h1M13,8h1M14,8h1M15,8h1M16,8h1M17,8h1M20,8h1M22,8h1M23,8h1M24,8h1M25,8h1M26,8h1M0,9h1M2,9h1M4,9h1M7,9h1M9,9h1M10,9h1M11,9h1M14,9h1M16,9h1M19,9h1M20,9h1M21,9h1M22,9h1M23,9h1M24,9h1M28,9h1M0,10h1M1,10h1M3,10h1M4,10h1M6,10h1M9,10h1M11,10h1M12,10h1M14,10h1M15,10h1M16,10h1M23,10h1M24,10h1M1,11h1M2,11h1M4,11h1M8,11h1M11,11h1M15,11h1M18,11h1M20,11h1M21,11h1M25,11h1M27,11h1M1,12h1M3,12h1M5,12h1M6,12h1M11,12h1M13,12h1M14,12h1M17,12h1M20,12h1M25,12h1M26,12h1M3,13h1M5,13h1M9,13h1M11,13h1M12,13h1M13,13h1M16,13h1M18,13h1M19,13h1M20,13h1M21,13h1M22,13h1M23,13h1M24,13h1M28,13h1M0,14h1M1,14h1M2,14h1M3,14h1M4,14h1M5,14h1M6,14h1M7,14h1M10,14h1M11,14h1M12,14h1M14,14h1M15,14h1M22,14h1M23,14h1M24,14h1M25,14h1M26,14h1M7,15h1M8,15h1M9,15h1M10,15h1M14,15h1M15,15h1M16,15h1M19,15h1M20,15h1M23,15h1M24,15h1M27,15h1M0,16h1M1,16h1M2,16h1M3,16h1M4,16h1M6,16h1M7,16h1M8,16h1M13,16h1M14,16h1M17,16h1M18,16h1M19,16h1M23,16h1M25,16h1M26,16h1M0,17h1M1,17h1M2,17h1M7,17h1M9,17h1M12,17h1M13,17h1M16,17h1M17,17h1M18,17h1M19,17h1M20,17h1M21,17h1M22,17h1M23,17h1M24,17h1M26,17h1M28,17h1M0,18h1M2,18h1M3,18h1M4,18h1M6,18h1M7,18h1M8,18h1M9,18h1M11,18h1M14,18h1M15,18h1M16,18h1M17,18h1M20,18h1M22,18h1M24,18h1M26,18h1M0,19h1M2,19h1M3,19h1M5,19h1M9,19h1M11,19h1M12,19h1M15,19h1M16,19h1M19,19h1M20,19h1M22,19h1M23,19h1M27,19h1M0,20h1M2,20h1M3,20h1M4,20h1M5,20h1M6,20h1M7,20h1M8,20h1M9,20h1M10,20h1M12,20h1M17,20h1M19,20h1M20,20h1M21,20h1M22,20h1M23,20h1M24,20h1M26,20h1M27,20h1M28,20h1M8,21h1M9,21h1M11,21h1M12,21h1M13,21h1M17,21h1M18,21h1M20,21h1M24,21h1M25,21h1M26,21h1M27,21h1M28,21h1M0,22h1M1,22h1M2,22h1M3,22h1M4,22h1M5,22h1M6,22h1M11,22h1M13,22h1M14,22h1M15,22h1M16,22h1M19,22h1M20,22h1M22,22h1M24,22h1M25,22h1M26,22h1M0,23h1M6,23h1M8,23h1M11,23h1M12,23h1M13,23h1M15,23h1M16,23h1M19,23h1M20,23h1M24,23h1M0,24h1M2,24h1M3,24h1M4,24h1M6,24h1M8,24h1M12,24h1M14,24h1M15,24h1M16,24h1M17,24h1M20,24h1M21,24h1M22,24h1M23,24h1M24,24h1M26,24h1M27,24h1M28,24h1M0,25h1M2,25h1M3,25h1M4,25h1M6,25h1M8,25h1M10,25h1M13,25h1M16,25h1M18,25h1M19,25h1M25,25h1M26,25h1M27,25h1M28,25h1M0,26h1M2,26h1M3,26h1M4,26h1M6,26h1M8,26h1M9,26h1M14,26h1M15,26h1M18,26h1M20,26h1M22,26h1M23,26h1M24,26h1M25,26h1M26,26h1M27,26h1M0,27h1M6,27h1M11,27h1M16,27h1M20,27h1M25,27h1M27,27h1M0,28h1M1,28h1M2,28h1M3,28h1M4,28h1M5,28h1M6,28h1M8,28h1M12,28h1M13,28h1M14,28h1M17,28h1M19,28h1M21,28h1M23,28h1M24,28h1M26,28h1"/>
+              </svg>
+              <div class="lbl">📱 SCAN TO UPLOAD YOUR MANU JUMP!</div>
             </div>
 
             <video id="masterVideo" playsinline webkit-playsinline autoplay muted controls></video>
 
             <div class="standby" id="standbySlate">
               <div class="splash-ring">💣</div>
-              <h3>Wharf Broadcast Ready for First Splash!</h3>
-              <p>Upload the first Manu Bomb jump on the right — every new clip automatically joins the continuous <strong>Looping Master Broadcast</strong> for everyone at Port Waikato Wharf &amp; watching online!</p>
+              <h3>Port Waikato Wharf Broadcast Ready!</h3>
+              <p>Upload the first Manu Bomb jump on the right — every clip automatically joins the continuous <strong>Looping Master Broadcast</strong> on every phone and the Beach Mountain Screen!</p>
             </div>
 
             <div class="overlay-bottom" id="lowerThirdWrap" style="display:none;">
@@ -235,31 +372,67 @@
               </div>
               <div class="bug" id="ltSplashes" style="color:var(--gold);font-size:13px;">💦 0</div>
             </div>
+
+            <div class="tv-ticker" id="tvTicker">💦 PORT WAIKATO WHARF MANU BOMB LIVE · SCAN THE QR CODE TO UPLOAD YOUR JUMP · CLAIM 9,054 DENIRO 9 · VIVA LA RESOLUTION!</div>
           </div>
 
           <div class="controls-bar">
             <div class="btn-group">
               <button type="button" class="btn" id="prevBtn">⏮ Prev</button>
-              <button type="button" class="btn" id="nextBtn">⏭ Next Jump</button>
-              <button type="button" class="btn" id="syncBtn">🔄 Sync Live Loop</button>
-              <button type="button" class="btn" id="muteBtn">🔇 Unmute Video</button>
-              <button type="button" class="btn" id="bgAudioBtn">🎵 432Hz Wharf Vibe</button>
+              <button type="button" class="btn" id="nextBtn">⏭ Next</button>
+              <button type="button" class="btn" id="syncBtn">🔄 Sync Live</button>
+              <button type="button" class="btn" id="muteBtn">🔇 Unmute</button>
+              <button type="button" class="btn" id="bgAudioBtn">🎵 432Hz Vibe</button>
             </div>
-            <button type="button" class="btn splash" id="cheerNowBtn">💦 SPLASH CHEER (+1)</button>
+            <div class="btn-group">
+              <button type="button" class="btn splash" id="cheerNowBtn">💦 SPLASH CHEER (+1)</button>
+              <button type="button" class="btn" data-rx="💣" title="Boom!" style="padding:7px 9px;">💣</button>
+              <button type="button" class="btn" data-rx="🔥" title="Fire!" style="padding:7px 9px;">🔥</button>
+              <button type="button" class="btn" data-rx="🤙" title="Chur!" style="padding:7px 9px;">🤙</button>
+            </div>
+          </div>
+
+          <div class="hype-box hide-in-tv">
+            <div id="hypeText" style="flex:1;min-width:220px;">🎙️ <strong>Aria AI Wharf MC:</strong> Tap for instant Kiwi hype commentary on the live jump &amp; leaderboard!</div>
+            <button type="button" class="btn gold" id="hypeBtn" style="padding:6px 11px;font-size:11.5px;">🎙️ Drop Wharf Hype</button>
           </div>
           <audio id="wharfAudio" loop preload="none" src="./audio/raw-power.mp3"></audio>
         </section>
 
+        <!-- LIVE WHARF SHOUTOUTS FEED -->
+        <section class="card hide-in-tv" style="border-color:rgba(0,229,255,0.4);">
+          <h2>
+            <span>📣 Live Wharf Shoutouts &amp; Whanau Hype</span>
+            <span id="shoutCount" style="font-size:11px;color:#94a3b8;">Scrolls live on Big Screen TV!</span>
+          </h2>
+          <form id="shoutForm" style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px;">
+            <input id="shoutAuthor" maxlength="36" placeholder="Your Name / Crew" style="width:155px;padding:8px 10px;border-radius:9px;border:1px solid #26415e;background:#04101d;color:#fff;font-size:12.5px;" />
+            <input id="shoutMsg" maxlength="140" placeholder="Send aroha or hype to the wharf! (e.g. MASSIVE BOOM BRO!!)" required style="flex:1;min-width:190px;padding:8px 10px;border-radius:9px;border:1px solid #26415e;background:#04101d;color:#fff;font-size:12.5px;" />
+            <select id="shoutTag" style="width:66px;padding:8px 6px;border-radius:9px;border:1px solid #26415e;background:#04101d;color:#fff;font-size:13px;">
+              <option value="💦">💦</option>
+              <option value="💣">💣</option>
+              <option value="🤙">🤙</option>
+              <option value="🔥">🔥</option>
+              <option value="👑">👑</option>
+              <option value="❤️">❤️</option>
+            </select>
+            <button type="submit" class="btn emerald" style="padding:8px 13px;">Post</button>
+          </form>
+          <div id="shoutList" class="clip-list" style="max-height:190px;">
+            <div style="color:#94a3b8;font-size:12px;padding:4px;">Drop the first wharf shoutout!</div>
+          </div>
+        </section>
+
         <!-- DENIRO 9 FIRST PUBLIC RELEASE AWARDS BOARD -->
-        <section class="card" style="border-color:rgba(251,191,36,0.6);background:linear-gradient(150deg,rgba(36,21,3,0.72),rgba(7,21,36,0.94));">
+        <section class="card hide-in-tv" style="border-color:rgba(251,191,36,0.6);background:linear-gradient(150deg,rgba(36,21,3,0.72),rgba(7,21,36,0.94));">
           <h2>
             <span style="color:var(--gold);">🪙 DENIRO 9 (D9) FIRST PUBLIC RELEASE · VIVA LA RESOLUTION</span>
             <span id="d9PoolBadge" style="font-size:11px;color:#fde68a;">Community Pool: 2,700 D9</span>
           </h2>
           <p style="margin:0 0 12px;font-size:12.5px;color:#e2e8f0;line-height:1.5;">
-            First ever public Deniro 9 (D9) community drop! Best Manu, Best Montage, Best Smile &amp; Wharf Aroha, Freestyle, Tamariki Splash &amp; Community Mesh Pioneers all earn real SHA-256 verified <strong>Deniro 9</strong> rewards on the Fluid Motion TV Sovereign Ledger.
+            First ever public Deniro 9 (D9) community drop! Best Manu, Best Montage, Best Smile &amp; Wharf Aroha, Freestyle, Tamariki Splash &amp; Community Mesh Pioneers earn real SHA-256 verified <strong>Deniro 9</strong> rewards.
           </p>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;">
             <div class="stat-box" style="text-align:left;border-color:rgba(251,191,36,0.4);"><div style="font-weight:900;color:#fff;font-size:13px;">💣 Best Manu Bomb</div><div style="color:var(--gold);font-weight:900;font-size:15px;margin-top:2px;">+486 D9</div><div class="clip-sub">Biggest boom &amp; highest splash</div></div>
             <div class="stat-box" style="text-align:left;border-color:rgba(0,229,255,0.4);"><div style="font-weight:900;color:#fff;font-size:13px;">🎬 Best Wharf Montage</div><div style="color:var(--aqua);font-weight:900;font-size:15px;margin-top:2px;">+486 D9</div><div class="clip-sub">Sickest edit &amp; highlight reel</div></div>
             <div class="stat-box" style="text-align:left;border-color:rgba(251,113,133,0.45);"><div style="font-weight:900;color:#fff;font-size:13px;">😁 Best Smile &amp; Aroha</div><div style="color:var(--coral);font-weight:900;font-size:15px;margin-top:2px;">+243 D9</div><div class="clip-sub">Purest wharf joy &amp; whanau stoke</div></div>
@@ -276,20 +449,29 @@
           </div>
         </section>
 
-        <!-- PLAYLIST QUEUE -->
-        <section class="card">
+        <!-- PLAYLIST QUEUE WITH THUMBNAILS & FILTERS -->
+        <section class="card hide-in-tv">
           <h2>
             <span>🎬 Live Broadcast Loop Queue</span>
-            <span id="queueHint" style="font-size:11px;color:#94a3b8;">Auto-refreshes every 15s · Tap any clip to watch</span>
+            <span id="queueHint" style="font-size:11px;color:#94a3b8;">Auto-refreshes every 15s · Tap any clip</span>
           </h2>
+          <div class="filter-pills" id="filterPills">
+            <button type="button" class="fpill active" data-filter="ALL">All Jumps</button>
+            <button type="button" class="fpill" data-filter="Classic Manu">💣 Manu</button>
+            <button type="button" class="fpill" data-filter="Best Montage">🎬 Montage</button>
+            <button type="button" class="fpill" data-filter="Best Smile & Aroha">😁 Smile</button>
+            <button type="button" class="fpill" data-filter="FREESTYLE">🛸 Freestyle</button>
+            <button type="button" class="fpill" data-filter="Tamariki / Youth Splash">🧒 Tamariki</button>
+            <button type="button" class="fpill" data-filter="WINNERS">🏆 D9 Winners</button>
+          </div>
           <div class="clip-list" id="clipList">
             <div style="color:#94a3b8;font-size:12.5px;padding:8px;">No jumps uploaded yet — be the first to drop a bomb!</div>
           </div>
         </section>
       </div>
 
-      <!-- RIGHT: UPLOAD + STATS + LEADERBOARD -->
-      <div>
+      <!-- RIGHT: UPLOAD + STATS + LEADERBOARD + MESH -->
+      <div class="hide-in-tv">
         <section class="card" style="border-color:rgba(251,191,36,0.45);">
           <h2>
             <span>📱 Add Your Jump to the Broadcast</span>
@@ -323,7 +505,7 @@
             <label class="drop-zone" for="videoFileInput">
               <div style="font-size:24px;margin-bottom:4px;">📹</div>
               <div id="fileLabel" style="font-weight:800;font-size:13.5px;color:#fff;">Tap to Record or Choose Video from Phone</div>
-              <div style="font-size:11px;color:#94a3b8;margin-top:3px;">MP4 / MOV / WebM · Auto-optimized for instant TV &amp; mobile playback</div>
+              <div style="font-size:11px;color:#94a3b8;margin-top:3px;">MP4 / MOV / WebM · Auto-thumbnail + 720p FastStart for instant TV playback</div>
               <input id="videoFileInput" type="file" accept="video/*" style="display:none;" />
             </label>
 
@@ -343,7 +525,7 @@
               </div>
             </div>
 
-            <button type="submit" class="btn emerald" id="uploadBtn" style="width:100%;padding:12px;font-size:14px;">🚀 Upload &amp; Drop Into Master Loop</button>
+            <button type="submit" class="btn emerald" id="uploadBtn" style="width:100%;justify-content:center;padding:12px;font-size:14px;">🚀 Upload &amp; Drop Into Master Loop</button>
             <div class="progress-wrap" id="progWrap"><div class="progress-fill" id="progFill"></div></div>
             <div class="status-msg" id="uploadMsg"></div>
           </form>
@@ -368,7 +550,7 @@
             <div class="stat-box"><div class="stat-val" id="mPing" style="color:var(--gold);">--</div><div class="stat-lbl">Avg Signal</div></div>
           </div>
           <div style="display:flex;gap:8px;margin-bottom:10px;">
-            <button type="button" class="btn" id="quickMeshJoinBtn" style="flex:1;">📡 Join Mesh Now (No Video Needed)</button>
+            <button type="button" class="btn" id="quickMeshJoinBtn" style="flex:1;justify-content:center;">📡 Join Mesh Now (No Video Needed)</button>
           </div>
           <div id="meshJoinStatus" style="font-size:11.5px;color:var(--emerald);min-height:16px;margin-bottom:6px;"></div>
           <div class="clip-list" id="meshRecentList" style="max-height:175px;"></div>
@@ -377,7 +559,7 @@
     </div>
 
     <footer>
-      Port Waikato Wharf Manu Bomb Day · Community Broadcast Channel hosted with aroha by <strong>Fluid Motion TV</strong> · West Coast, New Zealand · Share link: <strong id="shareUrlTxt">https://fluidmotiontv.site/manu-live.html</strong>
+      Port Waikato Wharf Manu Bomb Day · Hosted with aroha by <strong>Fluid Motion TV</strong> · West Coast, New Zealand · Share: <strong id="shareUrlTxt">https://fluidmotiontv.site/manu-live.html</strong> · TV Mode: <strong>?tv=1</strong>
     </footer>
   </div>
 
@@ -388,6 +570,9 @@
 
     let clips = [];
     let leaderboard = [];
+    let shoutouts = [];
+    let activeFilter = 'ALL';
+    let winnersLoopOnly = false;
     let currentIndex = -1;
     let currentClipId = null;
     let organiserPin = '';
@@ -401,12 +586,34 @@
 
     function esc(s) { const d = document.createElement('div'); d.textContent = String(s ?? ''); return d.innerHTML; }
 
-    function streamUrlFor(clip) {
-      return clip.streamUrl.startsWith('/') ? (API_BASE + clip.streamUrl) : clip.streamUrl;
+    function mediaUrlFor(u) {
+      if (!u) return '';
+      return u.startsWith('/') ? (API_BASE + u) : u;
+    }
+
+    function spawnSplashFx(emoji = '💦', count = 5) {
+      const layer = document.getElementById('fxLayer');
+      if (!layer) return;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'splash-float';
+        el.textContent = emoji;
+        el.style.left = (15 + Math.random() * 70) + '%';
+        el.style.animationDelay = (i * 0.08) + 's';
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 1700);
+      }
+    }
+
+    function getActivePlaylist() {
+      if (!winnersLoopOnly) return clips;
+      const w = clips.filter(c => (c.awards && c.awards.length) || c.featured);
+      return w.length ? w : clips;
     }
 
     function playClipIndex(idx, seekOffsetSec = 0) {
-      if (!clips.length) {
+      const pool = getActivePlaylist();
+      if (!pool.length) {
         videoEl.classList.remove('active');
         videoEl.removeAttribute('src');
         standbyEl.classList.remove('hidden');
@@ -414,8 +621,8 @@
         document.getElementById('clipPosBug').textContent = 'STANDBY';
         return;
       }
-      const safe = ((idx % clips.length) + clips.length) % clips.length;
-      const clip = clips[safe];
+      const safe = ((idx % pool.length) + pool.length) % pool.length;
+      const clip = pool[safe];
       currentIndex = safe;
       currentClipId = clip.id;
 
@@ -423,7 +630,7 @@
       videoEl.classList.add('active');
       lowerThird.style.display = 'flex';
 
-      const nextSrc = streamUrlFor(clip);
+      const nextSrc = mediaUrlFor(clip.streamUrl);
       if (videoEl.src !== new URL(nextSrc, location.href).href) {
         videoEl.src = nextSrc;
       }
@@ -434,7 +641,7 @@
       }
       videoEl.play().catch(() => {});
 
-      document.getElementById('clipPosBug').textContent = `JUMP ${safe + 1} / ${clips.length}`;
+      document.getElementById('clipPosBug').textContent = `${winnersLoopOnly ? '🏆 ' : ''}JUMP ${safe + 1} / ${pool.length}`;
       const awardTag = (clip.awards && clip.awards.length) ? (' 🏆 ' + clip.awards.map(a => `${a.label} (+${a.d9} D9)`).join(' · ')) : '';
       document.getElementById('ltTitle').textContent = (clip.featured ? '⭐ ' : '') + clip.title + awardTag;
       document.getElementById('ltSub').textContent = `${clip.jumper} · ${clip.style} · ${clip.sizeMB} MB${clip.optimized ? ' · HD FastStart' : ''}`;
@@ -443,35 +650,51 @@
     }
 
     videoEl.addEventListener('ended', () => {
-      if (clips.length) playClipIndex(currentIndex + 1);
+      if (getActivePlaylist().length) playClipIndex(currentIndex + 1);
     });
     videoEl.addEventListener('error', () => {
-      if (clips.length > 1) setTimeout(() => playClipIndex(currentIndex + 1), 1500);
+      if (getActivePlaylist().length > 1) setTimeout(() => playClipIndex(currentIndex + 1), 1500);
     });
+
+    function matchesFilter(c) {
+      if (activeFilter === 'ALL') return true;
+      if (activeFilter === 'WINNERS') return Boolean((c.awards && c.awards.length) || c.featured);
+      if (activeFilter === 'FREESTYLE') return ['Gorilla', 'Coffin / Staple', 'Freestyle / Tandem', 'Pin / Pencil'].includes(c.style);
+      return c.style === activeFilter;
+    }
 
     function renderLists() {
       const qBox = document.getElementById('clipList');
-      if (!clips.length) {
-        qBox.innerHTML = '<div style="color:#94a3b8;font-size:12.5px;padding:8px;">No jumps uploaded yet — upload a test clip now so it is rolling for tomorrow!</div>';
+      const filtered = clips.filter(matchesFilter);
+      if (!filtered.length) {
+        qBox.innerHTML = clips.length
+          ? '<div style="color:#94a3b8;font-size:12.5px;padding:8px;">No jumps in this category yet — tap All Jumps or drop one!</div>'
+          : '<div style="color:#94a3b8;font-size:12.5px;padding:8px;">No jumps uploaded yet — upload a clip now so it is rolling live!</div>';
       } else {
         qBox.innerHTML = '';
-        clips.forEach((c, i) => {
+        filtered.forEach((c) => {
+          const poolIdx = getActivePlaylist().findIndex(x => x.id === c.id);
           const row = document.createElement('div');
           row.className = 'clip-row' + (c.id === currentClipId ? ' playing' : '');
+          const thumbHtml = c.thumbUrl
+            ? `<img class="clip-thumb" src="${mediaUrlFor(c.thumbUrl)}" alt="" loading="lazy" />`
+            : `<div class="clip-thumb-ph">💦</div>`;
           const awardBadges = (c.awards || []).map(a => `<span style="display:inline-block;margin-left:5px;padding:1px 6px;border-radius:99px;background:rgba(251,191,36,0.22);border:1px solid #fbbf24;color:#fde68a;font-size:10px;font-weight:800;">🏆 ${esc(a.label)} +${a.d9} D9</span>`).join('');
           row.innerHTML = `
+            ${thumbHtml}
             <div class="clip-meta">
               <div class="clip-title">${c.id === currentClipId ? '▶ ' : ''}${c.featured ? '⭐ ' : ''}${esc(c.title)}${awardBadges}</div>
               <div class="clip-sub">${esc(c.jumper)} · ${esc(c.style)} · ${c.durationSec}s · 💦 ${c.splashes}</div>
             </div>
-            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
               <button type="button" class="btn splash" style="padding:5px 9px;font-size:11px;" data-cheer="${c.id}">💦 ${c.splashes}</button>
               ${isOrganiserUnlocked ? `<button type="button" class="btn" style="padding:4px 8px;font-size:11px;border-color:#fbbf24;color:#fde68a;" data-award="${c.id}" title="Award Deniro 9 (D9)">🏆 D9</button><button type="button" class="btn" style="padding:4px 8px;font-size:11px;" data-feat="${c.id}">⭐</button><button type="button" class="btn danger" data-del="${c.id}">🗑️</button>` : ''}
             </div>
           `;
           row.onclick = (e) => {
             if (e.target.closest('button')) return;
-            playClipIndex(i);
+            if (poolIdx >= 0) playClipIndex(poolIdx);
+            else { winnersLoopOnly = false; playClipIndex(clips.findIndex(x => x.id === c.id)); }
           };
           qBox.appendChild(row);
         });
@@ -495,7 +718,7 @@
           `;
           row.onclick = (e) => {
             if (e.target.closest('button')) return;
-            const idx = clips.findIndex(x => x.id === c.id);
+            const idx = getActivePlaylist().findIndex(x => x.id === c.id);
             if (idx >= 0) playClipIndex(idx);
           };
           lBox.appendChild(row);
@@ -503,7 +726,7 @@
       }
 
       document.querySelectorAll('[data-cheer]').forEach(btn => {
-        btn.onclick = (e) => { e.stopPropagation(); cheerClip(btn.dataset.cheer); };
+        btn.onclick = (e) => { e.stopPropagation(); cheerClip(btn.dataset.cheer, '💦'); };
       });
       document.querySelectorAll('[data-del]').forEach(btn => {
         btn.onclick = (e) => { e.stopPropagation(); deleteClip(btn.dataset.del); };
@@ -516,6 +739,37 @@
       });
     }
 
+    function renderShoutouts() {
+      const box = document.getElementById('shoutList');
+      document.getElementById('shoutCount').textContent = shoutouts.length ? `${shoutouts.length} live wharf shoutout(s)` : 'Scrolls live on Big Screen TV!';
+      if (!shoutouts.length) {
+        box.innerHTML = '<div style="color:#94a3b8;font-size:12px;padding:4px;">Drop the first wharf shoutout!</div>';
+      } else {
+        box.innerHTML = shoutouts.map(s => `
+          <div class="shout-row">
+            <div><strong style="color:var(--aqua);">${esc(s.tag || '💦')} ${esc(s.author)}:</strong> <span style="color:#f1f5f9;">${esc(s.message)}</span></div>
+            ${isOrganiserUnlocked ? `<button type="button" class="btn danger" style="padding:2px 6px;font-size:10px;" data-del-shout="${s.id}">✕</button>` : ''}
+          </div>
+        `).join('');
+        document.querySelectorAll('[data-del-shout]').forEach(btn => {
+          btn.onclick = () => deleteShoutout(btn.dataset.delShout);
+        });
+      }
+      updateTvTicker();
+    }
+
+    function updateTvTicker() {
+      const parts = [];
+      if (leaderboard.length) {
+        parts.push('🏆 TOP SPLASHES: ' + leaderboard.slice(0, 3).map((c, i) => `#${i + 1} ${c.jumper} (${c.splashes} 💦)`).join(' · '));
+      }
+      if (shoutouts.length) {
+        parts.push('📣 WHARF SHOUTOUTS: ' + shoutouts.slice(0, 4).map(s => `${s.tag} ${s.author}: "${s.message}"`).join('  •  '));
+      }
+      parts.push('🪙 CLAIM YOUR 9,054 DENIRO 9 AT fluidmotiontv.site/d9-claim.html · VIVA LA RESOLUTION!');
+      document.getElementById('tvTicker').textContent = parts.join('   ★   ');
+    }
+
     async function fetchChannel(syncToLive = false) {
       try {
         const r = await fetch(`${API_BASE}/api/v1/manu/channel`);
@@ -523,6 +777,35 @@
         const d = await r.json();
         clips = d.clips || [];
         leaderboard = d.leaderboard || [];
+        shoutouts = d.shoutouts || [];
+
+        // Live MC Announcement Banner & Heat
+        const banner = document.getElementById('mcBanner');
+        const heat = d.heatLabel || 'OPEN WHARF';
+        document.getElementById('heatBug').textContent = heat;
+        document.getElementById('mcHeatBadge').textContent = heat;
+        if (d.announcement) {
+          document.getElementById('mcBannerText').textContent = d.announcement;
+          banner.classList.add('active');
+        } else {
+          banner.classList.remove('active');
+        }
+
+        // Montage Status (Organiser Desk)
+        const m = d.montage || {};
+        const mTxt = document.getElementById('montageStatusTxt');
+        const mDl = document.getElementById('downloadMontageBtn');
+        if (m.status === 'building') {
+          mTxt.textContent = `⏳ Compiling ${m.clipCount || ''} top jumps into Master Highlight Montage on Dragon 9...`;
+          mDl.style.display = 'none';
+        } else if (m.status === 'ready' && m.downloadUrl) {
+          mTxt.textContent = `✅ Master Highlight Montage READY (${m.clipCount} clips · ${m.sizeMB} MB)!`;
+          mDl.href = mediaUrlFor(m.downloadUrl);
+          mDl.style.display = 'inline-flex';
+        } else if (m.status === 'error') {
+          mTxt.textContent = `⚠️ Montage error: ${m.error || 'Try again'}`;
+          mDl.style.display = 'none';
+        }
 
         document.getElementById('stClips').textContent = d.clipCount || 0;
         document.getElementById('stSplashes').textContent = d.totalSplashes || 0;
@@ -531,14 +814,17 @@
           ? `${clips.length} jump(s) in continuous loop · ${d.totalDurationSec}s master reel`
           : 'Live broadcast ready · Waiting for first jump';
 
-        if (!clips.length) {
+        renderShoutouts();
+
+        const pool = getActivePlaylist();
+        if (!pool.length) {
           playClipIndex(0);
-        } else if (syncToLive || currentIndex < 0 || !clips.some(c => c.id === currentClipId)) {
-          const cur = d.liveCursor || { index: 0, offsetSec: 0 };
+        } else if (syncToLive || currentIndex < 0 || !pool.some(c => c.id === currentClipId)) {
+          const cur = (!winnersLoopOnly && d.liveCursor) ? d.liveCursor : { index: 0, offsetSec: 0 };
           playClipIndex(cur.index, cur.offsetSec);
         } else {
-          currentIndex = clips.findIndex(c => c.id === currentClipId);
-          const activeClip = clips[currentIndex];
+          currentIndex = pool.findIndex(c => c.id === currentClipId);
+          const activeClip = pool[currentIndex];
           if (activeClip) document.getElementById('ltSplashes').textContent = `💦 ${activeClip.splashes}`;
           renderLists();
         }
@@ -547,7 +833,8 @@
       }
     }
 
-    async function cheerClip(id) {
+    async function cheerClip(id, emoji = '💦') {
+      spawnSplashFx(emoji, 6);
       if (!id) return;
       try {
         const r = await fetch(`${API_BASE}/api/v1/manu/cheer/${encodeURIComponent(id)}`, { method: 'POST' });
@@ -577,16 +864,24 @@
       if (r.ok) fetchChannel(false);
     }
 
+    async function deleteShoutout(id) {
+      const r = await fetch(`${API_BASE}/api/v1/manu/shoutouts/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        headers: organiserPin ? { 'X-Organiser-Pin': organiserPin } : {}
+      });
+      if (r.ok) fetchChannel(false);
+    }
+
     async function awardClipD9(id) {
       const choice = prompt(
-        'Choose Deniro 9 Award Category (enter key):\n' +
+        'Choose Deniro 9 Award Category (enter number or key):\n' +
         '1) best-manu      -> Best Manu Bomb (+486 D9)\n' +
         '2) best-montage   -> Best Wharf Montage (+486 D9)\n' +
         '3) best-smile     -> Best Smile & Wharf Aroha (+243 D9)\n' +
         '4) best-freestyle -> Best Freestyle / Gorilla / Coffin (+243 D9)\n' +
         '5) best-tamariki  -> Best Tamariki / Youth Splash (+162 D9)\n' +
         '6) mesh-pioneer   -> Community Mesh Pioneer (+81 D9)',
-        'best-manu'
+        '1'
       );
       if (!choice) return;
       const map = { '1': 'best-manu', '2': 'best-montage', '3': 'best-smile', '4': 'best-freestyle', '5': 'best-tamariki', '6': 'mesh-pioneer' };
@@ -601,6 +896,7 @@
         alert(d.error || 'Could not award Deniro 9 (check Organiser PIN).');
         return;
       }
+      spawnSplashFx('🏆', 8);
       alert(`🏆 AWARDED +${d.award.d9} D9 (${d.award.label})! Sealed on Deniro 9 ledger (tx ${d.txId}). Pool remaining: ${d.communityPoolRemaining} D9.`);
       fetchChannel(false);
       syncD9Pool();
@@ -618,6 +914,62 @@
       } catch (_) {}
     }
 
+    // Filter Pills
+    document.querySelectorAll('.fpill').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.fpill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        renderLists();
+      };
+    });
+
+    // Live Shoutout Form
+    document.getElementById('shoutForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const msgEl = document.getElementById('shoutMsg');
+      const authorEl = document.getElementById('shoutAuthor');
+      const message = msgEl.value.trim();
+      if (message.length < 2) return;
+      const author = authorEl.value.trim() || document.getElementById('jumperInput').value.trim() || 'Wharf Fan';
+      const tag = document.getElementById('shoutTag').value;
+      try {
+        const r = await fetch(`${API_BASE}/api/v1/manu/shoutouts`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ author, message, tag })
+        });
+        if (r.ok) {
+          const d = await r.json();
+          msgEl.value = '';
+          shoutouts = d.shoutouts || shoutouts;
+          renderShoutouts();
+          spawnSplashFx(tag, 4);
+        }
+      } catch (_) {}
+    };
+
+    // AI Wharf MC Hype Commentary
+    document.getElementById('hypeBtn').onclick = async () => {
+      const out = document.getElementById('hypeText');
+      const btn = document.getElementById('hypeBtn');
+      btn.disabled = true;
+      out.textContent = '🎙️ Aria AI Wharf MC is grabbing the mic on Dragon 9 GPU...';
+      try {
+        const r = await fetch(`${API_BASE}/api/v1/manu/hype`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ clipId: currentClipId })
+        });
+        const d = await r.json();
+        out.innerHTML = `🎙️ <strong>Aria AI Wharf MC:</strong> ${esc(d.hype || 'CHUR PORT WAIKATO!!')}`;
+        spawnSplashFx('🔥', 5);
+      } catch (_) {
+        out.textContent = '🎙️ CHUR PORT WAIKATO!! Send your biggest Manu Bomb off the wharf right now!';
+      }
+      btn.disabled = false;
+    };
+
     // Upload Handler with Live Mobile Progress Bar
     const fileInput = document.getElementById('videoFileInput');
     fileInput.onchange = () => {
@@ -631,20 +983,13 @@
       e.preventDefault();
       const file = fileInput.files[0];
       const msg = document.getElementById('uploadMsg');
-      if (!file) {
-        msg.textContent = 'Please tap above to pick or record a video first!';
-        return;
-      }
-      if (file.size > 95 * 1024 * 1024) {
-        msg.textContent = 'Clip is over 95 MB — trim it down to the jump & splash and try again!';
-        return;
-      }
+      if (!file) { msg.textContent = 'Please tap above to pick or record a video first!'; return; }
+      if (file.size > 95 * 1024 * 1024) { msg.textContent = 'Clip is over 95 MB — trim it down to the jump & splash and try again!'; return; }
 
       const jumper = document.getElementById('jumperInput').value.trim() || 'Wharf Jumper';
       const style = document.getElementById('styleSelect').value;
       const title = document.getElementById('titleInput').value.trim() || `${jumper}'s ${style}`;
 
-      // If opted into Community Mesh ISP, register node & signal telemetry alongside upload
       let meshNodePromise = Promise.resolve(null);
       if (document.getElementById('meshOptIn')?.checked) {
         meshNodePromise = registerMeshNode({
@@ -692,9 +1037,10 @@
           document.getElementById('titleInput').value = '';
           fileInput.value = '';
           document.getElementById('fileLabel').textContent = 'Tap to Record or Choose Another Video';
+          spawnSplashFx('💣', 8);
           await fetchChannel(false);
           fetchMeshStats();
-          const newIdx = clips.findIndex(c => c.id === data.clip?.id);
+          const newIdx = getActivePlaylist().findIndex(c => c.id === data.clip?.id);
           if (newIdx >= 0) playClipIndex(newIdx);
         } else {
           let errTxt = `Upload failed (HTTP ${xhr.status})`;
@@ -702,13 +1048,11 @@
           msg.textContent = '⚠️ ' + errTxt;
         }
       };
-
       xhr.onerror = () => {
         btn.disabled = false;
         btn.textContent = '🚀 Upload & Drop Into Master Loop';
         msg.textContent = '⚠️ Network error during upload — check signal and try again.';
       };
-
       xhr.send(file);
     };
 
@@ -716,25 +1060,45 @@
     document.getElementById('prevBtn').onclick = () => playClipIndex(currentIndex - 1);
     document.getElementById('nextBtn').onclick = () => playClipIndex(currentIndex + 1);
     document.getElementById('syncBtn').onclick = () => fetchChannel(true);
-    document.getElementById('cheerNowBtn').onclick = () => cheerClip(currentClipId);
+    document.getElementById('cheerNowBtn').onclick = () => cheerClip(currentClipId, '💦');
+    document.querySelectorAll('[data-rx]').forEach(btn => {
+      btn.onclick = () => cheerClip(currentClipId, btn.dataset.rx);
+    });
     document.getElementById('muteBtn').onclick = () => {
       videoEl.muted = !videoEl.muted;
-      document.getElementById('muteBtn').textContent = videoEl.muted ? '🔇 Unmute Video' : '🔊 Mute Video';
+      document.getElementById('muteBtn').textContent = videoEl.muted ? '🔇 Unmute' : '🔊 Mute';
     };
     document.getElementById('bgAudioBtn').onclick = () => {
       if (wharfAudio.paused) {
         wharfAudio.volume = 0.35;
         wharfAudio.play().catch(() => {});
-        document.getElementById('bgAudioBtn').textContent = '⏸ Pause Wharf Vibe';
+        document.getElementById('bgAudioBtn').textContent = '⏸ Pause Vibe';
       } else {
         wharfAudio.pause();
-        document.getElementById('bgAudioBtn').textContent = '🎵 432Hz Wharf Vibe';
+        document.getElementById('bgAudioBtn').textContent = '🎵 432Hz Vibe';
       }
     };
-    document.getElementById('tvBtn').onclick = () => {
-      const stage = document.getElementById('stageEl');
-      if (stage.requestFullscreen) stage.requestFullscreen().catch(() => {});
-    };
+
+    // Big Screen TV / Projector Kiosk Mode
+    function enterTvMode() {
+      document.body.classList.add('tv-mode');
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+    }
+    function exitTvMode() {
+      document.body.classList.remove('tv-mode');
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+    document.getElementById('tvBtn').onclick = enterTvMode;
+    document.getElementById('tvExitBtn').onclick = exitTvMode;
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('tv-mode')) exitTvMode(); });
+    if (new URLSearchParams(location.search).get('tv') === '1') {
+      document.body.classList.add('tv-mode');
+    }
+
     document.getElementById('shareBtn').onclick = async () => {
       if (navigator.share) {
         try {
@@ -745,21 +1109,72 @@
       try {
         await navigator.clipboard.writeText(SHARE_URL);
         document.getElementById('shareBtn').textContent = '✅ Link Copied!';
-        setTimeout(() => { document.getElementById('shareBtn').textContent = '🔗 Share Channel Link'; }, 2500);
+        setTimeout(() => { document.getElementById('shareBtn').textContent = '🔗 Share Link'; }, 2500);
       } catch (_) {
         prompt('Share this link with the wharf crew:', SHARE_URL);
       }
     };
 
-    // Organiser Panel
+    // Organiser Panel Controls
+    function syncOrgUI() {
+      document.getElementById('orgControls').style.display = isOrganiserUnlocked ? 'grid' : 'none';
+      if (isOrganiserUnlocked) document.getElementById('orgStatus').textContent = IS_LOCAL ? 'Localhost Master ✓' : 'Unlocked ✓';
+    }
+    syncOrgUI();
     document.getElementById('orgToggleBtn').onclick = () => document.getElementById('orgBar').classList.toggle('open');
     document.getElementById('orgUnlockBtn').onclick = () => {
       organiserPin = document.getElementById('orgPinInput').value.trim();
       if (organiserPin) {
         isOrganiserUnlocked = true;
-        document.getElementById('orgStatus').textContent = 'Unlocked ✓';
+        syncOrgUI();
         renderLists();
+        renderShoutouts();
       }
+    };
+
+    document.getElementById('pushMcBtn').onclick = async () => {
+      const text = document.getElementById('mcTextInput').value.trim();
+      const heatLabel = document.getElementById('mcHeatInput').value.trim();
+      const payload = {};
+      if (text !== '') payload.text = text;
+      if (heatLabel !== '') payload.heatLabel = heatLabel;
+      const r = await fetch(`${API_BASE}/api/v1/manu/announcement`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...(organiserPin ? { 'X-Organiser-Pin': organiserPin } : {}) },
+        body: JSON.stringify(payload)
+      });
+      if (!r.ok) { alert('Could not update MC banner (check Organiser PIN).'); return; }
+      fetchChannel(false);
+    };
+
+    document.getElementById('clearMcBtn').onclick = async () => {
+      const r = await fetch(`${API_BASE}/api/v1/manu/announcement`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...(organiserPin ? { 'X-Organiser-Pin': organiserPin } : {}) },
+        body: JSON.stringify({ text: '' })
+      });
+      if (r.ok) {
+        document.getElementById('mcTextInput').value = '';
+        fetchChannel(false);
+      }
+    };
+
+    document.getElementById('buildMontageBtn').onclick = async () => {
+      const r = await fetch(`${API_BASE}/api/v1/manu/compile-montage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...(organiserPin ? { 'X-Organiser-Pin': organiserPin } : {}) },
+        body: JSON.stringify({ maxClips: 10, clipDurationSec: 10 })
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) { alert(d.error || 'Could not start highlight montage.'); return; }
+      document.getElementById('montageStatusTxt').textContent = '⏳ ' + (d.message || 'Compiling montage...');
+      setTimeout(() => fetchChannel(false), 6000);
+    };
+
+    document.getElementById('winnersLoopBtn').onclick = () => {
+      winnersLoopOnly = !winnersLoopOnly;
+      document.getElementById('winnersLoopBtn').textContent = `🏆 Loop Winners Only: ${winnersLoopOnly ? 'ON' : 'OFF'}`;
+      playClipIndex(0);
     };
 
     // Community Mesh ISP Telemetry & Onboarding
@@ -774,9 +1189,7 @@
       try {
         await fetch(`${API_BASE}/health`, { cache: 'no-store' });
         return Math.max(1, Math.round(performance.now() - t0));
-      } catch (_) {
-        return null;
-      }
+      } catch (_) { return null; }
     }
 
     async function registerMeshNode({ name, role, contact, source }) {
@@ -799,9 +1212,7 @@
         });
         if (!r.ok) return null;
         return await r.json();
-      } catch (_) {
-        return null;
-      }
+      } catch (_) { return null; }
     }
 
     async function fetchMeshStats() {

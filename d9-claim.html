@@ -196,6 +196,7 @@
           <div><strong>Signatory:</strong> <span id="cName"></span> (<span id="cEmail"></span>)</div>
           <div><strong>Wharf Mud-Hand Proof:</strong> <span id="cMud" style="color:var(--emerald);font-weight:800;"></span></div>
           <div><strong>SHA-256 Seal:</strong> <span class="mono" id="cHash"></span></div>
+          <div><strong>Sovereign Origin Mark:</strong> <span class="mono" style="color:var(--gold);">maitoke'ngamics-newest_estpw26|27|36|9|54_32|1|88IO</span></div>
         </div>
         <img id="cSigImg" alt="Digital Signature" style="max-height:90px;background:#030c17;border:1px solid #334155;border-radius:8px;padding:6px;margin-top:6px;" />
         <div class="row no-print" style="margin-top:14px;">
@@ -350,7 +351,8 @@
           `- 3,018 D9 Vaulted Savings\n` +
           `- 3,018 D9 Next Manu at Port Waikato Wharf\n` +
           `Wharf Mud-Hand Proof: ${c.mudHandVerified ? 'VERIFIED' : 'Not attached'}\n` +
-          `SHA-256 Seal: ${c.certHash}\n`
+          `SHA-256 Seal: ${c.certHash}\n` +
+          `Sovereign Origin Mark: maitoke'ngamics-newest_estpw26|27|36|9|54_32|1|88IO\n`
         );
         document.getElementById('mailtoCopyBtn').href = `mailto:${encodeURIComponent(c.email)}?cc=fluidmotion.tv@gmail.com&subject=${subj}&body=${body}`;
         loadStats();
