@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💦 Port Waikato Wharf · Manu Bomb Live Broadcast | Fluid Motion TV</title>
+  <style>
+    :root {
+      --bg: #020b14;
+      --panel: rgba(7, 21, 36, 0.9);
+      --aqua: #00e5ff;
+      --foam: #7dd3fc;
+      --gold: #fbbf24;
+      --coral: #fb7185;
+      --emerald: #34d399;
+      --border: rgba(0, 229, 255, 0.28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 16px; min-height: 100vh; color: #f8fafc;
+      background:
+        radial-gradient(circle at top right, rgba(0, 229, 255, 0.18), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(251, 191, 36, 0.14), transparent 48%),
+        var(--bg);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; }
+
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 14px 18px; border-radius: 16px; margin-bottom: 16px;
+      background: rgba(4, 15, 28, 0.92); border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+    .brand { font-size: 19px; font-weight: 900; letter-spacing: 0.5px; color: #fff; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 900; letter-spacing: 0.8px; text-transform: uppercase;
+      background: rgba(244, 63, 94, 0.24); border: 1px solid var(--coral); color: #ffe4e6;
+      animation: pulseLive 1.8s infinite;
+    }
+    @keyframes pulseLive { 0%, 100% { box-shadow: 0 0 0 0 rgba(244,63,94,0.45); } 50% { box-shadow: 0 0 14px 2px rgba(244,63,94,0.65); } }
+    .sub { font-size: 12px; color: #94a3b8; margin-top: 3px; }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav a, .nav button {
+      text-decoration: none; color: #e2e8f0; font-size: 12px; font-weight: 700;
+      padding: 7px 11px; border-radius: 9px; border: 1px solid rgba(56,189,248,0.3);
+      background: rgba(14, 116, 144, 0.22); cursor: pointer; font-family: inherit;
+    }
+    .nav a:hover, .nav button:hover { border-color: var(--aqua); color: #fff; background: rgba(0,229,255,0.2); }
+    .nav button.gold { border-color: var(--gold); color: #fef3c7; background: rgba(251,191,36,0.2); }
+
+    .grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; margin-bottom: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .card h2 {
+      margin: 0 0 12px; font-size: 15px; font-weight: 800; color: var(--aqua);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+
+    /* Master Broadcast Stage */
+    .stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #0b2d4a 0%, #020b14 75%);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+    }
+    .stage video {
+      width: 100%; height: 100%; object-fit: contain; background: #000; display: none;
+    }
+    .stage video.active { display: block; }
+    .standby {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; padding: 24px;
+      background: radial-gradient(circle at center, rgba(0,229,255,0.14), rgba(2,11,20,0.92));
+    }
+    .standby.hidden { display: none; }
+    .splash-ring {
+      width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; font-size: 38px;
+      background: rgba(0,229,255,0.16); border: 2px solid var(--aqua); margin-bottom: 14px;
+      box-shadow: 0 0 28px rgba(0,229,255,0.4);
+    }
+    .standby h3 { margin: 0 0 6px; font-size: 22px; color: #fff; }
+    .standby p { margin: 0; font-size: 13px; color: #cbd5e1; max-width: 440px; line-height: 1.5; }
+
+    .overlay-top {
+      position: absolute; top: 10px; left: 10px; right: 10px; z-index: 5;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none;
+    }
+    .bug {
+      background: rgba(2, 11, 20, 0.78); border: 1px solid rgba(255,255,255,0.16);
+      padding: 5px 10px; border-radius: 9px; font-size: 11px; font-weight: 800; backdrop-filter: blur(8px);
+    }
+    .overlay-bottom {
+      position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 5;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; pointer-events: none;
+    }
+    .lower-third {
+      background: linear-gradient(90deg, rgba(2,11,20,0.92), rgba(7,28,48,0.72));
+      border-left: 4px solid var(--gold); padding: 8px 12px; border-radius: 8px; max-width: 78%;
+    }
+    .lt-title { font-size: 14px; font-weight: 900; color: #fff; }
+    .lt-sub { font-size: 11px; color: var(--foam); margin-top: 2px; }
+
+    .controls-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      margin-top: 12px;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      padding: 9px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+      border: 1px solid var(--border); background: rgba(14, 116, 144, 0.25); color: #f8fafc;
+      font-family: inherit; transition: all 0.14s;
+    }
+    .btn:hover { border-color: var(--aqua); background: rgba(0,229,255,0.22); color: #fff; }
+    .btn.splash {
+      border-color: var(--gold); background: linear-gradient(135deg, rgba(251,191,36,0.28), rgba(244,63,94,0.28));
+      color: #fef3c7; font-size: 13px;
+    }
+    .btn.splash:hover { box-shadow: 0 0 18px rgba(251,191,36,0.45); transform: scale(1.03); }
+    .btn.emerald { border-color: var(--emerald); background: rgba(16,185,129,0.26); color: #ecfdf5; }
+    .btn.danger { border-color: var(--coral); background: rgba(244,63,94,0.22); color: #ffe4e6; padding: 4px 8px; font-size: 11px; }
+
+    /* Upload Form */
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 11.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #26415e;
+      background: #04101d; color: #f8fafc; font-size: 13.5px; font-family: inherit;
+    }
+    .drop-zone {
+      display: block; text-align: center; padding: 18px 14px; border-radius: 12px; cursor: pointer;
+      border: 2px dashed rgba(0, 229, 255, 0.48); background: rgba(0, 229, 255, 0.06);
+      margin-bottom: 12px; transition: all 0.15s;
+    }
+    .drop-zone:hover { border-color: var(--gold); background: rgba(251, 191, 36, 0.09); }
+    .progress-wrap {
+      height: 10px; border-radius: 99px; background: #0c2238; overflow: hidden; margin-top: 10px; display: none;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: linear-gradient(90deg, var(--aqua), var(--gold), var(--coral));
+      transition: width 0.15s ease;
+    }
+    .status-msg { font-size: 12px; color: var(--foam); margin-top: 8px; min-height: 18px; }
+
+    /* Queue & Leaderboard */
+    .clip-list { display: flex; flex-direction: column; gap: 8px; max-height: 420px; overflow-y: auto; }
+    .clip-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 11px; background: rgba(4, 15, 28, 0.8);
+      border: 1px solid rgba(148,163,184,0.18); cursor: pointer; transition: all 0.14s;
+    }
+    .clip-row:hover { border-color: var(--aqua); background: rgba(12, 35, 58, 0.85); }
+    .clip-row.playing { border-color: var(--gold); background: rgba(251, 191, 36, 0.12); }
+    .clip-meta { min-width: 0; flex: 1; }
+    .clip-title { font-size: 13px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .clip-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+    .stat-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .stat-box { background: rgba(4,15,28,0.85); border: 1px solid rgba(0,229,255,0.2); border-radius: 11px; padding: 10px; text-align: center; }
+    .stat-val { font-size: 20px; font-weight: 900; color: var(--gold); }
+    .stat-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: #94a3b8; margin-top: 2px; }
+
+    .org-bar {
+      display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background: rgba(244, 63, 94, 0.12); border: 1px solid rgba(244, 63, 94, 0.4);
+      font-size: 12px; color: #ffe4e6;
+    }
+    .org-bar.open { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+
+    footer { text-align: center; font-size: 11.5px; color: #94a3b8; margin-top: 12px; padding-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <div class="brand">
+          <span>💦 PORT WAIKATO WHARF · MANU BOMB LIVE</span>
+          <span class="live-pill">● LOOPING MASTER BROADCAST</span>
+        </div>
+        <div class="sub">Community Wharf Jumping Channel · Upload Your Bomb &amp; Join The Continuous Broadcast · Powered by Fluid Motion TV</div>
+      </div>
+      <nav class="nav">
+        <button type="button" class="gold" id="shareBtn">🔗 Share Channel Link</button>
+        <button type="button" id="tvBtn">📺 Big Screen TV Mode</button>
+        <button type="button" id="orgToggleBtn">🛡️ Organiser</button>
+        <a href="./xmas-packs.html">🎄 Xmas Packs</a>
+        <a href="./index.html">🐉 Fluid Motion TV</a>
+      </nav>
+    </header>
+
+    <div class="org-bar" id="orgBar">
+      <span>🛡️ <strong>Organiser Moderation Mode:</strong> Enter PIN to unlock Feature / Remove controls on clips.</span>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <input id="orgPinInput" type="password" placeholder="Organiser PIN" style="padding:6px 9px;border-radius:8px;border:1px solid #fb7185;background:#04101d;color:#fff;width:130px;" />
+        <button type="button" class="btn emerald" id="orgUnlockBtn" style="padding:6px 10px;">Unlock</button>
+        <span id="orgStatus" style="font-size:11px;"></span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- LEFT: MASTER LOOPING BROADCAST -->
+      <div>
+        <section class="card">
+          <h2>
+            <span>📺 Master Looping Broadcast</span>
+            <span id="loopMeta" style="font-size:11px;color:#94a3b8;">Syncing channel...</span>
+          </h2>
+
+          <div class="stage" id="stageEl">
+            <div class="overlay-top">
+              <div class="bug" style="color:var(--aqua);">💦 PORT WAIKATO MANU LIVE</div>
+              <div class="bug" id="clipPosBug">STANDBY</div>
+            </div>
+
+            <video id="masterVideo" playsinline webkit-playsinline autoplay muted controls></video>
+
+            <div class="standby" id="standbySlate">
+              <div class="splash-ring">💣</div>
+              <h3>Wharf Broadcast Ready for First Splash!</h3>
+              <p>Upload the first Manu Bomb jump on the right — every new clip automatically joins the continuous <strong>Looping Master Broadcast</strong> for everyone at Port Waikato Wharf &amp; watching online!</p>
+            </div>
+
+            <div class="overlay-bottom" id="lowerThirdWrap" style="display:none;">
+              <div class="lower-third">
+                <div class="lt-title" id="ltTitle">--</div>
+                <div class="lt-sub" id="ltSub">--</div>
+              </div>
+              <div class="bug" id="ltSplashes" style="color:var(--gold);font-size:13px;">💦 0</div>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="btn-group">
+              <button type="button" class="btn" id="prevBtn">⏮ Prev</button>
+              <button type="button" class="btn" id="nextBtn">⏭ Next Jump</button>
+              <button type="button" class="btn" id="syncBtn">🔄 Sync Live Loop</button>
+              <button type="button" class="btn" id="muteBtn">🔇 Unmute Video</button>
+              <button type="button" class="btn" id="bgAudioBtn">🎵 432Hz Wharf Vibe</button>
+            </div>
+            <button type="button" class="btn splash" id="cheerNowBtn">💦 SPLASH CHEER (+1)</button>
+          </div>
+          <audio id="wharfAudio" loop preload="none" src="./audio/raw-power.mp3"></audio>
+        </section>
+
+        <!-- PLAYLIST QUEUE -->
+        <section class="card">
+          <h2>
+            <span>🎬 Live Broadcast Loop Queue</span>
+            <span id="queueHint" style="font-size:11px;color:#94a3b8;">Auto-refreshes every 15s · Tap any clip to watch</span>
+          </h2>
+          <div class="clip-list" id="clipList">
+            <div style="color:#94a3b8;font-size:12.5px;padding:8px;">No jumps uploaded yet — be the first to drop a bomb!</div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT: UPLOAD + STATS + LEADERBOARD -->
+      <div>
+        <section class="card" style="border-color:rgba(251,191,36,0.45);">
+          <h2>
+            <span>📱 Add Your Jump to the Broadcast</span>
+            <span style="font-size:11px;color:var(--gold);">Up to 95 MB · Auto-Loops Live</span>
+          </h2>
+
+          <form id="uploadForm">
+            <div class="field">
+              <label for="jumperInput">Jumper Name / Crew</label>
+              <input id="jumperInput" maxlength="48" placeholder="e.g. Hemi · Port Waikato Crew" required />
+            </div>
+            <div class="field">
+              <label for="styleSelect">Bomb Style</label>
+              <select id="styleSelect">
+                <option value="Classic Manu">💣 Classic Manu</option>
+                <option value="Gorilla">🦍 Gorilla</option>
+                <option value="Pin / Pencil">📌 Pin / Pencil</option>
+                <option value="Coffin / Staple">🛸 Coffin / Staple</option>
+                <option value="Freestyle / Tandem">🌊 Freestyle / Tandem</option>
+                <option value="Crowd / Wharf Vibe">🤙 Crowd / Wharf Vibe</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="titleInput">Clip Shoutout (optional)</label>
+              <input id="titleInput" maxlength="80" placeholder="e.g. Massive splash off the top wharf!" />
+            </div>
+
+            <label class="drop-zone" for="videoFileInput">
+              <div style="font-size:24px;margin-bottom:4px;">📹</div>
+              <div id="fileLabel" style="font-weight:800;font-size:13.5px;color:#fff;">Tap to Record or Choose Video from Phone</div>
+              <div style="font-size:11px;color:#94a3b8;margin-top:3px;">MP4 / MOV / WebM · Auto-optimized for instant TV &amp; mobile playback</div>
+              <input id="videoFileInput" type="file" accept="video/*" style="display:none;" />
+            </label>
+
+            <button type="submit" class="btn emerald" id="uploadBtn" style="width:100%;padding:12px;font-size:14px;">🚀 Upload &amp; Drop Into Master Loop</button>
+            <div class="progress-wrap" id="progWrap"><div class="progress-fill" id="progFill"></div></div>
+            <div class="status-msg" id="uploadMsg"></div>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2><span>🏆 Biggest Splash Leaderboard</span><span style="font-size:11px;color:var(--gold);">Crowd Cheers</span></h2>
+          <div class="stat-strip">
+            <div class="stat-box"><div class="stat-val" id="stClips">0</div><div class="stat-lbl">Jumps Live</div></div>
+            <div class="stat-box"><div class="stat-val" id="stSplashes" style="color:var(--aqua);">0</div><div class="stat-lbl">Total Cheers</div></div>
+            <div class="stat-box"><div class="stat-val" id="stLoop" style="color:var(--emerald);">0s</div><div class="stat-lbl">Loop Length</div></div>
+          </div>
+          <div class="clip-list" id="leaderList" style="max-height:240px;"></div>
+        </section>
+      </div>
+    </div>
+
+    <footer>
+      Port Waikato Wharf Manu Bomb Day · Community Broadcast Channel hosted with aroha by <strong>Fluid Motion TV</strong> · West Coast, New Zealand · Share link: <strong id="shareUrlTxt">https://fluidmotiontv.site/manu-live.html</strong>
+    </footer>
+  </div>
+
+  <script>
+    const IS_LOCAL = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    const API_BASE = IS_LOCAL ? '' : 'https://api.fluidmotiontv.tech';
+    const SHARE_URL = 'https://fluidmotiontv.site/manu-live.html';
+
+    let clips = [];
+    let leaderboard = [];
+    let currentIndex = -1;
+    let currentClipId = null;
+    let organiserPin = '';
+    let isOrganiserUnlocked = IS_LOCAL;
+
+    const videoEl = document.getElementById('masterVideo');
+    const standbyEl = document.getElementById('standbySlate');
+    const lowerThird = document.getElementById('lowerThirdWrap');
+    const wharfAudio = document.getElementById('wharfAudio');
+    wharfAudio.volume = 0.35;
+
+    function esc(s) { const d = document.createElement('div'); d.textContent = String(s ?? ''); return d.innerHTML; }
+
+    function streamUrlFor(clip) {
+      return clip.streamUrl.startsWith('/') ? (API_BASE + clip.streamUrl) : clip.streamUrl;
+    }
+
+    function playClipIndex(idx, seekOffsetSec = 0) {
+      if (!clips.length) {
+        videoEl.classList.remove('active');
+        videoEl.removeAttribute('src');
+        standbyEl.classList.remove('hidden');
+        lowerThird.style.display = 'none';
+        document.getElementById('clipPosBug').textContent = 'STANDBY';
+        return;
+      }
+      const safe = ((idx % clips.length) + clips.length) % clips.length;
+      const clip = clips[safe];
+      currentIndex = safe;
+      currentClipId = clip.id;
+
+      standbyEl.classList.add('hidden');
+      videoEl.classList.add('active');
+      lowerThird.style.display = 'flex';
+
+      const nextSrc = streamUrlFor(clip);
+      if (videoEl.src !== new URL(nextSrc, location.href).href) {
+        videoEl.src = nextSrc;
+      }
+      if (seekOffsetSec > 1 && seekOffsetSec < (clip.durationSec || 12) - 2) {
+        videoEl.addEventListener('loadedmetadata', () => {
+          try { videoEl.currentTime = seekOffsetSec; } catch (_) {}
+        }, { once: true });
+      }
+      videoEl.play().catch(() => {});
+
+      document.getElementById('clipPosBug').textContent = `JUMP ${safe + 1} / ${clips.length}`;
+      document.getElementById('ltTitle').textContent = (clip.featured ? '⭐ ' : '') + clip.title;
+      document.getElementById('ltSub').textContent = `${clip.jumper} · ${clip.style} · ${clip.sizeMB} MB${clip.optimized ? ' · HD FastStart' : ''}`;
+      document.getElementById('ltSplashes').textContent = `💦 ${clip.splashes}`;
+      renderLists();
+    }
+
+    videoEl.addEventListener('ended', () => {
+      if (clips.length) playClipIndex(currentIndex + 1);
+    });
+    videoEl.addEventListener('error', () => {
+      if (clips.length > 1) setTimeout(() => playClipIndex(currentIndex + 1), 1500);
+    });
+
+    function renderLists() {
+      const qBox = document.getElementById('clipList');
+      if (!clips.length) {
+        qBox.innerHTML = '<div style="color:#94a3b8;font-size:12.5px;padding:8px;">No jumps uploaded yet — upload a test clip now so it is rolling for tomorrow!</div>';
+      } else {
+        qBox.innerHTML = '';
+        clips.forEach((c, i) => {
+          const row = document.createElement('div');
+          row.className = 'clip-row' + (c.id === currentClipId ? ' playing' : '');
+          row.innerHTML = `
+            <div class="clip-meta">
+              <div class="clip-title">${c.id === currentClipId ? '▶ ' : ''}${c.featured ? '⭐ ' : ''}${esc(c.title)}</div>
+              <div class="clip-sub">${esc(c.jumper)} · ${esc(c.style)} · ${c.durationSec}s · 💦 ${c.splashes}</div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button type="button" class="btn splash" style="padding:5px 9px;font-size:11px;" data-cheer="${c.id}">💦 ${c.splashes}</button>
+              ${isOrganiserUnlocked ? `<button type="button" class="btn" style="padding:4px 8px;font-size:11px;" data-feat="${c.id}">⭐</button><button type="button" class="btn danger" data-del="${c.id}">🗑️</button>` : ''}
+            </div>
+          `;
+          row.onclick = (e) => {
+            if (e.target.closest('button')) return;
+            playClipIndex(i);
+          };
+          qBox.appendChild(row);
+        });
+      }
+
+      const lBox = document.getElementById('leaderList');
+      if (!leaderboard.length) {
+        lBox.innerHTML = '<div style="color:#94a3b8;font-size:12px;padding:6px;">Cheer your favourite bombs to crown the Wharf Champion!</div>';
+      } else {
+        lBox.innerHTML = '';
+        leaderboard.forEach((c, rank) => {
+          const row = document.createElement('div');
+          row.className = 'clip-row';
+          const medal = rank === 0 ? '🥇' : (rank === 1 ? '🥈' : (rank === 2 ? '🥉' : `#${rank + 1}`));
+          row.innerHTML = `
+            <div class="clip-meta">
+              <div class="clip-title">${medal} ${esc(c.jumper)} — ${esc(c.style)}</div>
+              <div class="clip-sub">${esc(c.title)}</div>
+            </div>
+            <button type="button" class="btn splash" style="padding:5px 9px;font-size:11px;" data-cheer="${c.id}">💦 ${c.splashes}</button>
+          `;
+          row.onclick = (e) => {
+            if (e.target.closest('button')) return;
+            const idx = clips.findIndex(x => x.id === c.id);
+            if (idx >= 0) playClipIndex(idx);
+          };
+          lBox.appendChild(row);
+        });
+      }
+
+      document.querySelectorAll('[data-cheer]').forEach(btn => {
+        btn.onclick = (e) => { e.stopPropagation(); cheerClip(btn.dataset.cheer); };
+      });
+      document.querySelectorAll('[data-del]').forEach(btn => {
+        btn.onclick = (e) => { e.stopPropagation(); deleteClip(btn.dataset.del); };
+      });
+      document.querySelectorAll('[data-feat]').forEach(btn => {
+        btn.onclick = (e) => { e.stopPropagation(); featureClip(btn.dataset.feat); };
+      });
+    }
+
+    async function fetchChannel(syncToLive = false) {
+      try {
+        const r = await fetch(`${API_BASE}/api/v1/manu/channel`);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const d = await r.json();
+        clips = d.clips || [];
+        leaderboard = d.leaderboard || [];
+
+        document.getElementById('stClips').textContent = d.clipCount || 0;
+        document.getElementById('stSplashes').textContent = d.totalSplashes || 0;
+        document.getElementById('stLoop').textContent = (d.totalDurationSec || 0) + 's';
+        document.getElementById('loopMeta').textContent = clips.length
+          ? `${clips.length} jump(s) in continuous loop · ${d.totalDurationSec}s master reel`
+          : 'Live broadcast ready · Waiting for first jump';
+
+        if (!clips.length) {
+          playClipIndex(0);
+        } else if (syncToLive || currentIndex < 0 || !clips.some(c => c.id === currentClipId)) {
+          const cur = d.liveCursor || { index: 0, offsetSec: 0 };
+          playClipIndex(cur.index, cur.offsetSec);
+        } else {
+          currentIndex = clips.findIndex(c => c.id === currentClipId);
+          const activeClip = clips[currentIndex];
+          if (activeClip) document.getElementById('ltSplashes').textContent = `💦 ${activeClip.splashes}`;
+          renderLists();
+        }
+      } catch (err) {
+        document.getElementById('loopMeta').textContent = 'Connecting to broadcast node...';
+      }
+    }
+
+    async function cheerClip(id) {
+      if (!id) return;
+      try {
+        const r = await fetch(`${API_BASE}/api/v1/manu/cheer/${encodeURIComponent(id)}`, { method: 'POST' });
+        if (r.ok) fetchChannel(false);
+      } catch (_) {}
+    }
+
+    async function deleteClip(id) {
+      if (!confirm('Remove this clip from the live broadcast?')) return;
+      const r = await fetch(`${API_BASE}/api/v1/manu/clip/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        headers: organiserPin ? { 'X-Organiser-Pin': organiserPin } : {}
+      });
+      if (!r.ok) {
+        const d = await r.json().catch(() => ({}));
+        alert(d.error || 'Could not remove clip (check Organiser PIN).');
+        return;
+      }
+      fetchChannel(true);
+    }
+
+    async function featureClip(id) {
+      const r = await fetch(`${API_BASE}/api/v1/manu/feature/${encodeURIComponent(id)}`, {
+        method: 'POST',
+        headers: organiserPin ? { 'X-Organiser-Pin': organiserPin } : {}
+      });
+      if (r.ok) fetchChannel(false);
+    }
+
+    // Upload Handler with Live Mobile Progress Bar
+    const fileInput = document.getElementById('videoFileInput');
+    fileInput.onchange = () => {
+      const f = fileInput.files[0];
+      if (!f) return;
+      const mb = (f.size / (1024 * 1024)).toFixed(1);
+      document.getElementById('fileLabel').textContent = `Selected: ${f.name} (${mb} MB)`;
+    };
+
+    document.getElementById('uploadForm').onsubmit = (e) => {
+      e.preventDefault();
+      const file = fileInput.files[0];
+      const msg = document.getElementById('uploadMsg');
+      if (!file) {
+        msg.textContent = 'Please tap above to pick or record a video first!';
+        return;
+      }
+      if (file.size > 95 * 1024 * 1024) {
+        msg.textContent = 'Clip is over 95 MB — trim it down to the jump & splash and try again!';
+        return;
+      }
+
+      const jumper = document.getElementById('jumperInput').value.trim() || 'Wharf Jumper';
+      const style = document.getElementById('styleSelect').value;
+      const title = document.getElementById('titleInput').value.trim() || `${jumper}'s ${style}`;
+
+      const btn = document.getElementById('uploadBtn');
+      const pWrap = document.getElementById('progWrap');
+      const pFill = document.getElementById('progFill');
+      btn.disabled = true;
+      btn.textContent = '⏳ Uploading to Master Broadcast...';
+      pWrap.style.display = 'block';
+      pFill.style.width = '2%';
+      msg.textContent = 'Streaming video to Port Waikato Wharf Broadcast...';
+
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', `${API_BASE}/api/v1/manu/upload`, true);
+      xhr.setRequestHeader('Content-Type', file.type || 'video/mp4');
+      xhr.setRequestHeader('X-File-Name', encodeURIComponent(file.name));
+      xhr.setRequestHeader('X-Jumper-Name', encodeURIComponent(jumper));
+      xhr.setRequestHeader('X-Bomb-Style', encodeURIComponent(style));
+      xhr.setRequestHeader('X-Clip-Title', encodeURIComponent(title));
+
+      xhr.upload.onprogress = (ev) => {
+        if (ev.lengthComputable) {
+          const pct = Math.min(99, Math.round((ev.loaded / ev.total) * 100));
+          pFill.style.width = pct + '%';
+          msg.textContent = `Uploading... ${pct}%`;
+        }
+      };
+
+      xhr.onload = async () => {
+        btn.disabled = false;
+        btn.textContent = '🚀 Upload & Drop Into Master Loop';
+        if (xhr.status >= 200 && xhr.status < 300) {
+          pFill.style.width = '100%';
+          const data = JSON.parse(xhr.responseText);
+          msg.textContent = '💦 ' + (data.message || 'Live in the Master Broadcast Loop!');
+          document.getElementById('titleInput').value = '';
+          fileInput.value = '';
+          document.getElementById('fileLabel').textContent = 'Tap to Record or Choose Another Video';
+          await fetchChannel(false);
+          const newIdx = clips.findIndex(c => c.id === data.clip?.id);
+          if (newIdx >= 0) playClipIndex(newIdx);
+        } else {
+          let errTxt = `Upload failed (HTTP ${xhr.status})`;
+          try { errTxt = JSON.parse(xhr.responseText).error || errTxt; } catch (_) {}
+          msg.textContent = '⚠️ ' + errTxt;
+        }
+      };
+
+      xhr.onerror = () => {
+        btn.disabled = false;
+        btn.textContent = '🚀 Upload & Drop Into Master Loop';
+        msg.textContent = '⚠️ Network error during upload — check signal and try again.';
+      };
+
+      xhr.send(file);
+    };
+
+    // Controls
+    document.getElementById('prevBtn').onclick = () => playClipIndex(currentIndex - 1);
+    document.getElementById('nextBtn').onclick = () => playClipIndex(currentIndex + 1);
+    document.getElementById('syncBtn').onclick = () => fetchChannel(true);
+    document.getElementById('cheerNowBtn').onclick = () => cheerClip(currentClipId);
+    document.getElementById('muteBtn').onclick = () => {
+      videoEl.muted = !videoEl.muted;
+      document.getElementById('muteBtn').textContent = videoEl.muted ? '🔇 Unmute Video' : '🔊 Mute Video';
+    };
+    document.getElementById('bgAudioBtn').onclick = () => {
+      if (wharfAudio.paused) {
+        wharfAudio.volume = 0.35;
+        wharfAudio.play().catch(() => {});
+        document.getElementById('bgAudioBtn').textContent = '⏸ Pause Wharf Vibe';
+      } else {
+        wharfAudio.pause();
+        document.getElementById('bgAudioBtn').textContent = '🎵 432Hz Wharf Vibe';
+      }
+    };
+    document.getElementById('tvBtn').onclick = () => {
+      const stage = document.getElementById('stageEl');
+      if (stage.requestFullscreen) stage.requestFullscreen().catch(() => {});
+    };
+    document.getElementById('shareBtn').onclick = async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Port Waikato Wharf · Manu Bomb Live', text: 'Upload your Manu Bomb jump & watch the live looping wharf broadcast!', url: SHARE_URL });
+          return;
+        } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(SHARE_URL);
+        document.getElementById('shareBtn').textContent = '✅ Link Copied!';
+        setTimeout(() => { document.getElementById('shareBtn').textContent = '🔗 Share Channel Link'; }, 2500);
+      } catch (_) {
+        prompt('Share this link with the wharf crew:', SHARE_URL);
+      }
+    };
+
+    // Organiser Panel
+    document.getElementById('orgToggleBtn').onclick = () => document.getElementById('orgBar').classList.toggle('open');
+    document.getElementById('orgUnlockBtn').onclick = () => {
+      organiserPin = document.getElementById('orgPinInput').value.trim();
+      if (organiserPin) {
+        isOrganiserUnlocked = true;
+        document.getElementById('orgStatus').textContent = 'Unlocked ✓';
+        renderLists();
+      }
+    };
+
+    fetchChannel(true);
+    setInterval(() => fetchChannel(false), 15000);
+  </script>
+</body>
+</html>
