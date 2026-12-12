@@ -29,11 +29,11 @@ jobs:
       - name: Assemble curated public storefront artifact (IP-Protected Allowlist)
         run: |
           mkdir -p _site
-          for f in CNAME .nojekyll index.html webgl.html aetheria.html gallery.html xmas-packs.html manu-live.html manu-poster.html d9-claim.html wwdws-radio.html deniro9.html stratamesh-snapshot.json manifest.json sanctuary-bg.png; do
+          for f in CNAME .nojekyll index.html flowtouch-14-zone.html webgl.html aetheria.html gallery.html xmas-packs.html manu-live.html manu-poster.html d9-claim.html wwdws-radio.html deniro9.html stratamesh-snapshot.json manifest.json sanctuary-bg.png; do
             [ -f "$f" ] && cp -f "$f" _site/
           done
           touch _site/.nojekyll
-          for d in js audio gallery; do
+          for d in js audio gallery hub; do
             [ -d "$d" ] && cp -r "$d" _site/
           done
           du -sh _site
