@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Fluid Motion TV · @fmtvdragon9 Holographic Smart Objects Cinema</title>
+  <title>Fluid Motion TV · 100% Self-Hosted Sovereign 3D Video Cinema</title>
   <style>
     :root {
       --bg: #020612;
@@ -145,20 +145,21 @@
       aspect-ratio: 16 / 9;
       background: #000;
     }
-    .video-wrap iframe {
+    .video-wrap iframe, .video-wrap video {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       border: 0;
+      background: #000;
     }
     .drawer {
       position: fixed;
       top: 0;
       right: 0;
       bottom: 0;
-      width: min(350px, 92vw);
-      z-index: 45;
+      width: min(360px, 92vw);
+      z-index: 75;
       background: rgba(3, 10, 24, 0.95);
       border-left: 1px solid var(--border);
       backdrop-filter: blur(18px);
@@ -196,8 +197,8 @@
   <header class="topbar">
     <a class="pill" href="./constellation.html">← <span class="hide-xs">Constellation</span><span class="show-xs">Highway</span></a>
     <div style="display:flex;gap:5px;align-items:center;">
-      <a class="pill gold" href="https://www.youtube.com/@fmtvdragon9" target="_blank" rel="noopener">📺 @fmtvdragon9</a>
-      <button type="button" class="pill" id="menuBtn">☰<span class="hide-xs"> Smart Objects</span></button>
+      <span class="pill gold" id="sovBadge">🛡️ <span class="hide-xs">Self-Hosted Masters</span><span class="show-xs">Sovereign</span></span>
+      <button type="button" class="pill" id="menuBtn">☰<span class="hide-xs"> 8 Masters</span></button>
     </div>
   </header>
 
@@ -212,8 +213,8 @@
         <button type="button" class="pill" id="icCloseBtn" aria-label="Close">✕</button>
       </div>
       <div class="ic-actions">
-        <button type="button" class="pill gold" id="icPlayBtn">▶ Play Hologram</button>
-        <a class="pill" id="icWatchBtn" href="#" target="_blank" rel="noopener">📺 YouTube ↗</a>
+        <button type="button" class="pill gold" id="icPlayBtn">▶ Play Sovereign Master</button>
+        <a class="pill" id="icWatchBtn" href="#" target="_blank" rel="noopener">⬇ Direct WebM</a>
         <a class="pill" id="icSupportBtn" href="#" target="_blank" rel="noopener">💳 Collector Tier</a>
       </div>
     </div>
@@ -230,7 +231,8 @@
         <button type="button" class="pill" id="modalCloseBtn">✕ Close</button>
       </div>
       <div class="video-wrap">
-        <iframe id="playerFrame" title="Fluid Motion TV Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <video id="sovereignVideo" controls playsinline preload="metadata" style="display:none;"></video>
+        <iframe id="playerFrame" title="Fluid Motion TV Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:none;"></iframe>
       </div>
     </div>
   </div>
@@ -244,7 +246,7 @@
       <button type="button" class="pill" id="closeDrawerBtn">✕</button>
     </div>
 
-    <h3>@fmtvdragon9 Broadcast Vault</h3>
+    <h3>🛡️ Self-Hosted Sovereign WebM Masters (Zero YouTube)</h3>
     <div id="drawerList"></div>
 
     <h3>Official Channels &amp; World Mall Portals</h3>
@@ -263,23 +265,22 @@
     import * as THREE from './js/three.module.js';
 
     const FALLBACK = {
-      smartObjects: [
-        { smartObjectId: 'D9-HOLO-YT-01', videoId: 'NnAnnGkwK2Y', title: 'Dragon9 lifts off', durationLabel: 'HD', uploadDate: '', localTexture: './gallery/yt-NnAnnGkwK2Y.jpg', watchUrl: 'https://www.youtube.com/watch?v=NnAnnGkwK2Y', embedUrl: 'https://www.youtube-nocookie.com/embed/NnAnnGkwK2Y?rel=0', harmonicHz: 432, accentColor: '#00f0ff', orbitPos: [0, 2.1, -6.2], collectorTierUSD: 9, deniro9Reward: 81, sha256: '432hz' },
-        { smartObjectId: 'D9-HOLO-YT-02', videoId: 'gJ6SIrF9-ig', title: 'The Process', durationLabel: 'HD', uploadDate: '', localTexture: './gallery/yt-gJ6SIrF9-ig.jpg', watchUrl: 'https://www.youtube.com/watch?v=gJ6SIrF9-ig', embedUrl: 'https://www.youtube-nocookie.com/embed/gJ6SIrF9-ig?rel=0', harmonicHz: 528, accentColor: '#fbbf24', orbitPos: [5.37, 2.75, 3.1], collectorTierUSD: 18, deniro9Reward: 162, sha256: '528hz' },
-        { smartObjectId: 'D9-HOLO-YT-03', videoId: 'kSWk31DQFcs', title: 'Dragon9 FMTV Create', durationLabel: 'HD', uploadDate: '', localTexture: './gallery/yt-kSWk31DQFcs.jpg', watchUrl: 'https://www.youtube.com/watch?v=kSWk31DQFcs', embedUrl: 'https://www.youtube-nocookie.com/embed/kSWk31DQFcs?rel=0', harmonicHz: 432, accentColor: '#34d399', orbitPos: [-5.37, 2.1, 3.1], collectorTierUSD: 27, deniro9Reward: 243, sha256: '432hz' }
+      masters: [
+        { smartObjectId: 'D9-SOV-VID-01', sourceType: 'self-hosted-webm', channel: 'Fluid Motion TV Sovereign Vault', title: 'Dragon 9 · Act 1 Sovereign Highlight', durationLabel: 'Sovereign HD', sizeMB: 7.05, videoUrl: './videos/dragon9-act1-highlight.webm', localTexture: './gallery/sov-dragon9-act1-highlight.jpg', hologramGeometry: 'floating-cinema-monolith', harmonicHz: 432, accentColor: '#00f0ff', orbitPos: [0, 2.0, -7.6], collectorTierUSD: 18, deniro9Reward: 162, sha256: '54925694d09714' },
+        { smartObjectId: 'D9-SOV-VID-02', sourceType: 'self-hosted-webm', channel: 'Fluid Motion TV Sovereign Vault', title: 'Super Puff · Act 03 Jikan Gire (時間切れ)', durationLabel: '0:18', sizeMB: 1.93, videoUrl: './videos/superpuff-act3-jikan-gire.webm', localTexture: './gallery/sov-superpuff-act3-jikan-gire.jpg', hologramGeometry: 'orbital-prism-screen', harmonicHz: 528, accentColor: '#fbbf24', orbitPos: [5.37, 2.65, -5.37], collectorTierUSD: 18, deniro9Reward: 162, sha256: 'c912660e860d77' },
+        { smartObjectId: 'D9-SOV-VID-03', sourceType: 'self-hosted-webm', channel: 'Fluid Motion TV Sovereign Vault', title: 'Synchronise Time · Dragon 9 Clock Master', durationLabel: '0:10', sizeMB: 0.79, videoUrl: './videos/synchronise-time-master.webm', localTexture: './gallery/sov-synchronise-time-master.jpg', hologramGeometry: 'wave-projector-totem', harmonicHz: 432, accentColor: '#34d399', orbitPos: [7.6, 2.0, 0], collectorTierUSD: 9, deniro9Reward: 81, sha256: '8681a5295146f7' },
+        { smartObjectId: 'D9-SOV-VID-05', sourceType: 'self-hosted-webm', channel: 'Fluid Motion TV Sovereign Vault', title: 'HE-08 · Aurora Australis (Geomagenics)', durationLabel: '1:07', sizeMB: 5.92, videoUrl: './videos/he-08-aurora.webm', localTexture: './gallery/sov-he-08-aurora.jpg', hologramGeometry: 'orbital-prism-screen', harmonicHz: 528, accentColor: '#a78bfa', orbitPos: [0, 2.0, 7.6], collectorTierUSD: 27, deniro9Reward: 243, sha256: '6a1cba555e923a' }
       ]
     };
 
-    let catalog = FALLBACK;
+    let items = FALLBACK.masters;
     try {
-      const r = await fetch('./youtube-holo-assets.json');
+      const r = await fetch('./sovereign-masters.json', { cache: 'no-store' });
       if (r.ok) {
         const d = await r.json();
-        if (d.smartObjects && d.smartObjects.length) catalog = d;
+        if (d.masters && d.masters.length) items = d.masters;
       }
     } catch (_) {}
-
-    const items = catalog.smartObjects;
 
     // Drawer & Pills
     const drawer = document.getElementById('drawer');
@@ -308,16 +309,33 @@
     });
     pillsWrap.querySelector('[data-idx="-1"]').onclick = () => focusObject(-1);
 
-    // Modal player
+    // Modal player (100% Native Self-Hosted HTML5 WebM Player — Zero YouTube!)
     const playerModal = document.getElementById('playerModal');
     const playerFrame = document.getElementById('playerFrame');
+    const sovereignVideo = document.getElementById('sovereignVideo');
     function openPlayer(it) {
-      document.getElementById('modalTitle').textContent = `${it.smartObjectId} · ${it.title}`;
-      playerFrame.src = it.embedUrl + (it.embedUrl.includes('?') ? '&autoplay=1' : '?autoplay=1');
+      document.getElementById('modalTitle').textContent = `🛡️ ${it.smartObjectId} · ${it.title}`;
+      if (it.videoUrl) {
+        playerFrame.style.display = 'none';
+        playerFrame.src = '';
+        sovereignVideo.style.display = 'block';
+        sovereignVideo.poster = it.localTexture || '';
+        sovereignVideo.src = it.videoUrl;
+        sovereignVideo.load();
+        sovereignVideo.play().catch(() => {});
+      } else if (it.embedUrl) {
+        sovereignVideo.pause();
+        sovereignVideo.style.display = 'none';
+        playerFrame.style.display = 'block';
+        playerFrame.src = it.embedUrl + (it.embedUrl.includes('?') ? '&autoplay=1' : '?autoplay=1');
+      }
       playerModal.classList.add('open');
     }
     function closePlayer() {
       playerModal.classList.remove('open');
+      sovereignVideo.pause();
+      sovereignVideo.removeAttribute('src');
+      sovereignVideo.load();
       playerFrame.src = '';
     }
     document.getElementById('modalCloseBtn').onclick = closePlayer;
@@ -455,11 +473,20 @@
       camTarget.copy(pos);
       camGoal.copy(pos).addScaledVector(outward, 5.4).add(new THREE.Vector3(0, 0.3, 0));
 
-      document.getElementById('icId').textContent = `${it.smartObjectId} · ${it.harmonicHz}Hz · SHA ${String(it.sha256 || '').slice(0, 10)}`;
+      document.getElementById('icId').textContent = `🛡️ ${it.smartObjectId} · ${it.harmonicHz}Hz · SHA ${String(it.sha256 || '').slice(0, 12)}`;
       document.getElementById('icTitle').textContent = it.title;
-      document.getElementById('icMeta').textContent = `${it.channel || '@fmtvdragon9'} · ${it.durationLabel || 'HD'}${it.uploadDate ? ' · ' + it.uploadDate : ''} · ${it.hologramGeometry || 'hologram'}`;
+      document.getElementById('icMeta').textContent = `Self-Hosted Sovereign Master · ${it.durationLabel || 'HD'}${it.sizeMB ? ' · ' + it.sizeMB + ' MB' : ''} · Zero YouTube`;
       document.getElementById('icPlayBtn').onclick = () => openPlayer(it);
-      document.getElementById('icWatchBtn').href = it.watchUrl;
+      const watchBtn = document.getElementById('icWatchBtn');
+      if (it.videoUrl) {
+        watchBtn.href = it.videoUrl;
+        watchBtn.textContent = '⬇ Direct WebM';
+        watchBtn.setAttribute('download', '');
+      } else {
+        watchBtn.href = it.watchUrl || '#';
+        watchBtn.textContent = '📺 Watch ↗';
+        watchBtn.removeAttribute('download');
+      }
       const tier = it.collectorTierUSD || 9;
       const sup = document.getElementById('icSupportBtn');
       sup.textContent = `💳 Support $${tier} (+${tier * 9} D9)`;

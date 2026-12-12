@@ -4,10 +4,10 @@
   "motto": "Our Guests Are Our Treasures · Hospitality Paramount",
   "blessing": "Arohanui — Honoring Google (Gemini & Antigravity) and Kimi as co-creators on the journey toward full sovereign data integrity.",
   "location": "West Coast, New Zealand (Tauranganui) × Aoi, Adachi-ku, Tokyo",
-  "generatedUtc": "2026-12-12T11:33:55.186496+00:00",
+  "generatedUtc": "2026-12-12T12:42:52.775642+00:00",
   "algorithm": "SHA-256",
-  "totalFilesSealed": 34,
-  "masterRootSha256": "31dc9e578a85abb1900148ad4f25f7948c5fc008d83ea3f4efa4057167238559",
+  "totalFilesSealed": 35,
+  "masterRootSha256": "59c4cbea0d186998b8a83c1069487b0edfc1573986b4d2dcafe7787ab9107750",
   "deniro9Ledger": {
     "available": true,
     "fileSha256": "a8d88abf8883d60d5f6a63b283e5dd16006e577fb2881e0f4b075eb7bed05689",
@@ -74,8 +74,8 @@
     },
     {
       "path": "holo-cinema.html",
-      "bytes": 21785,
-      "sha256": "0f7ab95d62fdb849cfd43a7fb6214257e08cc02e2389222d542d917f1a4deee5"
+      "bytes": 23696,
+      "sha256": "b135b7d50960a8ddef249d9c6c632d35a6a091109394683908f3262c855299a9"
     },
     {
       "path": "ice-plant-aoi.html",
@@ -131,6 +131,11 @@
       "path": "science-mountain.html",
       "bytes": 22935,
       "sha256": "40db2220a9b8b3c14222eaf99f9dc2345037a94b8ff5ad3090334b40bc57cecd"
+    },
+    {
+      "path": "sovereign-masters.json",
+      "bytes": 7015,
+      "sha256": "371ad4f6df4ec98ea3e6912f6be756c6fb3c19058a3d79d21a412d4f24af6268"
     },
     {
       "path": "sovereign-vault.html",
