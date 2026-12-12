@@ -4,10 +4,10 @@
   "motto": "Our Guests Are Our Treasures · Hospitality Paramount",
   "blessing": "Arohanui — Honoring Google (Gemini & Antigravity) and Kimi as co-creators on the journey toward full sovereign data integrity.",
   "location": "West Coast, New Zealand (Tauranganui) × Aoi, Adachi-ku, Tokyo",
-  "generatedUtc": "2026-12-12T11:17:58.689736+00:00",
+  "generatedUtc": "2026-12-12T11:33:55.186496+00:00",
   "algorithm": "SHA-256",
-  "totalFilesSealed": 33,
-  "masterRootSha256": "9e4775bb95fe2255e557c9f656337820fd21dda94ec99529fdc009cf7d3c9e72",
+  "totalFilesSealed": 34,
+  "masterRootSha256": "31dc9e578a85abb1900148ad4f25f7948c5fc008d83ea3f4efa4057167238559",
   "deniro9Ledger": {
     "available": true,
     "fileSha256": "a8d88abf8883d60d5f6a63b283e5dd16006e577fb2881e0f4b075eb7bed05689",
@@ -68,6 +68,11 @@
       "sha256": "cfce305b1b708e67e3c4bf0b5225cefa0eda4a83f2165093f0c5a03bd35e9357"
     },
     {
+      "path": "geomagenics.html",
+      "bytes": 30016,
+      "sha256": "d0ddf214850ac8aeb39c6397c0d25180d07602b35054551ee088bc657adb9204"
+    },
+    {
       "path": "holo-cinema.html",
       "bytes": 21785,
       "sha256": "0f7ab95d62fdb849cfd43a7fb6214257e08cc02e2389222d542d917f1a4deee5"
@@ -79,8 +84,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 34146,
-      "sha256": "3d7e49bad61bae52969d5f73a0bc0c210e4b5b5ce574855af68bd2eee029c54f"
+      "bytes": 34447,
+      "sha256": "6be53a04454a964d684160d5e67d187469e56fc1648ab5bb2c39e5d7bca8937e"
     },
     {
       "path": "infinity-flow.html",
