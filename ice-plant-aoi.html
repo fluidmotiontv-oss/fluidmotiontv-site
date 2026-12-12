@@ -239,6 +239,55 @@
       color: #a7f3d0;
     }
     .share-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .reels-box {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #e0f2fe;
+    }
+    .reel-card {
+      margin-top: 8px;
+      padding: 9px 10px;
+      border-radius: 11px;
+      background: rgba(7, 10, 28, 0.8);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    .reel-card-title { font-weight: 700; color: #f8fafc; font-size: 12px; }
+    .reel-card-meta { font-size: 10.5px; color: #7dd3fc; margin-top: 2px; }
+    .reel-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .reel-embed-wrap {
+      margin-top: 8px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: #02040d;
+      display: none;
+    }
+    .reel-embed-wrap.open { display: block; }
+    .reel-pin-form {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px dashed rgba(56, 189, 248, 0.3);
+    }
+    .reel-input {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(4, 7, 20, 0.9);
+      color: #f8fafc;
+      font-size: 11.5px;
+      outline: none;
+    }
+    .reel-input:focus { border-color: #fbbf24; }
+    .reel-status { font-size: 10.5px; color: #34d399; min-height: 14px; }
   </style>
 </head>
 <body>
@@ -266,6 +315,7 @@
       <button type="button" class="pill" data-view="foxes">🦊 Sacred Foxes</button>
       <button type="button" class="pill emerald" data-view="dragon">🐉 Dragon (9)</button>
       <button type="button" class="pill ice" data-view="crystal">❄️ Ice Plant Aoi</button>
+      <button type="button" class="pill emerald" data-view="reels">🎬 Jan Tokyo Reels</button>
       <button type="button" class="pill gold" id="ringBellDockBtn">🔔 Ring Bell</button>
       <button type="button" class="pill" id="openShopDockBtn">🛍️ Editions</button>
     </nav>
@@ -277,7 +327,10 @@
         <strong style="color:#fbbf24;letter-spacing:0.06em;font-size:14.5px;" id="drTitle">⛩️ ADACHI CITY · DRAGON (9) &amp; FOX SHRINE</strong>
         <div style="font-size:10.5px;color:#34d399;margin-top:3px;" id="drMotto">Our Guests Are Our Treasures · Hospitality Paramount</div>
       </div>
-      <button type="button" class="pill" id="closeDrawerBtn">✕</button>
+      <div style="display:flex;gap:5px;align-items:center;">
+        <button type="button" class="pill" id="drawerLangBtn">日本語</button>
+        <button type="button" class="pill" id="closeDrawerBtn">✕</button>
+      </div>
     </div>
 
     <div class="tribute-box" id="tributeBox">
@@ -288,7 +341,7 @@
     <div class="hero-note" id="heroNote">
       <strong>🌸 Ice Plant Aoi · Opened Aug 2025 (1.7K+ Followers):</strong><br />
       📍 <strong>2-21-11 Aoi, Adachi-ku, Tokyo</strong> (東京都足立区青井2-21-11)<br />
-      🕚 <strong>11:00 – 19:00</strong> · Closed Tuesdays (火曜定休)<br />
+      🕚 <strong>11:00 – 19:00</strong> · Closed Mondays &amp; Tuesdays (月曜・火曜定休)<br />
       🍨 <strong>Menu:</strong> Shakes (シェイク) · Sundaes (サンデー) · Sodas (ソーダ) · Summer Kakigori (かき氷・夏季限定)<br /><br />
       Every sovereign digital edition collected below directly supports our independent Fluid Motion TV studio &amp; <strong>30 December Tokyo Family Reunion</strong>.
     </div>
@@ -296,9 +349,33 @@
     <div class="share-row">
       <a class="pill ice" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B6%B3%E7%AB%8B%E5%8C%BA%E9%9D%92%E4%BA%952-21-11" target="_blank" rel="noopener">📍 Google Maps</a>
       <a class="pill" href="https://www.instagram.com/ice_plant_aoi/" target="_blank" rel="noopener">📸 @ice_plant_aoi (1.7K+)</a>
+      <a class="pill emerald" href="https://www.facebook.com/tim.dwen/reels" target="_blank" rel="noopener">📘 Tim Jan Reels</a>
       <button type="button" class="pill ice" id="copyLinkBtn">🔗 Copy Link</button>
       <button type="button" class="pill gold" id="chime528Btn">🔔 528Hz Suzu Bell</button>
     </div>
+
+    <section class="reels-box" id="janReelsSection" aria-label="Tim Dwen January On-Location Adachi City Facebook Reels">
+      <strong style="color:#fbbf24;" id="reelsHeading">🎬 January in Adachi · Tim Dwen On-Location Facebook Reels</strong>
+      <div id="reelsIntro" style="margin-top:4px;">
+        Filmed on location in <strong>Aoi, Adachi-ku, Tokyo</strong> this January at Ice Plant Aoi &amp; the Shrine of the Dragon (9) &amp; Fox. Watch directly on Facebook or pin any Facebook video/reel link below to play inside the Shrine!
+      </div>
+      <div class="share-row" style="margin-top:8px;">
+        <a class="pill emerald" href="https://www.facebook.com/tim.dwen/reels" target="_blank" rel="noopener noreferrer">📘 Tim Dwen FB Reels</a>
+        <a class="pill ice" href="https://www.facebook.com/tim.dwen/videos" target="_blank" rel="noopener noreferrer">🎥 FB Videos</a>
+        <a class="pill" href="https://www.instagram.com/tim.dwen/reels/" target="_blank" rel="noopener noreferrer">📸 @tim.dwen</a>
+        <a class="pill" href="./holo-cinema.html">✨ Holo-Cinema</a>
+      </div>
+      <div id="janReelsList"></div>
+      <div class="reel-embed-wrap" id="fbEmbedWrap"></div>
+      <form class="reel-pin-form" id="pinReelForm">
+        <input class="reel-input" id="pinReelUrl" type="url" placeholder="Paste Facebook Reel/Video URL (facebook.com/reel/... or watch/?v=...)" aria-label="Facebook video or reel URL" />
+        <div style="display:flex;gap:6px;">
+          <input class="reel-input" id="pinReelTitle" type="text" placeholder="Caption (e.g. Jan at Ice Plant Aoi & Fox Shrine)" aria-label="Video caption" />
+          <button type="submit" class="pill gold" style="flex:0 0 auto;">➕ Pin</button>
+        </div>
+        <div class="reel-status" id="pinReelStatus"></div>
+      </form>
+    </section>
 
     <h3 id="editionsHeading">Sovereign Digital Editions (Instant Cloud Delivery)</h3>
     <div id="editionsList"></div>
@@ -445,7 +522,10 @@
     }
 
     function syncLanguage() {
-      document.getElementById('langBtn').textContent = lang === 'en' ? '日本語' : 'EN';
+      const nextLbl = lang === 'en' ? '日本語' : 'EN';
+      document.getElementById('langBtn').textContent = nextLbl;
+      const dLang = document.getElementById('drawerLangBtn');
+      if (dLang) dLang.textContent = nextLbl;
       document.getElementById('drMotto').textContent = lang === 'en'
         ? 'Our Guests Are Our Treasures · Hospitality Paramount'
         : 'すべてのお客様は私たちの宝物 · 最高のおもてなし';
@@ -453,19 +533,29 @@
         ? '<strong>⛩️ Honoring the People of Adachi City (足立区・青井の皆様へ):</strong><br />With deep respect and gratitude for the warmth, community spirit, and heritage of <strong>Aoi, Adachi-ku, Tokyo</strong> — celebrating the historic neighborhood <strong>Yotsuya Inari Shrine (四ツ家稲荷神社 · Sacred Kitsune Fox)</strong> at Aoi 2-15-14 and the flowing spirit of the <strong>Dragon Well Waterway (竜井堀 · Dragon 9)</strong>, just steps from Ice Plant Aoi!'
         : '<strong>⛩️ 足立区・青井の皆様へ心より敬意と感謝を込めて:</strong><br />東京・足立区青井の温かいコミュニティと歴史に感謝し、青井2丁目の<strong>四ツ家稲荷神社（お狐様）</strong>と地域を潤す<strong>竜井堀（龍神・Dragon 9）</strong>の精神を3D聖域として表現しました。足立区の皆様のご多幸とご繁栄をお祈りいたします。';
       document.getElementById('heroNote').innerHTML = lang === 'en'
-        ? '<strong>🌸 Ice Plant Aoi · Opened Aug 2025 (1.7K+ Followers):</strong><br />📍 <strong>2-21-11 Aoi, Adachi-ku, Tokyo</strong> (東京都足立区青井2-21-11)<br />🕚 <strong>11:00 – 19:00</strong> · Closed Tuesdays (火曜定休)<br />🍨 <strong>Menu:</strong> Shakes (シェイク) · Sundaes (サンデー) · Sodas (ソーダ) · Summer Kakigori (かき氷・夏季限定)<br /><br />Every sovereign digital edition collected below directly supports our independent Fluid Motion TV studio &amp; <strong>30 December Tokyo Family Reunion</strong>.'
-        : '<strong>🌸 Ice Plant Aoi · 2025年8月足立区青井にオープン！(フォロワー1.7K+):</strong><br />📍 <strong>東京都足立区青井2-21-11</strong><br />🕚 <strong>11:00〜19:00</strong> · 火曜定休<br />🍨 <strong>メニュー:</strong> シェイク・サンデー・ソーダ・かき氷（夏季限定）<br /><br />Fluid Motion TVのデジタル版収益は、12月30日の東京家族再会と独立クリエイティブ活動を直接サポートします。';
+        ? '<strong>🌸 Ice Plant Aoi · Opened Aug 2025 (1.7K+ Followers):</strong><br />📍 <strong>2-21-11 Aoi, Adachi-ku, Tokyo</strong> (東京都足立区青井2-21-11)<br />🕚 <strong>11:00 – 19:00</strong> · Closed Mondays &amp; Tuesdays (月曜・火曜定休)<br />🍨 <strong>Menu:</strong> Shakes (シェイク) · Sundaes (サンデー) · Sodas (ソーダ) · Summer Kakigori (かき氷・夏季限定)<br /><br />Every sovereign digital edition collected below directly supports our independent Fluid Motion TV studio &amp; <strong>30 December Tokyo Family Reunion</strong>.'
+        : '<strong>🌸 Ice Plant Aoi · 2025年8月足立区青井にオープン！(フォロワー1.7K+):</strong><br />📍 <strong>東京都足立区青井2-21-11</strong><br />🕚 <strong>11:00〜19:00</strong> · 月曜・火曜定休<br />🍨 <strong>メニュー:</strong> シェイク・サンデー・ソーダ・かき氷（夏季限定）<br /><br />Fluid Motion TVのデジタル版収益は、12月30日の東京家族再会と独立クリエイティブ活動を直接サポートします。';
+      document.getElementById('reelsHeading').textContent = lang === 'en'
+        ? '🎬 January in Adachi · Tim Dwen On-Location Facebook Reels'
+        : '🎬 1月・足立区青井 現地撮影リール（Tim Dwen Facebook）';
+      document.getElementById('reelsIntro').innerHTML = lang === 'en'
+        ? 'Filmed on location in <strong>Aoi, Adachi-ku, Tokyo</strong> this January at Ice Plant Aoi &amp; the Shrine of the Dragon (9) &amp; Fox. Watch directly on Facebook or pin any Facebook video/reel link below to play inside the Shrine!'
+        : '今年1月に<strong>東京・足立区青井</strong>（Ice Plant Aoi・四ツ家稲荷神社周辺）で撮影した現地Facebookリールです。Facebookで直接再生するか、URLを貼り付けて神社内で再生できます！';
       document.getElementById('editionsHeading').textContent = lang === 'en'
         ? 'Sovereign Digital Editions (Instant Cloud Delivery)'
         : 'デジタルコレクター版（クラウド即時対応）';
       updateCountdown();
       renderEditions();
+      if (window.__renderJanReels) window.__renderJanReels();
     }
 
-    document.getElementById('langBtn').onclick = () => {
+    const toggleLang = () => {
       lang = lang === 'en' ? 'ja' : 'en';
       syncLanguage();
     };
+    document.getElementById('langBtn').onclick = toggleLang;
+    const drawerLangBtn = document.getElementById('drawerLangBtn');
+    if (drawerLangBtn) drawerLangBtn.onclick = toggleLang;
 
     const drawer = document.getElementById('drawer');
     const openShop = () => drawer.classList.add('open');
@@ -694,6 +784,212 @@
     icePlant.add(iceHeart, iceHalo);
     scene.add(icePlant);
 
+    // === 5. 3D HOLOGRAPHIC JANUARY IN ADACHI VIDEO SHRINE TOTEM ===
+    const reelTotem = new THREE.Group();
+    reelTotem.position.set(4.5, -1.6, 3.0);
+    reelTotem.rotation.y = -0.52;
+    const totemBase = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.15, 0.36, 12), stoneMat);
+    totemBase.position.y = 0.18;
+    const totemPostL = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 3.5, 10), vermilionMat);
+    totemPostL.position.set(-1.35, 1.9, 0);
+    const totemPostR = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 3.5, 10), vermilionMat);
+    totemPostR.position.set(1.35, 1.9, 0);
+    const totemCap = new THREE.Mesh(new THREE.BoxGeometry(3.25, 0.2, 0.28), goldMat);
+    totemCap.position.set(0, 3.72, 0);
+
+    const holoCanvas = document.createElement('canvas');
+    holoCanvas.width = 512;
+    holoCanvas.height = 320;
+    const holoCtx = holoCanvas.getContext('2d');
+    const holoTex = new THREE.CanvasTexture(holoCanvas);
+    let activeReelLabel = 'JAN IN ADACHI · TIM DWEN ON LOCATION';
+
+    function paintHoloScreen(titleText) {
+      activeReelLabel = (titleText || 'JAN IN ADACHI · TIM DWEN ON LOCATION').slice(0, 42);
+      const grad = holoCtx.createLinearGradient(0, 0, 512, 320);
+      grad.addColorStop(0, '#07142b');
+      grad.addColorStop(0.5, '#170a2e');
+      grad.addColorStop(1, '#04252d');
+      holoCtx.fillStyle = grad;
+      holoCtx.fillRect(0, 0, 512, 320);
+
+      holoCtx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
+      for (let y = 0; y < 320; y += 10) {
+        holoCtx.beginPath(); holoCtx.moveTo(0, y); holoCtx.lineTo(512, y); holoCtx.stroke();
+      }
+      holoCtx.strokeStyle = '#fbbf24';
+      holoCtx.lineWidth = 6;
+      holoCtx.strokeRect(10, 10, 492, 300);
+
+      holoCtx.fillStyle = '#34d399';
+      holoCtx.font = 'bold 20px system-ui, sans-serif';
+      holoCtx.textAlign = 'center';
+      holoCtx.fillText('🎬 JANUARY IN ADACHI · TOKYO REELS', 256, 62);
+
+      holoCtx.fillStyle = '#fef3c7';
+      holoCtx.font = 'bold 22px system-ui, sans-serif';
+      holoCtx.fillText(activeReelLabel, 256, 126);
+
+      holoCtx.fillStyle = '#7dd3fc';
+      holoCtx.font = '18px system-ui, sans-serif';
+      holoCtx.fillText('Ice Plant Aoi · Yotsuya Inari Fox · Dragon (9)', 256, 174);
+
+      holoCtx.fillStyle = '#fbbf24';
+      holoCtx.font = 'bold 19px system-ui, sans-serif';
+      holoCtx.fillText('facebook.com/tim.dwen/reels', 256, 228);
+
+      holoCtx.fillStyle = '#f9a8d4';
+      holoCtx.font = '15px system-ui, sans-serif';
+      holoCtx.fillText('Closed Mon & Tue (月曜・火曜定休) · 11:00–19:00', 256, 274);
+      holoTex.needsUpdate = true;
+    }
+    paintHoloScreen(activeReelLabel);
+
+    const holoScreen = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.55, 1.62),
+      new THREE.MeshBasicMaterial({ map: holoTex, side: THREE.DoubleSide })
+    );
+    holoScreen.position.set(0, 2.25, 0.04);
+    const totemHalo = new THREE.Mesh(
+      new THREE.TorusGeometry(1.05, 0.025, 8, 48),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.7 })
+    );
+    totemHalo.rotation.x = Math.PI / 2;
+    totemHalo.position.y = 0.42;
+    reelTotem.add(totemBase, totemPostL, totemPostR, totemCap, holoScreen, totemHalo);
+    scene.add(reelTotem);
+
+    // === JANUARY IN ADACHI · FACEBOOK REELS MANIFEST + ZERO-TRACKER EMBED THEATER ===
+    const REEL_STORE_KEY = 'd9_adachi_fb_reels_v1';
+    let manifestReels = [
+      {
+        id: 'jan-adachi-hub',
+        titleEn: 'Tim Dwen · January On-Location Reels (Ice Plant Aoi & Adachi Shrine)',
+        titleJa: 'Tim Dwen · 1月足立区・Ice Plant Aoi＆神社現地リール集',
+        date: 'January · Adachi-ku, Tokyo',
+        url: 'https://www.facebook.com/tim.dwen/reels',
+        type: 'hub'
+      },
+      {
+        id: 'fmtv-fb-dispatch',
+        titleEn: 'Fluid Motion TV · Featured Facebook Dispatch (#fluidmotiontv)',
+        titleJa: 'Fluid Motion TV · 公式Facebookピックアップ動画',
+        date: 'Fluid Motion TV Archive',
+        url: 'https://www.facebook.com/share/p/19A7yZHZCF/',
+        type: 'post'
+      }
+    ];
+
+    function getPinnedReels() {
+      try {
+        const raw = localStorage.getItem(REEL_STORE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) { return []; }
+    }
+
+    function isSafeFacebookUrl(u) {
+      try {
+        const parsed = new URL(u);
+        return (parsed.protocol === 'https:' || parsed.protocol === 'http:') &&
+          /(^|\.)(facebook\.com|fb\.watch)$/i.test(parsed.hostname);
+      } catch (_) { return false; }
+    }
+
+    function openFbEmbed(url, title) {
+      const wrap = document.getElementById('fbEmbedWrap');
+      if (!wrap || !isSafeFacebookUrl(url)) return;
+      paintHoloScreen(title);
+      const pluginUrl = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&width=360`;
+      wrap.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 9px;background:rgba(15,23,42,0.95);font-size:11px;color:#fbbf24;">
+          <span>🎬 ${title.replace(/[<>&"]/g, '')}</span>
+          <button type="button" id="closeFbEmbedBtn" style="background:none;border:0;color:#fff;cursor:pointer;font-weight:700;">✕</button>
+        </div>
+        <iframe src="${pluginUrl}" width="100%" height="260" style="border:none;overflow:hidden;display:block;background:#000;" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+        <div style="padding:5px 9px;font-size:10px;color:#94a3b8;display:flex;justify-content:space-between;align-items:center;">
+          <span>On-demand official Facebook embed</span>
+          <a href="${url}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:700;">Open on Facebook ↗</a>
+        </div>
+      `;
+      wrap.classList.add('open');
+      const closeBtn = document.getElementById('closeFbEmbedBtn');
+      if (closeBtn) closeBtn.onclick = () => { wrap.innerHTML = ''; wrap.classList.remove('open'); };
+    }
+
+    function renderJanReels() {
+      const list = document.getElementById('janReelsList');
+      if (!list) return;
+      const combined = [...getPinnedReels(), ...manifestReels];
+      list.innerHTML = '';
+      combined.forEach((item) => {
+        const title = lang === 'en' ? (item.titleEn || item.title || 'January Adachi Reel') : (item.titleJa || item.titleEn || item.title || '1月足立区リール');
+        const isPlayableVideo = /facebook\.com\/(reel|watch|.*\/videos\/|share\/v\/)|fb\.watch/i.test(item.url);
+        const card = document.createElement('div');
+        card.className = 'reel-card';
+        card.innerHTML = `
+          <div class="reel-card-title">${title.replace(/[<>&"]/g, '')}</div>
+          <div class="reel-card-meta">${(item.date || 'January · Adachi-ku, Tokyo').replace(/[<>&"]/g, '')}</div>
+          <div class="reel-actions">
+            ${isPlayableVideo ? `<button type="button" class="pill gold reel-play-btn">${lang === 'en' ? '▶ Play in Shrine' : '▶ 神社内で再生'}</button>` : ''}
+            <a class="pill ice" href="${item.url}" target="_blank" rel="noopener noreferrer">${lang === 'en' ? '📘 Open on Facebook ↗' : '📘 Facebookで開く ↗'}</a>
+          </div>
+        `;
+        const playBtn = card.querySelector('.reel-play-btn');
+        if (playBtn) playBtn.onclick = () => openFbEmbed(item.url, title);
+        list.appendChild(card);
+      });
+    }
+
+    const pinForm = document.getElementById('pinReelForm');
+    if (pinForm) {
+      pinForm.onsubmit = (e) => {
+        e.preventDefault();
+        const urlIn = document.getElementById('pinReelUrl');
+        const titleIn = document.getElementById('pinReelTitle');
+        const st = document.getElementById('pinReelStatus');
+        const u = (urlIn.value || '').trim();
+        if (!isSafeFacebookUrl(u)) {
+          st.style.color = '#fda4af';
+          st.textContent = lang === 'en'
+            ? 'Please paste a valid facebook.com or fb.watch video/reel URL.'
+            : '有効な facebook.com または fb.watch の動画URLを貼り付けてください。';
+          return;
+        }
+        const label = (titleIn.value || '').trim() || 'January in Adachi · Ice Plant Aoi & Shrine Reel';
+        const pinned = getPinnedReels();
+        pinned.unshift({
+          id: 'pin-' + Date.now(),
+          titleEn: label,
+          titleJa: label,
+          date: 'Pinned · January Adachi Video',
+          url: u,
+          type: 'pinned'
+        });
+        try { localStorage.setItem(REEL_STORE_KEY, JSON.stringify(pinned.slice(0, 12))); } catch (_) {}
+        urlIn.value = '';
+        titleIn.value = '';
+        st.style.color = '#34d399';
+        st.textContent = lang === 'en' ? '✓ Pinned to your Shrine Hologram & ready to play!' : '✓ 3D神社ホログラムにピン留めしました！';
+        window.__renderJanReels = renderJanReels;
+    renderJanReels();
+        openFbEmbed(u, label);
+      };
+    }
+
+    fetch('./adachi-january-videos.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.reels) && data.reels.length) {
+          manifestReels = data.reels;
+          window.__renderJanReels = renderJanReels;
+    renderJanReels();
+        }
+      })
+      .catch(() => {});
+    window.__renderJanReels = renderJanReels;
+    renderJanReels();
+
     // 432 Falling Sakura Petals & Golden Blessings
     const petalCount = 432;
     const pPos = new Float32Array(petalCount * 3);
@@ -750,7 +1046,8 @@
       sanctuary: { pos: new THREE.Vector3(0, 4.6, 14.5), look: new THREE.Vector3(0, 2.2, -3.5) },
       foxes: { pos: new THREE.Vector3(0, 1.9, 5.2), look: new THREE.Vector3(0, 0.9, -0.8) },
       dragon: { pos: new THREE.Vector3(0, 6.8, 6.2), look: new THREE.Vector3(0, 6.6, -5.5) },
-      crystal: { pos: new THREE.Vector3(0, 2.2, 8.8), look: new THREE.Vector3(0, 0.0, 4.2) }
+      crystal: { pos: new THREE.Vector3(0, 2.2, 8.8), look: new THREE.Vector3(0, 0.0, 4.2) },
+      reels: { pos: new THREE.Vector3(2.3, 1.75, 9.6), look: new THREE.Vector3(4.5, 0.75, 3.0) }
     };
     let camGoal = VIEWS.sanctuary.pos.clone();
     let lookGoal = VIEWS.sanctuary.look.clone();
@@ -819,11 +1116,13 @@
       });
       suzuBell.rotation.z = blessingSurge > 0.05 ? Math.sin(t * 24) * blessingSurge * 0.5 : 0;
 
-      // Ice Plant Blossom
+      // Ice Plant Blossom & January Adachi Holo Totem
       icePlant.rotation.y = t * 0.3;
       icePlant.position.y = -0.2 + Math.sin(t * 1.4) * 0.14;
       iceHeart.rotation.y = -t * 0.9;
       iceHalo.rotation.z = t * 0.35;
+      totemHalo.rotation.z = -t * 0.45;
+      holoScreen.position.y = 2.25 + Math.sin(t * 1.8) * 0.06;
 
       // Water & Sakura
       for (let i = 0; i < wPos.count; i++) {
