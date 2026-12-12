@@ -1,5 +1,5 @@
 /* Fluid Motion TV — Cloud-First Ultra-Fluid Service Worker (Zero External Dependencies) */
-const CACHE_NAME = 'fmtv-cloud-v3';
+const CACHE_NAME = 'fmtv-cloud-v4';
 const CORE_SHELL = [
   './',
   './index.html',
@@ -16,7 +16,8 @@ const CORE_SHELL = [
   './stratamesh-snapshot.json',
   './ledger-snapshot.json',
   './constellation-public.json',
-  './js/three.module.js'
+  './js/three.module.js',
+  './js/super-puff-companion.js'
 ];
 
 self.addEventListener('install', (event) => {
