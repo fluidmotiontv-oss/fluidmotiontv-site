@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fluid Motion TV · Portal Navigator</title>
+  <script>
+    (function () {
+      var p = location.pathname.toLowerCase().replace(/\/+$/, '');
+      var map = {
+        '/super-puff': '/super-puff-stage.html',
+        '/superpuff': '/super-puff-stage.html',
+        '/puff': '/super-puff-stage.html',
+        '/radio': '/wwdws-radio.html',
+        '/wwdws': '/wwdws-radio.html',
+        '/flowtouch': '/webgl.html',
+        '/mall': '/webgl.html',
+        '/shop': '/webgl.html',
+        '/xmas': '/xmas-packs.html',
+        '/cinema': '/holo-cinema.html',
+        '/youtube': '/holo-cinema.html',
+        '/videos': '/holo-cinema.html',
+        '/flow': '/infinity-flow.html',
+        '/carousel': '/infinity-flow.html',
+        '/mountain': '/science-mountain.html',
+        '/science': '/science-mountain.html',
+        '/highway': '/constellation.html',
+        '/books': '/aetheria.html',
+        '/vault': '/deniro9.html'
+      };
+      if (map[p]) {
+        location.replace(map[p] + location.search + location.hash);
+      }
+    })();
+  </script>
+  <style>
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: radial-gradient(circle at top, #0a1936, #020612 70%);
+      color: #eef8ff; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      padding: 20px; text-align: center;
+    }
+    .card {
+      max-width: 560px; width: 100%; padding: 26px 22px; border-radius: 20px;
+      background: rgba(5, 14, 34, 0.82); border: 1px solid rgba(0, 240, 255, 0.36);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    }
+    .motto { font-size: 11px; letter-spacing: 0.14em; color: #fbbf24; font-weight: 800; text-transform: uppercase; }
+    h1 { margin: 10px 0 8px; font-size: 24px; color: #00f0ff; }
+    p { font-size: 13.5px; color: #93b4d2; line-height: 1.55; margin-bottom: 18px; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    a {
+      padding: 9px 14px; border-radius: 999px; text-decoration: none;
+      background: rgba(14, 165, 233, 0.16); border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #eef8ff; font-size: 12.5px; font-weight: 800;
+    }
+    a.gold { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #08101c; border-color: #fbbf24; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="motto">Our Guests Are Our Treasures · Hospitality Paramount</div>
+    <h1>Welcome to Fluid Motion TV</h1>
+    <p>That exact portal link moved — choose any live 3D world below to jump right in:</p>
+    <div class="links">
+      <a class="gold" href="/constellation.html">✨ Constellation Highway</a>
+      <a href="/infinity-flow.html">🎲 InfinityFlow Carousel</a>
+      <a href="/holo-cinema.html">📺 @fmtvdragon9 Cinema</a>
+      <a href="/super-puff-stage.html">👑 Super Puff Stage</a>
+      <a href="/science-mountain.html">🌋 Science Mountain</a>
+      <a href="/webgl.html">🌊 FlowTouch 3D Mall</a>
+      <a href="/aetheria.html">📚 Aetheria 3D Books</a>
+      <a href="/deniro9.html">🪙 Deniro 9 Vault</a>
+      <a href="/index.html">🏠 Home 3D</a>
+    </div>
+  </main>
+</body>
+</html>
