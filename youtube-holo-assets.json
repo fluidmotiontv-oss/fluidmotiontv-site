@@ -1,0 +1,88 @@
+{
+  "schema": "dragon9.youtube.holo-smart-objects.v1",
+  "brand": "Fluid Motion TV",
+  "motto": "Our Guests Are Our Treasures \u00b7 Hospitality Paramount",
+  "channelHandle": "@fmtvdragon9",
+  "channelId": "UC24qBNOqMFxWt4ZvVPXvp_A",
+  "channelUrl": "https://www.youtube.com/@fmtvdragon9",
+  "paypalBusiness": "fluidmotion.tv@gmail.com",
+  "ingestedAt": "2026-12-12T08:07:00.907985+00:00",
+  "totalSmartObjects": 3,
+  "smartObjects": [
+    {
+      "smartObjectId": "D9-HOLO-YT-01",
+      "videoId": "NnAnnGkwK2Y",
+      "channel": "@fmtvdragon9",
+      "title": "Dragon9 lifts off",
+      "description": "Official Fluid Motion TV holographic broadcast from @fmtvdragon9 \u2014 processed as an interactive 3D Smart Object.",
+      "durationSec": 191,
+      "durationLabel": "3:11",
+      "uploadDate": "2026-08-17",
+      "viewCount": 18,
+      "watchUrl": "https://www.youtube.com/watch?v=NnAnnGkwK2Y",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/NnAnnGkwK2Y?rel=0&modestbranding=1",
+      "localTexture": "./gallery/yt-NnAnnGkwK2Y.jpg",
+      "hologramGeometry": "floating-cinema-monolith",
+      "harmonicHz": 432,
+      "accentColor": "#00f0ff",
+      "orbitPos": [
+        0.0,
+        2.1,
+        -6.2
+      ],
+      "collectorTierUSD": 9,
+      "deniro9Reward": 81,
+      "sha256": "340fc15a54dadce2507ad444d0f121fe5cfa5bf6e75f27d63c803501d31f35d5"
+    },
+    {
+      "smartObjectId": "D9-HOLO-YT-02",
+      "videoId": "gJ6SIrF9-ig",
+      "channel": "@fmtvdragon9",
+      "title": "The Process",
+      "description": "Welcome to FluidmotionTV\u2014the official platform for the Dragon 9 Protocol, high-production coastal media, original audio soundscapes, and alternative temporal frameworks.\n\nReallocating the 1,440-minute day into 54-minute cycles, 18-minute apex pauses, and uncompressed creative motion. All visual, music, and media conten",
+      "durationSec": 38,
+      "durationLabel": "0:38",
+      "uploadDate": "2026-08-10",
+      "viewCount": 12,
+      "watchUrl": "https://www.youtube.com/watch?v=gJ6SIrF9-ig",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/gJ6SIrF9-ig?rel=0&modestbranding=1",
+      "localTexture": "./gallery/yt-gJ6SIrF9-ig.jpg",
+      "hologramGeometry": "orbital-prism-screen",
+      "harmonicHz": 528,
+      "accentColor": "#fbbf24",
+      "orbitPos": [
+        5.37,
+        2.75,
+        3.1
+      ],
+      "collectorTierUSD": 18,
+      "deniro9Reward": 162,
+      "sha256": "e65fd027b1bd0c01bbf5a110fb6ae4cb0d23733684f182f6801f28c9f3e5b2b0"
+    },
+    {
+      "smartObjectId": "D9-HOLO-YT-03",
+      "videoId": "kSWk31DQFcs",
+      "channel": "@fmtvdragon9",
+      "title": "Dragon9 FMTV Create",
+      "description": "The future is here",
+      "durationSec": 20,
+      "durationLabel": "0:20",
+      "uploadDate": "2026-08-10",
+      "viewCount": 8,
+      "watchUrl": "https://www.youtube.com/watch?v=kSWk31DQFcs",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/kSWk31DQFcs?rel=0&modestbranding=1",
+      "localTexture": "./gallery/yt-kSWk31DQFcs.jpg",
+      "hologramGeometry": "wave-projector-totem",
+      "harmonicHz": 432,
+      "accentColor": "#34d399",
+      "orbitPos": [
+        -5.37,
+        2.1,
+        3.1
+      ],
+      "collectorTierUSD": 27,
+      "deniro9Reward": 243,
+      "sha256": "25896bb2afb1057486c3673a4c36bc9ccd11c912fca1ece9248cb2164aceb855"
+    }
+  ]
+}

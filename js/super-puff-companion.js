@@ -93,6 +93,7 @@ const PHRASES = [
 
 function getPageTip() {
   const p = location.pathname.toLowerCase();
+  if (p.includes('holo-cinema')) return 'You are in the @fmtvdragon9 Holographic Smart Cinema — tap any floating 3D video monolith to fly up and stream it live!';
   if (p.includes('constellation')) return 'You are on the Constellation 3D Highway — tap any glowing Star-District orb or bottom pill to fly straight to that world!';
   if (p.includes('science-mountain')) return 'You are at Science-Fact Mountain — tap Matariki, Taupō Lights, 432/528 Hz, or Coastal Physics beacons to inspect live science-fact holograms.';
   if (p.includes('super-puff')) return 'You are on Wrapper King Super Puff’s 3D Stage — hit 💸 Chaa-Ching$, 🌀 PsyBAAHAHA, or 🎬 VDO4N6 GNGSTA and crank Raw Power!';
@@ -400,6 +401,7 @@ function mountCompanion() {
           <a class="sp-btn" href="./aetheria.html">📚 Aetheria</a>
           <a class="sp-btn" href="./science-mountain.html">🌋 Science Mtn</a>
           <a class="sp-btn" href="./wwdws-radio.html">📻 Radio</a>
+          <a class="sp-btn" href="./holo-cinema.html">📺 Holo Cinema</a>
           <a class="sp-btn gold" href="./super-puff-stage.html">👑 3D Dance Stage</a>
         </div>
       `;
