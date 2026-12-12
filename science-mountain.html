@@ -64,6 +64,13 @@
     }
     .pill:hover, .pill.active { border-color: var(--emerald); color: var(--emerald); }
     .pill.gold { border-color: rgba(251, 191, 36, 0.65); color: var(--gold); }
+    .show-xs { display: none; }
+    @media (max-width: 520px) {
+      .topbar { left: 8px; right: 8px; gap: 5px; }
+      .pill { padding: 6px 9px; font-size: 11px; }
+      .hide-xs { display: none; }
+      .show-xs { display: inline; }
+    }
     .dock {
       position: fixed;
       left: 12px;
@@ -147,11 +154,11 @@
   <canvas id="stage" aria-label="Science-Fact Mountain Holographic Observatory"></canvas>
 
   <header class="topbar">
-    <a class="pill" href="./constellation.html">← Constellation</a>
-    <div style="display:flex;gap:6px;align-items:center;">
-      <span class="pill gold" id="d9Clock">D9 · 432Hz</span>
+    <a class="pill" href="./constellation.html">← <span class="hide-xs">Constellation</span><span class="show-xs">Highway</span></a>
+    <div style="display:flex;gap:5px;align-items:center;">
+      <span class="pill gold" id="d9Clock">D9</span>
       <button type="button" class="pill" id="langBtn">日本語</button>
-      <button type="button" class="pill" id="menuBtn">☰ Observatory</button>
+      <button type="button" class="pill" id="menuBtn">☰<span class="hide-xs"> Observatory</span></button>
     </div>
   </header>
 
@@ -275,13 +282,15 @@
     function tickClock() {
       const now = new Date();
       const m = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
-      if (m >= 1431 || m < 9) clockEl.textContent = 'MIDNIGHT APEX · 528Hz';
-      else if (m >= 711 && m < 729) clockEl.textContent = 'MIDDAY APEX · 528Hz';
+      if (m >= 1431 || m < 9) clockEl.textContent = window.innerWidth < 520 ? 'APEX 528Hz' : 'MIDNIGHT APEX · 528Hz';
+      else if (m >= 711 && m < 729) clockEl.textContent = window.innerWidth < 520 ? 'APEX 528Hz' : 'MIDDAY APEX · 528Hz';
       else {
         const eff = m < 711 ? m - 9 : m - 27;
         const hr = Math.floor(eff / 54) + 1;
         const mn = Math.floor(eff % 54);
-        clockEl.textContent = `D9 H${String(hr).padStart(2, '0')}:${String(mn).padStart(2, '0')} · 432Hz`;
+        clockEl.textContent = window.innerWidth < 520
+          ? `D9 H${String(hr).padStart(2, '0')}:${String(mn).padStart(2, '0')}`
+          : `D9 H${String(hr).padStart(2, '0')}:${String(mn).padStart(2, '0')} · 432Hz`;
       }
     }
     tickClock();
