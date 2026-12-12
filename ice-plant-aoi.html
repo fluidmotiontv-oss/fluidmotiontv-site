@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Ice Plant Aoi × Dragon 9 Shrine · Tokyo 3D Boutique · Fluid Motion TV</title>
-  <meta name="description" content="Ice Plant Aoi (2-21-11 Aoi, Adachi-ku, Tokyo · 11:00–19:00, Closed Tue) × Dragon 9 Shrine — Shakes, Sundaes, Craft Sodas & Summer Kakigori, plus Fluid Motion TV 3D Boutique." />
-  <meta property="og:title" content="Ice Plant Aoi × Dragon 9 Shrine · Tokyo 3D Boutique" />
-  <meta property="og:description" content="Explore the 3D Tokyo Sakura & Bioluminescent Ice Plant Sanctuary and collect sovereign digital editions ($9–$270 USD)." />
+  <title>Adachi City · Shrine of the Dragon (9) &amp; Sacred Fox · Ice Plant Aoi Tokyo</title>
+  <meta name="description" content="Honoring the people of Adachi City (足立区青井) — 3D Shrine of the Dragon (9) & Sacred Inari Fox beside Ice Plant Aoi (2-21-11 Aoi, Adachi-ku, Tokyo)." />
+  <meta property="og:title" content="Adachi City · Shrine of the Dragon (9) & Sacred Fox · Ice Plant Aoi" />
+  <meta property="og:description" content="A heartfelt 3D holographic tribute to Adachi City, Aoi 2-chome, the Sacred Inari Fox & Dragon (9) — featuring Ice Plant Aoi Tokyo & Fluid Motion TV." />
   <style>
     :root {
-      --bg: #050816;
-      --glass: rgba(8, 13, 30, 0.78);
-      --border: rgba(244, 114, 182, 0.38);
+      --bg: #050714;
+      --glass: rgba(10, 11, 28, 0.8);
+      --border: rgba(244, 63, 94, 0.44);
       --sakura: #f9a8d4;
-      --crimson: #f43f5e;
+      --vermilion: #f43f5e;
       --gold: #fbbf24;
       --ice: #38bdf8;
       --emerald: #34d399;
@@ -67,13 +67,14 @@
       white-space: nowrap;
       flex: 0 0 auto;
     }
-    .pill:hover, .pill.active { border-color: var(--sakura); color: var(--sakura); }
+    .pill:hover, .pill.active { border-color: var(--gold); color: var(--gold); }
     .pill.gold {
-      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      background: linear-gradient(135deg, #d97706, #fbbf24);
       color: #08101c;
       border-color: #fbbf24;
     }
     .pill.ice { border-color: rgba(56, 189, 248, 0.72); color: #7dd3fc; }
+    .pill.emerald { border-color: rgba(52, 211, 153, 0.75); color: #34d399; }
     .show-xs { display: none; }
     @media (max-width: 520px) {
       .topbar { left: 8px; right: 8px; gap: 5px; }
@@ -88,19 +89,40 @@
       transform: translateX(-50%);
       z-index: 15;
       pointer-events: none;
-      max-width: min(92vw, 540px);
+      max-width: min(92vw, 580px);
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(10, 12, 30, 0.72);
-      border: 1px solid rgba(251, 191, 36, 0.38);
+      background: rgba(14, 10, 28, 0.78);
+      border: 1px solid rgba(251, 191, 36, 0.48);
       backdrop-filter: blur(10px);
       font-size: 11.5px;
       color: #fde68a;
-      font-weight: 700;
+      font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      text-align: center;
     }
+    .blessing-toast {
+      position: fixed;
+      top: max(88px, calc(env(safe-area-inset-top) + 80px));
+      left: 50%;
+      transform: translateX(-50%) scale(0.95);
+      z-index: 18;
+      pointer-events: none;
+      max-width: min(92vw, 520px);
+      padding: 8px 16px;
+      border-radius: 14px;
+      background: rgba(15, 8, 28, 0.9);
+      border: 1px solid rgba(251, 191, 36, 0.78);
+      color: #fef3c7;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .blessing-toast.show { opacity: 1; transform: translateX(-50%) scale(1); }
     .dock {
       position: fixed;
       left: 10px;
@@ -126,9 +148,9 @@
       top: 0;
       right: 0;
       bottom: 0;
-      width: min(410px, 94vw);
-      z-index: 45;
-      background: rgba(7, 10, 26, 0.96);
+      width: min(415px, 94vw);
+      z-index: 75;
+      background: rgba(7, 9, 24, 0.96);
       border-left: 1px solid var(--border);
       backdrop-filter: blur(20px);
       padding: 18px 16px 28px;
@@ -144,11 +166,21 @@
       color: var(--sakura);
       margin: 16px 0 8px;
     }
+    .tribute-box {
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(244, 63, 94, 0.18), rgba(251, 191, 36, 0.12));
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      font-size: 12.2px;
+      line-height: 1.6;
+      color: #fef3c7;
+      margin-top: 10px;
+    }
     .hero-note {
       padding: 12px 13px;
       border-radius: 14px;
-      background: linear-gradient(135deg, rgba(244, 63, 94, 0.16), rgba(56, 189, 248, 0.14));
-      border: 1px solid rgba(249, 168, 212, 0.36);
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.14), rgba(56, 189, 248, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.36);
       font-size: 12.2px;
       line-height: 1.55;
       color: #f1f5f9;
@@ -166,12 +198,7 @@
       background: linear-gradient(155deg, rgba(251, 191, 36, 0.12), rgba(15, 23, 42, 0.9));
       box-shadow: 0 0 24px rgba(251, 191, 36, 0.14);
     }
-    .ed-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-    }
+    .ed-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
     .ed-title { font-size: 13.5px; font-weight: 900; color: #fff; }
     .ed-price { font-size: 14px; font-weight: 900; color: var(--gold); white-space: nowrap; }
     .ed-badge {
@@ -183,12 +210,7 @@
       color: #34d399;
       margin: 3px 0 6px;
     }
-    .ed-list {
-      margin: 0 0 10px 16px;
-      font-size: 11.8px;
-      line-height: 1.5;
-      color: var(--muted);
-    }
+    .ed-list { margin: 0 0 10px 16px; font-size: 11.8px; line-height: 1.5; color: var(--muted); }
     .buy-btn {
       display: block;
       width: 100%;
@@ -216,61 +238,66 @@
       line-height: 1.55;
       color: #a7f3d0;
     }
-    .share-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
+    .share-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
   </style>
 </head>
 <body>
-  <canvas id="stage" aria-label="Ice Plant Aoi Tokyo Dragon 9 Shrine 3D Sanctuary"></canvas>
+  <canvas id="stage" aria-label="Adachi City Shrine of the Dragon 9 and Sacred Fox with Ice Plant Aoi"></canvas>
 
   <header class="topbar">
     <a class="pill" href="./index.html">← <span class="hide-xs">Fluid Motion TV</span><span class="show-xs">Home</span></a>
     <div style="display:flex;gap:5px;align-items:center;">
       <button type="button" class="pill" id="langBtn">日本語</button>
-      <button type="button" class="pill gold" id="openShopTopBtn">🛍️ <span class="hide-xs">Tokyo Editions ($9+)</span><span class="show-xs">Shop $9+</span></button>
+      <button type="button" class="pill gold" id="openShopTopBtn">🛍️ <span class="hide-xs">Adachi &amp; Aoi ($9+)</span><span class="show-xs">Shop $9+</span></button>
     </div>
   </header>
 
   <div class="ribbon" id="ribbonText">
-    🌸 Ice Plant Aoi · 足立区青井2-21-11 · 11:00–19:00 (火曜定休) · <span id="countdownEl">30 Dec Reunion</span>
+    ⛩️ 足立区青井 · Shrine of the Dragon (9) &amp; Sacred Fox · Ice Plant Aoi · <span id="countdownEl">30 Dec Reunion</span>
+  </div>
+
+  <div class="blessing-toast" id="blessingToast">
+    🔔 龍神と稲荷狐の祝福 — Deep respect &amp; prosperity to the people of Adachi City (足立区の皆様へ)!
   </div>
 
   <div class="dock">
-    <nav class="pill-row" id="camPills" aria-label="Ice Plant Aoi 3D Sanctuary Views">
-      <button type="button" class="pill active" data-view="sanctuary">⛩️ Shrine &amp; Garden</button>
-      <button type="button" class="pill ice" data-view="crystal">❄️ Ice Plant Crystal</button>
-      <button type="button" class="pill" data-view="shrine">🏮 Dragon 9 Torii</button>
-      <button type="button" class="pill gold" id="openShopDockBtn">🛍️ Collect Editions</button>
-      <a class="pill" href="https://www.instagram.com/ice_plant_aoi/" target="_blank" rel="noopener">📸 @ice_plant_aoi</a>
+    <nav class="pill-row" id="camPills" aria-label="Adachi Shrine 3D Sanctuary Views">
+      <button type="button" class="pill active" data-view="sanctuary">⛩️ Adachi Shrine</button>
+      <button type="button" class="pill" data-view="foxes">🦊 Sacred Foxes</button>
+      <button type="button" class="pill emerald" data-view="dragon">🐉 Dragon (9)</button>
+      <button type="button" class="pill ice" data-view="crystal">❄️ Ice Plant Aoi</button>
+      <button type="button" class="pill gold" id="ringBellDockBtn">🔔 Ring Bell</button>
+      <button type="button" class="pill" id="openShopDockBtn">🛍️ Editions</button>
     </nav>
   </div>
 
-  <aside class="drawer" id="drawer" aria-label="Ice Plant Aoi Boutique and Digital Storefront">
+  <aside class="drawer" id="drawer" aria-label="Adachi City Tribute and Ice Plant Aoi Boutique">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
       <div>
-        <strong style="color:#f9a8d4;letter-spacing:0.06em;font-size:15px;" id="drTitle">🌸 ICE PLANT AOI × DRAGON 9</strong>
-        <div style="font-size:10.5px;color:#fbbf24;margin-top:3px;" id="drMotto">Our Guests Are Our Treasures · Hospitality Paramount</div>
+        <strong style="color:#fbbf24;letter-spacing:0.06em;font-size:14.5px;" id="drTitle">⛩️ ADACHI CITY · DRAGON (9) &amp; FOX SHRINE</strong>
+        <div style="font-size:10.5px;color:#34d399;margin-top:3px;" id="drMotto">Our Guests Are Our Treasures · Hospitality Paramount</div>
       </div>
       <button type="button" class="pill" id="closeDrawerBtn">✕</button>
     </div>
 
+    <div class="tribute-box" id="tributeBox">
+      <strong>⛩️ Honoring the People of Adachi City (足立区・青井の皆様へ):</strong><br />
+      With deep respect and gratitude for the warmth, community spirit, and heritage of <strong>Aoi, Adachi-ku, Tokyo</strong> — celebrating the historic neighborhood <strong>Yotsuya Inari Shrine (四ツ家稲荷神社 · Sacred Kitsune Fox)</strong> at Aoi 2-15-14 and the flowing spirit of the <strong>Dragon Well Waterway (竜井堀 · Dragon 9)</strong>, just steps from Ice Plant Aoi!
+    </div>
+
     <div class="hero-note" id="heroNote">
-      <strong>Ice Plant Aoi · Opened Aug 2025 (1.7K+ Followers):</strong><br />
-      📍 <strong>2-21-11 Aoi, Adachi-ku, Tokyo</strong> (東京都足立区青井2-21-11 · meters from Dragon 9 Shrine)<br />
+      <strong>🌸 Ice Plant Aoi · Opened Aug 2025 (1.7K+ Followers):</strong><br />
+      📍 <strong>2-21-11 Aoi, Adachi-ku, Tokyo</strong> (東京都足立区青井2-21-11)<br />
       🕚 <strong>11:00 – 19:00</strong> · Closed Tuesdays (火曜定休)<br />
       🍨 <strong>Menu:</strong> Shakes (シェイク) · Sundaes (サンデー) · Sodas (ソーダ) · Summer Kakigori (かき氷・夏季限定)<br /><br />
-      Every sovereign digital edition collected below directly supports our independent Fluid Motion TV studio &amp; <strong>30 December Tokyo Family Reunion</strong> — instant PayPal / Card checkout worldwide.
+      Every sovereign digital edition collected below directly supports our independent Fluid Motion TV studio &amp; <strong>30 December Tokyo Family Reunion</strong>.
     </div>
 
     <div class="share-row">
       <a class="pill ice" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B6%B3%E7%AB%8B%E5%8C%BA%E9%9D%92%E4%BA%952-21-11" target="_blank" rel="noopener">📍 Google Maps</a>
       <a class="pill" href="https://www.instagram.com/ice_plant_aoi/" target="_blank" rel="noopener">📸 @ice_plant_aoi (1.7K+)</a>
       <button type="button" class="pill ice" id="copyLinkBtn">🔗 Copy Link</button>
-      <button type="button" class="pill" id="chime528Btn">🔔 528Hz Bell</button>
+      <button type="button" class="pill gold" id="chime528Btn">🔔 528Hz Suzu Bell</button>
     </div>
 
     <h3 id="editionsHeading">Sovereign Digital Editions (Instant Cloud Delivery)</h3>
@@ -285,11 +312,10 @@
 
     <h3>Explore More 3D Worlds</h3>
     <div style="display:flex;flex-wrap:wrap;gap:6px;">
+      <a class="pill" href="./super-puff-avatar.html">🐉 Dragon Avatar</a>
+      <a class="pill" href="./fluid-motion-future-3d.html">📖 Future 3D Book</a>
       <a class="pill" href="./constellation.html">✨ Highway</a>
-      <a class="pill" href="./aetheria.html">📚 Aetheria Books</a>
-      <a class="pill" href="./xmas-packs.html">🎄 Xmas Packs</a>
-      <a class="pill" href="./infinity-flow.html">🎲 InfinityFlow</a>
-      <a class="pill" href="./super-puff-stage.html">👑 Super Puff</a>
+      <a class="pill" href="./sovereign-vault.html">🏦 Swiss Vault</a>
     </div>
   </aside>
 
@@ -306,17 +332,17 @@
         price: 9,
         badgeEn: 'ENTRY GIFT · +81 D9 REWARD',
         badgeJa: 'ギフト版 · +81 D9特典',
-        titleEn: 'Ice Plant Aoi Tokyo Winter Postcard + Super Puff 3D Book',
-        titleJa: 'Ice Plant Aoi 東京ウィンターデジタル画集 + Super Puff 3Dブック',
+        titleEn: 'Adachi Shrine & Ice Plant Aoi Winter Folio + Super Puff 3D Book',
+        titleJa: '足立区青井・龍と狐の神社記念 + Super Puff 3Dブック',
         itemsEn: [
           'Super Puff Tells the Time: It’s Dragon 9 (3D Storybook + PDF)',
-          'Distinguished Thoughts Pocket Primer by Dr. Agonine',
+          'The Fluid Motion of the Future — Official Digital eBook',
           'High-Res Tokyo × West Coast NZ Holographic Wallpaper Pack'
         ],
         itemsJa: [
           'Super Puff 3D絵本 & PDF版',
-          'Dr. Agonine デジタル小冊子',
-          '東京 × NZ西海岸 高解像度アート壁紙パック'
+          '『The Fluid Motion of the Future』公式デジタル書籍',
+          '東京・足立区 × NZ西海岸 高解像度アート壁紙パック'
         ],
         featured: false
       },
@@ -345,7 +371,7 @@
         titleEn: 'Complete Fluid Motion TV × Ice Plant Aoi Sovereign Bundle',
         titleJa: 'Fluid Motion TV × Ice Plant Aoi コンプリート・バンドル',
         itemsEn: [
-          'ALL 5 Dr. Agonine Digital Books (Distinguished Thoughts, Future, Angles & Daemons, Clock Handbook, The Augmentum)',
+          'ALL 5 Dr. Agonine Digital Books (Future, Distinguished Thoughts, Angles & Daemons, Clock Handbook, The Augmentum)',
           'ALL 13 4K Visual Plates + 432Hz/528Hz Digital Audio Masters',
           'Priority Guest Concierge Delivery + 486 Deniro 9 Vault Credit'
         ],
@@ -360,8 +386,8 @@
         price: 270,
         badgeEn: 'PATRON TIER · +2,430 D9 REWARD',
         badgeJa: 'パトロン特別版 · +2,430 D9特典',
-        titleEn: 'Dragon 9 Shrine × Ice Plant Aoi Founder Patron Edition',
-        titleJa: 'ドラゴン9神社 × Ice Plant Aoi パトロン特別版',
+        titleEn: 'Adachi Dragon (9) & Sacred Fox Shrine Patron Edition',
+        titleJa: '足立区・龍神と稲荷狐 パトロン特別版',
         itemsEn: [
           'Every Fluid Motion TV Digital Book, 3D Edition & Curated Visual Archive',
           'Permanent Founder Hospitality Credit in the Constellation World Mall',
@@ -370,7 +396,7 @@
         itemsJa: [
           'Fluid Motion TV全デジタル書籍・3Dアートアーカイブ',
           'Constellationワールドモールへのファウンダー記念クレジット',
-          '東京＆ニュージーランド西海岸からの特別感謝メッセージ'
+          '東京・足立区＆ニュージーランド西海岸からの特別感謝メッセージ'
         ],
         featured: false
       }
@@ -378,22 +404,20 @@
 
     let lang = 'en';
 
-    // Countdown to 30 December Tokyo Reunion
     function updateCountdown() {
       const now = new Date();
       const target = new Date(now.getFullYear(), 11, 30, 0, 0, 0);
-      const diffMs = target - now;
-      const days = Math.max(0, Math.ceil(diffMs / 86400000));
+      const days = Math.max(0, Math.ceil((target - now) / 86400000));
       const el = document.getElementById('countdownEl');
       if (el) {
         el.textContent = lang === 'en'
-          ? (days > 0 ? `${days} days to 30 Dec Tokyo Reunion` : 'Tokyo Reunion Live!')
-          : (days > 0 ? `12月30日 東京再会まであと${days}日` : '東京再会ライブ！');
+          ? (days > 0 ? `${days}d to 30 Dec Tokyo` : 'Tokyo Reunion Live!')
+          : (days > 0 ? `12/30まであと${days}日` : '東京再会ライブ！');
       }
     }
 
     function buildPayPalUrl(title, usd) {
-      return `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(PAYPAL)}&item_name=${encodeURIComponent(`Ice Plant Aoi x Fluid Motion TV: ${title} ($${usd} USD)`)}&amount=${usd}&currency_code=USD&no_shipping=1&notify_url=${encodeURIComponent(IPN)}&return=${encodeURIComponent(RET)}&cancel_return=${encodeURIComponent(CANCEL)}`;
+      return `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(PAYPAL)}&item_name=${encodeURIComponent(`Ice Plant Aoi Adachi Shrine x Fluid Motion TV: ${title} ($${usd} USD)`)}&amount=${usd}&currency_code=USD&no_shipping=1&notify_url=${encodeURIComponent(IPN)}&return=${encodeURIComponent(RET)}&cancel_return=${encodeURIComponent(CANCEL)}`;
     }
 
     function renderEditions() {
@@ -425,9 +449,12 @@
       document.getElementById('drMotto').textContent = lang === 'en'
         ? 'Our Guests Are Our Treasures · Hospitality Paramount'
         : 'すべてのお客様は私たちの宝物 · 最高のおもてなし';
+      document.getElementById('tributeBox').innerHTML = lang === 'en'
+        ? '<strong>⛩️ Honoring the People of Adachi City (足立区・青井の皆様へ):</strong><br />With deep respect and gratitude for the warmth, community spirit, and heritage of <strong>Aoi, Adachi-ku, Tokyo</strong> — celebrating the historic neighborhood <strong>Yotsuya Inari Shrine (四ツ家稲荷神社 · Sacred Kitsune Fox)</strong> at Aoi 2-15-14 and the flowing spirit of the <strong>Dragon Well Waterway (竜井堀 · Dragon 9)</strong>, just steps from Ice Plant Aoi!'
+        : '<strong>⛩️ 足立区・青井の皆様へ心より敬意と感謝を込めて:</strong><br />東京・足立区青井の温かいコミュニティと歴史に感謝し、青井2丁目の<strong>四ツ家稲荷神社（お狐様）</strong>と地域を潤す<strong>竜井堀（龍神・Dragon 9）</strong>の精神を3D聖域として表現しました。足立区の皆様のご多幸とご繁栄をお祈りいたします。';
       document.getElementById('heroNote').innerHTML = lang === 'en'
-        ? '<strong>Ice Plant Aoi · Opened Aug 2025 (1.7K+ Followers):</strong><br />📍 <strong>2-21-11 Aoi, Adachi-ku, Tokyo</strong> (東京都足立区青井2-21-11 · meters from Dragon 9 Shrine)<br />🕚 <strong>11:00 – 19:00</strong> · Closed Tuesdays (火曜定休)<br />🍨 <strong>Menu:</strong> Shakes (シェイク) · Sundaes (サンデー) · Sodas (ソーダ) · Summer Kakigori (かき氷・夏季限定)<br /><br />Every sovereign digital edition collected below directly supports our independent Fluid Motion TV studio &amp; <strong>30 December Tokyo Family Reunion</strong> — instant PayPal / Card checkout worldwide.'
-        : '<strong>2025年8月 足立区青井にオープン！(フォロワー1.7K+):</strong><br />📍 <strong>東京都足立区青井2-21-11</strong>（ドラゴン9神社のすぐそば）<br />🕚 <strong>11:00〜19:00</strong> · 火曜定休<br />🍨 <strong>メニュー:</strong> シェイク・サンデー・ソーダ・かき氷（夏季限定）<br /><br />Fluid Motion TVのデジタル版収益は、12月30日の東京家族再会と独立クリエイティブ活動を直接サポートします。';
+        ? '<strong>🌸 Ice Plant Aoi · Opened Aug 2025 (1.7K+ Followers):</strong><br />📍 <strong>2-21-11 Aoi, Adachi-ku, Tokyo</strong> (東京都足立区青井2-21-11)<br />🕚 <strong>11:00 – 19:00</strong> · Closed Tuesdays (火曜定休)<br />🍨 <strong>Menu:</strong> Shakes (シェイク) · Sundaes (サンデー) · Sodas (ソーダ) · Summer Kakigori (かき氷・夏季限定)<br /><br />Every sovereign digital edition collected below directly supports our independent Fluid Motion TV studio &amp; <strong>30 December Tokyo Family Reunion</strong>.'
+        : '<strong>🌸 Ice Plant Aoi · 2025年8月足立区青井にオープン！(フォロワー1.7K+):</strong><br />📍 <strong>東京都足立区青井2-21-11</strong><br />🕚 <strong>11:00〜19:00</strong> · 火曜定休<br />🍨 <strong>メニュー:</strong> シェイク・サンデー・ソーダ・かき氷（夏季限定）<br /><br />Fluid Motion TVのデジタル版収益は、12月30日の東京家族再会と独立クリエイティブ活動を直接サポートします。';
       document.getElementById('editionsHeading').textContent = lang === 'en'
         ? 'Sovereign Digital Editions (Instant Cloud Delivery)'
         : 'デジタルコレクター版（クラウド即時対応）';
@@ -447,59 +474,41 @@
     document.getElementById('closeDrawerBtn').onclick = () => drawer.classList.remove('open');
 
     document.getElementById('copyLinkBtn').onclick = async () => {
-      const shareUrl = 'https://fluidmotiontv.site/ice-plant-aoi.html';
       try {
-        await navigator.clipboard.writeText(shareUrl);
+        await navigator.clipboard.writeText('https://fluidmotiontv.site/ice-plant-aoi.html');
         document.getElementById('copyLinkBtn').textContent = '✓ Link Copied!';
-        setTimeout(() => { document.getElementById('copyLinkBtn').textContent = '🔗 Copy Share Link'; }, 2000);
-      } catch (_) {}
-    };
-
-    // 528Hz Shrine Bell
-    document.getElementById('chime528Btn').onclick = () => {
-      try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AC();
-        [528, 1056, 1584].forEach((f, i) => {
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.value = f;
-          g.gain.setValueAtTime(0.001, ctx.currentTime);
-          g.gain.exponentialRampToValueAtTime(0.12 / (i + 1), ctx.currentTime + 0.04);
-          g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 2.4);
-          osc.connect(g); g.connect(ctx.destination);
-          osc.start(); osc.stop(ctx.currentTime + 2.5);
-        });
+        setTimeout(() => { document.getElementById('copyLinkBtn').textContent = '🔗 Copy Link'; }, 2000);
       } catch (_) {}
     };
 
     syncLanguage();
 
-    // === 3D TOKYO SHRINE × BIOLUMINESCENT ICE PLANT CRYSTAL GARDEN (Vanilla Three.js) ===
+    // === 3D ADACHI CITY SHRINE OF THE DRAGON (9) & SACRED INARI FOX (Vanilla Three.js) ===
     const canvas = document.getElementById('stage');
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x050816);
-    scene.fog = new THREE.FogExp2(0x070b1e, 0.025);
+    scene.background = new THREE.Color(0x050714);
+    scene.fog = new THREE.FogExp2(0x070a1c, 0.02);
 
-    const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.1, 160);
-    camera.position.set(0, 4.4, 13.6);
+    const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.1, 180);
+    camera.position.set(0, 4.6, 14.5);
 
     scene.add(new THREE.AmbientLight(0xdbeafe, 0.72));
-    const shrineLight = new THREE.PointLight(0xfbbf24, 3.2, 42);
-    shrineLight.position.set(0, 6.5, -5.5);
-    const iceLight = new THREE.PointLight(0x38bdf8, 3.0, 35);
-    iceLight.position.set(0, 3.0, 2.5);
-    const sakuraLight = new THREE.PointLight(0xf9a8d4, 2.2, 32);
-    sakuraLight.position.set(-4, 5, 3);
-    scene.add(shrineLight, iceLight, sakuraLight);
+    const shrineLight = new THREE.PointLight(0xfbbf24, 3.6, 48);
+    shrineLight.position.set(0, 7.5, -5.5);
+    const dragonLight = new THREE.PointLight(0x34d399, 3.2, 42);
+    dragonLight.position.set(0, 9.5, -4);
+    const foxLight = new THREE.PointLight(0xf43f5e, 2.4, 32);
+    foxLight.position.set(0, 2.6, -0.5);
+    const iceLight = new THREE.PointLight(0x38bdf8, 2.8, 28);
+    iceLight.position.set(0, 2.2, 4.5);
+    scene.add(shrineLight, dragonLight, foxLight, iceLight);
 
-    // Reflective Twilight Shrine Water Grid
-    const waterGeo = new THREE.PlaneGeometry(52, 52, 48, 48);
+    // Reflective Dragon-Well Waterway (竜井堀) Twilight Plane
+    const waterGeo = new THREE.PlaneGeometry(60, 60, 48, 48);
     waterGeo.rotateX(-Math.PI / 2);
     const wPos = waterGeo.attributes.position;
     const wBaseY = new Float32Array(wPos.count);
@@ -511,115 +520,242 @@
     water.position.y = -1.6;
     scene.add(water);
 
-    // === DRAGON 9 SHRINE TORII GATE (Tokyo Tribute) ===
-    const torii = new THREE.Group();
-    torii.position.set(0, -1.6, -5.8);
-    const vermilionMat = new THREE.MeshStandardMaterial({ color: 0xe11d48, emissive: 0x9f1239, emissiveIntensity: 0.45, roughness: 0.35 });
-    const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.5, metalness: 0.85, roughness: 0.2 });
-
-    const pillarL = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 7.6, 16), vermilionMat);
-    pillarL.position.set(-2.9, 3.8, 0);
-    const pillarR = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 7.6, 16), vermilionMat);
-    pillarR.position.set(2.9, 3.8, 0);
-    const kasagi = new THREE.Mesh(new THREE.BoxGeometry(8.6, 0.42, 0.72), vermilionMat);
-    kasagi.position.set(0, 7.6, 0);
-    const cap = new THREE.Mesh(new THREE.BoxGeometry(9.0, 0.18, 0.82), goldMat);
-    cap.position.set(0, 7.88, 0);
-    const nuki = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.3, 0.42), vermilionMat);
-    nuki.position.set(0, 6.2, 0);
-    const plaque = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.05, 0.18), goldMat);
-    plaque.position.set(0, 6.9, 0.18);
-    torii.add(pillarL, pillarR, kasagi, cap, nuki, plaque);
-
-    // Twin Glowing Shrine Lanterns
-    [-4.3, 4.3].forEach((lx) => {
-      const lantern = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.32, 0.26, 0.85, 12),
-        new THREE.MeshBasicMaterial({ color: 0xfde68a })
-      );
-      lantern.position.set(lx, 5.4, 0.4);
-      torii.add(lantern);
-    });
-    scene.add(torii);
-
-    // === BIOLUMINESCENT CRYSTAL ICE PLANT BLOSSOM (Centerpiece) ===
-    const icePlant = new THREE.Group();
-    icePlant.position.set(0, 0.9, 1.2);
-    const crystalMat = new THREE.MeshStandardMaterial({
-      color: 0x34d399,
-      emissive: 0x0ea5e9,
-      emissiveIntensity: 0.55,
-      roughness: 0.12,
-      metalness: 0.45,
-      transparent: true,
-      opacity: 0.9
-    });
-    const dewMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe });
-
-    // 3 Concentric Harmonic Rings of Crystalline Ice-Plant Petals (9 petals per ring!)
-    const layers = [
-      { count: 9, rad: 1.55, tilt: 0.95, scale: [0.46, 1.25, 0.22], y: -0.2 },
-      { count: 9, rad: 1.0, tilt: 0.62, scale: [0.36, 1.05, 0.2], y: 0.18 },
-      { count: 6, rad: 0.5, tilt: 0.3, scale: [0.26, 0.85, 0.18], y: 0.48 }
-    ];
-    layers.forEach((L, li) => {
-      for (let i = 0; i < L.count; i++) {
-        const ang = (i / L.count) * Math.PI * 2 + li * 0.35;
-        const petal = new THREE.Mesh(new THREE.OctahedronGeometry(0.75, 0), crystalMat);
-        petal.scale.set(...L.scale);
-        petal.position.set(Math.cos(ang) * L.rad, L.y, Math.sin(ang) * L.rad);
-        petal.rotation.y = -ang + Math.PI / 2;
-        petal.rotation.x = L.tilt;
-        icePlant.add(petal);
-
-        // Shimmering crystalline dewdrop on petal tip
-        const dew = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 8), dewMat);
-        dew.position.set(Math.cos(ang) * (L.rad + 0.35), L.y + 0.32, Math.sin(ang) * (L.rad + 0.35));
-        icePlant.add(dew);
-      }
-    });
-    const heart = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 1), goldMat);
-    heart.position.y = 0.55;
-    icePlant.add(heart);
-
-    const iceHalo = new THREE.Mesh(
-      new THREE.TorusGeometry(2.35, 0.035, 12, 72),
-      new THREE.MeshBasicMaterial({ color: 0xf9a8d4, transparent: true, opacity: 0.65 })
+    // Stone Shrine Approach Path (参道)
+    const pathMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(3.8, 0.12, 18),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.75, metalness: 0.2 })
     );
+    pathMesh.position.set(0, -1.55, -4.5);
+    scene.add(pathMesh);
+
+    const vermilionMat = new THREE.MeshStandardMaterial({ color: 0xe11d48, emissive: 0x9f1239, emissiveIntensity: 0.45, roughness: 0.3 });
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.55, metalness: 0.88, roughness: 0.18 });
+    const stoneMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.85 });
+    const foxWhiteMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, emissive: 0xe2e8f0, emissiveIntensity: 0.2, roughness: 0.32 });
+    const dragonScaleMat = new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x059669, emissiveIntensity: 0.65, metalness: 0.5, roughness: 0.22 });
+
+    // === 1. SENBON-TORII TRIPLE VERMILION APPROACH + STONE LANTERNS ===
+    function buildTorii(zPos, scale = 1.0) {
+      const g = new THREE.Group();
+      g.position.set(0, -1.6, zPos);
+      g.scale.setScalar(scale);
+      const pL = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.3, 6.8, 16), vermilionMat);
+      pL.position.set(-2.5, 3.4, 0);
+      const pR = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.3, 6.8, 16), vermilionMat);
+      pR.position.set(2.5, 3.4, 0);
+      const kasagi = new THREE.Mesh(new THREE.BoxGeometry(7.6, 0.38, 0.65), vermilionMat);
+      kasagi.position.set(0, 6.85, 0);
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(8.0, 0.16, 0.74), goldMat);
+      cap.position.set(0, 7.1, 0);
+      const nuki = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.26, 0.38), vermilionMat);
+      nuki.position.set(0, 5.55, 0);
+      const plaque = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.95, 0.16), goldMat);
+      plaque.position.set(0, 6.2, 0.15);
+      g.add(pL, pR, kasagi, cap, nuki, plaque);
+      return g;
+    }
+    scene.add(buildTorii(-2.4, 1.0), buildTorii(-6.4, 0.92), buildTorii(-10.2, 0.85));
+
+    // Inner Shrine Sanctuary Pavilion (拝殿) + Brass Suzu Bell
+    const pavilion = new THREE.Group();
+    pavilion.position.set(0, -1.6, -13.8);
+    const hall = new THREE.Mesh(new THREE.BoxGeometry(5.6, 3.2, 3.6), new THREE.MeshStandardMaterial({ color: 0x1f1428, roughness: 0.5 }));
+    hall.position.y = 1.6;
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(4.8, 2.2, 4), vermilionMat);
+    roof.rotation.y = Math.PI / 4;
+    roof.position.y = 4.2;
+    const ridge = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.22, 0.24), goldMat);
+    ridge.position.y = 5.25;
+    const suzuBell = new THREE.Mesh(new THREE.SphereGeometry(0.36, 16, 16), goldMat);
+    suzuBell.position.set(0, 2.8, 1.95);
+    pavilion.add(hall, roof, ridge, suzuBell);
+    scene.add(pavilion);
+
+    // 6 Glowing Stone Shrine Lanterns (石灯籠)
+    const lanternCores = [];
+    [-1.4, -5.0, -8.6].forEach((z) => {
+      [-3.5, 3.5].forEach((x) => {
+        const l = new THREE.Group();
+        l.position.set(x, -1.6, z);
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 1.8, 8), stoneMat);
+        post.position.y = 0.9;
+        const glow = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.52, 0.42), new THREE.MeshBasicMaterial({ color: 0xfde68a }));
+        glow.position.y = 2.05;
+        const hat = new THREE.Mesh(new THREE.ConeGeometry(0.56, 0.42, 4), stoneMat);
+        hat.rotation.y = Math.PI / 4;
+        hat.position.y = 2.52;
+        l.add(post, glow, hat);
+        scene.add(l);
+        lanternCores.push(glow);
+      });
+    });
+
+    // === 2. TWIN SACRED INARI GUARDIAN FOXES (お狐様 · Yotsuya Inari Shrine Tribute) ===
+    const foxJewels = [];
+    function buildGuardianFox(side) {
+      const f = new THREE.Group();
+      f.position.set(side * 2.55, -1.6, -0.4);
+      f.rotation.y = side * -0.42;
+
+      // Stone pedestal
+      const ped = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.9, 1.35), stoneMat);
+      ped.position.y = 0.45;
+      f.add(ped);
+
+      // Seated slender white Kitsune body
+      const body = new THREE.Mesh(new THREE.ConeGeometry(0.48, 1.45, 14), foxWhiteMat);
+      body.position.set(0, 1.6, 0);
+      // Vermilion sacred bib (赤い前掛け)
+      const bib = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.52, 12), vermilionMat);
+      bib.position.set(0, 1.98, 0.14);
+      bib.rotation.x = 0.25;
+
+      // Noble Fox Head + Sharp Snout + Tall Pointed Ears
+      const head = new THREE.Group();
+      head.position.set(0, 2.42, 0.12);
+      const skull = new THREE.Mesh(new THREE.SphereGeometry(0.32, 14, 14), foxWhiteMat);
+      const snout = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.48, 10), foxWhiteMat);
+      snout.rotation.x = Math.PI / 2 + 0.1;
+      snout.position.set(0, -0.04, 0.32);
+      const earL = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.42, 6), foxWhiteMat);
+      earL.position.set(-0.18, 0.34, -0.02);
+      earL.rotation.z = 0.16;
+      const earR = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.42, 6), foxWhiteMat);
+      earR.position.set(0.18, 0.34, -0.02);
+      earR.rotation.z = -0.16;
+      const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfbbf24 }));
+      eyeL.position.set(-0.13, 0.06, 0.26);
+      const eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfbbf24 }));
+      eyeR.position.set(0.13, 0.06, 0.26);
+      head.add(skull, snout, earL, earR, eyeL, eyeR);
+
+      // Sweeping uplifted Kitsune tail
+      const tail = new THREE.Mesh(new THREE.ConeGeometry(0.28, 1.35, 10), foxWhiteMat);
+      tail.position.set(0, 1.65, -0.45);
+      tail.rotation.x = -0.35;
+
+      // Sacred Inari Wish-Jewel (宝珠) floating before mouth/paws
+      const jewel = new THREE.Mesh(new THREE.OctahedronGeometry(0.2, 0), goldMat);
+      jewel.position.set(0, 2.18, 0.62);
+      foxJewels.push(jewel);
+
+      f.add(body, bib, head, tail, jewel);
+      return f;
+    }
+    scene.add(buildGuardianFox(-1), buildGuardianFox(1));
+
+    // === 3. CELESTIAL DRAGON (9) SPIRIT COILING ABOVE THE SHRINE (龍神) ===
+    const dragonGroup = new THREE.Group();
+    scene.add(dragonGroup);
+    const dragonSegs = [];
+    const SEG_COUNT = 14;
+    for (let i = 0; i < SEG_COUNT; i++) {
+      const r = i === 0 ? 0.56 : Math.max(0.18, 0.48 - i * 0.024);
+      const mat = i % 3 === 0 ? goldMat : dragonScaleMat;
+      const seg = new THREE.Mesh(i === 0 ? new THREE.OctahedronGeometry(r, 1) : new THREE.SphereGeometry(r, 14, 14), mat);
+      if (i === 0) {
+        // Dragon horns & glowing cyan eyes
+        const hornL = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.65, 6), goldMat);
+        hornL.position.set(-0.24, 0.46, -0.1); hornL.rotation.z = 0.35;
+        const hornR = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.65, 6), goldMat);
+        hornR.position.set(0.24, 0.46, -0.1); hornR.rotation.z = -0.35;
+        const dEyeL = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), new THREE.MeshBasicMaterial({ color: 0x00f0ff }));
+        dEyeL.position.set(-0.22, 0.12, 0.42);
+        const dEyeR = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), new THREE.MeshBasicMaterial({ color: 0x00f0ff }));
+        dEyeR.position.set(0.22, 0.12, 0.42);
+        seg.add(hornL, hornR, dEyeL, dEyeR);
+      } else if (i < 11) {
+        const fin = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.38, 4), goldMat);
+        fin.position.y = r + 0.12;
+        seg.add(fin);
+      }
+      dragonGroup.add(seg);
+      dragonSegs.push(seg);
+    }
+
+    // === 4. BIOLUMINESCENT CRYSTAL ICE PLANT BLOSSOM (Foreground Tribute to Ice Plant Aoi) ===
+    const icePlant = new THREE.Group();
+    icePlant.position.set(0, -0.2, 4.2);
+    const crystalMat = new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x0ea5e9, emissiveIntensity: 0.55, roughness: 0.14, metalness: 0.45, transparent: true, opacity: 0.9 });
+    for (let i = 0; i < 9; i++) {
+      const ang = (i / 9) * Math.PI * 2;
+      const pet = new THREE.Mesh(new THREE.OctahedronGeometry(0.55, 0), crystalMat);
+      pet.scale.set(0.45, 1.2, 0.22);
+      pet.position.set(Math.cos(ang) * 1.15, 0, Math.sin(ang) * 1.15);
+      pet.rotation.y = -ang + Math.PI / 2;
+      pet.rotation.x = 0.85;
+      icePlant.add(pet);
+    }
+    const iceHeart = new THREE.Mesh(new THREE.IcosahedronGeometry(0.32, 1), goldMat);
+    iceHeart.position.y = 0.3;
+    const iceHalo = new THREE.Mesh(new THREE.TorusGeometry(1.7, 0.03, 10, 64), new THREE.MeshBasicMaterial({ color: 0xf9a8d4, transparent: true, opacity: 0.65 }));
     iceHalo.rotation.x = Math.PI / 2;
-    iceHalo.position.y = -0.7;
-    icePlant.add(iceHalo);
+    iceHalo.position.y = -0.5;
+    icePlant.add(iceHeart, iceHalo);
     scene.add(icePlant);
 
-    // === 432 FALLING LUMINOUS SAKURA PETALS ===
+    // 432 Falling Sakura Petals & Golden Blessings
     const petalCount = 432;
     const pPos = new Float32Array(petalCount * 3);
     const pVel = new Float32Array(petalCount);
     for (let i = 0; i < petalCount; i++) {
-      pPos[i * 3] = (Math.random() - 0.5) * 32;
+      pPos[i * 3] = (Math.random() - 0.5) * 34;
       pPos[i * 3 + 1] = Math.random() * 18 - 1;
-      pPos[i * 3 + 2] = (Math.random() - 0.5) * 28;
-      pVel[i] = 0.5 + Math.random() * 0.9;
+      pPos[i * 3 + 2] = (Math.random() - 0.5) * 30 - 4;
+      pVel[i] = 0.45 + Math.random() * 0.85;
     }
     const pGeo = new THREE.BufferGeometry();
     pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-    const sakura = new THREE.Points(
-      pGeo,
-      new THREE.PointsMaterial({ color: 0xf9a8d4, size: 0.19, transparent: true, opacity: 0.88 })
-    );
+    const sakura = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xf9a8d4, size: 0.19, transparent: true, opacity: 0.88 }));
     scene.add(sakura);
+
+    // Interactive Suzu Shrine Bell + Dragon Blessing Surge
+    let blessingSurge = 0;
+    const toast = document.getElementById('blessingToast');
+    let toastTimer = null;
+
+    function ringShrineBell() {
+      blessingSurge = 1.0;
+      toast.textContent = lang === 'en'
+        ? '🔔 龍神と稲荷狐の祝福 — Deep respect & prosperity to the people of Adachi City (足立区の皆様へ)!'
+        : '🔔 龍神と稲荷狐の祝福 — 足立区・青井の皆様のご健康とご繁栄を心よりお祈り申し上げます！';
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3600);
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AC();
+        const now = ctx.currentTime;
+        // Authentic bright metallic suzu bell shimmer + 528Hz harmonic anchor
+        [528, 1056, 1584, 2112, 2640].forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(f, now + i * 0.03);
+          g.gain.setValueAtTime(0.001, now + i * 0.03);
+          g.gain.exponentialRampToValueAtTime(0.11 / (i + 1), now + i * 0.03 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.03 + 2.4);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now + i * 0.03);
+          osc.stop(now + i * 0.03 + 2.5);
+        });
+      } catch (_) {}
+    }
+
+    document.getElementById('ringBellDockBtn').onclick = ringShrineBell;
+    document.getElementById('chime528Btn').onclick = ringShrineBell;
 
     // Camera Presets
     const VIEWS = {
-      sanctuary: { pos: new THREE.Vector3(0, 4.4, 13.6), look: new THREE.Vector3(0, 2.0, -1.5) },
-      crystal: { pos: new THREE.Vector3(0, 2.8, 6.4), look: new THREE.Vector3(0, 1.1, 1.2) },
-      shrine: { pos: new THREE.Vector3(0, 4.8, 4.2), look: new THREE.Vector3(0, 4.2, -5.8) }
+      sanctuary: { pos: new THREE.Vector3(0, 4.6, 14.5), look: new THREE.Vector3(0, 2.2, -3.5) },
+      foxes: { pos: new THREE.Vector3(0, 1.9, 5.2), look: new THREE.Vector3(0, 0.9, -0.8) },
+      dragon: { pos: new THREE.Vector3(0, 6.8, 6.2), look: new THREE.Vector3(0, 6.6, -5.5) },
+      crystal: { pos: new THREE.Vector3(0, 2.2, 8.8), look: new THREE.Vector3(0, 0.0, 4.2) }
     };
     let camGoal = VIEWS.sanctuary.pos.clone();
     let lookGoal = VIEWS.sanctuary.look.clone();
     let curLook = VIEWS.sanctuary.look.clone();
-    let orbitYaw = 0;
-    let dragging = false, lastX = 0;
+    let orbitYaw = 0, dragging = false, lastX = 0;
 
     document.querySelectorAll('#camPills [data-view]').forEach((b) => {
       b.onclick = () => {
@@ -650,17 +786,46 @@
       const dt = Math.min(clock.getDelta(), 0.05);
       const t = clock.getElapsedTime();
 
+      blessingSurge = Math.max(0, blessingSurge - dt * 0.45);
+
       if (!dragging) orbitYaw += 0.0012;
-      const offset = camGoal.clone().sub(lookGoal).applyAxisAngle(new THREE.Vector3(0, 1, 0), Math.sin(orbitYaw) * 0.38);
+      const offset = camGoal.clone().sub(lookGoal).applyAxisAngle(new THREE.Vector3(0, 1, 0), Math.sin(orbitYaw) * 0.34);
       camera.position.lerp(lookGoal.clone().add(offset), 0.06);
       curLook.lerp(lookGoal, 0.07);
       camera.lookAt(curLook);
 
-      icePlant.rotation.y = t * 0.28;
-      icePlant.position.y = 0.9 + Math.sin(t * 1.4) * 0.16;
-      heart.rotation.y = -t * 0.9;
+      // Coiling Celestial Dragon (9) Spirit flight path above the Shrine!
+      dragonSegs.forEach((seg, i) => {
+        const u = t * (0.95 + blessingSurge * 1.1) - i * 0.28;
+        const x = Math.sin(u) * 5.2;
+        const y = 6.8 + Math.sin(u * 2) * 1.15 + blessingSurge * 1.2;
+        const z = -5.6 + Math.cos(u) * 4.2;
+        seg.position.set(x, y, z);
+        if (i === 0) {
+          const nx = Math.sin(u + 0.15) * 5.2;
+          const ny = 6.8 + Math.sin((u + 0.15) * 2) * 1.15 + blessingSurge * 1.2;
+          const nz = -5.6 + Math.cos(u + 0.15) * 4.2;
+          seg.lookAt(nx, ny, nz);
+        }
+      });
+
+      // Guardian Fox Wish-Jewels & Lantern Pulse
+      foxJewels.forEach((j, i) => {
+        j.rotation.y = t * (1.4 + blessingSurge * 3);
+        j.position.y = 2.18 + Math.sin(t * 2.2 + i) * 0.1;
+      });
+      lanternCores.forEach((lc) => {
+        lc.scale.setScalar(1 + blessingSurge * 0.25 + Math.sin(t * 3) * 0.04);
+      });
+      suzuBell.rotation.z = blessingSurge > 0.05 ? Math.sin(t * 24) * blessingSurge * 0.5 : 0;
+
+      // Ice Plant Blossom
+      icePlant.rotation.y = t * 0.3;
+      icePlant.position.y = -0.2 + Math.sin(t * 1.4) * 0.14;
+      iceHeart.rotation.y = -t * 0.9;
       iceHalo.rotation.z = t * 0.35;
 
+      // Water & Sakura
       for (let i = 0; i < wPos.count; i++) {
         const x = wPos.getX(i), z = wPos.getZ(i);
         wPos.setY(i, wBaseY[i] + Math.sin(x * 0.25 + t) * 0.18 + Math.cos(z * 0.25 + t * 0.8) * 0.14);
@@ -672,7 +837,7 @@
         pPos[i * 3] += Math.sin(t + i) * 0.35 * dt;
         if (pPos[i * 3 + 1] < -1.8) {
           pPos[i * 3 + 1] = 16;
-          pPos[i * 3] = (Math.random() - 0.5) * 32;
+          pPos[i * 3] = (Math.random() - 0.5) * 34;
         }
       }
       pGeo.attributes.position.needsUpdate = true;
