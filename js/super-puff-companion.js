@@ -93,6 +93,7 @@ const PHRASES = [
 
 function getPageTip() {
   const p = location.pathname.toLowerCase();
+  if (p.includes('living-library')) return 'Welcome to the Living Literature 3D Academy — tap Plato, Jules Verne, Mary Shelley, Marcus Aurelius, or Dr. Agonine for interactive 3D lessons, read-aloud narration & reflections!';
   if (p.includes('sovereign-vault')) return 'You are at the Swiss-Grade Sovereign Vault — tap 🔓 Unlock Vault Door to open the 9-bolt mechanical door and run live Web Crypto SHA-256 verification!';
   if (p.includes('ice-plant')) return 'Welcome to Ice Plant Aoi × Dragon 9 Shrine (Tokyo)! Tap 🛍️ Collect Editions to support the 30 Dec Tokyo Reunion with instant PayPal or Card checkout.';
   if (p.includes('infinity-flow')) return 'You are inside the InfinityFlow 3D Carousel Randomiser — hit 🎲 Spin Flow for a random visual plate + Dawn Rainstar or Stillforms beat!';
@@ -409,6 +410,7 @@ function mountCompanion() {
           <a class="sp-btn" href="./infinity-flow.html">🎲 InfinityFlow</a>
           <a class="sp-btn" href="./ice-plant-aoi.html">🌸 Ice Plant Aoi</a>
           <a class="sp-btn" href="./sovereign-vault.html">🏦 Swiss Vault</a>
+          <a class="sp-btn" href="./living-library-3d.html">🏛️ 3D Literature</a>
           <a class="sp-btn gold" href="./super-puff-stage.html">👑 3D Dance Stage</a>
         </div>
       `;
