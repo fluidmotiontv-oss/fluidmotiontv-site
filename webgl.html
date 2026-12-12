@@ -307,11 +307,7 @@
     try {
       THREE = await import("./js/three.module.js");
     } catch (_) {
-      try {
-        THREE = await import("https://unpkg.com/three@0.169.0/build/three.module.js");
-      } catch (_) {
-        THREE = null;
-      }
+      THREE = null;
     }
 
     const rawAudioEl = document.getElementById("rawPowerAudio");

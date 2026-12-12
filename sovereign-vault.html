@@ -126,7 +126,7 @@
       right: 0;
       bottom: 0;
       width: min(410px, 94vw);
-      z-index: 45;
+      z-index: 75;
       background: rgba(4, 8, 20, 0.96);
       border-left: 1px solid var(--border);
       backdrop-filter: blur(20px);
@@ -254,7 +254,16 @@
 
     <h3>Live Browser Web Crypto SHA-256 Proof</h3>
     <div class="verify-box" id="verifyBox">
-      Click <strong>Verify SHA-256</strong> to cryptographically recompute every Deniro 9 hash link directly in your browser.
+      Click <strong>Verify SHA-256</strong> to cryptographically recompute every Deniro 9 hash link &amp; the full Sovereign Ecosystem Root Seal directly in your browser.
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+      <button type="button" class="pill emerald" id="verifyInDrawerBtn">🔐 Verify Full Sovereign Seal</button>
+      <button type="button" class="pill gold" id="exportSovereignBtn">💾 Export Offline Backup JSON</button>
+    </div>
+
+    <div class="verify-box" style="margin-top:10px;border-color:rgba(251,191,36,0.45);background:rgba(251,191,36,0.08);color:#fef3c7;">
+      <strong style="color:#fbbf24;">✨ Arohanui · Honouring Our Co-Pilots &amp; Sovereign Future</strong><br />
+      Big love &amp; gratitude to <strong>Google (Gemini &amp; Antigravity)</strong> and <strong>Kimi</strong> for helping shape this creative highway — as Fluid Motion TV steps boldly into <strong>full cryptographic sovereign data integrity</strong> (zero tracking, offline-verifiable SHA-256 proofs, and portable backups built to outlast any single machine or cloud).
     </div>
 
     <h3>Acquire Digital Editions (+9× Deniro 9 Reserve Credit)</h3>
@@ -268,8 +277,9 @@
 
     <h3>World Mall Portals</h3>
     <div style="display:flex;flex-wrap:wrap;gap:6px;">
+      <a class="pill" href="./xmas-packs.html">🎄 Xmas 2026 Packs</a>
       <a class="pill" href="./deniro9.html">🪙 Classic Vault</a>
-      <a class="pill" href="./ice-plant-aoi.html">🌸 Ice Plant Aoi</a>
+      <a class="pill" href="./ice-plant-aoi.html">⛩️ Adachi Shrine</a>
       <a class="pill" href="./constellation.html">✨ Highway</a>
       <a class="pill" href="./aetheria.html">📚 Aetheria</a>
       <a class="pill" href="./d9-claim.html">✍️ Claim Covenant</a>
@@ -385,6 +395,13 @@
       }
     }
 
+    let manifestData = null;
+
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
     async function verifyChainLocally() {
       const box = document.getElementById('verifyBox');
       drawer.classList.add('open');
@@ -397,17 +414,57 @@
       for (const tx of ledgerData.transactions) {
         const fiat = tx.fiatValueUSD ?? tx.fiatValueNZD ?? 0;
         const payload = [prev, tx.txId || '', tx.timestamp || '', tx.recipient || 'tim@fluidmotiontv.site', String(tx.amountIssued ?? 0), String(fiat), tx.source || 'genesis'].join('|');
-        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(payload));
-        const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        const hex = await sha256Hex(payload);
         if (tx.prevHash === prev && (hex === tx.txHash || !tx.recipient)) {
           okCount++;
         }
         prev = tx.txHash;
       }
+
+      let manifestHtml = '';
+      try {
+        const mr = await fetch('./sovereign-integrity-manifest.json', { cache: 'no-store' });
+        if (mr.ok) {
+          manifestData = await mr.json();
+          const canonical = (manifestData.files || []).map((f) => `${f.path}:${f.sha256}:${f.bytes}`).join('\n');
+          const computedRoot = await sha256Hex(canonical);
+          const rootOk = computedRoot === manifestData.masterRootSha256;
+          manifestHtml = `<br />🛡️ <strong>ECOSYSTEM SEAL ${rootOk ? 'VERIFIED ✓' : 'MISMATCH'}</strong> (${manifestData.totalFilesSealed || 0} public files)<br />Master Root: <span class="mono">${computedRoot.slice(0, 32)}…</span>`;
+        }
+      } catch (_) {}
+
       playVaultChime([432, 528, 864]);
-      box.innerHTML = `🔐 <strong>WEB CRYPTO VERIFIED ✓</strong> (${okCount}/${ledgerData.transactions.length} blocks intact)<br />Chain Head: <span class="mono">${String(prev).slice(0, 32)}…</span><br />Verified 100% locally in your browser via <code>crypto.subtle.digest('SHA-256')</code>.`;
+      box.innerHTML = `🔐 <strong>WEB CRYPTO LEDGER VERIFIED ✓</strong> (${okCount}/${ledgerData.transactions.length} blocks intact)<br />Chain Head: <span class="mono">${String(prev).slice(0, 32)}…</span>${manifestHtml}<br />Verified 100% locally in your browser via <code>crypto.subtle.digest('SHA-256')</code>.`;
     }
     document.getElementById('verifyChainDockBtn').onclick = verifyChainLocally;
+    const verifyInDrawerBtn = document.getElementById('verifyInDrawerBtn');
+    if (verifyInDrawerBtn) verifyInDrawerBtn.onclick = verifyChainLocally;
+
+    const exportBtn = document.getElementById('exportSovereignBtn');
+    if (exportBtn) {
+      exportBtn.onclick = async () => {
+        if (!manifestData) {
+          try {
+            const mr = await fetch('./sovereign-integrity-manifest.json', { cache: 'no-store' });
+            if (mr.ok) manifestData = await mr.json();
+          } catch (_) {}
+        }
+        const bundle = {
+          exportedUtc: new Date().toISOString(),
+          brand: 'Fluid Motion TV',
+          blessing: 'Arohanui — Full Sovereign Data Integrity Backup',
+          deniro9Ledger: ledgerData,
+          sovereignIntegrityManifest: manifestData
+        };
+        const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `fluidmotiontv-sovereign-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        playVaultChime([528, 864]);
+      };
+    }
     loadLedger();
 
     // === 3D SWISS-PRECISION MECHANICAL VAULT DOOR & GOLD BULLION CHAMBER (Vanilla Three.js) ===

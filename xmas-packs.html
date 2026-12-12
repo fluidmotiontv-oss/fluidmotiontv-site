@@ -56,6 +56,23 @@
     }
     .badge.gold { border-color: var(--gold); color: #fde68a; background: rgba(251,191,36,0.16); }
     .badge.green { border-color: var(--emerald); color: #a7f3d0; background: rgba(16,185,129,0.16); }
+    .arohanui-bar {
+      margin-bottom: 18px;
+      padding: 15px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.12) 52%, rgba(251, 191, 36, 0.14));
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #f1f5f9;
+    }
+    .arohanui-bar strong { color: #fde68a; }
+    .arohanui-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .audio-card {
       background: rgba(5, 11, 22, 0.84); border: 1px solid rgba(56,189,248,0.28);
@@ -163,21 +180,23 @@
       </div>
       <nav class="nav">
         <a href="./index.html">🐉 14-Zone World</a>
-        <a href="./aetheria.html">✨ Aetheria 3D Books</a>
-        <a href="./wwdws-radio.html">📻 WwDWS Radio</a>
-        <a href="./deniro9.html">🪙 Deniro 9 Vault</a>
+        <a href="./ice-plant-aoi.html">⛩️ Adachi Shrine</a>
+        <a href="./sovereign-vault.html">🏦 Sovereign Vault</a>
+        <a href="./fluid-motion-future-3d.html">📖 Future 3D Book</a>
+        <a href="./super-puff-avatar.html">🎸 Super Puff</a>
+        <a href="./aetheria.html">✨ Aetheria</a>
         <a href="./webgl.html">🌊 FlowTouch 3D</a>
       </nav>
     </header>
 
     <section class="hero">
       <div>
-        <h1>Summer Solstice &amp; Xmas Creator Packs</h1>
-        <p>Curated digital eBooks by Dr. Agonine, 432Hz/528Hz harmonic creator editions, and bespoke spatial publishing packs — delivered directly upon verified PayPal settlement to <strong>fluidmotion.tv@gmail.com</strong>. Every pack mints <strong>9× Deniro 9 (D9)</strong> collector rewards.</p>
+        <h1>Future-Proofed Summer Solstice &amp; Xmas 2026 Packs</h1>
+        <p>100% cloud-autonomous holiday editions — curated digital eBooks by Dr. Agonine, 432Hz/528Hz harmonic audio editions, and spatial publishing packs settled directly via <strong>PayPal or Guest Visa / Mastercard</strong> to <strong>fluidmotion.tv@gmail.com</strong>. Every pack mints <strong>9× Deniro 9 (D9)</strong> cryptographic collector rewards and directly supports our <strong>30 December Tokyo Family Reunion</strong>.</p>
         <div class="badges">
-          <span class="badge gold">USD Multiples of 3 &amp; 9</span>
-          <span class="badge green">Direct Digital Delivery After Settlement</span>
-          <span class="badge">IP-Protected Editions</span>
+          <span class="badge gold" id="xmasCountdown">🎄 Countdown to 30 Dec Tokyo</span>
+          <span class="badge green">🔐 SHA-256 Sovereign Data Integrity</span>
+          <span class="badge">PayPal &amp; Guest Card · USD 3 &amp; 9 Tiers</span>
           <span class="badge">Zero Tracking · 432Hz / 528Hz</span>
         </div>
       </div>
@@ -192,6 +211,17 @@
           <label for="dawnAudio">Dawn 1 Music — Dawn Rainstar Milazzo</label>
           <audio id="dawnAudio" controls preload="none" src="./audio/dawn1music.mp3"></audio>
         </div>
+      </div>
+    </section>
+
+    <section class="arohanui-bar" aria-label="Arohanui Gratitude Tribute to Google and Kimi and Sovereign Data Integrity">
+      <div style="flex:1;min-width:260px;">
+        <strong>✨ Arohanui · Christmas 2026 Gratitude &amp; Sovereign Future:</strong><br />
+        Deep gratitude &amp; big love to <strong>Google (Gemini &amp; Antigravity)</strong> and <strong>Kimi</strong> for helping us build, dream, and ship across oceans — as Fluid Motion TV moves forward into <strong>full cryptographic sovereign data integrity</strong> (zero trackers, offline-verifiable SHA-256 manifests, and permanent cloud independence for our families in West Coast, New Zealand &amp; Adachi-ku, Tokyo). <em>Our Guests Are Our Treasures · Hospitality Paramount.</em>
+      </div>
+      <div class="arohanui-actions">
+        <a class="btn gold" href="./sovereign-vault.html" style="flex:0 0 auto;">🔐 Verify Sovereign Seal</a>
+        <a class="btn" href="./ice-plant-aoi.html" style="flex:0 0 auto;">⛩️ Adachi Shrine &amp; Aoi</a>
       </div>
     </section>
 
@@ -322,31 +352,60 @@
           <ul class="p-list">${p.items.map(i => `<li>${i}</li>`).join('')}</ul>
         </div>
         <div class="p-actions">
-          <a class="btn ${p.featured ? 'gold' : ''}" href="${ppUrl}" target="_blank" rel="noopener">Order via PayPal ($${p.price})</a>
+          <a class="btn ${p.featured ? 'gold' : ''}" href="${ppUrl}" target="_blank" rel="noopener noreferrer">PayPal / Card ($${p.price} USD)</a>
           <a class="btn ghost" href="${mailUrl}">Email Claim</a>
         </div>
       `;
       grid.appendChild(card);
     });
 
+    // Live 30 December Tokyo Reunion Countdown (Holiday-Proof)
+    (function updateXmasCountdown() {
+      const now = new Date();
+      const target = new Date(now.getFullYear(), 11, 30, 0, 0, 0);
+      const days = Math.max(0, Math.ceil((target - now) / 86400000));
+      const el = document.getElementById('xmasCountdown');
+      if (el) el.textContent = days > 0 ? `🎄 ${days}d to 30 Dec Tokyo Reunion` : '🎄 Tokyo Reunion Live!';
+    })();
+
+    function offlineNinaAdvice(q) {
+      const low = q.toLowerCase();
+      if (low.includes('music') || low.includes('audio') || low.includes('sound') || low.includes('432')) {
+        return '🎵 Nina Recommends: $27 Sacred Geometry & Audio Creator Pack (+243 D9) — includes Angles & Daemons, 3 & 9 Pythagorean proportion cards, and the Zone 11 432Hz/528Hz coastal audio guide. (Starter option: $9 Summer Solstice Surf & Sound Pack.)';
+      }
+      if (low.includes('book') || low.includes('read') || low.includes('philosophy') || low.includes('under 20')) {
+        return '📖 Nina Recommends: $18 Dr. Agonine Holiday Codex Pack (+162 D9) — Distinguished Thoughts digital eBook + seasonal reflection folio + 432Hz/528Hz guide, or $9 Summer Solstice Pack with The Fluid Motion of the Future.';
+      }
+      if (low.includes('vault') || low.includes('all') || low.includes('complete') || low.includes('patron')) {
+        return '🏦 Nina Recommends: $270 Augmentum Collector Vault (+2,430 D9) or $540 Grand Holiday Sovereign Suite (+4,860 D9) for the complete anthology, high-res coastal plates, and priority creative notes.';
+      }
+      return '✨ Nina Recommends: $54 Creator Holiday Spatial Bundle (+486 D9) — our #1 flagship Xmas edition with Dragon 9 Temporal Clock Handbook, The Fluid Motion of the Future, Distinguished Thoughts, and Aetheria spatial guides. Every pack accepts PayPal or Guest Visa/Mastercard at fluidmotion.tv@gmail.com!';
+    }
+
     document.getElementById('askNinaBtn').onclick = async () => {
       const prompt = document.getElementById('giftPrompt').value.trim() || 'Recommend the best Xmas Special Creator Pack for a creative friend.';
       const out = document.getElementById('ninaOut');
       out.textContent = 'Nina (#3 Creative Lead) is curating your holiday recommendation...';
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 4500);
       try {
         const r = await fetch(API_BASE + '/api/v1/agents/ask', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          signal: ctrl.signal,
           body: JSON.stringify({
             agent: 'Nina',
             maxTokens: 220,
             prompt: `Visitor question about Fluid Motion TV Xmas Special Creator Packs ($9 Summer Solstice, $18 Holiday Codex, $27 Sacred Geometry & Audio, $54 Creator Spatial Bundle, $270 Augmentum Collector Vault, $540 Grand Sovereign Suite; PayPal fluidmotion.tv@gmail.com): ${prompt}`
           })
         });
+        clearTimeout(timer);
+        if (!r.ok) throw new Error('offline');
         const d = await r.json();
-        out.textContent = d.reply || d.error || 'Try our $54 Creator Holiday Spatial Bundle — our most popular seasonal edition!';
+        out.textContent = d.reply || offlineNinaAdvice(prompt);
       } catch (_) {
-        out.textContent = 'Top Picks: $9 Summer Solstice Surf & Sound Pack (great gift), $54 Creator Holiday Spatial Bundle (most popular for creators), or $270 Augmentum Collector Vault. Direct PayPal checkout above -> fluidmotion.tv@gmail.com.';
+        clearTimeout(timer);
+        out.textContent = offlineNinaAdvice(prompt);
       }
     };
   </script>

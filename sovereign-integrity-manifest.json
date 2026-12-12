@@ -1,0 +1,181 @@
+{
+  "schema": "dragon9.sovereign.integrity-manifest.v1",
+  "brand": "Fluid Motion TV",
+  "motto": "Our Guests Are Our Treasures · Hospitality Paramount",
+  "blessing": "Arohanui — Honoring Google (Gemini & Antigravity) and Kimi as co-creators on the journey toward full sovereign data integrity.",
+  "location": "West Coast, New Zealand (Tauranganui) × Aoi, Adachi-ku, Tokyo",
+  "generatedUtc": "2026-12-12T11:07:34.095049+00:00",
+  "algorithm": "SHA-256",
+  "totalFilesSealed": 32,
+  "masterRootSha256": "fbbb8d207f16ccf388ad1e9c8c93abba0ee5254c1ffdc66706c3e7924f7038f4",
+  "deniro9Ledger": {
+    "available": true,
+    "fileSha256": "a8d88abf8883d60d5f6a63b283e5dd16006e577fb2881e0f4b075eb7bed05689",
+    "transactions": 2,
+    "circulatingD9": 0,
+    "totalSupplyD9": 13671,
+    "latestTxHash": "43af3fd8500b0fe8574596be61c906b377d924aecb6003c85254346ad108f5c7"
+  },
+  "files": [
+    {
+      "path": "404.html",
+      "bytes": 4452,
+      "sha256": "394d1b48463f64db13fcedf21649d0de13df1579990fde95a85e02e2f1f3d72d"
+    },
+    {
+      "path": "adachi-january-videos.json",
+      "bytes": 2195,
+      "sha256": "dbee3dcc3ab583763773a7826de3d8cc06114165a516ccb63b1d4bfbe8528a79"
+    },
+    {
+      "path": "aetheria.html",
+      "bytes": 44213,
+      "sha256": "7f53ea5c403c23a6f680a33b8446714c36c67c633c3a17701735cc9d490a0851"
+    },
+    {
+      "path": "constellation-public.json",
+      "bytes": 7228,
+      "sha256": "3ed194d3dda168e310c343c0868fede640ba00d14091fa31167b956ba2dc9e79"
+    },
+    {
+      "path": "constellation.html",
+      "bytes": 26969,
+      "sha256": "75ca80e76e7ddd7cec3e6ce4ca834bc3bd18a209966529e95a74512f9cbd2e4a"
+    },
+    {
+      "path": "d9-claim.html",
+      "bytes": 24202,
+      "sha256": "5d7803c7830d2ccb88d2b44646ca467d3572cd47d1dda2eb44890fc64e53a750"
+    },
+    {
+      "path": "deniro9.html",
+      "bytes": 16314,
+      "sha256": "17730183fad042055bf7a6304b8bb96eda91376ce4543b2ac03f4549358dabae"
+    },
+    {
+      "path": "flowtouch-14-zone.html",
+      "bytes": 31042,
+      "sha256": "5ff3d962cd4f32f5ba1fe0280908f2e9a61490d9aa8914d5a02e0f82ff84e769"
+    },
+    {
+      "path": "fluid-motion-future-3d.html",
+      "bytes": 32262,
+      "sha256": "fed5db99ba695e61d46656ff247f89538f8e27ab7152929d6bae382629efeb90"
+    },
+    {
+      "path": "gallery.html",
+      "bytes": 13591,
+      "sha256": "cfce305b1b708e67e3c4bf0b5225cefa0eda4a83f2165093f0c5a03bd35e9357"
+    },
+    {
+      "path": "holo-cinema.html",
+      "bytes": 21785,
+      "sha256": "0f7ab95d62fdb849cfd43a7fb6214257e08cc02e2389222d542d917f1a4deee5"
+    },
+    {
+      "path": "ice-plant-aoi.html",
+      "bytes": 54437,
+      "sha256": "87474223d126c5e44b32624ec4fe3478d48f48aa33443c21299cd859f545f3da"
+    },
+    {
+      "path": "index.html",
+      "bytes": 33805,
+      "sha256": "39b98fa8be317ec727fd342aee92a85a119de002dfe3008b15c29271da182e56"
+    },
+    {
+      "path": "infinity-flow.html",
+      "bytes": 25361,
+      "sha256": "735813b9a811f83c55f83a9cadbd99e132c1221f4c25343b4ae7eca174ca2ad9"
+    },
+    {
+      "path": "js/observatory-armillary.js",
+      "bytes": 6624,
+      "sha256": "98b4255ef17d53cc96c4c4a73868223bfc6026ec9444f0f35963032957add9d3"
+    },
+    {
+      "path": "js/super-puff-companion.js",
+      "bytes": 25680,
+      "sha256": "1fcc8c72db52cf6520f410235fe129b8c231846e3de7a67e979079de191b950a"
+    },
+    {
+      "path": "ledger-snapshot.json",
+      "bytes": 1483,
+      "sha256": "c0894599970fee2ec5c8ab40a09a2f42cf6710d28a001d62145337591607eeca"
+    },
+    {
+      "path": "living-library-3d.html",
+      "bytes": 31944,
+      "sha256": "5bbdb62167ae868f759770e3618741f1ef2af9475f312c82192eb843190efc92"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 148,
+      "sha256": "05409f36274cdb597f21cbdfe4173b09fcaef6a3e302b91030b43fdc1f66ed51"
+    },
+    {
+      "path": "manu-live.html",
+      "bytes": 88563,
+      "sha256": "841f119e539a9644c2c82119969eaf1bd0f04b57418064a1c80261aad5457e57"
+    },
+    {
+      "path": "manu-poster.html",
+      "bytes": 19028,
+      "sha256": "bab148c3403034e6bbecd506080826d8cdb004701155ca7782186e50acab935d"
+    },
+    {
+      "path": "science-mountain.html",
+      "bytes": 22935,
+      "sha256": "40db2220a9b8b3c14222eaf99f9dc2345037a94b8ff5ad3090334b40bc57cecd"
+    },
+    {
+      "path": "sovereign-vault.html",
+      "bytes": 27577,
+      "sha256": "c46a62c9477941342fcb4de63deec72b2726a9aa400e02802dd5d80008226562"
+    },
+    {
+      "path": "stratamesh-snapshot.json",
+      "bytes": 5375,
+      "sha256": "0ec7436d5dd71767ddc0a0e6764302fd6c7291c7a1b8885da293a6ab196487c4"
+    },
+    {
+      "path": "super-puff-avatar.html",
+      "bytes": 31855,
+      "sha256": "03b147d1b5d3aff2a012f1d71d37fc6c7bd3f29bb74002a5a59e5d17ba0cfdf6"
+    },
+    {
+      "path": "super-puff-stage.html",
+      "bytes": 26946,
+      "sha256": "42af2ad6f67024a662d47d23679422ab58ec7af9b8710579b99fb6d21ed5218c"
+    },
+    {
+      "path": "sw.js",
+      "bytes": 2461,
+      "sha256": "da97030f1ad861f8263f1fcc933daf22486856160d13eb6a8de630986bc5c0b6"
+    },
+    {
+      "path": "thank-you.html",
+      "bytes": 13248,
+      "sha256": "ca5c8f70f9a311b092621593efce194dbdba79cff801cc0fd9c758ab3221a0d4"
+    },
+    {
+      "path": "webgl.html",
+      "bytes": 37860,
+      "sha256": "5c31c529bb61c6008c50fdf020747cc531c58628c85d147069b0c93fa761f774"
+    },
+    {
+      "path": "wwdws-radio.html",
+      "bytes": 20380,
+      "sha256": "5c456f5c560c0b7bb73f5cd672fcb49c95ca79df8c125fa53b26d20df09da807"
+    },
+    {
+      "path": "xmas-packs.html",
+      "bytes": 20695,
+      "sha256": "771430de4fab67bef9f83a643174c9b1e878673ac07be10599b730ea547d714c"
+    },
+    {
+      "path": "youtube-holo-assets.json",
+      "bytes": 3369,
+      "sha256": "b195ae9347b4ff6d034d95b9255689d664b7cd5c4c6db3b49a30230c57e62ddc"
+    }
+  ]
+}
