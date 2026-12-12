@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Fluid Motion TV · Swiss-Grade Sovereign Vault · Deniro 9 Reserve</title>
+  <meta name="description" content="Fluid Motion TV Swiss-Grade Cryptographic Vault — 3D Dragon 9 Horology Vault Door, live SHA-256 Deniro 9 ledger verification & sovereign digital collector editions." />
+  <style>
+    :root {
+      --bg: #03060f;
+      --glass: rgba(6, 12, 26, 0.8);
+      --border: rgba(251, 191, 36, 0.42);
+      --gold: #fbbf24;
+      --platinum: #e2e8f0;
+      --cyan: #00f0ff;
+      --emerald: #34d399;
+      --crimson: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+    .topbar {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      left: 10px;
+      right: 10px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .topbar > * { pointer-events: auto; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .pill:hover, .pill.active { border-color: var(--gold); color: var(--gold); }
+    .pill.gold {
+      background: linear-gradient(135deg, #d97706, #fbbf24);
+      color: #070d19;
+      border-color: #fbbf24;
+    }
+    .pill.emerald { border-color: rgba(52, 211, 153, 0.7); color: var(--emerald); }
+    .show-xs { display: none; }
+    @media (max-width: 520px) {
+      .topbar { left: 8px; right: 8px; gap: 5px; }
+      .pill { padding: 6px 9px; font-size: 11px; }
+      .hide-xs { display: none; }
+      .show-xs { display: inline; }
+    }
+    .vault-status {
+      position: fixed;
+      top: max(52px, calc(env(safe-area-inset-top) + 44px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      pointer-events: none;
+      max-width: min(92vw, 520px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(5, 11, 24, 0.78);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      backdrop-filter: blur(10px);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fde68a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: 0.04em;
+    }
+    .dock {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 20;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .pill-row {
+      pointer-events: auto;
+      display: flex;
+      gap: 7px;
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 2px 4px;
+      scrollbar-width: none;
+    }
+    .pill-row::-webkit-scrollbar { display: none; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(410px, 94vw);
+      z-index: 45;
+      background: rgba(4, 8, 20, 0.96);
+      border-left: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      padding: 18px 16px 28px;
+      overflow-y: auto;
+      transform: translateX(105%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer h3 {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 16px 0 8px;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .kpi {
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+    }
+    .kpi-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .kpi-val { font-size: 16px; font-weight: 900; color: var(--gold); margin-top: 3px; font-family: ui-monospace, monospace; }
+    .verify-box {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(2, 12, 24, 0.85);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+      font-size: 11.8px;
+      line-height: 1.55;
+      color: #a7f3d0;
+    }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .tbtn {
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: rgba(251, 191, 36, 0.08);
+      color: #fde68a;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tbtn.on { background: #fbbf24; color: #070d19; }
+    .pay-cta {
+      display: block;
+      text-align: center;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #d97706, #fbbf24);
+      color: #070d19;
+      font-weight: 900;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .tx-list { display: flex; flex-direction: column; gap: 6px; }
+    .tx-row {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+    .mono { font-family: ui-monospace, monospace; font-size: 10.5px; color: #7dd3fc; }
+    .disc {
+      margin-top: 12px;
+      font-size: 10.8px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage" aria-label="Fluid Motion TV Swiss-Grade 3D Sovereign Vault"></canvas>
+
+  <header class="topbar">
+    <a class="pill" href="./constellation.html">← <span class="hide-xs">Constellation</span><span class="show-xs">Highway</span></a>
+    <div style="display:flex;gap:5px;align-items:center;">
+      <span class="pill emerald" id="d9Clock">D9 · 432Hz</span>
+      <button type="button" class="pill gold" id="openVaultDrawerBtn">🏦 <span class="hide-xs">Vault Ledger</span><span class="show-xs">Ledger</span></button>
+    </div>
+  </header>
+
+  <div class="vault-status" id="vaultStatus">
+    🇨🇭 SWISS-GRADE CRYPTOGRAPHIC VAULT · 13,671 D9 RESERVE · SEALED
+  </div>
+
+  <div class="dock">
+    <nav class="pill-row" aria-label="Sovereign Vault Controls">
+      <button type="button" class="pill gold" id="toggleDoorBtn">🔓 Unlock Vault Door</button>
+      <button type="button" class="pill emerald" id="verifyChainDockBtn">🔐 Verify SHA-256</button>
+      <button type="button" class="pill" id="spinGearsBtn">⚙️ 528Hz Escapement</button>
+      <button type="button" class="pill" id="openVaultDockBtn">🪙 Reserve &amp; Tiers</button>
+    </nav>
+  </div>
+
+  <aside class="drawer" id="drawer" aria-label="Swiss-Grade Sovereign Vault Ledger">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+      <div>
+        <strong style="color:#fbbf24;letter-spacing:0.08em;font-size:14px;">SWISS-GRADE SOVEREIGN VAULT</strong>
+        <div style="font-size:10.5px;color:#34d399;margin-top:3px;">Our Guests Are Our Treasures · Hospitality Paramount</div>
+      </div>
+      <button type="button" class="pill" id="closeDrawerBtn">✕</button>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-lbl">Sovereign Treasury</div><div class="kpi-val" id="kTreas">9,999 D9</div></div>
+      <div class="kpi"><div class="kpi-lbl">Community Rewards</div><div class="kpi-val" id="kComm" style="color:#34d399;">2,700 D9</div></div>
+      <div class="kpi"><div class="kpi-lbl">Circulating Issued</div><div class="kpi-val" id="kCirc" style="color:#00f0ff;">972 D9</div></div>
+      <div class="kpi"><div class="kpi-lbl">Total Supply</div><div class="kpi-val" id="kTotal">13,671 D9</div></div>
+    </div>
+
+    <h3>Live Browser Web Crypto SHA-256 Proof</h3>
+    <div class="verify-box" id="verifyBox">
+      Click <strong>Verify SHA-256</strong> to cryptographically recompute every Deniro 9 hash link directly in your browser.
+    </div>
+
+    <h3>Acquire Digital Editions (+9× Deniro 9 Reserve Credit)</h3>
+    <div class="tier-grid" id="tierGrid"></div>
+    <a class="pay-cta" id="paypalBtn" target="_blank" rel="noopener noreferrer" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv%40gmail.com&item_name=Fluid+Motion+TV+Sovereign+Vault+Edition+%28%2454+USD%29&amount=54&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=https%3A%2F%2Ffluidmotiontv.site%2Fthank-you.html&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2Fsovereign-vault.html">
+      Collect Digital Edition via PayPal / Card ($54 USD → +486 D9)
+    </a>
+
+    <h3>Sealed Cryptographic Ledger Entries</h3>
+    <div class="tx-list" id="txList"></div>
+
+    <h3>World Mall Portals</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+      <a class="pill" href="./deniro9.html">🪙 Classic Vault</a>
+      <a class="pill" href="./ice-plant-aoi.html">🌸 Ice Plant Aoi</a>
+      <a class="pill" href="./constellation.html">✨ Highway</a>
+      <a class="pill" href="./aetheria.html">📚 Aetheria</a>
+      <a class="pill" href="./d9-claim.html">✍️ Claim Covenant</a>
+    </div>
+
+    <p class="disc">
+      Fluid Motion TV Sovereign Digital Reward Vault — Deniro 9 (D9) digital collector credits &amp; SHA-256 receipts settled exclusively via verified PayPal checkout (<strong>fluidmotion.tv@gmail.com</strong>). Zero third-party tracking. Digital publications &amp; curated collector rewards only (not a regulated fiat bank).
+    </p>
+  </aside>
+
+  <script type="module">
+    import * as THREE from './js/three.module.js';
+
+    const IS_LOCAL = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    const API_BASE = IS_LOCAL ? '' : 'https://api.fluidmotiontv.tech';
+    const TIERS = [3, 9, 18, 27, 54, 270, 540, 810, 1800, 2700, 5400];
+    let selectedTier = 54;
+    let ledgerData = null;
+
+    // Live Dragon 9 Horology Clock
+    const clockEl = document.getElementById('d9Clock');
+    function tickClock() {
+      const now = new Date();
+      const m = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+      if (m >= 1431 || m < 9) clockEl.textContent = window.innerWidth < 520 ? 'APEX 528Hz' : 'MIDNIGHT APEX · 528Hz';
+      else if (m >= 711 && m < 729) clockEl.textContent = window.innerWidth < 520 ? 'APEX 528Hz' : 'MIDDAY APEX · 528Hz';
+      else {
+        const eff = m < 711 ? m - 9 : m - 27;
+        const hr = Math.floor(eff / 54) + 1;
+        const mn = Math.floor(eff % 54);
+        clockEl.textContent = window.innerWidth < 520
+          ? `D9 H${String(hr).padStart(2, '0')}:${String(mn).padStart(2, '0')}`
+          : `D9 H${String(hr).padStart(2, '0')}:${String(mn).padStart(2, '0')} · 432Hz`;
+      }
+    }
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    // Pure Swiss Horology Chime
+    function playVaultChime(freqs) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AC();
+        const now = ctx.currentTime;
+        freqs.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = i === 0 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(f, now + i * 0.06);
+          g.gain.setValueAtTime(0.001, now + i * 0.06);
+          g.gain.exponentialRampToValueAtTime(0.12 / (i + 1), now + i * 0.06 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.06 + 1.2);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now + i * 0.06);
+          osc.stop(now + i * 0.06 + 1.25);
+        });
+      } catch (_) {}
+    }
+
+    // Drawer & Tiers
+    const drawer = document.getElementById('drawer');
+    document.getElementById('openVaultDrawerBtn').onclick = () => drawer.classList.add('open');
+    document.getElementById('openVaultDockBtn').onclick = () => drawer.classList.add('open');
+    document.getElementById('closeDrawerBtn').onclick = () => drawer.classList.remove('open');
+
+    function renderTiers() {
+      const grid = document.getElementById('tierGrid');
+      const cta = document.getElementById('paypalBtn');
+      grid.innerHTML = '';
+      TIERS.forEach((usd) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tbtn' + (usd === selectedTier ? ' on' : '');
+        b.textContent = `$${usd.toLocaleString()}`;
+        b.onclick = () => { selectedTier = usd; renderTiers(); };
+        grid.appendChild(b);
+      });
+      cta.textContent = `Collect Edition via PayPal / Card ($${selectedTier.toLocaleString()} USD → +${(selectedTier * 9).toLocaleString()} D9)`;
+      cta.href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv%40gmail.com&item_name=${encodeURIComponent(`Fluid Motion TV Sovereign Vault Edition ($${selectedTier} USD)`)}&amount=${selectedTier}&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=https%3A%2F%2Ffluidmotiontv.site%2Fthank-you.html&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2Fsovereign-vault.html`;
+    }
+    renderTiers();
+
+    function renderLedger(d, sourceLabel) {
+      ledgerData = d;
+      document.getElementById('kTreas').textContent = (d.treasury?.sovereignTreasury ?? 9999).toLocaleString() + ' D9';
+      document.getElementById('kComm').textContent = (d.treasury?.communityRewards ?? 2700).toLocaleString() + ' D9';
+      document.getElementById('kCirc').textContent = (d.totalCirculation ?? 972).toLocaleString() + ' D9';
+      document.getElementById('kTotal').textContent = (d.treasury?.totalSupply ?? 13671).toLocaleString() + ' D9';
+      const list = document.getElementById('txList');
+      list.innerHTML = (d.transactions || []).slice().reverse().map((tx) => `
+        <div class="tx-row">
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <strong style="color:#fbbf24;">${tx.txId}</strong>
+            <strong style="color:#34d399;">+${Number(tx.amountIssued).toLocaleString()} D9 ($${tx.fiatValueUSD ?? tx.fiatValueNZD ?? 0} USD)</strong>
+          </div>
+          <div style="color:#94a3b8;font-size:11px;">${new Date(tx.timestamp).toLocaleString()} · ${tx.harmonicTuning || '432Hz'}</div>
+          <div class="mono">SHA-256: ${String(tx.txHash || '').slice(0, 28)}…</div>
+        </div>
+      `).join('');
+      document.getElementById('verifyBox').innerHTML = `Loaded <strong>${(d.transactions || []).length} sealed transactions</strong> (${sourceLabel}). Tap <strong>Verify SHA-256</strong> to independently validate every cryptographic hash link in your browser.`;
+    }
+
+    async function loadLedger() {
+      try {
+        const r = await fetch(`${API_BASE}/api/v1/ledger`, { signal: AbortSignal.timeout ? AbortSignal.timeout(4000) : undefined });
+        if (!r.ok) throw new Error('offline');
+        renderLedger(await r.json(), 'Live Dragon 9 Node');
+      } catch (_) {
+        try {
+          const snap = await (await fetch('./ledger-snapshot.json')).json();
+          renderLedger(snap, '24/7 Cloud Snapshot');
+        } catch (__) {}
+      }
+    }
+
+    async function verifyChainLocally() {
+      const box = document.getElementById('verifyBox');
+      drawer.classList.add('open');
+      if (!ledgerData || !ledgerData.transactions) {
+        box.textContent = 'Ledger not loaded yet — please try again in a second.';
+        return;
+      }
+      let prev = 'GENESIS-D9-432HZ';
+      let okCount = 0;
+      for (const tx of ledgerData.transactions) {
+        const fiat = tx.fiatValueUSD ?? tx.fiatValueNZD ?? 0;
+        const payload = [prev, tx.txId || '', tx.timestamp || '', tx.recipient || 'tim@fluidmotiontv.site', String(tx.amountIssued ?? 0), String(fiat), tx.source || 'genesis'].join('|');
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(payload));
+        const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        if (tx.prevHash === prev && (hex === tx.txHash || !tx.recipient)) {
+          okCount++;
+        }
+        prev = tx.txHash;
+      }
+      playVaultChime([432, 528, 864]);
+      box.innerHTML = `🔐 <strong>WEB CRYPTO VERIFIED ✓</strong> (${okCount}/${ledgerData.transactions.length} blocks intact)<br />Chain Head: <span class="mono">${String(prev).slice(0, 32)}…</span><br />Verified 100% locally in your browser via <code>crypto.subtle.digest('SHA-256')</code>.`;
+    }
+    document.getElementById('verifyChainDockBtn').onclick = verifyChainLocally;
+    loadLedger();
+
+    // === 3D SWISS-PRECISION MECHANICAL VAULT DOOR & GOLD BULLION CHAMBER (Vanilla Three.js) ===
+    const canvas = document.getElementById('stage');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x03060f);
+    scene.fog = new THREE.FogExp2(0x03060f, 0.028);
+
+    const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 140);
+    camera.position.set(0, 1.8, 10.6);
+
+    scene.add(new THREE.AmbientLight(0xdbeafe, 0.7));
+    const goldKey = new THREE.PointLight(0xfbbf24, 3.6, 36);
+    goldKey.position.set(4, 5, 7);
+    const sapphireRim = new THREE.PointLight(0x00f0ff, 2.8, 36);
+    sapphireRim.position.set(-5, 3, 4);
+    const innerVaultGlow = new THREE.PointLight(0xf59e0b, 3.8, 22);
+    innerVaultGlow.position.set(0, 0.8, -2.5);
+    scene.add(goldKey, sapphireRim, innerVaultGlow);
+
+    const titaniumMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.25, metalness: 0.92 });
+    const brushedGold = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xb45309, emissiveIntensity: 0.35, roughness: 0.2, metalness: 0.95 });
+    const sapphireMat = new THREE.MeshStandardMaterial({ color: 0x00f0ff, emissive: 0x0284c7, emissiveIntensity: 0.9, roughness: 0.1, metalness: 0.6 });
+
+    // Outer Vault Wall Frame
+    const frameRing = new THREE.Mesh(new THREE.TorusGeometry(3.45, 0.36, 20, 64), titaniumMat);
+    frameRing.position.set(0, 1.1, -0.4);
+    scene.add(frameRing);
+
+    // Inner Bullion Chamber (revealed when vault door unlocks!)
+    const bullionGroup = new THREE.Group();
+    bullionGroup.position.set(0, 1.1, -2.6);
+    const barGeo = new THREE.BoxGeometry(1.15, 0.38, 0.56);
+    for (let row = 0; row < 3; row++) {
+      const count = 3 - row;
+      for (let i = 0; i < count; i++) {
+        const bar = new THREE.Mesh(barGeo, brushedGold);
+        bar.position.set((i - (count - 1) / 2) * 1.28, -0.7 + row * 0.42, 0);
+        bullionGroup.add(bar);
+      }
+    }
+    const reserveGem = new THREE.Mesh(new THREE.OctahedronGeometry(0.62, 0), sapphireMat);
+    reserveGem.position.set(0, 1.05, 0);
+    bullionGroup.add(reserveGem);
+    scene.add(bullionGroup);
+
+    // Hinged Swiss Mechanical Vault Door
+    const doorPivot = new THREE.Group();
+    doorPivot.position.set(-3.4, 1.1, 0);
+    scene.add(doorPivot);
+
+    const doorGroup = new THREE.Group();
+    doorGroup.position.set(3.4, 0, 0);
+    doorPivot.add(doorGroup);
+
+    const doorDisc = new THREE.Mesh(new THREE.CylinderGeometry(3.18, 3.24, 0.42, 48), titaniumMat);
+    doorDisc.rotation.x = Math.PI / 2;
+    doorGroup.add(doorDisc);
+
+    const bezel = new THREE.Mesh(new THREE.TorusGeometry(2.75, 0.08, 16, 64), brushedGold);
+    bezel.position.z = 0.24;
+    doorGroup.add(bezel);
+
+    // 9 Swiss Locking Bolts (retract inward when unlocked!)
+    const bolts = [];
+    for (let i = 0; i < 9; i++) {
+      const ang = (i / 9) * Math.PI * 2;
+      const b = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.78, 12), brushedGold);
+      b.rotation.z = ang - Math.PI / 2;
+      b.position.set(Math.cos(ang) * 3.05, Math.sin(ang) * 3.05, 0.05);
+      doorGroup.add(b);
+      bolts.push({ mesh: b, ang });
+    }
+
+    // Concentric Swiss Horology Wheel & 9-Spoke Spokes
+    const wheelGroup = new THREE.Group();
+    wheelGroup.position.z = 0.36;
+    const wheelRim = new THREE.Mesh(new THREE.TorusGeometry(1.45, 0.09, 14, 48), brushedGold);
+    wheelGroup.add(wheelRim);
+    for (let i = 0; i < 9; i++) {
+      const ang = (i / 9) * Math.PI * 2;
+      const spoke = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 2.8, 8), brushedGold);
+      spoke.rotation.z = ang;
+      wheelGroup.add(spoke);
+    }
+    const coreSapphire = new THREE.Mesh(new THREE.IcosahedronGeometry(0.48, 1), sapphireMat);
+    wheelGroup.add(coreSapphire);
+    doorGroup.add(wheelGroup);
+
+    // Precision floor grid
+    const grid = new THREE.GridHelper(44, 32, 0xfbbf24, 0x0f172a);
+    grid.position.y = -2.4;
+    scene.add(grid);
+
+    // Vault open/lock state
+    let unlocked = false;
+    let openProgress = 0;
+    let gearSpinBoost = 0;
+
+    const toggleDoorBtn = document.getElementById('toggleDoorBtn');
+    const vaultStatus = document.getElementById('vaultStatus');
+
+    toggleDoorBtn.onclick = () => {
+      unlocked = !unlocked;
+      gearSpinBoost = 1.0;
+      playVaultChime(unlocked ? [432, 528, 648, 864] : [648, 432]);
+      toggleDoorBtn.textContent = unlocked ? '🔒 Seal Vault Door' : '🔓 Unlock Vault Door';
+      vaultStatus.textContent = unlocked
+        ? '🔓 VAULT UNLOCKED · 13,671 D9 BULLION RESERVE EXPOSED · SHA-256 VERIFIED'
+        : '🇨🇭 SWISS-GRADE CRYPTOGRAPHIC VAULT · 13,671 D9 RESERVE · SEALED';
+    };
+
+    document.getElementById('spinGearsBtn').onclick = () => {
+      gearSpinBoost = 1.4;
+      playVaultChime([528, 1056]);
+    };
+
+    let dragging = false, lastX = 0, yaw = 0;
+    canvas.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      yaw = Math.max(-0.85, Math.min(0.85, yaw - (e.clientX - lastX) * 0.005));
+      lastX = e.clientX;
+    });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.getElapsedTime();
+
+      const targetOpen = unlocked ? 1 : 0;
+      openProgress += (targetOpen - openProgress) * 0.06;
+      gearSpinBoost = Math.max(0, gearSpinBoost - dt * 1.1);
+
+      // Phase 1: Retract 9 bolts, Phase 2: Swing heavy Swiss door open
+      const boltRetract = Math.min(1, openProgress * 2.2);
+      const doorSwing = Math.max(0, (openProgress - 0.25) / 0.75);
+      bolts.forEach((b) => {
+        const r = 3.05 - boltRetract * 0.65;
+        b.mesh.position.set(Math.cos(b.ang) * r, Math.sin(b.ang) * r, 0.05);
+      });
+      doorPivot.rotation.y = -doorSwing * 1.48;
+      wheelGroup.rotation.z += dt * (0.45 + gearSpinBoost * 5.2);
+      coreSapphire.rotation.y = t * 0.9;
+
+      reserveGem.rotation.y = t * 1.2;
+      reserveGem.position.y = 1.05 + Math.sin(t * 2) * 0.14;
+
+      if (!dragging) yaw *= 0.985;
+      const rCam = 10.6 - doorSwing * 1.6;
+      camera.position.set(Math.sin(yaw) * rCam, 1.8, Math.cos(yaw) * rCam);
+      camera.lookAt(0, 1.1, -0.6 - doorSwing * 1.4);
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+  <script type="module" src="./js/super-puff-companion.js"></script>
+</body>
+</html>

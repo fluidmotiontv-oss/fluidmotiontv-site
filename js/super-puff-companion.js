@@ -93,6 +93,7 @@ const PHRASES = [
 
 function getPageTip() {
   const p = location.pathname.toLowerCase();
+  if (p.includes('sovereign-vault')) return 'You are at the Swiss-Grade Sovereign Vault — tap 🔓 Unlock Vault Door to open the 9-bolt mechanical door and run live Web Crypto SHA-256 verification!';
   if (p.includes('ice-plant')) return 'Welcome to Ice Plant Aoi × Dragon 9 Shrine (Tokyo)! Tap 🛍️ Collect Editions to support the 30 Dec Tokyo Reunion with instant PayPal or Card checkout.';
   if (p.includes('infinity-flow')) return 'You are inside the InfinityFlow 3D Carousel Randomiser — hit 🎲 Spin Flow for a random visual plate + Dawn Rainstar or Stillforms beat!';
   if (p.includes('holo-cinema')) return 'You are in the @fmtvdragon9 Holographic Smart Cinema — tap any floating 3D video monolith to fly up and stream it live!';
@@ -407,6 +408,7 @@ function mountCompanion() {
           <a class="sp-btn" href="./holo-cinema.html">📺 Holo Cinema</a>
           <a class="sp-btn" href="./infinity-flow.html">🎲 InfinityFlow</a>
           <a class="sp-btn" href="./ice-plant-aoi.html">🌸 Ice Plant Aoi</a>
+          <a class="sp-btn" href="./sovereign-vault.html">🏦 Swiss Vault</a>
           <a class="sp-btn gold" href="./super-puff-stage.html">👑 3D Dance Stage</a>
         </div>
       `;
