@@ -349,7 +349,7 @@
     <div class="share-row">
       <a class="pill ice" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B6%B3%E7%AB%8B%E5%8C%BA%E9%9D%92%E4%BA%952-21-11" target="_blank" rel="noopener">📍 Google Maps</a>
       <a class="pill" href="https://www.instagram.com/ice_plant_aoi/" target="_blank" rel="noopener">📸 @ice_plant_aoi (1.7K+)</a>
-      <a class="pill emerald" href="https://www.facebook.com/tim.dwen/reels" target="_blank" rel="noopener">📘 Tim Jan Reels</a>
+      <a class="pill emerald" href="https://www.facebook.com/fluidmotiontv/reels/" target="_blank" rel="noopener noreferrer">📘 FMTV Jan Reels</a>
       <button type="button" class="pill ice" id="copyLinkBtn">🔗 Copy Link</button>
       <button type="button" class="pill gold" id="chime528Btn">🔔 528Hz Suzu Bell</button>
     </div>
@@ -360,8 +360,8 @@
         Filmed on location in <strong>Aoi, Adachi-ku, Tokyo</strong> this January at Ice Plant Aoi &amp; the Shrine of the Dragon (9) &amp; Fox. Watch directly on Facebook or pin any Facebook video/reel link below to play inside the Shrine!
       </div>
       <div class="share-row" style="margin-top:8px;">
-        <a class="pill emerald" href="https://www.facebook.com/tim.dwen/reels" target="_blank" rel="noopener noreferrer">📘 Tim Dwen FB Reels</a>
-        <a class="pill ice" href="https://www.facebook.com/tim.dwen/videos" target="_blank" rel="noopener noreferrer">🎥 FB Videos</a>
+        <a class="pill emerald" href="https://www.facebook.com/fluidmotiontv/reels/" target="_blank" rel="noopener noreferrer">📘 Fluid Motion TV Reels</a>
+        <a class="pill ice" href="https://www.facebook.com/tim.dwen/reels" target="_blank" rel="noopener noreferrer">🎥 Tim Dwen FB</a>
         <a class="pill" href="https://www.instagram.com/tim.dwen/reels/" target="_blank" rel="noopener noreferrer">📸 @tim.dwen</a>
         <a class="pill" href="./holo-cinema.html">✨ Holo-Cinema</a>
       </div>
@@ -836,7 +836,7 @@
 
       holoCtx.fillStyle = '#fbbf24';
       holoCtx.font = 'bold 19px system-ui, sans-serif';
-      holoCtx.fillText('facebook.com/tim.dwen/reels', 256, 228);
+      holoCtx.fillText('facebook.com/fluidmotiontv/reels/', 256, 228);
 
       holoCtx.fillStyle = '#f9a8d4';
       holoCtx.font = '15px system-ui, sans-serif';
@@ -863,17 +863,25 @@
     const REEL_STORE_KEY = 'd9_adachi_fb_reels_v1';
     let manifestReels = [
       {
-        id: 'jan-adachi-hub',
-        titleEn: 'Tim Dwen · January On-Location Reels (Ice Plant Aoi & Adachi Shrine)',
-        titleJa: 'Tim Dwen · 1月足立区・Ice Plant Aoi＆神社現地リール集',
-        date: 'January · Adachi-ku, Tokyo',
+        id: 'fmtv-jan-adachi-reels',
+        titleEn: 'Fluid Motion TV · Official Facebook Reels (January in Adachi & Ice Plant Aoi)',
+        titleJa: 'Fluid Motion TV · 公式Facebookリール（1月・足立区＆Ice Plant Aoi現地映像）',
+        date: 'January · Aoi, Adachi-ku, Tokyo',
+        url: 'https://www.facebook.com/fluidmotiontv/reels/',
+        type: 'hub'
+      },
+      {
+        id: 'tim-dwen-fb-reels',
+        titleEn: 'Tim Dwen · Personal Facebook Reels & Archive',
+        titleJa: 'Tim Dwen · 個人Facebookリール＆アーカイブ',
+        date: 'Tim Dwen · #fluidmotiontv',
         url: 'https://www.facebook.com/tim.dwen/reels',
         type: 'hub'
       },
       {
         id: 'fmtv-fb-dispatch',
         titleEn: 'Fluid Motion TV · Featured Facebook Dispatch (#fluidmotiontv)',
-        titleJa: 'Fluid Motion TV · 公式Facebookピックアップ動画',
+        titleJa: 'Fluid Motion TV · 公式Facebookピックアップ投稿',
         date: 'Fluid Motion TV Archive',
         url: 'https://www.facebook.com/share/p/19A7yZHZCF/',
         type: 'post'
