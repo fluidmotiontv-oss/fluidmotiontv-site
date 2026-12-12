@@ -4,10 +4,10 @@
   "motto": "Our Guests Are Our Treasures · Hospitality Paramount",
   "blessing": "Arohanui — Honoring Google (Gemini & Antigravity) and Kimi as co-creators on the journey toward full sovereign data integrity.",
   "location": "West Coast, New Zealand (Tauranganui) × Aoi, Adachi-ku, Tokyo",
-  "generatedUtc": "2026-12-12T11:07:34.095049+00:00",
+  "generatedUtc": "2026-12-12T11:17:58.689736+00:00",
   "algorithm": "SHA-256",
-  "totalFilesSealed": 32,
-  "masterRootSha256": "fbbb8d207f16ccf388ad1e9c8c93abba0ee5254c1ffdc66706c3e7924f7038f4",
+  "totalFilesSealed": 33,
+  "masterRootSha256": "9e4775bb95fe2255e557c9f656337820fd21dda94ec99529fdc009cf7d3c9e72",
   "deniro9Ledger": {
     "available": true,
     "fileSha256": "a8d88abf8883d60d5f6a63b283e5dd16006e577fb2881e0f4b075eb7bed05689",
@@ -79,8 +79,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 33805,
-      "sha256": "39b98fa8be317ec727fd342aee92a85a119de002dfe3008b15c29271da182e56"
+      "bytes": 34146,
+      "sha256": "3d7e49bad61bae52969d5f73a0bc0c210e4b5b5ce574855af68bd2eee029c54f"
     },
     {
       "path": "infinity-flow.html",
@@ -156,6 +156,11 @@
       "path": "thank-you.html",
       "bytes": 13248,
       "sha256": "ca5c8f70f9a311b092621593efce194dbdba79cff801cc0fd9c758ab3221a0d4"
+    },
+    {
+      "path": "wave-pool-lab.html",
+      "bytes": 38080,
+      "sha256": "a5e83cb7531802276193b28999aae0b2e38ffe844585e9d131b82bcf976f5f67"
     },
     {
       "path": "webgl.html",
