@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Fluid Motion TV · Guest Hospitality Concierge</title>
+  <style>
+    :root {
+      --bg: #020814;
+      --glass: rgba(5, 16, 36, 0.72);
+      --border: rgba(56, 189, 248, 0.34);
+      --cyan: #00f0ff;
+      --gold: #fbbf24;
+      --emerald: #34d399;
+      --text: #eef8ff;
+      --muted: #93b4d2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      touch-action: none;
+    }
+    .topbar {
+      position: fixed;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .topbar > * { pointer-events: auto; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill:hover { border-color: var(--cyan); color: var(--cyan); }
+    .wrap {
+      position: relative;
+      z-index: 5;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 74px 16px 36px;
+    }
+    .card {
+      width: min(640px, 100%);
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 22px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 36px rgba(0, 240, 255, 0.1);
+    }
+    .motto {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(22px, 4.5vw, 30px);
+      line-height: 1.2;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #fff, #7dd3fc, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+    .receipt {
+      background: rgba(2, 10, 24, 0.72);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+    .receipt .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      padding: 4px 0;
+    }
+    .receipt .row:last-child { border-bottom: none; }
+    .k { color: var(--muted); }
+    .v { font-weight: 700; color: #f8fafc; }
+    .v.gold { color: var(--gold); }
+    .v.emerald { color: var(--emerald); }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: rgba(14, 165, 233, 0.16);
+      color: #e0f2fe;
+      cursor: pointer;
+    }
+    .btn.gold {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #08101c;
+      border-color: rgba(251, 191, 36, 0.9);
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .portals {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .foot {
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage" aria-label="Holographic Hospitality Ocean"></canvas>
+
+  <header class="topbar">
+    <a class="pill" href="./index.html">← Fluid Motion TV</a>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span class="pill" id="d9Clock" style="color:#fbbf24;">D9 · 432Hz</span>
+      <button type="button" class="pill" id="langBtn">日本語</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="motto" id="mottoText">OUR GUESTS ARE OUR TREASURES · HOSPITALITY PARAMOUNT</div>
+      <h1 id="headlineText">Thank You — Welcome to Fluid Motion TV</h1>
+      <p class="sub" id="subText">
+        Your cloud PayPal checkout with <strong>fluidmotion.tv@gmail.com</strong> is active 24/7 worldwide — completely independent of home hardware. Your digital edition delivery &amp; Deniro 9 (D9) harmonic reward credit are queued automatically.
+      </p>
+
+      <div class="receipt" id="receiptBox">
+        <div class="row"><span class="k" id="lblItem">Edition</span><span class="v" id="valItem">Fluid Motion TV Sovereign Digital Edition</span></div>
+        <div class="row"><span class="k" id="lblAmt">Settlement</span><span class="v gold" id="valAmt">Verified via PayPal (USD)</span></div>
+        <div class="row"><span class="k" id="lblD9">Deniro 9 Reward</span><span class="v emerald" id="valD9">9× Harmonic Multiplier (432Hz Anchor)</span></div>
+        <div class="row"><span class="k" id="lblTx">Reference</span><span class="v" id="valTx">Cloud PayPal Receipt</span></div>
+      </div>
+
+      <div class="actions">
+        <a class="btn gold" id="conciergeMail" href="mailto:fluidmotion.tv@gmail.com?subject=Fluid%20Motion%20TV%20Guest%20Concierge%20Delivery">📧 Priority Concierge Email</a>
+        <a class="btn" href="./aetheria.html">📚 Open Aetheria 3D Books</a>
+        <a class="btn" href="./deniro9.html">🪙 View Deniro 9 Vault</a>
+      </div>
+
+      <div class="portals">
+        <a class="pill" href="./webgl.html">🌊 FlowTouch 3D Mall</a>
+        <a class="pill" href="./wwdws-radio.html">📻 WwDWS 3D Radio</a>
+        <a class="pill" href="./gallery.html">🎨 Visual Art Library</a>
+        <a class="pill" href="./xmas-packs.html">🎄 Xmas Packs</a>
+      </div>
+
+      <p class="foot" id="footText">
+        Fluid Motion TV · West Coast, New Zealand (Tauranganui) · Zero third-party tracking · Digital publications &amp; curated holographic infotainment · Hosted independently in the cloud.
+      </p>
+    </section>
+  </main>
+
+  <script type="module">
+    import * as THREE from './js/three.module.js';
+
+    // Parse PayPal return query params if provided
+    const q = new URLSearchParams(location.search);
+    const item = q.get('item_name') || q.get('item') || 'Fluid Motion TV Sovereign Digital Edition';
+    const amtNum = parseFloat(q.get('amt') || q.get('amount') || '');
+    const tx = q.get('tx') || q.get('txn_id') || 'Check your PayPal receipt email';
+    const cc = (q.get('cc') || 'USD').toUpperCase();
+
+    document.getElementById('valItem').textContent = item;
+    if (Number.isFinite(amtNum) && amtNum > 0) {
+      const d9 = Math.round(amtNum * 9);
+      document.getElementById('valAmt').textContent = `$${amtNum.toLocaleString()} ${cc}`;
+      document.getElementById('valD9').textContent = `+${d9.toLocaleString()} D9 (9× Harmonic Reward)`;
+    }
+    document.getElementById('valTx').textContent = tx;
+
+    const mailSubj = encodeURIComponent(`Fluid Motion TV Guest Concierge — ${item}`);
+    const mailBody = encodeURIComponent(
+      `Kia ora Fluid Motion TV Concierge,\n\n` +
+      `I just completed my order:\n` +
+      `- Edition: ${item}\n` +
+      `- Reference: ${tx}\n\n` +
+      `Please confirm digital delivery & Deniro 9 credit.\n`
+    );
+    document.getElementById('conciergeMail').href = `mailto:fluidmotion.tv@gmail.com?subject=${mailSubj}&body=${mailBody}`;
+
+    // Bilingual EN / JA hospitality toggle
+    let lang = 'en';
+    const langBtn = document.getElementById('langBtn');
+    langBtn.onclick = () => {
+      lang = lang === 'en' ? 'ja' : 'en';
+      langBtn.textContent = lang === 'en' ? '日本語' : 'EN';
+      document.getElementById('mottoText').textContent = lang === 'en'
+        ? 'OUR GUESTS ARE OUR TREASURES · HOSPITALITY PARAMOUNT'
+        : 'すべてのお客様は私たちの宝物 · 最高のおもてなし';
+      document.getElementById('headlineText').textContent = lang === 'en'
+        ? 'Thank You — Welcome to Fluid Motion TV'
+        : 'ありがとうございます — Fluid Motion TVへようこそ';
+      document.getElementById('subText').innerHTML = lang === 'en'
+        ? 'Your cloud PayPal checkout with <strong>fluidmotion.tv@gmail.com</strong> is active 24/7 worldwide — completely independent of home hardware. Your digital edition delivery &amp; Deniro 9 (D9) harmonic reward credit are queued automatically.'
+        : '<strong>fluidmotion.tv@gmail.com</strong> 宛てのクラウドPayPal決済は24時間365日稼働しています。デジタル版のお届けとDeniro 9 (D9) ハーモニック特典は自動で処理されます。';
+    };
+
+    // Dragon 9 Clock
+    const clockEl = document.getElementById('d9Clock');
+    function tickClock() {
+      const now = new Date();
+      const m = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+      if (m >= 1431 || m < 9) clockEl.textContent = 'MIDNIGHT APEX · 528Hz';
+      else if (m >= 711 && m < 729) clockEl.textContent = 'MIDDAY APEX · 528Hz';
+      else {
+        const eff = m < 711 ? m - 9 : m - 27;
+        const hr = Math.floor(eff / 54) + 1;
+        const mn = Math.floor(eff % 54);
+        clockEl.textContent = `D9 H${String(hr).padStart(2, '0')}:${String(mn).padStart(2, '0')} · 432Hz`;
+      }
+    }
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    // Full-bleed Vanilla Three.js Holographic Wave Horizon
+    const canvas = document.getElementById('stage');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x020814);
+    scene.fog = new THREE.FogExp2(0x020814, 0.032);
+
+    const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 140);
+    camera.position.set(0, 4.2, 13);
+    camera.lookAt(0, 0.4, 0);
+
+    const gridGeo = new THREE.PlaneGeometry(54, 54, 48, 48);
+    gridGeo.rotateX(-Math.PI / 2);
+    const gridMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff, wireframe: true, transparent: true, opacity: 0.28 });
+    const ocean = new THREE.Mesh(gridGeo, gridMat);
+    scene.add(ocean);
+
+    const torusGeo = new THREE.TorusKnotGeometry(2.1, 0.36, 120, 18, 3, 9);
+    const torusMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24, wireframe: true, transparent: true, opacity: 0.25 });
+    const jewel = new THREE.Mesh(torusGeo, torusMat);
+    jewel.position.set(0, 2.2, -5);
+    scene.add(jewel);
+
+    const starCount = 432;
+    const starPos = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount; i++) {
+      starPos[i * 3] = (Math.random() - 0.5) * 60;
+      starPos[i * 3 + 1] = Math.random() * 24 + 1;
+      starPos[i * 3 + 2] = (Math.random() - 0.5) * 50 - 8;
+    }
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x7dd3fc, size: 0.16, transparent: true, opacity: 0.85 }));
+    scene.add(stars);
+
+    const posAttr = gridGeo.attributes.position;
+    const baseY = new Float32Array(posAttr.count);
+    for (let i = 0; i < posAttr.count; i++) baseY[i] = posAttr.getY(i);
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      for (let i = 0; i < posAttr.count; i++) {
+        const x = posAttr.getX(i);
+        const z = posAttr.getZ(i);
+        posAttr.setY(i, baseY[i] + Math.sin(x * 0.22 + t * 1.1) * 0.55 + Math.cos(z * 0.2 + t * 0.9) * 0.45);
+      }
+      posAttr.needsUpdate = true;
+      jewel.rotation.y = t * 0.24;
+      jewel.rotation.x = t * 0.15;
+      stars.rotation.y = t * 0.02;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

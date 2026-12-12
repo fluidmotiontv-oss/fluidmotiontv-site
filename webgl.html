@@ -185,7 +185,7 @@
       <div style="display:flex;gap:6px;align-items:center;">
         <button type="button" class="btn" id="pedPrevBtn">Prev</button>
         <button type="button" class="btn" id="pedNextBtn">Next</button>
-        <a id="pedBuyLink" class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Codex+I+%28432Hz+%2F+528Hz%29&amount=9.00&currency_code=USD&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn">PayPal $9</a>
+        <a id="pedBuyLink" class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Harmonic+Codex+I+%28432Hz+%2F+528Hz%29&amount=9.00&currency_code=USD&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=https%3A%2F%2Ffluidmotiontv.site%2Fthank-you.html&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2Fwebgl.html">PayPal $9</a>
       </div>
     </div>
     <div class="dock-inner">
@@ -715,7 +715,7 @@
         const numAmt = Number(amt || 9);
         if (pedBuyEl) {
           pedBuyEl.textContent = `PayPal $${numAmt.toLocaleString()}`;
-          pedBuyEl.href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=${encodeURIComponent(title || "Harmonic Edition")}&amount=${numAmt.toFixed(2)}&currency_code=USD&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn`;
+          pedBuyEl.href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=${encodeURIComponent(title || "Harmonic Edition")}&amount=${numAmt.toFixed(2)}&currency_code=USD&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=https%3A%2F%2Ffluidmotiontv.site%2Fthank-you.html&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2Fwebgl.html`;
         }
         if (pedMetaEl) {
           pedMetaEl.textContent = `${title} · $${numAmt.toLocaleString()} · fluidmotion.tv@gmail.com`;

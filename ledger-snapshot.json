@@ -1,0 +1,50 @@
+{
+  "currency": "Deniro 9",
+  "symbol": "D9",
+  "multiplier": 9,
+  "harmonicTiersUSD": [3, 9, 18, 27, 54, 270, 540, 810, 1800, 2700, 5400],
+  "paypalReceiver": "fluidmotion.tv@gmail.com",
+  "totalCirculation": 972,
+  "totalFiatUSD": 108,
+  "treasury": {
+    "sovereignTreasury": 9999,
+    "communityRewards": 2700,
+    "totalSupply": 13671
+  },
+  "holderCount": 1,
+  "transactionCount": 2,
+  "snapshotTimestamp": "2026-12-12T07:20:00.000Z",
+  "chainIntegrity": {
+    "valid": true,
+    "verifiedCount": 2,
+    "totalCount": 2,
+    "brokenAt": null,
+    "chainHead": "43af3fd8500b0fe8574596be61c906b377d924aecb6003c85254346ad108f5c7"
+  },
+  "transactions": [
+    {
+      "txId": "D9-GEN-0001",
+      "currency": "D9",
+      "amountIssued": 486,
+      "fiatValueUSD": 54,
+      "tierMatched": true,
+      "harmonicTuning": "432Hz Pythagorean",
+      "source": "genesis",
+      "timestamp": "2026-11-22T11:43:16.083Z",
+      "prevHash": "GENESIS-D9-432HZ",
+      "txHash": "ac0245452e80947c03cb93bd9fea180fd0b732f849ab2cf2ee74e608da63046f"
+    },
+    {
+      "txId": "D9-GEN-0002",
+      "currency": "D9",
+      "amountIssued": 486,
+      "fiatValueUSD": 54,
+      "tierMatched": true,
+      "harmonicTuning": "432Hz Pythagorean",
+      "source": "genesis",
+      "timestamp": "2026-11-22T11:45:57.691Z",
+      "prevHash": "ac0245452e80947c03cb93bd9fea180fd0b732f849ab2cf2ee74e608da63046f",
+      "txHash": "43af3fd8500b0fe8574596be61c906b377d924aecb6003c85254346ad108f5c7"
+    }
+  ]
+}

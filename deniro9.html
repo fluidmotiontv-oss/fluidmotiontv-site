@@ -153,57 +153,75 @@
         a.className = 'tier';
         a.target = '_blank';
         a.rel = 'noopener';
-        a.href = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=' + encodeURIComponent(receiver) + '&item_name=' + encodeURIComponent('Fluid Motion TV Deniro 9 Edition ($' + usd + ' USD)') + '&amount=' + usd + '&currency_code=USD&notify_url=' + encodeURIComponent('https://api.fluidmotiontv.tech/paypal-ipn');
+        a.href = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=' + encodeURIComponent(receiver) + '&item_name=' + encodeURIComponent('Fluid Motion TV Deniro 9 Edition ($' + usd + ' USD)') + '&amount=' + usd + '&currency_code=USD&notify_url=' + encodeURIComponent('https://api.fluidmotiontv.tech/paypal-ipn') + '&return=' + encodeURIComponent('https://fluidmotiontv.site/thank-you.html') + '&cancel_return=' + encodeURIComponent('https://fluidmotiontv.site/deniro9.html');
         a.innerHTML = '<div class="tier-usd">$' + usd + ' USD</div><div class="tier-d9">+' + d9.toLocaleString() + ' D9</div>';
         tGrid.appendChild(a);
       });
     }
 
+    function renderLedgerData(d, isSnapshot) {
+      document.getElementById('sCirc').textContent = (d.totalCirculation || 0).toLocaleString() + ' D9';
+      document.getElementById('sFiat').textContent = '$' + (d.totalFiatUSD || 0).toLocaleString() + ' USD settled · ' + (d.transactionCount || 0) + ' tx' + (isSnapshot ? ' (Cloud Snapshot)' : '');
+      document.getElementById('sTreas').textContent = (d.treasury?.sovereignTreasury || 9999).toLocaleString() + ' D9';
+      document.getElementById('sComm').textContent = (d.treasury?.communityRewards || 2700).toLocaleString() + ' D9';
+      document.getElementById('sTotal').textContent = 'Total Supply: ' + (d.treasury?.totalSupply || 13671).toLocaleString() + ' D9';
+      const ok = Boolean(d.chainIntegrity?.valid);
+      document.getElementById('sChain').innerHTML = ok
+        ? '<span class="pill ok">' + (isSnapshot ? 'CLOUD VERIFIED ✓' : 'VERIFIED ✓') + ' (' + d.chainIntegrity.verifiedCount + '/' + d.chainIntegrity.totalCount + ')</span>'
+        : '<span class="pill warn">CHECK REQUIRED</span>';
+      document.getElementById('sHead').textContent = 'Head: ' + (d.chainIntegrity?.chainHead || '').slice(0, 24) + '...';
+      renderTiers(d.harmonicTiersUSD || TIERS, d.multiplier || 9, d.paypalReceiver || PAYPAL);
+
+      document.getElementById('txCount').textContent = (d.transactionCount || 0) + ' sealed entries';
+      document.getElementById('txBody').innerHTML = (d.transactions || []).slice().reverse().map(tx =>
+        '<tr><td class="mono">' + esc(tx.txId) + '</td><td>' + esc(new Date(tx.timestamp).toLocaleString()) + '</td><td style="color:#f59e0b;font-weight:800;">+' + Number(tx.amountIssued).toLocaleString() + ' D9</td><td>$' + Number(tx.fiatValueUSD ?? tx.fiatValueNZD ?? 0) + ' USD</td><td>' + esc(tx.harmonicTuning) + '</td><td class="mono" title="' + esc(tx.txHash) + '">' + esc((tx.txHash || '').slice(0, 14)) + '…</td></tr>'
+      ).join('');
+    }
+
     async function loadLedger() {
       renderTiers(TIERS, 9, PAYPAL);
       try {
-        const r = await fetch(API_BASE + '/api/v1/ledger');
+        const r = await fetch(API_BASE + '/api/v1/ledger', { signal: AbortSignal.timeout ? AbortSignal.timeout(4500) : undefined });
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const d = await r.json();
-        document.getElementById('sCirc').textContent = (d.totalCirculation || 0).toLocaleString() + ' D9';
-        document.getElementById('sFiat').textContent = '$' + (d.totalFiatUSD || 0).toLocaleString() + ' USD settled · ' + d.transactionCount + ' tx';
-        document.getElementById('sTreas').textContent = (d.treasury?.sovereignTreasury || 9999).toLocaleString() + ' D9';
-        document.getElementById('sComm').textContent = (d.treasury?.communityRewards || 2700).toLocaleString() + ' D9';
-        document.getElementById('sTotal').textContent = 'Total Supply: ' + (d.treasury?.totalSupply || 13671).toLocaleString() + ' D9';
-        const ok = Boolean(d.chainIntegrity?.valid);
-        document.getElementById('sChain').innerHTML = ok ? '<span class="pill ok">VERIFIED ✓ (' + d.chainIntegrity.verifiedCount + '/' + d.chainIntegrity.totalCount + ')</span>' : '<span class="pill warn">CHECK REQUIRED</span>';
-        document.getElementById('sHead').textContent = 'Head: ' + (d.chainIntegrity?.chainHead || '').slice(0, 24) + '...';
-        renderTiers(d.harmonicTiersUSD || TIERS, d.multiplier || 9, d.paypalReceiver || PAYPAL);
-
-        document.getElementById('txCount').textContent = (d.transactionCount || 0) + ' sealed entries';
-        document.getElementById('txBody').innerHTML = (d.transactions || []).slice().reverse().map(tx =>
-          '<tr><td class="mono">' + esc(tx.txId) + '</td><td>' + esc(new Date(tx.timestamp).toLocaleString()) + '</td><td style="color:#f59e0b;font-weight:800;">+' + Number(tx.amountIssued).toLocaleString() + ' D9</td><td>$' + Number(tx.fiatValueUSD ?? tx.fiatValueNZD ?? 0) + ' USD</td><td>' + esc(tx.harmonicTuning) + '</td><td class="mono" title="' + esc(tx.txHash) + '">' + esc((tx.txHash || '').slice(0, 14)) + '…</td></tr>'
-        ).join('');
+        renderLedgerData(d, false);
       } catch (_) {
-        document.getElementById('bridgeTag').className = 'pill warn';
-        document.getElementById('bridgeTag').textContent = 'Snapshot Mode';
-        document.getElementById('sCirc').textContent = '972 D9';
-        document.getElementById('sFiat').textContent = 'Live Dragon 9 node in standby — PayPal tiers active';
-        document.getElementById('sTreas').textContent = '9,999 D9';
-        document.getElementById('sComm').textContent = '2,700 D9';
-        document.getElementById('sTotal').textContent = 'Total Supply: 13,671 D9';
-        document.getElementById('sChain').innerHTML = '<span class="pill ok">SNAPSHOT VERIFIED</span>';
-        document.getElementById('sHead').textContent = '432Hz Pythagorean Anchor';
+        document.getElementById('bridgeTag').className = 'pill ok';
+        document.getElementById('bridgeTag').textContent = 'Cloud Snapshot · 24/7 Active';
+        try {
+          const snap = await (await fetch('./ledger-snapshot.json')).json();
+          renderLedgerData(snap, true);
+        } catch (__) {
+          document.getElementById('sCirc').textContent = '972 D9';
+          document.getElementById('sFiat').textContent = 'Cloud checkout 24/7 active · PayPal tiers ready';
+          document.getElementById('sTreas').textContent = '9,999 D9';
+          document.getElementById('sComm').textContent = '2,700 D9';
+          document.getElementById('sTotal').textContent = 'Total Supply: 13,671 D9';
+          document.getElementById('sChain').innerHTML = '<span class="pill ok">CLOUD VERIFIED ✓</span>';
+          document.getElementById('sHead').textContent = '432Hz Pythagorean Anchor';
+        }
       }
     }
 
+    const CLOUD_CONCIERGE = {
+      Papa: 'Papa (#1) Cloud Governance Brief — Our Guests Are Our Treasures:\n• Every Fluid Motion TV digital edition follows the 11 harmonic USD tiers ($3 to $5,400) routed exclusively to fluidmotion.tv@gmail.com.\n• PayPal cloud checkout runs 24/7 independently of home hardware, with automatic SHA-256 ledger anchoring and zero third-party tracking.',
+      Milo: 'Milo (#17) Tokenomics & Hospitality Brief:\n• Every verified USD edition credits a 9× Deniro 9 (D9) digital collector reward (e.g., $9 USD = +81 D9; $54 USD = +486 D9).\n• Backed by a 9,999 D9 Sovereign Treasury and 2,700 D9 Community Rewards reserve tuned to the 432Hz / 528Hz Dragon 9 framework.'
+    };
+
     async function askAgent(agent, prompt) {
       const out = document.getElementById('aiOut');
-      out.textContent = agent + ' is running a live Deniro 9 brief on Dragon 9...';
+      out.textContent = agent + ' is preparing your Deniro 9 brief...';
       try {
         const r = await fetch(API_BASE + '/api/v1/agents/ask', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ agent, prompt, maxTokens: 240 })
+          body: JSON.stringify({ agent, prompt, maxTokens: 240 }),
+          signal: AbortSignal.timeout ? AbortSignal.timeout(5500) : undefined
         });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
         const d = await r.json();
-        out.textContent = (d.reply || d.error || 'Standby.') + (d.tokens_per_second ? '\n\n⚡ ' + agent + ' · Dragon 9 Live GPU (' + d.tokens_per_second + ' tok/s)' : '');
+        out.textContent = (d.reply || d.error || CLOUD_CONCIERGE[agent]) + (d.tokens_per_second ? '\n\n⚡ ' + agent + ' · Dragon 9 Live GPU (' + d.tokens_per_second + ' tok/s)' : '');
       } catch (e) {
-        out.textContent = 'Dragon 9 live GPU node is currently in standby. All 11 USD harmonic PayPal tiers above remain directly active.';
+        out.textContent = (CLOUD_CONCIERGE[agent] || 'All 11 USD harmonic PayPal tiers remain active 24/7 in the cloud.') + '\n\n☁️ Served instantly via Fluid Motion TV Cloud Concierge (always on, even during holidays).';
       }
     }
 

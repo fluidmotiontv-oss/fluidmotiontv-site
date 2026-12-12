@@ -234,6 +234,7 @@
       <div>
         <strong style="color:#00f0ff;letter-spacing:0.08em;">FLUID MOTION TV</strong>
         <div style="font-size:11px;color:#ffd166;">VIVA LA RESOLUTION · 432Hz / 528Hz</div>
+        <div style="font-size:10px;color:#a7f3d0;letter-spacing:0.04em;margin-top:2px;">Our Guests Are Our Treasures · Hospitality Paramount</div>
       </div>
       <div style="display:flex;gap:6px;">
         <button type="button" class="pill" id="langBtn">日本語</button>
@@ -259,7 +260,7 @@
       <em>Distinguished Thoughts</em> · <em>The Fluid Motion of the Future</em> · <em>Angles &amp; Daemons</em> · <em>The Augmentum</em>
     </div>
     <div class="tier-grid" id="tierGrid"></div>
-    <a class="pay-btn" id="paypalBtn" target="_blank" rel="noopener noreferrer" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Distinguished+Thoughts+by+Dr.+Agonine+%28Tier+%249%29&amount=9&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn">
+    <a class="pay-btn" id="paypalBtn" target="_blank" rel="noopener noreferrer" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Distinguished+Thoughts+by+Dr.+Agonine+%28Tier+%249%29&amount=9&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=https%3A%2F%2Ffluidmotiontv.site%2Fthank-you.html&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2F">
       Acquire Digital Edition via PayPal ($9 USD)
     </a>
     <div class="drawer-note">
@@ -373,7 +374,7 @@
           renderTiers();
           if (paypalBtn) {
             paypalBtn.textContent = `Acquire Digital Edition via PayPal ($${amt.toLocaleString()} USD)`;
-            paypalBtn.href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv%40gmail.com&item_name=${encodeURIComponent(`Fluid Motion TV Digital Edition by Dr. Agonine (Tier $${amt})`)}&amount=${amt}&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn`;
+            paypalBtn.href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv%40gmail.com&item_name=${encodeURIComponent(`Fluid Motion TV Digital Edition by Dr. Agonine (Tier $${amt})`)}&amount=${amt}&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=https%3A%2F%2Ffluidmotiontv.site%2Fthank-you.html&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2F`;
           }
         };
         tierGrid.appendChild(b);
@@ -812,6 +813,10 @@
       renderer.render(scene, camera);
     }
     requestAnimationFrame(animate);
+
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
   </script>
 </body>
 </html>
