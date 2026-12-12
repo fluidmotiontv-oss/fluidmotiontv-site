@@ -248,6 +248,7 @@
     let beatStep = 0;
 
     const rawAudio = new Audio('./audio/raw-power.mp3');
+    rawAudio.preload = 'none';
     rawAudio.loop = true;
     rawAudio.volume = 0.35;
     let mediaBound = false;
