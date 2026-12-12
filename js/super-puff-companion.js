@@ -185,7 +185,7 @@ function mountCompanion() {
     #sp-orb-btn {
       position: fixed;
       right: 12px;
-      bottom: max(62px, calc(env(safe-area-inset-bottom) + 56px));
+      bottom: max(126px, calc(env(safe-area-inset-bottom) + 120px));
       width: 46px;
       height: 46px;
       border-radius: 999px;
@@ -204,7 +204,7 @@ function mountCompanion() {
     #sp-panel {
       position: fixed;
       right: 12px;
-      bottom: max(116px, calc(env(safe-area-inset-bottom) + 110px));
+      bottom: max(178px, calc(env(safe-area-inset-bottom) + 172px));
       width: min(360px, calc(100vw - 24px));
       max-height: min(74vh, 580px);
       overflow-y: auto;
