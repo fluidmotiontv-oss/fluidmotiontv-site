@@ -259,7 +259,7 @@
       <em>Distinguished Thoughts</em> · <em>The Fluid Motion of the Future</em> · <em>Angles &amp; Daemons</em> · <em>The Augmentum</em>
     </div>
     <div class="tier-grid" id="tierGrid"></div>
-    <a class="pay-btn" id="paypalBtn" target="_blank" rel="noopener noreferrer" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Distinguished+Thoughts+by+Dr.+Agonine+%28Tier+%249%29&amount=9&currency_code=USD&no_shipping=1">
+    <a class="pay-btn" id="paypalBtn" target="_blank" rel="noopener noreferrer" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Distinguished+Thoughts+by+Dr.+Agonine+%28Tier+%249%29&amount=9&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn">
       Acquire Digital Edition via PayPal ($9 USD)
     </a>
     <div class="drawer-note">
@@ -373,7 +373,7 @@
           renderTiers();
           if (paypalBtn) {
             paypalBtn.textContent = `Acquire Digital Edition via PayPal ($${amt.toLocaleString()} USD)`;
-            paypalBtn.href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv%40gmail.com&item_name=${encodeURIComponent(`Fluid Motion TV Digital Edition by Dr. Agonine (Tier $${amt})`)}&amount=${amt}&currency_code=USD&no_shipping=1`;
+            paypalBtn.href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv%40gmail.com&item_name=${encodeURIComponent(`Fluid Motion TV Digital Edition by Dr. Agonine (Tier $${amt})`)}&amount=${amt}&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn`;
           }
         };
         tierGrid.appendChild(b);

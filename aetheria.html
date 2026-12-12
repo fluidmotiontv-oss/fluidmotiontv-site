@@ -216,7 +216,7 @@
     <div class="book-actions">
       <button type="button" class="btn" id="prevBookBtn">&larr; Prev</button>
       <button type="button" class="btn" id="nextBookBtn">Next &rarr;</button>
-      <a id="paypalBtn" class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Distinguished+Thoughts&amount=18.00&currency_code=USD">PayPal $18</a>
+      <a id="paypalBtn" class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Distinguished+Thoughts&amount=18.00&currency_code=USD&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn">PayPal $18</a>
       <a id="previewBtn" class="btn" target="_blank" rel="noopener" style="display:none;" href="#">Read Sample PDF</a>
       <span style="font-size:10px;color:#94a3b8;">Checkout: fluidmotion.tv@gmail.com</span>
     </div>
@@ -614,7 +614,7 @@
 
       const pp = document.getElementById('paypalBtn');
       pp.textContent = `PayPal $${b.price}`;
-      pp.href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=${encodeURIComponent(b.title)}&amount=${Number(b.price).toFixed(2)}&currency_code=USD`;
+      pp.href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=${encodeURIComponent(b.title)}&amount=${Number(b.price).toFixed(2)}&currency_code=USD&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn`;
 
       const prev = document.getElementById('previewBtn');
       if (b.previewUrl) {

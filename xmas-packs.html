@@ -308,7 +308,7 @@
     const grid = document.getElementById('packGrid');
     XMAS_PACKS.forEach(p => {
       const d9 = p.price * 9;
-      const ppUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(PAYPAL)}&item_name=${encodeURIComponent('Fluid Motion TV Xmas Pack: ' + p.name + ' ($' + p.price + ' USD)')}&amount=${p.price}&currency_code=USD`;
+      const ppUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(PAYPAL)}&item_name=${encodeURIComponent('Fluid Motion TV Xmas Pack: ' + p.name + ' ($' + p.price + ' USD)')}&amount=${p.price}&currency_code=USD&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn`;
       const mailUrl = `mailto:${PAYPAL}?subject=${encodeURIComponent('Xmas Special Creator Pack [$' + p.price + ' USD]: ' + p.name)}&body=${encodeURIComponent('Hi Fluid Motion TV,\n\nI would like to claim the Xmas Special Creator Pack: ' + p.name + ' ($' + p.price + ' USD / +' + d9 + ' D9).\n')}`;
 
       const card = document.createElement('article');
