@@ -1,10 +1,11 @@
 /* Fluid Motion TV — Cloud-First Ultra-Fluid Service Worker (Zero External Dependencies) */
-const CACHE_NAME = 'fmtv-cloud-v2';
+const CACHE_NAME = 'fmtv-cloud-v3';
 const CORE_SHELL = [
   './',
   './index.html',
   './constellation.html',
   './science-mountain.html',
+  './super-puff-stage.html',
   './webgl.html',
   './aetheria.html',
   './deniro9.html',
