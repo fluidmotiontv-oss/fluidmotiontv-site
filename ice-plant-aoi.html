@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ice Plant Aoi × Dragon 9 Shrine · Tokyo 3D Boutique · Fluid Motion TV</title>
+  <meta name="description" content="Ice Plant Aoi × Dragon 9 Shrine Tokyo — Bilingual 3D Holographic Seasonal Boutique & Sovereign Digital Collector Editions by Fluid Motion TV." />
+  <meta property="og:title" content="Ice Plant Aoi × Dragon 9 Shrine · Tokyo 3D Boutique" />
+  <meta property="og:description" content="Explore the 3D Tokyo Sakura & Bioluminescent Ice Plant Sanctuary and collect sovereign digital editions ($9–$270 USD)." />
+  <style>
+    :root {
+      --bg: #050816;
+      --glass: rgba(8, 13, 30, 0.78);
+      --border: rgba(244, 114, 182, 0.38);
+      --sakura: #f9a8d4;
+      --crimson: #f43f5e;
+      --gold: #fbbf24;
+      --ice: #38bdf8;
+      --emerald: #34d399;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Hiragino Kaku Gothic ProN", sans-serif;
+    }
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+    .topbar {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      left: 10px;
+      right: 10px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .topbar > * { pointer-events: auto; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .pill:hover, .pill.active { border-color: var(--sakura); color: var(--sakura); }
+    .pill.gold {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #08101c;
+      border-color: #fbbf24;
+    }
+    .pill.ice { border-color: rgba(56, 189, 248, 0.72); color: #7dd3fc; }
+    .show-xs { display: none; }
+    @media (max-width: 520px) {
+      .topbar { left: 8px; right: 8px; gap: 5px; }
+      .pill { padding: 6px 9px; font-size: 11px; }
+      .hide-xs { display: none; }
+      .show-xs { display: inline; }
+    }
+    .ribbon {
+      position: fixed;
+      top: max(52px, calc(env(safe-area-inset-top) + 44px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      pointer-events: none;
+      max-width: min(92vw, 540px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(10, 12, 30, 0.72);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      backdrop-filter: blur(10px);
+      font-size: 11.5px;
+      color: #fde68a;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dock {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 20;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .pill-row {
+      pointer-events: auto;
+      display: flex;
+      gap: 7px;
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 2px 4px;
+      scrollbar-width: none;
+    }
+    .pill-row::-webkit-scrollbar { display: none; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(410px, 94vw);
+      z-index: 45;
+      background: rgba(7, 10, 26, 0.96);
+      border-left: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      padding: 18px 16px 28px;
+      overflow-y: auto;
+      transform: translateX(105%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer h3 {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sakura);
+      margin: 16px 0 8px;
+    }
+    .hero-note {
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.16), rgba(56, 189, 248, 0.14));
+      border: 1px solid rgba(249, 168, 212, 0.36);
+      font-size: 12.2px;
+      line-height: 1.55;
+      color: #f1f5f9;
+      margin-top: 10px;
+    }
+    .edition {
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      margin-bottom: 10px;
+    }
+    .edition.featured {
+      border-color: rgba(251, 191, 36, 0.78);
+      background: linear-gradient(155deg, rgba(251, 191, 36, 0.12), rgba(15, 23, 42, 0.9));
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.14);
+    }
+    .ed-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .ed-title { font-size: 13.5px; font-weight: 900; color: #fff; }
+    .ed-price { font-size: 14px; font-weight: 900; color: var(--gold); white-space: nowrap; }
+    .ed-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #34d399;
+      margin: 3px 0 6px;
+    }
+    .ed-list {
+      margin: 0 0 10px 16px;
+      font-size: 11.8px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .buy-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #08101c;
+      font-size: 12.5px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+    .buy-btn.secondary {
+      background: rgba(56, 189, 248, 0.18);
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+    .trust {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(2, 10, 24, 0.78);
+      border: 1px solid rgba(52, 211, 153, 0.34);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #a7f3d0;
+    }
+    .share-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage" aria-label="Ice Plant Aoi Tokyo Dragon 9 Shrine 3D Sanctuary"></canvas>
+
+  <header class="topbar">
+    <a class="pill" href="./index.html">← <span class="hide-xs">Fluid Motion TV</span><span class="show-xs">Home</span></a>
+    <div style="display:flex;gap:5px;align-items:center;">
+      <button type="button" class="pill" id="langBtn">日本語</button>
+      <button type="button" class="pill gold" id="openShopTopBtn">🛍️ <span class="hide-xs">Tokyo Editions ($9+)</span><span class="show-xs">Shop $9+</span></button>
+    </div>
+  </header>
+
+  <div class="ribbon" id="ribbonText">
+    🌸 Ice Plant Aoi · Meters from Dragon 9 Shrine, Tokyo · <span id="countdownEl">30 Dec Reunion</span>
+  </div>
+
+  <div class="dock">
+    <nav class="pill-row" id="camPills" aria-label="Ice Plant Aoi 3D Sanctuary Views">
+      <button type="button" class="pill active" data-view="sanctuary">⛩️ Shrine &amp; Garden</button>
+      <button type="button" class="pill ice" data-view="crystal">❄️ Ice Plant Crystal</button>
+      <button type="button" class="pill" data-view="shrine">🏮 Dragon 9 Torii</button>
+      <button type="button" class="pill gold" id="openShopDockBtn">🛍️ Collect Editions</button>
+      <a class="pill" href="https://www.instagram.com/ice_plant_aoi/" target="_blank" rel="noopener">📸 @ice_plant_aoi</a>
+    </nav>
+  </div>
+
+  <aside class="drawer" id="drawer" aria-label="Ice Plant Aoi Boutique and Digital Storefront">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+      <div>
+        <strong style="color:#f9a8d4;letter-spacing:0.06em;font-size:15px;" id="drTitle">🌸 ICE PLANT AOI × DRAGON 9</strong>
+        <div style="font-size:10.5px;color:#fbbf24;margin-top:3px;" id="drMotto">Our Guests Are Our Treasures · Hospitality Paramount</div>
+      </div>
+      <button type="button" class="pill" id="closeDrawerBtn">✕</button>
+    </div>
+
+    <div class="hero-note" id="heroNote">
+      <strong>Tokyo × West Coast, New Zealand:</strong> Dedicated to <strong>Ice Plant Aoi</strong> (meters from Dragon 9 Shrine in Tokyo). Every sovereign digital edition collected here directly supports our independent creative studio &amp; <strong>30 December Tokyo Family Reunion</strong> — with instant cloud PayPal / Credit &amp; Debit Card checkout worldwide.
+    </div>
+
+    <div class="share-row">
+      <button type="button" class="pill ice" id="copyLinkBtn">🔗 Copy Share Link</button>
+      <a class="pill" href="https://www.instagram.com/ice_plant_aoi/" target="_blank" rel="noopener">📸 @ice_plant_aoi</a>
+      <button type="button" class="pill" id="chime528Btn">🔔 528Hz Shrine Bell</button>
+    </div>
+
+    <h3 id="editionsHeading">Sovereign Digital Editions (Instant Cloud Delivery)</h3>
+    <div id="editionsList"></div>
+
+    <div class="trust" id="trustBox">
+      ✓ <strong>PayPal or Guest Visa / Mastercard</strong> (no PayPal account needed)<br />
+      ✓ Verified recipient: <strong>fluidmotion.tv@gmail.com</strong><br />
+      ✓ Automatic return to Guest Concierge + <strong>9× Deniro 9 (D9)</strong> harmonic credit<br />
+      ✓ Zero third-party tracking · Curated digital publications &amp; art only
+    </div>
+
+    <h3>Explore More 3D Worlds</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+      <a class="pill" href="./constellation.html">✨ Highway</a>
+      <a class="pill" href="./aetheria.html">📚 Aetheria Books</a>
+      <a class="pill" href="./xmas-packs.html">🎄 Xmas Packs</a>
+      <a class="pill" href="./infinity-flow.html">🎲 InfinityFlow</a>
+      <a class="pill" href="./super-puff-stage.html">👑 Super Puff</a>
+    </div>
+  </aside>
+
+  <script type="module">
+    import * as THREE from './js/three.module.js';
+
+    const PAYPAL = 'fluidmotion.tv@gmail.com';
+    const IPN = 'https://api.fluidmotiontv.tech/paypal-ipn';
+    const RET = 'https://fluidmotiontv.site/thank-you.html';
+    const CANCEL = 'https://fluidmotiontv.site/ice-plant-aoi.html';
+
+    const EDITIONS = [
+      {
+        price: 9,
+        badgeEn: 'ENTRY GIFT · +81 D9 REWARD',
+        badgeJa: 'ギフト版 · +81 D9特典',
+        titleEn: 'Ice Plant Aoi Tokyo Winter Postcard + Super Puff 3D Book',
+        titleJa: 'Ice Plant Aoi 東京ウィンターデジタル画集 + Super Puff 3Dブック',
+        itemsEn: [
+          'Super Puff Tells the Time: It’s Dragon 9 (3D Storybook + PDF)',
+          'Distinguished Thoughts Pocket Primer by Dr. Agonine',
+          'High-Res Tokyo × West Coast NZ Holographic Wallpaper Pack'
+        ],
+        itemsJa: [
+          'Super Puff 3D絵本 & PDF版',
+          'Dr. Agonine デジタル小冊子',
+          '東京 × NZ西海岸 高解像度アート壁紙パック'
+        ],
+        featured: false
+      },
+      {
+        price: 18,
+        badgeEn: 'COLLECTOR EDITION · +162 D9 REWARD',
+        badgeJa: 'コレクター版 · +162 D9特典',
+        titleEn: 'Distinguished Thoughts Complete Omnibus + Visual Art Folio',
+        titleJa: 'Distinguished Thoughts 完全版 + アート・フォリオ',
+        itemsEn: [
+          'Complete Distinguished Thoughts eBook by Dr. Agonine (PDF + EPUB)',
+          'All 13 Curated Fluid Motion TV 4K Visual Library Art Plates',
+          'Dragon 9 26×54m Solar Clock & 432Hz/528Hz Guide'
+        ],
+        itemsJa: [
+          'Dr. Agonine 書籍完全版 (PDF + EPUB)',
+          '厳選4Kビジュアルアート全13作品',
+          'Dragon 9 ソーラークロック & 432Hz/528Hzガイド'
+        ],
+        featured: false
+      },
+      {
+        price: 54,
+        badgeEn: '★ MOST POPULAR · TOKYO REUNION BUNDLE · +486 D9',
+        badgeJa: '★ 一番人気 · 東京再会スペシャルバンドル · +486 D9',
+        titleEn: 'Complete Fluid Motion TV × Ice Plant Aoi Sovereign Bundle',
+        titleJa: 'Fluid Motion TV × Ice Plant Aoi コンプリート・バンドル',
+        itemsEn: [
+          'ALL 5 Dr. Agonine Digital Books (Distinguished Thoughts, Future, Angles & Daemons, Clock Handbook, The Augmentum)',
+          'ALL 13 4K Visual Plates + 432Hz/528Hz Digital Audio Masters',
+          'Priority Guest Concierge Delivery + 486 Deniro 9 Vault Credit'
+        ],
+        itemsJa: [
+          'Dr. Agonine デジタル書籍全5冊コンプリート',
+          '4Kアート全13点 + 432Hz/528Hzマスター音源',
+          '優先コンシェルジュ配信 + 486 Deniro 9クレジット'
+        ],
+        featured: true
+      },
+      {
+        price: 270,
+        badgeEn: 'PATRON TIER · +2,430 D9 REWARD',
+        badgeJa: 'パトロン特別版 · +2,430 D9特典',
+        titleEn: 'Dragon 9 Shrine × Ice Plant Aoi Founder Patron Edition',
+        titleJa: 'ドラゴン9神社 × Ice Plant Aoi パトロン特別版',
+        itemsEn: [
+          'Every Fluid Motion TV Digital Book, 3D Edition & Curated Visual Archive',
+          'Permanent Founder Hospitality Credit in the Constellation World Mall',
+          'Personal Video Thank-You from Tokyo & West Coast, New Zealand'
+        ],
+        itemsJa: [
+          'Fluid Motion TV全デジタル書籍・3Dアートアーカイブ',
+          'Constellationワールドモールへのファウンダー記念クレジット',
+          '東京＆ニュージーランド西海岸からの特別感謝メッセージ'
+        ],
+        featured: false
+      }
+    ];
+
+    let lang = 'en';
+
+    // Countdown to 30 December Tokyo Reunion
+    function updateCountdown() {
+      const now = new Date();
+      const target = new Date(now.getFullYear(), 11, 30, 0, 0, 0);
+      const diffMs = target - now;
+      const days = Math.max(0, Math.ceil(diffMs / 86400000));
+      const el = document.getElementById('countdownEl');
+      if (el) {
+        el.textContent = lang === 'en'
+          ? (days > 0 ? `${days} days to 30 Dec Tokyo Reunion` : 'Tokyo Reunion Live!')
+          : (days > 0 ? `12月30日 東京再会まであと${days}日` : '東京再会ライブ！');
+      }
+    }
+
+    function buildPayPalUrl(title, usd) {
+      return `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(PAYPAL)}&item_name=${encodeURIComponent(`Ice Plant Aoi x Fluid Motion TV: ${title} ($${usd} USD)`)}&amount=${usd}&currency_code=USD&no_shipping=1&notify_url=${encodeURIComponent(IPN)}&return=${encodeURIComponent(RET)}&cancel_return=${encodeURIComponent(CANCEL)}`;
+    }
+
+    function renderEditions() {
+      const wrap = document.getElementById('editionsList');
+      wrap.innerHTML = '';
+      EDITIONS.forEach((ed) => {
+        const title = lang === 'en' ? ed.titleEn : ed.titleJa;
+        const badge = lang === 'en' ? ed.badgeEn : ed.badgeJa;
+        const list = lang === 'en' ? ed.itemsEn : ed.itemsJa;
+        const div = document.createElement('article');
+        div.className = 'edition' + (ed.featured ? ' featured' : '');
+        div.innerHTML = `
+          <div class="ed-head">
+            <div class="ed-title">${title}</div>
+            <div class="ed-price">$${ed.price} USD</div>
+          </div>
+          <div class="ed-badge">${badge}</div>
+          <ul class="ed-list">${list.map((x) => `<li>${x}</li>`).join('')}</ul>
+          <a class="buy-btn ${ed.featured ? '' : 'secondary'}" href="${buildPayPalUrl(ed.titleEn, ed.price)}" target="_blank" rel="noopener noreferrer">
+            ${lang === 'en' ? `Collect Now via PayPal / Card ($${ed.price} USD)` : `PayPal / カードで購入する ($${ed.price} USD)`}
+          </a>
+        `;
+        wrap.appendChild(div);
+      });
+    }
+
+    function syncLanguage() {
+      document.getElementById('langBtn').textContent = lang === 'en' ? '日本語' : 'EN';
+      document.getElementById('drMotto').textContent = lang === 'en'
+        ? 'Our Guests Are Our Treasures · Hospitality Paramount'
+        : 'すべてのお客様は私たちの宝物 · 最高のおもてなし';
+      document.getElementById('heroNote').innerHTML = lang === 'en'
+        ? '<strong>Tokyo × West Coast, New Zealand:</strong> Dedicated to <strong>Ice Plant Aoi</strong> (meters from Dragon 9 Shrine in Tokyo). Every sovereign digital edition collected here directly supports our independent creative studio &amp; <strong>30 December Tokyo Family Reunion</strong> — with instant cloud PayPal / Credit &amp; Debit Card checkout worldwide.'
+        : '<strong>東京 × ニュージーランド西海岸:</strong> 東京・ドラゴン9神社のすぐそばにある <strong>Ice Plant Aoi</strong> へ贈る特別3Dブティック。デジタル版の収益は12月30日の東京家族再会と独立制作活動を直接サポートします。';
+      document.getElementById('editionsHeading').textContent = lang === 'en'
+        ? 'Sovereign Digital Editions (Instant Cloud Delivery)'
+        : 'デジタルコレクター版（クラウド即時対応）';
+      updateCountdown();
+      renderEditions();
+    }
+
+    document.getElementById('langBtn').onclick = () => {
+      lang = lang === 'en' ? 'ja' : 'en';
+      syncLanguage();
+    };
+
+    const drawer = document.getElementById('drawer');
+    const openShop = () => drawer.classList.add('open');
+    document.getElementById('openShopTopBtn').onclick = openShop;
+    document.getElementById('openShopDockBtn').onclick = openShop;
+    document.getElementById('closeDrawerBtn').onclick = () => drawer.classList.remove('open');
+
+    document.getElementById('copyLinkBtn').onclick = async () => {
+      const shareUrl = 'https://fluidmotiontv.site/ice-plant-aoi.html';
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        document.getElementById('copyLinkBtn').textContent = '✓ Link Copied!';
+        setTimeout(() => { document.getElementById('copyLinkBtn').textContent = '🔗 Copy Share Link'; }, 2000);
+      } catch (_) {}
+    };
+
+    // 528Hz Shrine Bell
+    document.getElementById('chime528Btn').onclick = () => {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AC();
+        [528, 1056, 1584].forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = f;
+          g.gain.setValueAtTime(0.001, ctx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.12 / (i + 1), ctx.currentTime + 0.04);
+          g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 2.4);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(); osc.stop(ctx.currentTime + 2.5);
+        });
+      } catch (_) {}
+    };
+
+    syncLanguage();
+
+    // === 3D TOKYO SHRINE × BIOLUMINESCENT ICE PLANT CRYSTAL GARDEN (Vanilla Three.js) ===
+    const canvas = document.getElementById('stage');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x050816);
+    scene.fog = new THREE.FogExp2(0x070b1e, 0.025);
+
+    const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.1, 160);
+    camera.position.set(0, 4.4, 13.6);
+
+    scene.add(new THREE.AmbientLight(0xdbeafe, 0.72));
+    const shrineLight = new THREE.PointLight(0xfbbf24, 3.2, 42);
+    shrineLight.position.set(0, 6.5, -5.5);
+    const iceLight = new THREE.PointLight(0x38bdf8, 3.0, 35);
+    iceLight.position.set(0, 3.0, 2.5);
+    const sakuraLight = new THREE.PointLight(0xf9a8d4, 2.2, 32);
+    sakuraLight.position.set(-4, 5, 3);
+    scene.add(shrineLight, iceLight, sakuraLight);
+
+    // Reflective Twilight Shrine Water Grid
+    const waterGeo = new THREE.PlaneGeometry(52, 52, 48, 48);
+    waterGeo.rotateX(-Math.PI / 2);
+    const wPos = waterGeo.attributes.position;
+    const wBaseY = new Float32Array(wPos.count);
+    for (let i = 0; i < wPos.count; i++) wBaseY[i] = wPos.getY(i);
+    const water = new THREE.Mesh(
+      waterGeo,
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.2 })
+    );
+    water.position.y = -1.6;
+    scene.add(water);
+
+    // === DRAGON 9 SHRINE TORII GATE (Tokyo Tribute) ===
+    const torii = new THREE.Group();
+    torii.position.set(0, -1.6, -5.8);
+    const vermilionMat = new THREE.MeshStandardMaterial({ color: 0xe11d48, emissive: 0x9f1239, emissiveIntensity: 0.45, roughness: 0.35 });
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.5, metalness: 0.85, roughness: 0.2 });
+
+    const pillarL = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 7.6, 16), vermilionMat);
+    pillarL.position.set(-2.9, 3.8, 0);
+    const pillarR = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 7.6, 16), vermilionMat);
+    pillarR.position.set(2.9, 3.8, 0);
+    const kasagi = new THREE.Mesh(new THREE.BoxGeometry(8.6, 0.42, 0.72), vermilionMat);
+    kasagi.position.set(0, 7.6, 0);
+    const cap = new THREE.Mesh(new THREE.BoxGeometry(9.0, 0.18, 0.82), goldMat);
+    cap.position.set(0, 7.88, 0);
+    const nuki = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.3, 0.42), vermilionMat);
+    nuki.position.set(0, 6.2, 0);
+    const plaque = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.05, 0.18), goldMat);
+    plaque.position.set(0, 6.9, 0.18);
+    torii.add(pillarL, pillarR, kasagi, cap, nuki, plaque);
+
+    // Twin Glowing Shrine Lanterns
+    [-4.3, 4.3].forEach((lx) => {
+      const lantern = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.32, 0.26, 0.85, 12),
+        new THREE.MeshBasicMaterial({ color: 0xfde68a })
+      );
+      lantern.position.set(lx, 5.4, 0.4);
+      torii.add(lantern);
+    });
+    scene.add(torii);
+
+    // === BIOLUMINESCENT CRYSTAL ICE PLANT BLOSSOM (Centerpiece) ===
+    const icePlant = new THREE.Group();
+    icePlant.position.set(0, 0.9, 1.2);
+    const crystalMat = new THREE.MeshStandardMaterial({
+      color: 0x34d399,
+      emissive: 0x0ea5e9,
+      emissiveIntensity: 0.55,
+      roughness: 0.12,
+      metalness: 0.45,
+      transparent: true,
+      opacity: 0.9
+    });
+    const dewMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe });
+
+    // 3 Concentric Harmonic Rings of Crystalline Ice-Plant Petals (9 petals per ring!)
+    const layers = [
+      { count: 9, rad: 1.55, tilt: 0.95, scale: [0.46, 1.25, 0.22], y: -0.2 },
+      { count: 9, rad: 1.0, tilt: 0.62, scale: [0.36, 1.05, 0.2], y: 0.18 },
+      { count: 6, rad: 0.5, tilt: 0.3, scale: [0.26, 0.85, 0.18], y: 0.48 }
+    ];
+    layers.forEach((L, li) => {
+      for (let i = 0; i < L.count; i++) {
+        const ang = (i / L.count) * Math.PI * 2 + li * 0.35;
+        const petal = new THREE.Mesh(new THREE.OctahedronGeometry(0.75, 0), crystalMat);
+        petal.scale.set(...L.scale);
+        petal.position.set(Math.cos(ang) * L.rad, L.y, Math.sin(ang) * L.rad);
+        petal.rotation.y = -ang + Math.PI / 2;
+        petal.rotation.x = L.tilt;
+        icePlant.add(petal);
+
+        // Shimmering crystalline dewdrop on petal tip
+        const dew = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 8), dewMat);
+        dew.position.set(Math.cos(ang) * (L.rad + 0.35), L.y + 0.32, Math.sin(ang) * (L.rad + 0.35));
+        icePlant.add(dew);
+      }
+    });
+    const heart = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 1), goldMat);
+    heart.position.y = 0.55;
+    icePlant.add(heart);
+
+    const iceHalo = new THREE.Mesh(
+      new THREE.TorusGeometry(2.35, 0.035, 12, 72),
+      new THREE.MeshBasicMaterial({ color: 0xf9a8d4, transparent: true, opacity: 0.65 })
+    );
+    iceHalo.rotation.x = Math.PI / 2;
+    iceHalo.position.y = -0.7;
+    icePlant.add(iceHalo);
+    scene.add(icePlant);
+
+    // === 432 FALLING LUMINOUS SAKURA PETALS ===
+    const petalCount = 432;
+    const pPos = new Float32Array(petalCount * 3);
+    const pVel = new Float32Array(petalCount);
+    for (let i = 0; i < petalCount; i++) {
+      pPos[i * 3] = (Math.random() - 0.5) * 32;
+      pPos[i * 3 + 1] = Math.random() * 18 - 1;
+      pPos[i * 3 + 2] = (Math.random() - 0.5) * 28;
+      pVel[i] = 0.5 + Math.random() * 0.9;
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+    const sakura = new THREE.Points(
+      pGeo,
+      new THREE.PointsMaterial({ color: 0xf9a8d4, size: 0.19, transparent: true, opacity: 0.88 })
+    );
+    scene.add(sakura);
+
+    // Camera Presets
+    const VIEWS = {
+      sanctuary: { pos: new THREE.Vector3(0, 4.4, 13.6), look: new THREE.Vector3(0, 2.0, -1.5) },
+      crystal: { pos: new THREE.Vector3(0, 2.8, 6.4), look: new THREE.Vector3(0, 1.1, 1.2) },
+      shrine: { pos: new THREE.Vector3(0, 4.8, 4.2), look: new THREE.Vector3(0, 4.2, -5.8) }
+    };
+    let camGoal = VIEWS.sanctuary.pos.clone();
+    let lookGoal = VIEWS.sanctuary.look.clone();
+    let curLook = VIEWS.sanctuary.look.clone();
+    let orbitYaw = 0;
+    let dragging = false, lastX = 0;
+
+    document.querySelectorAll('#camPills [data-view]').forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll('#camPills [data-view]').forEach((x) => x.classList.toggle('active', x === b));
+        const v = VIEWS[b.dataset.view] || VIEWS.sanctuary;
+        camGoal.copy(v.pos);
+        lookGoal.copy(v.look);
+        orbitYaw = 0;
+      };
+    });
+
+    canvas.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      orbitYaw -= (e.clientX - lastX) * 0.005;
+      lastX = e.clientX;
+    });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.getElapsedTime();
+
+      if (!dragging) orbitYaw += 0.0012;
+      const offset = camGoal.clone().sub(lookGoal).applyAxisAngle(new THREE.Vector3(0, 1, 0), Math.sin(orbitYaw) * 0.38);
+      camera.position.lerp(lookGoal.clone().add(offset), 0.06);
+      curLook.lerp(lookGoal, 0.07);
+      camera.lookAt(curLook);
+
+      icePlant.rotation.y = t * 0.28;
+      icePlant.position.y = 0.9 + Math.sin(t * 1.4) * 0.16;
+      heart.rotation.y = -t * 0.9;
+      iceHalo.rotation.z = t * 0.35;
+
+      for (let i = 0; i < wPos.count; i++) {
+        const x = wPos.getX(i), z = wPos.getZ(i);
+        wPos.setY(i, wBaseY[i] + Math.sin(x * 0.25 + t) * 0.18 + Math.cos(z * 0.25 + t * 0.8) * 0.14);
+      }
+      wPos.needsUpdate = true;
+
+      for (let i = 0; i < petalCount; i++) {
+        pPos[i * 3 + 1] -= pVel[i] * dt;
+        pPos[i * 3] += Math.sin(t + i) * 0.35 * dt;
+        if (pPos[i * 3 + 1] < -1.8) {
+          pPos[i * 3 + 1] = 16;
+          pPos[i * 3] = (Math.random() - 0.5) * 32;
+        }
+      }
+      pGeo.attributes.position.needsUpdate = true;
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+  <script type="module" src="./js/super-puff-companion.js"></script>
+</body>
+</html>

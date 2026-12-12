@@ -93,6 +93,7 @@ const PHRASES = [
 
 function getPageTip() {
   const p = location.pathname.toLowerCase();
+  if (p.includes('ice-plant')) return 'Welcome to Ice Plant Aoi × Dragon 9 Shrine (Tokyo)! Tap 🛍️ Collect Editions to support the 30 Dec Tokyo Reunion with instant PayPal or Card checkout.';
   if (p.includes('infinity-flow')) return 'You are inside the InfinityFlow 3D Carousel Randomiser — hit 🎲 Spin Flow for a random visual plate + Dawn Rainstar or Stillforms beat!';
   if (p.includes('holo-cinema')) return 'You are in the @fmtvdragon9 Holographic Smart Cinema — tap any floating 3D video monolith to fly up and stream it live!';
   if (p.includes('constellation')) return 'You are on the Constellation 3D Highway — tap any glowing Star-District orb or bottom pill to fly straight to that world!';
@@ -388,6 +389,7 @@ function mountCompanion() {
         <div>${activeForm.desc}</div>
         <div class="sp-actions">
           <a class="sp-btn gold" href="${pp9}" target="_blank" rel="noopener">💳 $9 Edition (+81 D9)</a>
+          <a class="sp-btn" href="./ice-plant-aoi.html">🌸 Ice Plant Aoi</a>
           <a class="sp-btn" href="mailto:${PAYPAL}?subject=Fluid%20Motion%20TV%20Guest%20Concierge">📧 Email Concierge</a>
           <a class="sp-btn" href="./deniro9.html">🪙 Deniro 9 Vault</a>
           <a class="sp-btn" href="./thank-you.html">✨ Hospitality Page</a>
@@ -404,6 +406,7 @@ function mountCompanion() {
           <a class="sp-btn" href="./wwdws-radio.html">📻 Radio</a>
           <a class="sp-btn" href="./holo-cinema.html">📺 Holo Cinema</a>
           <a class="sp-btn" href="./infinity-flow.html">🎲 InfinityFlow</a>
+          <a class="sp-btn" href="./ice-plant-aoi.html">🌸 Ice Plant Aoi</a>
           <a class="sp-btn gold" href="./super-puff-stage.html">👑 3D Dance Stage</a>
         </div>
       `;
