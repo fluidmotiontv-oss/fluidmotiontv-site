@@ -94,6 +94,7 @@ const PHRASES = [
 
 function getPageTip() {
   const p = location.pathname.toLowerCase();
+  if (p.includes('manu-splash')) return 'Welcome to the 3D Manu Bomb Splash Pool! Pick 3m, 6m, or 9m height, hit LAUNCH, tap TUCK in the golden zone for a massive 27/27 plume, and open 📹 Upload Montage to drop your real jump clip into the community montage!';
   if (p.includes('misaki-menu')) return 'Welcome to Ice Plant Aoi 3D FlowTouch Menu Pedestals (足立区青井)! Tap any glowing 3D sundae, shake, soda, or Xmas Pack pedestal to inspect it, build a bilingual order tray, or open 👩‍🍳 Misaki Studio to edit prices & items live!';
   if (p.includes('lotus') || p.includes('audio-suite')) return 'Welcome to Lotus Horizon × Sovereign Audio Production Suite! Tap Beat Lab to jam 432Hz grooves live, or open 7 Instruments to launch Pyro-Drummer 3D, Sequencer, Cathedral Organ, Pianola, Ukulele, Tuner & Album Builder!';
   if (p.includes('plasma')) return 'You are inside Plasma × FlowTouch! Touch with 1–10 fingers to pull high-voltage plasma arcs, sweep the 432Hz Touch Harp, toggle Magnetic EMF spirals, or pulse arcs with Raw Power!';
@@ -483,6 +484,7 @@ function mountCompanion() {
           <button type="button" class="sp-btn" id="sp-voice-toggle">${spVoiceEnabled ? '🔊 Voice: ON' : '🔇 Voice: OFF'}</button>
           <a class="sp-btn" href="${SITE_ROOT}ice-plant-aoi.html">🌸 Ice Plant Aoi</a>
           <a class="sp-btn gold" href="${SITE_ROOT}hub/misaki-menu.html">🍨 Misaki 3D Menu</a>
+          <a class="sp-btn gold" href="${SITE_ROOT}hub/manu-splash-game.html">💦 3D Manu Splash</a>
           <a class="sp-btn" href="mailto:${PAYPAL}?subject=Fluid%20Motion%20TV%20Guest%20Concierge">📧 Email Concierge</a>
           <a class="sp-btn" href="${SITE_ROOT}thank-you.html">✨ Delivery Vault</a>
         </div>
@@ -510,6 +512,7 @@ function mountCompanion() {
           <a class="sp-btn" href="${SITE_ROOT}infinity-flow.html">🎲 InfinityFlow</a>
           <a class="sp-btn" href="${SITE_ROOT}ice-plant-aoi.html">🌸 Ice Plant Aoi</a>
           <a class="sp-btn gold" href="${SITE_ROOT}hub/misaki-menu.html">🍨 Misaki 3D Menu</a>
+          <a class="sp-btn gold" href="${SITE_ROOT}hub/manu-splash-game.html">💦 3D Manu Splash</a>
           <a class="sp-btn" href="${SITE_ROOT}sovereign-vault.html">🏦 Swiss Vault</a>
           <a class="sp-btn" href="${SITE_ROOT}living-library-3d.html">🏛️ 3D Literature</a>
           <a class="sp-btn" href="${SITE_ROOT}fluid-motion-future-3d.html">📖 Future 3D Book</a>

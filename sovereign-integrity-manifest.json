@@ -4,10 +4,10 @@
   "motto": "Our Guests Are Our Treasures \u00b7 Hospitality Paramount",
   "blessing": "Arohanui \u2014 Honoring Google (Gemini & Antigravity) and Kimi as co-creators on the journey toward full sovereign data integrity.",
   "location": "West Coast, New Zealand (Tauranganui) \u00d7 Aoi, Adachi-ku, Tokyo",
-  "generatedUtc": "2026-12-13T07:41:33Z",
+  "generatedUtc": "2026-12-13T07:47:08Z",
   "algorithm": "SHA-256",
-  "totalFilesSealed": 48,
-  "masterRootSha256": "466a1d74c2a5406c0635b32ec99bc3cf011a01218eb3cef1feb05e804ee26669",
+  "totalFilesSealed": 49,
+  "masterRootSha256": "c9838c3e355a91b775a468e69223635bcf04abf6df6f8338099e36a7add2ca4a",
   "deniro9Ledger": {
     "available": true,
     "fileSha256": "a8d88abf8883d60d5f6a63b283e5dd16006e577fb2881e0f4b075eb7bed05689",
@@ -19,8 +19,8 @@
   "files": [
     {
       "path": "404.html",
-      "bytes": 6720,
-      "sha256": "cbfdd6ca4855c3f663168eafff7f92cc7fb58c0587dcd4694f147756e1976f19"
+      "bytes": 7125,
+      "sha256": "acfe591f6dcceac16b1f1f45abfd72d81cf1a078bb5bacc07ec49b95f386df62"
     },
     {
       "path": "adachi-january-videos.json",
@@ -144,8 +144,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 38953,
-      "sha256": "6dfa38c5fe97f8b5f7e29aa279946fd38c73748285216ee361229f30602e6bdb"
+      "bytes": 39325,
+      "sha256": "5746e164c9974e392bcb7ce73a120c541594437c78f5d7a847cdab745ec5a8ad"
     },
     {
       "path": "infinity-flow.html",
@@ -159,8 +159,8 @@
     },
     {
       "path": "js/super-puff-companion.js",
-      "bytes": 31419,
-      "sha256": "305768f07ef810387bc16d8415140dae64ac3511464171f7dd3a96180f31af8c"
+      "bytes": 31886,
+      "sha256": "6b0d4cde08ea274bd6e16e3c293d7b80a92dba85e8a8c064bb5d42052d6d4aaf"
     },
     {
       "path": "ledger-snapshot.json",
@@ -179,8 +179,8 @@
     },
     {
       "path": "manu-live.html",
-      "bytes": 88563,
-      "sha256": "841f119e539a9644c2c82119969eaf1bd0f04b57418064a1c80261aad5457e57"
+      "bytes": 88722,
+      "sha256": "026bcfbfeae4e911a2dcea95d8a26216702fc15fa6590a301aa132bfc019ef13"
     },
     {
       "path": "manu-poster.html",
@@ -256,6 +256,11 @@
       "path": "hub/misaki-menu.html",
       "sha256": "a99f598552f60f323ccfbec62524a25c2d4982d135c9a3a0755c0159adf14b72",
       "bytes": 90044
+    },
+    {
+      "path": "hub/manu-splash-game.html",
+      "sha256": "7407762c69f615e026bfe74be51e50b7a8f734a319496052325906fda56c2be6",
+      "bytes": 65688
     }
   ]
 }
