@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>☯️ Maxwell Clinic TCM · 3D Meridian Atlas, Five Elements &amp; Herb Codex</title>
+  <meta name="description" content="Maxwell Clinic TCM interactive 3D Meridian &amp; Acupoint Atlas, Five Elements (Wu Xing) Organ Clock, 174–639Hz Frequency Therapeutics &amp; Botanical Pharmacopoeia." />
+  <meta property="og:title" content="☯️ Maxwell Clinic TCM · 3D Meridian Atlas &amp; Botanical Pharmacopoeia" />
+  <meta property="og:description" content="Explore 3D acupoints (ST36, LV3, SP6, LI4, PC6, KD3, RN12), Five Elements frequencies, live TCM Organ Clock, and Herbal Codex." />
+  <style>
+    :root {
+      --bg: #060813;
+      --glass: rgba(12, 16, 32, 0.86);
+      --glass-strong: rgba(8, 12, 24, 0.96);
+      --border: rgba(20, 184, 166, 0.44);
+      --jade: #14b8a6;
+      --gold: #f59e0b;
+      --crimson: #f43f5e;
+      --sky: #38bdf8;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 24%, #102a36 0%, #060813 68%, #020308 100%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Hiragino Kaku Gothic ProN", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+    #stage:active { cursor: grabbing; }
+
+    .topbar {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      left: 10px;
+      right: 10px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .topbar > * { pointer-events: auto; }
+    .top-left, .top-right { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      font-size: 12px;
+      font-weight: 900;
+      color: #99f6e4;
+      white-space: nowrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .pill:hover { border-color: var(--gold); color: var(--gold); }
+    .pill.jade { background: linear-gradient(135deg, #0d9488, #14b8a6); color: #041316; border-color: transparent; }
+    .pill.gold { background: linear-gradient(135deg, #d97706, #fbbf24); color: #08101c; border-color: transparent; }
+
+    .organ-ribbon {
+      position: fixed;
+      top: max(50px, calc(env(safe-area-inset-top) + 42px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(8, 15, 28, 0.85);
+      border: 1px solid rgba(245, 158, 11, 0.48);
+      backdrop-filter: blur(10px);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fde68a;
+      max-width: 94vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bottom-dock {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      z-index: 22;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      pointer-events: none;
+    }
+    .spot-card {
+      pointer-events: auto;
+      width: min(96vw, 590px);
+      padding: 12px 14px;
+      border-radius: 20px;
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 46px rgba(0, 0, 0, 0.58);
+    }
+    .spot-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .spot-tag { font-size: 10.5px; font-weight: 900; letter-spacing: 0.08em; color: var(--jade); text-transform: uppercase; }
+    .spot-title { font-size: 16px; font-weight: 900; color: #fff; margin-top: 2px; }
+    .spot-hz { font-size: 12.5px; font-weight: 900; color: var(--gold); white-space: nowrap; }
+    .spot-body { font-size: 12px; color: var(--muted); line-height: 1.48; margin: 7px 0; }
+    .spot-loc { font-size: 11px; color: #99f6e4; margin-bottom: 8px; }
+
+    .el-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 8px;
+    }
+    .el-strip::-webkit-scrollbar { display: none; }
+    .mini-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .mini-btn.active { background: rgba(20, 184, 166, 0.24); border-color: var(--jade); color: #ccfbf1; }
+
+    .action-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .cta-btn {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .cta-btn.jade { background: linear-gradient(135deg, #0d9488, #14b8a6); color: #041316; }
+    .cta-btn.gold { background: linear-gradient(135deg, #d97706, #fbbf24); color: #08101c; }
+    .cta-btn.jade.on { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #08101c; }
+    .icon-btn {
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .pt-row {
+      pointer-events: auto;
+      display: flex;
+      gap: 6px;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 4px;
+    }
+    .pt-row::-webkit-scrollbar { display: none; }
+    .pt-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(12, 16, 32, 0.9);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      color: #ccfbf1;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .pt-chip.active { background: rgba(245, 158, 11, 0.24); border-color: var(--gold); color: #fef3c7; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(96vw, 445px);
+      z-index: 55;
+      background: rgba(8, 12, 24, 0.97);
+      border-left: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      padding: max(14px, env(safe-area-inset-top)) 14px max(22px, env(safe-area-inset-bottom));
+      overflow-y: auto;
+      transform: translateX(104%);
+      transition: transform 0.24s ease;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      margin-bottom: 12px;
+    }
+    .box {
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: rgba(14, 22, 42, 0.9);
+      border: 1px solid rgba(20, 184, 166, 0.28);
+      margin-bottom: 10px;
+    }
+    .herb-card {
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: rgba(8, 14, 28, 0.92);
+      border: 1px solid rgba(20, 184, 166, 0.26);
+      margin-bottom: 8px;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 9px; }
+    .field label { font-size: 11.5px; font-weight: 800; color: #99f6e4; }
+    .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(4, 8, 18, 0.95);
+      color: #fff;
+      font-size: 12.5px;
+    }
+    .plan-box {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(13, 148, 136, 0.16), rgba(245, 158, 11, 0.14));
+      border: 1.5px solid var(--gold);
+      font-size: 12px;
+      line-height: 1.55;
+      color: #f8fafc;
+      margin-top: 8px;
+    }
+    .toast {
+      position: fixed;
+      top: max(92px, calc(env(safe-area-inset-top) + 84px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 65;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(8, 12, 24, 0.95);
+      border: 1px solid var(--jade);
+      color: #ccfbf1;
+      font-size: 12px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+
+    .show-xs { display: none; }
+    @media (max-width: 600px) {
+      .topbar { left: 7px; right: 7px; gap: 4px; }
+      .pill { padding: 6px 9px; font-size: 11px; }
+      .brand-chip { display: none; }
+      .hide-xs { display: none; }
+      .show-xs { display: inline; }
+      .spot-card { padding: 10px 11px; border-radius: 16px; }
+      .spot-title { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage" aria-label="Maxwell Clinic TCM 3D Meridian Atlas and Five Elements"></canvas>
+
+  <header class="topbar">
+    <div class="top-left">
+      <a class="pill" href="../index.html">← <span class="hide-xs">Fluid Motion TV</span><span class="show-xs">🏠</span></a>
+      <span class="brand-chip">☯️ Maxwell Clinic TCM · 3D Meridian &amp; Herb Engine</span>
+    </div>
+    <div class="top-right">
+      <button type="button" class="pill jade" id="openHerbsBtn">🌿 <span class="hide-xs">Herb Codex</span><span class="show-xs">Herbs</span></button>
+      <button type="button" class="pill gold" id="openIntakeBtn">📋 <span class="hide-xs">TCM Plan</span><span class="show-xs">Plan</span></button>
+      <a class="pill" href="./dr-wellandstrong.html">🩺 <span class="hide-xs">Dr. Welland</span><span class="show-xs">🩺</span></a>
+    </div>
+  </header>
+
+  <div class="organ-ribbon" id="organRibbon">☯️ Live TCM Organ Clock: Calculating active meridian window...</div>
+  <div class="toast" id="toastEl"></div>
+
+  <section class="bottom-dock" aria-label="Active Acupoint and Five Element Frequency">
+    <article class="spot-card">
+      <div class="spot-head">
+        <div>
+          <div class="spot-tag" id="ptMeridian">STOMACH CHANNEL · FOOT-YANGMING · EARTH 土</div>
+          <h1 class="spot-title" id="ptTitle">ST36 · Zusanli (Leg Three Miles)</h1>
+        </div>
+        <div class="spot-hz" id="ptHz">432 Hz</div>
+      </div>
+      <p class="spot-body" id="ptAction"></p>
+      <div class="spot-loc" id="ptLoc"></div>
+
+      <div class="el-strip" id="elementStrip"></div>
+
+      <div class="action-row">
+        <button type="button" class="cta-btn jade" id="playElFreqBtn">🎵 Play Element Frequency</button>
+        <button type="button" class="cta-btn gold" id="openIntakeQuickBtn">📋 Build TCM Wellness Plan</button>
+        <button type="button" class="icon-btn" id="speakPtBtn" title="Hear clinical point summary">🔊</button>
+      </div>
+    </article>
+
+    <div class="pt-row" id="pointRow"></div>
+  </section>
+
+  <!-- Botanical Herb Codex Drawer -->
+  <aside class="drawer" id="herbsDrawer" aria-label="Maxwell Clinic Botanical Herb Codex">
+    <div class="drawer-head">
+      <div>
+        <strong style="font-size:15px;color:#14b8a6;">🌿 Maxwell Clinic · Botanical Codex (本草)</strong>
+        <div style="font-size:11px;color:#fde68a;margin-top:2px;">TCM Energetics, Meridian Tropism &amp; Active Bio-Alkaloids</div>
+      </div>
+      <button type="button" class="pill" id="closeHerbsBtn">✕</button>
+    </div>
+    <div id="herbsListWrap"></div>
+  </aside>
+
+  <!-- Interactive TCM Pattern Intake & Care Plan Builder Drawer -->
+  <aside class="drawer" id="intakeDrawer" aria-label="Maxwell Clinic TCM Pattern Intake">
+    <div class="drawer-head">
+      <div>
+        <strong style="font-size:15px;color:#f59e0b;">📋 Maxwell Clinic · TCM Pattern Care Plan</strong>
+        <div style="font-size:11px;color:#99f6e4;margin-top:2px;">Bridging Classical Five Elements with Modern Biomarker Rhythm</div>
+      </div>
+      <button type="button" class="pill" id="closeIntakeBtn">✕</button>
+    </div>
+
+    <div class="box">
+      <div class="field">
+        <label for="patternSelect">Primary Balance Focus</label>
+        <select id="patternSelect">
+          <option value="wood">🌿 Stress, Tension &amp; Irritability (Liver Qi Stagnation · Wood 木)</option>
+          <option value="fire">🔥 Restless Sleep &amp; Racing Mind (Heart Shen Disturbance · Fire 火)</option>
+          <option value="earth" selected>🌾 Low Energy &amp; Heavy Digestion (Spleen Qi / Dampness · Earth 土)</option>
+          <option value="metal">🌬️ Shallow Breath &amp; Seasonal Immunity (Lung Qi · Metal 金)</option>
+          <option value="water">💧 Deep Fatigue &amp; Adrenal Burnout (Kidney Essence / Yin-Yang · Water 水)</option>
+        </select>
+      </div>
+      <div class="plan-box" id="tcmPlanOut"></div>
+      <button type="button" class="cta-btn gold" id="copyPlanBtn" style="width:100%;margin-top:9px;">📋 Copy TCM Study Care Plan</button>
+    </div>
+
+    <div class="box" style="font-size:11px;color:#94a3b8;line-height:1.5;">
+      ℹ️ <strong>Clinical Notice:</strong> Educational Traditional Chinese Medicine reference for acupressure, organ clock rhythm, sound resonance &amp; botanical study. Consult a licensed acupuncturist or physician before taking herbal formulas.
+    </div>
+  </aside>
+
+  <script type="module">
+    import * as THREE from '../js/three.module.js';
+
+    const ELEMENTS = [
+      { id: 'Wood', label: '木 Wood', hz: 174, color: '#14b8a6', zang: 'Liver (Gan)', fu: 'Gallbladder', clock: '11 PM – 3 AM', biomarker: 'HRV, Tendon Elasticity, Vagal Mobilization' },
+      { id: 'Fire', label: '火 Fire', hz: 528, color: '#f43f5e', zang: 'Heart (Xin)', fu: 'Small Intestine', clock: '11 AM – 3 PM', biomarker: 'Cardiac Coherence, Alpha EEG, Microvascular Flow' },
+      { id: 'Earth', label: '土 Earth', hz: 432, color: '#f59e0b', zang: 'Spleen (Pi)', fu: 'Stomach', clock: '7 AM – 11 AM', biomarker: 'Gut Microbiome, Postprandial Glucose, Grounding' },
+      { id: 'Metal', label: '金 Metal', hz: 639, color: '#94a3b8', zang: 'Lungs (Fei)', fu: 'Large Intestine', clock: '3 AM – 7 AM', biomarker: 'Respiration Depth, Mucosal Barrier Integrity' },
+      { id: 'Water', label: '水 Water', hz: 396, color: '#38bdf8', zang: 'Kidneys (Shen)', fu: 'Bladder', clock: '3 PM – 7 PM', biomarker: 'Salivary Cortisol Curve, Mineral Reserves, Longevity' }
+    ];
+
+    const ACUPOINTS = [
+      { code: 'ST36', name: 'Zusanli (Leg Three Miles)', el: 'Earth', meridian: 'Stomach Channel · Foot-Yangming', pos: [0.2, 0.56, 0.16], action: 'Tonifies Qi & Blood, harmonizes Stomach & Spleen, boosts vagal nerve tone and calms inflammation.', loc: '4 finger-breadths below the kneecap, 1 finger lateral to the shinbone.' },
+      { code: 'LV3', name: 'Taichong (Great Surge)', el: 'Wood', meridian: 'Liver Channel · Foot-Jueyin', pos: [-0.18, 0.14, 0.2], action: 'Spreads Liver Qi, subdues tension & emotional stress, regulates sympathetic tone and boosts HRV.', loc: 'Top of the foot in the hollow between the 1st and 2nd metatarsal bones.' },
+      { code: 'SP6', name: 'Sanyinjiao (Three Yin Crossing)', el: 'Earth', meridian: 'Spleen Channel · Foot-Taiyin', pos: [-0.14, 0.34, 0.1], action: 'Cross-intersection of Spleen, Liver & Kidney channels. Nourishes Blood & Yin and calms Shen.', loc: '4 finger-breadths above the inner ankle bone behind the tibia.' },
+      { code: 'LI4', name: 'Hegu (Joining Valley)', el: 'Metal', meridian: 'Large Intestine · Hand-Yangming', pos: [0.58, 1.18, 0.12], action: 'Yuan-Source point. Relieves head & facial tension, clears stagnant Qi, supports gut & immunity.', loc: 'Fleshy web on the back of the hand between thumb and index finger.' },
+      { code: 'PC6', name: 'Neiguan (Inner Pass)', el: 'Fire', meridian: 'Pericardium · Hand-Jueyin', pos: [-0.54, 1.28, 0.14], action: 'Unbinds the chest, regulates Heart Qi & Shen spirit, calms nausea, anxiety & cardiac rhythm.', loc: '3 finger-breadths above the inner wrist crease between the two tendons.' },
+      { code: 'KD3', name: 'Taixi (Great Stream)', el: 'Water', meridian: 'Kidney Channel · Foot-Shaoyin', pos: [0.16, 0.18, -0.06], action: 'Yuan-Source point of the Kidneys. Supports adrenal recovery, deep vitality & winter warmth.', loc: 'Hollow midway between the inner ankle bone and the Achilles tendon.' },
+      { code: 'RN12', name: 'Zhongwan (Middle Cavity)', el: 'Earth', meridian: 'Conception Vessel (Ren Mai)', pos: [0, 1.44, 0.25], action: 'Front-Mu point of Stomach. Harmonizes digestion, resolves Dampness & stabilizes energy after meals.', loc: 'Midline of the upper abdomen, halfway between navel and sternum.' }
+    ];
+
+    const HERBS = [
+      { zh: '柴胡', py: 'Chai Hu', en: 'Bupleurum Root', tropism: 'Liver · Gallbladder', thermal: 'Slightly Cold · Bitter/Acrid', compound: 'Saikosaponin A (C42H68O13)', note: 'Cornerstone herb for Liver Qi Stagnation; supports vagal balance & smooth emotional flow.' },
+      { zh: '酸枣仁', py: 'Suan Zao Ren', en: 'Spiny Jujube Seed', tropism: 'Heart · Liver · Spleen', thermal: 'Neutral · Sweet/Sour', compound: 'Jujuboside A (C58H94O26)', note: 'Nourishes Heart Yin & calms Shen spirit for deep, restorative sleep architecture.' },
+      { zh: '黄芪', py: 'Huang Qi', en: 'Astragalus Root', tropism: 'Spleen · Lung', thermal: 'Slightly Warm · Sweet', compound: 'Astragaloside IV', note: 'Tonifies Defensive Wei Qi, supports immune resilience & clean daytime stamina.' },
+      { zh: '当归', py: 'Dang Gui', en: 'Angelica Sinensis', tropism: 'Heart · Liver · Spleen', thermal: 'Warm · Sweet/Acrid', compound: 'Ligustilide & Ferulic Acid', note: 'Nourishes & invigorates Blood circulation and micro-vascular perfusion.' },
+      { zh: '灵芝', py: 'Ling Zhi', en: 'Reishi Mushroom', tropism: 'Heart · Lung · Liver · Kidney', thermal: 'Neutral · Sweet', compound: 'Ganoderic Acids & Beta-Glucans', note: 'Classic longevity adaptogen calming Shen, supporting immunity & HPA stress balance.' }
+    ];
+
+    const PATTERNS = {
+      wood: { el: 'Wood', pts: 'LV3 (Taichong) + PC6 (Neiguan)', freq: '174 Hz Growth & Vagal Mobilization', herbs: 'Chai Hu (柴胡) + Mint / Chrysanthemum infusion', rhythm: 'Unwind by 10:30 PM before the 11 PM–3 AM Gallbladder/Liver peak.' },
+      fire: { el: 'Fire', pts: 'PC6 (Neiguan) + SP6 (Sanyinjiao)', freq: '528 Hz Cardiac Coherence', herbs: 'Suan Zao Ren (酸枣仁) + Ling Zhi (灵芝) tea study', rhythm: 'Take a peaceful midday pause during the 11 AM–1 PM Heart window.' },
+      earth: { el: 'Earth', pts: 'ST36 (Zusanli) + RN12 (Zhongwan)', freq: '432 Hz Grounding & Digestive Harmonic', herbs: 'Warm ginger, roasted barley, Huang Qi (黄芪) broth', rhythm: 'Eat a warm nourishing breakfast during the 7–9 AM Stomach peak.' },
+      metal: { el: 'Metal', pts: 'LI4 (Hegu) + ST36 (Zusanli)', freq: '639 Hz Respiration & Barrier Alignment', herbs: 'Huang Qi (黄芪) + pear & ginger steam', rhythm: 'Deep morning coastal breathwork around the 3–7 AM Lung/LI cycle.' },
+      water: { el: 'Water', pts: 'KD3 (Taixi) + SP6 (Sanyinjiao)', freq: '396 Hz Deep Restoration & Adrenal Calm', herbs: 'Ling Zhi (灵芝) + warm mineral sea-salt hydration', rhythm: 'Gentle restorative rest during the 5–7 PM Kidney meridian window.' }
+    };
+
+    let activePtCode = 'ST36';
+    let activeElId = 'Earth';
+    let audioCtx = null, liveOsc = null, liveGain = null, playingHz = null;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function updateOrganClock() {
+      const h = new Date().getHours();
+      const slots = [
+        [1, 3, 'Liver (Wood 木) · Deep Detox & Dream Repair'],
+        [3, 5, 'Lungs (Metal 金) · Deep Oxygenation'],
+        [5, 7, 'Large Intestine (Metal 金) · Morning Release & Hydration'],
+        [7, 9, 'Stomach (Earth 土) · Prime Nourishment Window'],
+        [9, 11, 'Spleen (Earth 土) · Nutrient Transformation & Focus'],
+        [11, 13, 'Heart (Fire 火) · Peak Circulation & Joyful Connection'],
+        [13, 15, 'Small Intestine (Fire 火) · Clarity & Assimilation'],
+        [15, 17, 'Bladder (Water 水) · Afternoon Hydration & Flow'],
+        [17, 19, 'Kidneys (Water 水) · Essence Recharge & Warmth'],
+        [19, 21, 'Pericardium (Fire 火) · Heart Shield & Social Calm'],
+        [21, 23, 'San Jiao (Fire 火) · Endocrine Wind-Down'],
+      ];
+      let label = 'Gallbladder (Wood 木) · Cellular Repair & Sleep Entry';
+      for (const [s, e, txt] of slots) {
+        if (h >= s && h < e) { label = txt; break; }
+      }
+      document.getElementById('organRibbon').textContent = `☯️ Live TCM Organ Clock (${String(h).padStart(2, '0')}:00): ${label}`;
+    }
+
+    function stopFreq() {
+      try {
+        if (liveGain && audioCtx) liveGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.14);
+        if (liveOsc) liveOsc.stop(audioCtx.currentTime + 0.18);
+      } catch (_) {}
+      liveOsc = null; liveGain = null; playingHz = null;
+      const b = document.getElementById('playElFreqBtn');
+      b.classList.remove('on');
+      b.textContent = '🎵 Play Element Frequency';
+    }
+
+    function toggleFreq(hz) {
+      if (playingHz === hz) { stopFreq(); return; }
+      stopFreq();
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        liveOsc = audioCtx.createOscillator();
+        liveGain = audioCtx.createGain();
+        liveOsc.type = 'sine';
+        liveOsc.frequency.value = hz;
+        liveGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        liveGain.gain.exponentialRampToValueAtTime(0.085, audioCtx.currentTime + 0.08);
+        liveOsc.connect(liveGain);
+        liveGain.connect(audioCtx.destination);
+        liveOsc.start();
+        playingHz = hz;
+        const b = document.getElementById('playElFreqBtn');
+        b.classList.add('on');
+        b.textContent = `■ Stop ${hz} Hz Resonance`;
+      } catch (_) {}
+    }
+
+    // === 3D MERIDIAN ATLAS & FIVE ELEMENTS ORBIT ===
+    const canvas = document.getElementById('stage');
+    let renderer = null, scene = null, camera = null, figGroup = null, wuXingRing = null;
+    const ptMeshes = [];
+    let yaw = 0, dragging = false, moved = false, lastX = 0;
+    const raycaster = new THREE.Raycaster();
+    const ptr = new THREE.Vector2();
+
+    function init3D() {
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x060813);
+        scene.fog = new THREE.FogExp2(0x060813, 0.048);
+
+        camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 1.85, 5.8);
+        camera.lookAt(0, 1.35, 0);
+
+        scene.add(new THREE.AmbientLight(0xdbeafe, 0.92));
+        const jadeLight = new THREE.PointLight(0x14b8a6, 2.5, 22);
+        jadeLight.position.set(3, 3.8, 4);
+        const goldLight = new THREE.PointLight(0xf59e0b, 2.0, 20);
+        goldLight.position.set(-4, 2.6, 2);
+        scene.add(jadeLight, goldLight);
+
+        // Translucent Jade Meridian Figure
+        figGroup = new THREE.Group();
+        const shellMat = new THREE.MeshStandardMaterial({
+          color: 0x0d9488, emissive: 0x115e59, emissiveIntensity: 0.42,
+          transparent: true, opacity: 0.3, roughness: 0.22
+        });
+        const wireMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b, wireframe: true, transparent: true, opacity: 0.22 });
+
+        function addPart(geo, x, y, z, rz = 0) {
+          const m = new THREE.Mesh(geo, shellMat);
+          const w = new THREE.Mesh(geo, wireMat);
+          m.position.set(x, y, z); m.rotation.z = rz;
+          w.position.set(x, y, z); w.rotation.z = rz;
+          figGroup.add(m, w);
+        }
+        addPart(new THREE.SphereGeometry(0.24, 18, 16), 0, 2.42, 0);
+        addPart(new THREE.CylinderGeometry(0.1, 0.12, 0.18, 12), 0, 2.14, 0);
+        addPart(new THREE.CylinderGeometry(0.36, 0.26, 0.92, 20), 0, 1.62, 0);
+        addPart(new THREE.CylinderGeometry(0.26, 0.28, 0.26, 18), 0, 1.08, 0);
+        addPart(new THREE.CylinderGeometry(0.085, 0.068, 0.88, 12), -0.5, 1.56, 0, -0.18);
+        addPart(new THREE.CylinderGeometry(0.085, 0.068, 0.88, 12), 0.5, 1.56, 0, 0.18);
+        addPart(new THREE.CylinderGeometry(0.12, 0.082, 0.98, 14), -0.17, 0.5, 0, -0.04);
+        addPart(new THREE.CylinderGeometry(0.12, 0.082, 0.98, 14), 0.17, 0.5, 0, 0.04);
+
+        // Glowing Ren Mai & Du Mai Central Energy Meridian Lines
+        const renLine = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 2.1, 8), new THREE.MeshBasicMaterial({ color: 0x14b8a6, transparent: true, opacity: 0.72 }));
+        renLine.position.set(0, 1.38, 0.24);
+        figGroup.add(renLine);
+
+        // 7 Clickable Featured Acupoints
+        ACUPOINTS.forEach((pt) => {
+          const elObj = ELEMENTS.find((e) => e.id === pt.el) || ELEMENTS[2];
+          const col = new THREE.Color(elObj.color);
+          const orb = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 14), new THREE.MeshBasicMaterial({ color: col }));
+          orb.position.set(...pt.pos);
+          orb.userData.ptCode = pt.code;
+          const halo = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.018, 8, 24), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.82 }));
+          orb.add(halo);
+          figGroup.add(orb);
+          ptMeshes.push({ code: pt.code, orb, halo });
+        });
+        scene.add(figGroup);
+
+        // Orbiting Five Elements (Wu Xing 五行) Energy Ring around Figure
+        wuXingRing = new THREE.Group();
+        wuXingRing.position.y = 1.35;
+        const baseRing = new THREE.Mesh(
+          new THREE.TorusGeometry(1.55, 0.022, 10, 64),
+          new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.45 })
+        );
+        baseRing.rotation.x = Math.PI / 2;
+        wuXingRing.add(baseRing);
+        ELEMENTS.forEach((el, idx) => {
+          const a = (idx / 5) * Math.PI * 2;
+          const node = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.16, 0),
+            new THREE.MeshStandardMaterial({ color: new THREE.Color(el.color), emissive: new THREE.Color(el.color), emissiveIntensity: 0.65 })
+          );
+          node.position.set(Math.cos(a) * 1.55, 0, Math.sin(a) * 1.55);
+          wuXingRing.add(node);
+        });
+        scene.add(wuXingRing);
+
+        renderer.render(scene, camera);
+
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        let t = 0;
+        function animate() {
+          requestAnimationFrame(animate);
+          t += 0.016;
+          if (!dragging) yaw += 0.004;
+          figGroup.rotation.y = yaw;
+          wuXingRing.rotation.y = -t * 0.32;
+          wuXingRing.rotation.z = Math.sin(t * 0.6) * 0.08;
+
+          ptMeshes.forEach((p, idx) => {
+            const isSel = p.code === activePtCode;
+            p.orb.scale.setScalar(isSel ? 1.55 + Math.sin(t * 5) * 0.15 : 0.95);
+            p.halo.rotation.z = t * 2 + idx;
+          });
+
+          camera.position.z = window.innerWidth < 600 ? 7.0 : 5.7;
+          camera.lookAt(0, 1.35, 0);
+          renderer.render(scene, camera);
+        }
+        animate();
+      } catch (_) {}
+    }
+
+    canvas.addEventListener('pointerdown', (e) => { dragging = true; moved = false; lastX = e.clientX; });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      if (Math.abs(dx) > 4) moved = true;
+      yaw += dx * 0.008;
+      lastX = e.clientX;
+    });
+    window.addEventListener('pointerup', (e) => {
+      if (!dragging) return;
+      dragging = false;
+      if (!moved && camera && ptMeshes.length) {
+        const rect = canvas.getBoundingClientRect();
+        ptr.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        ptr.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(ptr, camera);
+        const hits = raycaster.intersectObjects(ptMeshes.map((p) => p.orb), false);
+        if (hits.length && hits[0].object.userData.ptCode) {
+          selectPoint(hits[0].object.userData.ptCode);
+        }
+      }
+    });
+
+    function selectPoint(code) {
+      activePtCode = code;
+      const pt = ACUPOINTS.find((p) => p.code === code) || ACUPOINTS[0];
+      activeElId = pt.el;
+      const el = ELEMENTS.find((e) => e.id === pt.el) || ELEMENTS[2];
+      document.getElementById('ptMeridian').textContent = `${pt.meridian} · ${el.label}`;
+      document.getElementById('ptTitle').textContent = `${pt.code} · ${pt.name}`;
+      document.getElementById('ptHz').textContent = `${el.hz} Hz`;
+      document.getElementById('ptAction').textContent = pt.action;
+      document.getElementById('ptLoc').textContent = `📍 Location: ${pt.loc}`;
+      renderElements();
+      renderPoints();
+    }
+
+    function renderElements() {
+      const strip = document.getElementById('elementStrip');
+      strip.innerHTML = '';
+      ELEMENTS.forEach((el) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'mini-btn' + (el.id === activeElId ? ' active' : '');
+        b.textContent = `${el.label} · ${el.hz}Hz`;
+        b.onclick = () => {
+          activeElId = el.id;
+          const matchingPt = ACUPOINTS.find((p) => p.el === el.id);
+          if (matchingPt) selectPoint(matchingPt.code);
+          else {
+            document.getElementById('ptHz').textContent = `${el.hz} Hz`;
+            renderElements();
+          }
+          showToast(`${el.label} (${el.zang}) · ${el.biomarker}`);
+        };
+        strip.appendChild(b);
+      });
+    }
+
+    function renderPoints() {
+      const row = document.getElementById('pointRow');
+      row.innerHTML = '';
+      ACUPOINTS.forEach((pt) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pt-chip' + (pt.code === activePtCode ? ' active' : '');
+        b.textContent = `✨ ${pt.code} ${pt.name.split(' ')[0]}`;
+        b.onclick = () => selectPoint(pt.code);
+        row.appendChild(b);
+      });
+    }
+
+    function renderHerbs() {
+      document.getElementById('herbsListWrap').innerHTML = HERBS.map((h) => `
+        <div class="herb-card">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+            <strong style="font-size:13.5px;color:#fff;">${h.zh} ${h.py} · ${h.en}</strong>
+            <span style="font-size:10.5px;color:#f59e0b;font-weight:800;">${h.tropism}</span>
+          </div>
+          <div style="font-size:11px;color:#99f6e4;margin:3px 0;">Energetics: ${h.thermal} · Key Compound: ${h.compound}</div>
+          <div style="font-size:11.5px;color:#cbd5e1;line-height:1.45;">${h.note}</div>
+        </div>
+      `).join('');
+    }
+
+    function updateTcmPlan() {
+      const key = document.getElementById('patternSelect').value;
+      const p = PATTERNS[key] || PATTERNS.earth;
+      const el = ELEMENTS.find((e) => e.id === p.el) || ELEMENTS[2];
+      document.getElementById('tcmPlanOut').innerHTML = `
+        <div style="font-size:11px;font-weight:900;color:#fbbf24;letter-spacing:0.06em;">MAXWELL CLINIC · ${el.label.toUpperCase()} CARE PLAN</div>
+        <div style="margin-top:5px;">
+          • <strong>Key Acupressure Points:</strong> ${p.pts}<br/>
+          • <strong>Frequency Therapeutic:</strong> ${p.freq}<br/>
+          • <strong>Botanical Study:</strong> ${p.herbs}<br/>
+          • <strong>Organ Clock Rhythm:</strong> ${p.rhythm}<br/>
+          • <strong>Biomarker Focus:</strong> ${el.biomarker}
+        </div>
+      `;
+    }
+
+    document.getElementById('patternSelect').addEventListener('change', updateTcmPlan);
+    document.getElementById('copyPlanBtn').onclick = async () => {
+      const txt = document.getElementById('tcmPlanOut').textContent.trim();
+      try { await navigator.clipboard.writeText(txt); showToast('📋 TCM Study Care Plan copied!'); }
+      catch (_) { showToast('Plan ready above!'); }
+    };
+
+    document.getElementById('playElFreqBtn').onclick = () => {
+      const el = ELEMENTS.find((e) => e.id === activeElId) || ELEMENTS[2];
+      toggleFreq(el.hz);
+    };
+    document.getElementById('speakPtBtn').onclick = () => {
+      const pt = ACUPOINTS.find((p) => p.code === activePtCode) || ACUPOINTS[0];
+      const line = `${pt.code}, ${pt.name}. ${pt.action} Location: ${pt.loc}`;
+      if (window.D9Speak && window.D9Speak.speak) window.D9Speak.speak(line, { force: true });
+      else showToast(pt.name);
+    };
+
+    function openDrawer(which) {
+      document.getElementById('herbsDrawer').classList.toggle('open', which === 'herbs');
+      document.getElementById('intakeDrawer').classList.toggle('open', which === 'intake');
+    }
+    document.getElementById('openHerbsBtn').onclick = () => openDrawer('herbs');
+    document.getElementById('closeHerbsBtn').onclick = () => openDrawer(null);
+    document.getElementById('openIntakeBtn').onclick = () => openDrawer('intake');
+    document.getElementById('openIntakeQuickBtn').onclick = () => openDrawer('intake');
+    document.getElementById('closeIntakeBtn').onclick = () => openDrawer(null);
+
+    updateOrganClock();
+    setInterval(updateOrganClock, 60000);
+    renderHerbs();
+    updateTcmPlan();
+    selectPoint('ST36');
+    init3D();
+  </script>
+  <script type="module" src="../js/super-puff-companion.js"></script>
+</body>
+</html>

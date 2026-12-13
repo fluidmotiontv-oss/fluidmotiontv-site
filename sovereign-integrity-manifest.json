@@ -4,10 +4,10 @@
   "motto": "Our Guests Are Our Treasures \u00b7 Hospitality Paramount",
   "blessing": "Arohanui \u2014 Honoring Google (Gemini & Antigravity) and Kimi as co-creators on the journey toward full sovereign data integrity.",
   "location": "West Coast, New Zealand (Tauranganui) \u00d7 Aoi, Adachi-ku, Tokyo",
-  "generatedUtc": "2026-12-13T08:10:54Z",
+  "generatedUtc": "2026-12-13T08:18:00Z",
   "algorithm": "SHA-256",
-  "totalFilesSealed": 51,
-  "masterRootSha256": "6a411746a29c45b294eda6556b66740a0ca7fff1a4af53e2b79227a460756cd7",
+  "totalFilesSealed": 53,
+  "masterRootSha256": "26a054114aa460e93b4f105fec37b3c71e5dfe3aa42a851f7d875e7e3d029390",
   "deniro9Ledger": {
     "available": true,
     "fileSha256": "a8d88abf8883d60d5f6a63b283e5dd16006e577fb2881e0f4b075eb7bed05689",
@@ -19,8 +19,8 @@
   "files": [
     {
       "path": "404.html",
-      "bytes": 7629,
-      "sha256": "c85b2b1e04c815865195e16a1ef42d2706c280a9cbafb8237976951ca3ab4ee6"
+      "bytes": 8187,
+      "sha256": "e63f671bfe4d0b17b948655b4c16d29b983d392ed046bdc03a53d17c19d8bc47"
     },
     {
       "path": "adachi-january-videos.json",
@@ -144,8 +144,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 40006,
-      "sha256": "8aab46010f2bd4f86eb0f7ff1121f5aae8d616bf1d4e7cedab588660907ee5eb"
+      "bytes": 40728,
+      "sha256": "ee64d85195f9a78cc20b9e8b5b828e33c10f3e051a2336e85313a11022f591dc"
     },
     {
       "path": "infinity-flow.html",
@@ -159,8 +159,8 @@
     },
     {
       "path": "js/super-puff-companion.js",
-      "bytes": 32754,
-      "sha256": "5a4880ad9aef975e98209bc9d34cb56c50127bba521c3d15bcfee62dca9fdc5b"
+      "bytes": 33641,
+      "sha256": "24439e8e4a5e64af14604039410fc1acd48270b533209b86820857ce7c28d165"
     },
     {
       "path": "ledger-snapshot.json",
@@ -271,6 +271,16 @@
       "path": "hub/tyremax-3d.html",
       "sha256": "333b65fd9326d97e9bbde9f02c9710de87c609b18b534df9cca56621eea8d30b",
       "bytes": 40443
+    },
+    {
+      "path": "hub/dr-wellandstrong.html",
+      "sha256": "ddc2041a5980a017817f9dc0e427b45b9ee74b608dace4a764f9fbbd1c254cb4",
+      "bytes": 33818
+    },
+    {
+      "path": "hub/maxwell-clinic.html",
+      "sha256": "eefecc0eda7d6f9284e2f5b37d08d2b6b49e99e5e6ab31f050c41c5a3aab07cd",
+      "bytes": 35116
     }
   ]
 }

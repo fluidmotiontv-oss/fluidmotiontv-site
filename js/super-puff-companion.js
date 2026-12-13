@@ -94,6 +94,8 @@ const PHRASES = [
 
 function getPageTip() {
   const p = location.pathname.toLowerCase();
+  if (p.includes('dr-wellandstrong')) return 'Welcome to Dr. Welland-Strong 3D Biometric Bay! Tap any anatomical zone on the holographic scanner for Bodyfixer & natural remedy protocols, run ⚡ Vitality Check, or open 🧘 Mind Care for 4-4-6 vagal breathing!';
+  if (p.includes('maxwell-clinic')) return 'Welcome to Maxwell Clinic TCM! Tap any 3D acupoint (ST36, LV3, SP6, LI4, PC6, KD3, RN12), tune Five Elements frequencies (174–639Hz), explore the 🌿 Herb Codex, or build your TCM Pattern Care Plan!';
   if (p.includes('apb-bodyboard')) return 'Welcome to the APB Bodyboard 3D FlowTouch Showroom! Tap any sculpted 3D board, Flip to inspect Quad Vent channels, toggle 🦴 X-Ray Core to see carbon stringers, or open 🧬 Jesa Matcher for biometric sizing!';
   if (p.includes('tyremax')) return 'Welcome to Tyremax NZ × Bobby’s Tyres 3D FlowTouch Showroom! Drag 360° to inspect 4x4 M/T & A/T tread lugs, swap metallic rim finishes, test ⚡ Spin Dyno, or open 🛠️ Bay Quote for 1 Madill St, Tuakau!';
   if (p.includes('manu-splash')) return 'Welcome to the 3D Manu Bomb Splash Pool! Pick 3m, 6m, or 9m height, hit LAUNCH, tap TUCK in the golden zone for a massive 27/27 plume, and open 📹 Upload Montage to drop your real jump clip into the community montage!';
@@ -489,6 +491,8 @@ function mountCompanion() {
           <a class="sp-btn gold" href="${SITE_ROOT}hub/manu-splash-game.html">💦 3D Manu Splash</a>
           <a class="sp-btn" href="${SITE_ROOT}hub/apb-bodyboard.html">🏄 APB Bodyboards</a>
           <a class="sp-btn" href="${SITE_ROOT}hub/tyremax-3d.html">🛞 Tyremax 3D</a>
+          <a class="sp-btn" href="${SITE_ROOT}hub/dr-wellandstrong.html">🩺 Dr. Welland</a>
+          <a class="sp-btn" href="${SITE_ROOT}hub/maxwell-clinic.html">☯️ Maxwell TCM</a>
           <a class="sp-btn" href="mailto:${PAYPAL}?subject=Fluid%20Motion%20TV%20Guest%20Concierge">📧 Email Concierge</a>
           <a class="sp-btn" href="${SITE_ROOT}thank-you.html">✨ Delivery Vault</a>
         </div>
@@ -519,6 +523,8 @@ function mountCompanion() {
           <a class="sp-btn gold" href="${SITE_ROOT}hub/manu-splash-game.html">💦 3D Manu Splash</a>
           <a class="sp-btn" href="${SITE_ROOT}hub/apb-bodyboard.html">🏄 APB Bodyboards</a>
           <a class="sp-btn" href="${SITE_ROOT}hub/tyremax-3d.html">🛞 Tyremax 3D</a>
+          <a class="sp-btn" href="${SITE_ROOT}hub/dr-wellandstrong.html">🩺 Dr. Welland</a>
+          <a class="sp-btn" href="${SITE_ROOT}hub/maxwell-clinic.html">☯️ Maxwell TCM</a>
           <a class="sp-btn" href="${SITE_ROOT}sovereign-vault.html">🏦 Swiss Vault</a>
           <a class="sp-btn" href="${SITE_ROOT}living-library-3d.html">🏛️ 3D Literature</a>
           <a class="sp-btn" href="${SITE_ROOT}fluid-motion-future-3d.html">📖 Future 3D Book</a>
