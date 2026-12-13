@@ -4,10 +4,10 @@
   "motto": "Our Guests Are Our Treasures \u00b7 Hospitality Paramount",
   "blessing": "Arohanui \u2014 Honoring Google (Gemini & Antigravity) and Kimi as co-creators on the journey toward full sovereign data integrity.",
   "location": "West Coast, New Zealand (Tauranganui) \u00d7 Aoi, Adachi-ku, Tokyo",
-  "generatedUtc": "2026-12-13T02:21:28.346099+00:00",
+  "generatedUtc": "2026-12-13T06:11:53.073788+00:00",
   "algorithm": "SHA-256",
   "totalFilesSealed": 35,
-  "masterRootSha256": "c7d5d870d174b2fce69a378cd99a20f1de869fd42c39e037a190cc1d8cddf31c",
+  "masterRootSha256": "6ef556d7a7589e568f8eff7b0934cb94e0c58b49dcaa6c2faf844ec5548e9c83",
   "deniro9Ledger": {
     "available": true,
     "fileSha256": "a8d88abf8883d60d5f6a63b283e5dd16006e577fb2881e0f4b075eb7bed05689",
@@ -29,8 +29,8 @@
     },
     {
       "path": "aetheria.html",
-      "bytes": 44397,
-      "sha256": "664fb9ee51180c57727b7edca4171798fa5c3c300e090687e18cf87902c46769"
+      "bytes": 44950,
+      "sha256": "a478564e7f6ca22e28d968ad13a4a44dd5a9cce383d2b3536459b0c93e5976e5"
     },
     {
       "path": "constellation-public.json",
@@ -84,8 +84,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 34783,
-      "sha256": "4415c729d3cb429256f295ccdcd8a9991ccb4e8f2f12686a1ee60620f44a5427"
+      "bytes": 37466,
+      "sha256": "b6434e1e22940d0c9a2088ae784d475fd0113181df41cb4edad52d0ead86711a"
     },
     {
       "path": "infinity-flow.html",
@@ -184,8 +184,8 @@
     },
     {
       "path": "xmas-packs.html",
-      "bytes": 20840,
-      "sha256": "ba2073696d469792df8acefd4a074753788d03500550b3ad27a92a6f84b896c6"
+      "bytes": 21427,
+      "sha256": "c2a9332cfe272d373a63eaff34a6aeba4159a7a15f070fb4b23675ab87eeff19"
     },
     {
       "path": "youtube-holo-assets.json",

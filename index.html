@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Fluid Motion TV — Viva La Resolution | 3D Welcome World</title>
   <meta name="description" content="Fluid Motion TV — Viva La Resolution. Full-screen 3D beachfront welcome world from West Coast, New Zealand (Tauranganui). Zero tracking, 432Hz/528Hz harmonic architecture." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://fluidmotiontv.site/" />
+  <meta property="og:title" content="Fluid Motion TV — Viva La Resolution | 3D Worlds &amp; Digital Editions" />
+  <meta property="og:description" content="Interactive 3D books, 432Hz/528Hz sovereign media &amp; Holiday Creator Packs ($9–$540 USD) from West Coast, New Zealand (Tauranganui). Instant cloud delivery." />
+  <meta property="og:image" content="https://fluidmotiontv.site/sanctuary-bg.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -85,6 +91,27 @@
     .pill.hot { border-color: rgba(244, 63, 94, 0.78); background: rgba(244, 63, 94, 0.24); color: #ffe4e6; }
     .pill.gold { border-color: rgba(251, 191, 36, 0.72); color: #fde68a; }
     .pill.active { background: rgba(57, 255, 20, 0.22); border-color: #39ff14; color: #bbf7d0; }
+    @media (max-width: 640px) {
+      .brand-overlay { top: 10px; left: 10px; max-width: 48vw; }
+      .brand-title { font-size: 13px; letter-spacing: 0.06em; }
+      .brand-motto { font-size: 9.5px; letter-spacing: 0.12em; }
+      .brand-meta { font-size: 9.5px; }
+      .top-actions { top: 10px; right: 10px; gap: 4px; }
+      .top-actions .pill { padding: 5px 8px; font-size: 11px; }
+      .hide-xs { display: none; }
+    }
+    .webgl-fallback {
+      position: fixed; inset: 0; z-index: 2; display: none;
+      align-items: center; justify-content: center; text-align: center; padding: 24px;
+      background: radial-gradient(circle at 50% 35%, rgba(0, 240, 255, 0.2), rgba(2, 8, 18, 0.92) 70%),
+                  url('./sanctuary-bg.png') center/cover no-repeat;
+    }
+    .webgl-fallback.show { display: flex; }
+    .webgl-fallback-inner {
+      max-width: 440px; padding: 22px 20px; border-radius: 18px;
+      background: rgba(4, 12, 26, 0.82); border: 1px solid rgba(0, 240, 255, 0.38);
+      backdrop-filter: blur(12px);
+    }
 
     /* Bottom single-row swipeable portal dock — slim & unobtrusive */
     .portal-bar {
@@ -206,9 +233,19 @@
 
   <!-- Top-right minimal pills -->
   <div class="top-actions">
-    <a class="pill gold" href="xmas-packs.html" title="Instant Digital Editions &amp; Creator Packs ($9+ USD)">🛒 Shop ($9+)</a>
-    <button type="button" class="pill" id="audioToggleBtn" title="Play Raw Power by Raw Proof (35% volume)">🔊 Audio</button>
-    <button type="button" class="pill" id="menuBtn">☰ Explore</button>
+    <a class="pill gold" href="xmas-packs.html" title="Instant Digital Editions &amp; Creator Packs ($9+ USD)">🛒 Shop<span class="hide-xs"> ($9+)</span></a>
+    <button type="button" class="pill" id="audioToggleBtn" title="Play Raw Power by Raw Proof (35% volume)">🔊<span class="hide-xs"> Audio</span></button>
+    <button type="button" class="pill" id="menuBtn">☰<span class="hide-xs"> Explore</span></button>
+  </div>
+
+  <!-- Graceful backdrop shown ONLY if a browser has WebGL disabled -->
+  <div class="webgl-fallback" id="webglFallback">
+    <div class="webgl-fallback-inner">
+      <div style="font-size:11px;letter-spacing:0.16em;color:#ffd166;font-weight:800;margin-bottom:6px;">WEST COAST, NEW ZEALAND (TAURANGANUI)</div>
+      <div style="font-size:24px;font-weight:900;color:#00f0ff;margin-bottom:8px;">VIVA LA RESOLUTION</div>
+      <p style="font-size:13px;color:#cbd5e1;line-height:1.55;margin-bottom:14px;">Interactive 3D Books, 432Hz Sovereign Audio &amp; Summer Solstice Holiday Creator Packs ($9–$540 USD) with instant cloud delivery.</p>
+      <a class="pay-btn" href="xmas-packs.html" style="background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#08101c;">🛒 Open Holiday Creator Packs ($9+)</a>
+    </div>
   </div>
 
   <!-- Hover / tap portal hint (text only, no box) -->
@@ -482,7 +519,13 @@
       return tex;
     }
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+    let renderer = null;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+    } catch (_) {
+      document.getElementById("webglFallback")?.classList.add("show");
+    }
+    if (renderer) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -835,6 +878,7 @@
       renderer.render(scene, camera);
     }
     requestAnimationFrame(animate);
+    }
 
     if ("serviceWorker" in navigator && location.protocol === "https:") {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
