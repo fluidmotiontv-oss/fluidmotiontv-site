@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dawn Promo Visualiser | Dragon 9 &amp; Fluid Motion TV</title>
+  <style>
+    :root { --bg: #04070f; --panel: rgba(10, 16, 30, 0.86); --cyan: #00f5ff; --mag: #ff2a85; --gold: #ffd166; --text: #f1f5f9; --muted: #94a3b8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; min-height: 100vh; overflow-x: hidden; }
+    #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; }
+    .hud { position: relative; z-index: 10; max-width: 1080px; margin: 0 auto; padding: 1.5rem; display: flex; flex-direction: column; min-height: 100vh; justify-content: space-between; }
+    header, .deck { background: var(--panel); border: 1px solid rgba(0, 245, 255, 0.25); border-radius: 14px; padding: 1rem 1.4rem; backdrop-filter: blur(8px); }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    h1 { font-size: 1.3rem; color: var(--cyan); }
+    .sub { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
+    .nav { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .btn { background: rgba(0, 245, 255, 0.14); border: 1px solid rgba(0, 245, 255, 0.4); color: var(--text); padding: 0.5rem 0.9rem; border-radius: 8px; text-decoration: none; font-size: 0.85rem; cursor: pointer; }
+    .btn.active { background: rgba(255, 42, 133, 0.25); border-color: var(--mag); color: #fff; }
+    .deck { display: flex; flex-direction: column; gap: 0.9rem; }
+    .tracks { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; justify-content: space-between; }
+    audio { width: 100%; height: 40px; }
+    .credits { font-size: 0.82rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
+    .credits strong { color: var(--gold); }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <div class="hud">
+    <header>
+      <div>
+        <h1>DAWN PROMO VISUALISER • 432 Hz AUDIO-VISUAL ENGINE</h1>
+        <p class="sub">Dragon 9 &amp; Fluid Motion TV • West Coast, New Zealand (Tauranganui) • Direct Repo MP3 • Zero Mic</p>
+      </div>
+      <div class="nav">
+        <a href="webgl.html" class="btn">← 3D World Catalogue</a>
+        <a href="index.html" class="btn">Aetheria Bookstore</a>
+      </div>
+    </header>
+
+    <section class="deck">
+      <div class="tracks">
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button class="btn active" data-src="audio/dawn1music.mp3" data-label="Dawn Rainstar Milazzo Mix">▶ Dawn Rainstar Mix</button>
+          <button class="btn" data-src="audio/raw-power.mp3" data-label="Raw Power — Raw Proof">▶ Raw Power (Raw Proof)</button>
+        </div>
+        <span id="now-playing" style="font-size:0.85rem; color:var(--cyan);">Loaded: Dawn Rainstar Milazzo Mix</span>
+      </div>
+      <audio id="player" controls preload="none" src="audio/dawn1music.mp3"></audio>
+      <div class="credits">
+        <span>Featuring <strong>Peace to the World</strong> (written by Valemma Wright, vocals by Cameron Barclay) &amp; <strong>Dawn Rainstar Milazzo</strong> mixes</span>
+        <span>Zero-Telemetry • Local MP3 Stream Only</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('stage');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 1.5, 6.5);
+
+    scene.add(new THREE.AmbientLight(0x38bdf8, 0.8));
+    const keyLight = new THREE.PointLight(0xff2a85, 2.0, 25);
+    keyLight.position.set(3, 4, 4);
+    scene.add(keyLight);
+
+    // Stylized WebGL Holographic Dancer + Harmonic Frequency Rings
+    const dancer = new THREE.Group();
+    const matCyan = new THREE.MeshStandardMaterial({ color: 0x00f5ff, emissive: 0x005577, wireframe: true });
+    const matMag = new THREE.MeshStandardMaterial({ color: 0xff2a85, emissive: 0x661133, wireframe: true });
+
+    const head = new THREE.Mesh(new THREE.IcosahedronGeometry(0.36, 1), matCyan);
+    head.position.y = 1.65;
+    const torso = new THREE.Mesh(new THREE.OctahedronGeometry(0.62, 0), matMag);
+    torso.position.y = 0.75;
+    const leftArm = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 1.0, 8), matCyan);
+    leftArm.position.set(-0.75, 1.0, 0);
+    const rightArm = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 1.0, 8), matCyan);
+    rightArm.position.set(0.75, 1.0, 0);
+    const skirt = new THREE.Mesh(new THREE.ConeGeometry(0.85, 1.25, 18, 1, true), matCyan);
+    skirt.position.y = -0.35;
+    dancer.add(head, torso, leftArm, rightArm, skirt);
+    scene.add(dancer);
+
+    const rings = [];
+    for (let i = 0; i < 9; i++) {
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(1.4 + i * 0.28, 0.018, 8, 54),
+        new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0x00f5ff : 0xff2a85, transparent: true, opacity: 0.45 })
+      );
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = -1.0;
+      scene.add(ring);
+      rings.push(ring);
+    }
+
+    // Direct MP3 AudioContext Analyser (zero microphone access)
+    const player = document.getElementById('player');
+    let audioCtx = null, analyser = null, freqData = null;
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+        const src = audioCtx.createMediaElementSource(player);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 64;
+        freqData = new Uint8Array(analyser.frequencyBinCount);
+        src.connect(analyser);
+        analyser.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+    player.addEventListener('play', ensureAudio);
+
+    document.querySelectorAll('[data-src]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-src]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        player.src = btn.dataset.src;
+        document.getElementById('now-playing').textContent = 'Loaded: ' + btn.dataset.label;
+        player.play().catch(() => {});
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    function animate(t) {
+      requestAnimationFrame(animate);
+      const sec = t * 0.001;
+      let energy = 0.25 + 0.15 * Math.sin(sec * 2.4);
+      if (analyser && !player.paused) {
+        analyser.getByteFrequencyData(freqData);
+        let sum = 0;
+        for (let i = 0; i < 12; i++) sum += freqData[i];
+        energy = Math.max(0.15, (sum / (12 * 255)) * 1.8);
+      }
+      dancer.rotation.y = sec * 0.6;
+      dancer.position.y = Math.sin(sec * 3.0) * 0.15 * (1 + energy);
+      leftArm.rotation.z = 0.7 + Math.sin(sec * 4.0) * (0.4 + energy * 0.5);
+      rightArm.rotation.z = -0.7 - Math.cos(sec * 4.0) * (0.4 + energy * 0.5);
+      torso.scale.setScalar(1 + energy * 0.2);
+
+      rings.forEach((r, idx) => {
+        const s = 1 + energy * 0.25 * Math.sin(sec * 3 + idx * 0.6);
+        r.scale.set(s, s, 1);
+        r.position.y = -1.1 + Math.sin(sec * 2 + idx * 0.5) * 0.18;
+      });
+      renderer.render(scene, camera);
+    }
+    animate(0);
+  </script>
+</body>
+</html>
