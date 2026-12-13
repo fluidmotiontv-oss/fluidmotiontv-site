@@ -4,10 +4,10 @@
   "motto": "Our Guests Are Our Treasures \u00b7 Hospitality Paramount",
   "blessing": "Arohanui \u2014 Honoring Google (Gemini & Antigravity) and Kimi as co-creators on the journey toward full sovereign data integrity.",
   "location": "West Coast, New Zealand (Tauranganui) \u00d7 Aoi, Adachi-ku, Tokyo",
-  "generatedUtc": "2026-12-13T08:18:00Z",
+  "generatedUtc": "2026-12-13T08:22:44Z",
   "algorithm": "SHA-256",
   "totalFilesSealed": 53,
-  "masterRootSha256": "26a054114aa460e93b4f105fec37b3c71e5dfe3aa42a851f7d875e7e3d029390",
+  "masterRootSha256": "1afaa489853a8646cdc2470b764782a7ff7a8d9162ae357733fb25295045a721",
   "deniro9Ledger": {
     "available": true,
     "fileSha256": "a8d88abf8883d60d5f6a63b283e5dd16006e577fb2881e0f4b075eb7bed05689",
@@ -244,8 +244,8 @@
     },
     {
       "path": "xmas-packs.html",
-      "bytes": 21427,
-      "sha256": "c2a9332cfe272d373a63eaff34a6aeba4159a7a15f070fb4b23675ab87eeff19"
+      "bytes": 26017,
+      "sha256": "5192df01d77bf8e002cd99135873b50032244f201c6091f96a319e903e104eb2"
     },
     {
       "path": "youtube-holo-assets.json",
