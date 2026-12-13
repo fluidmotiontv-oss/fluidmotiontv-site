@@ -408,6 +408,45 @@
       display: none;
     }
     .montage-stage video.active { display: block; }
+    .montage-stage canvas.holo-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000610;
+      display: none;
+      pointer-events: none;
+    }
+    .montage-stage canvas.holo-canvas.active { display: block; }
+    .holo-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 7px 0 6px;
+    }
+    .pyramid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: #000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .pyramid-overlay.open { display: flex; }
+    #pyramidCanvas {
+      width: min(96vw, 96vh);
+      height: min(96vw, 96vh);
+      display: block;
+    }
+    .pyramid-close {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      right: 12px;
+      z-index: 98;
+    }
     .montage-empty {
       position: absolute;
       inset: 0;
@@ -581,15 +620,28 @@
         <button type="button" class="mini-pill" id="nextMontageBtn">⏭ Next Clip</button>
       </div>
       <div class="montage-stage">
-        <video id="montageVideo" playsinline controls></video>
+        <video id="montageVideo" playsinline controls crossorigin="anonymous"></video>
+        <canvas class="holo-canvas" id="holoPreviewCanvas" width="480" height="270"></canvas>
         <div class="montage-empty" id="montageEmpty">
           <div style="font-size:30px;margin-bottom:6px;">💦📹</div>
           <strong>No clips queued yet!</strong>
-          <span style="margin-top:3px;color:#94a3b8;">Upload your real Manu Bomb video below — it plays right here in the looping montage AND submits to Fluid Motion TV!</span>
+          <span style="margin-top:3px;color:#94a3b8;">Upload your real Manu Bomb video below — or tap 🧪 Demo Holo to test the live 3D Video-to-Hologram processor right now!</span>
         </div>
         <div class="montage-caption" id="montageCaption"></div>
       </div>
-      <div id="montageStatusLine" style="font-size:11px;color:#34d399;">Ready for local clips (MP4 / MOV / WebM) · West Coast, NZ (Tauranganui)</div>
+      <div class="holo-bar" id="holoModeBar">
+        <button type="button" class="mini-pill active" data-holo="edge">💎 Neon Edge Holo</button>
+        <button type="button" class="mini-pill" data-holo="plasma">🌊 Plasma Splash Holo</button>
+        <button type="button" class="mini-pill" data-holo="pyramid">🔺 4-Way Pyramid</button>
+        <button type="button" class="mini-pill" data-holo="raw">📺 Original</button>
+      </div>
+      <div class="holo-bar">
+        <button type="button" class="mini-pill active" id="togglePoolHoloBtn">✨ 3D Pool Beam: ON</button>
+        <button type="button" class="mini-pill" id="openPyramidBtn">🔺 Fullscreen Pyramid</button>
+        <button type="button" class="mini-pill" id="exportHoloBtn">🎬 Export Holo .webm</button>
+        <button type="button" class="mini-pill" id="demoHoloBtn">🧪 Demo Holo</button>
+      </div>
+      <div id="montageStatusLine" style="font-size:11px;color:#34d399;">💎 Live Video-to-Hologram Processor Active · MP4 / MOV / WebM → 3D Holo + .webm Export</div>
     </div>
 
     <!-- Upload Form -->
@@ -692,6 +744,12 @@
       <div id="scoreBoardList" style="font-size:12px;color:#cbd5e1;">Launch your first Manu Bomb off the wharf to set the record!</div>
     </div>
   </aside>
+
+  <div class="pyramid-overlay" id="pyramidOverlay" aria-label="4-Way Peppers Ghost Hologram Pyramid Projector">
+    <button type="button" class="pill coral pyramid-close" id="closePyramidBtn">✕ Exit Pyramid</button>
+    <canvas id="pyramidCanvas" width="640" height="640"></canvas>
+    <div style="position:fixed;bottom:14px;font-size:11.5px;color:#7dd3fc;opacity:0.75;pointer-events:none;">Place clear Hologram Pyramid at center · Brightness 100%</div>
+  </div>
 
   <audio id="montageAudio" preload="none" src="../audio/raw-power.mp3" loop></audio>
 
@@ -804,6 +862,23 @@
     let jumperRoot = null;
     let jumperParts = {};
     let towerGroup = null;
+    let holoGroup = null;
+    let holoTexture = null;
+    let holoRingMesh = null;
+    let holoMode = 'edge'; // 'edge' | 'plasma' | 'pyramid' | 'raw'
+    let poolHoloEnabled = true;
+    let demoHoloActive = true;
+    let pyramidOpen = false;
+    let holoRecorder = null;
+    let holoRecChunks = [];
+    const holoPreviewCanvas = document.getElementById('holoPreviewCanvas');
+    const holoPreviewCtx = holoPreviewCanvas.getContext('2d', { willReadFrequently: true });
+    const holoWorkCanvas = document.createElement('canvas');
+    holoWorkCanvas.width = 240;
+    holoWorkCanvas.height = 135;
+    const holoWorkCtx = holoWorkCanvas.getContext('2d', { willReadFrequently: true });
+    const pyramidCanvas = document.getElementById('pyramidCanvas');
+    const pyramidCtx = pyramidCanvas.getContext('2d');
     const droplets = []; // { mesh, vel, life }
     const splashRings = []; // { mesh, age, maxScale }
     let camYaw = 0.35, camPitch = 0.22;
@@ -1069,8 +1144,58 @@
         sunsetOrb.position.set(-4, 8.5, -24);
         scene.add(headland, sunsetOrb);
 
+        // Floating 3D Video-to-Hologram Projector hovering above the Splash Pool!
+        holoGroup = new THREE.Group();
+        holoGroup.position.set(2.2, 5.2, -5.6);
+        holoTexture = new THREE.CanvasTexture(holoPreviewCanvas);
+        holoTexture.minFilter = THREE.LinearFilter;
+        holoTexture.magFilter = THREE.LinearFilter;
+
+        const holoScreen = new THREE.Mesh(
+          new THREE.PlaneGeometry(6.8, 3.82),
+          new THREE.MeshBasicMaterial({
+            map: holoTexture,
+            transparent: true,
+            opacity: 0.9,
+            side: THREE.DoubleSide,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          })
+        );
+        const holoFrame = new THREE.Mesh(
+          new THREE.PlaneGeometry(7.05, 4.06),
+          new THREE.MeshBasicMaterial({ color: 0x00e5ff, wireframe: true, transparent: true, opacity: 0.35 })
+        );
+        holoFrame.position.z = -0.04;
+
+        // Underwater emitter ring + translucent volumetric light cone projecting UP to hologram!
+        holoRingMesh = new THREE.Mesh(
+          new THREE.TorusGeometry(1.55, 0.06, 12, 48),
+          new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0.85 })
+        );
+        holoRingMesh.rotation.x = Math.PI / 2;
+        holoRingMesh.position.set(0, -5.08, 0);
+
+        const holoCone = new THREE.Mesh(
+          new THREE.ConeGeometry(3.4, 5.1, 24, 1, true),
+          new THREE.MeshBasicMaterial({
+            color: 0x00e5ff,
+            transparent: true,
+            opacity: 0.11,
+            side: THREE.DoubleSide,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          })
+        );
+        holoCone.rotation.x = Math.PI;
+        holoCone.position.set(0, -2.55, 0);
+
+        holoGroup.add(holoScreen, holoFrame, holoRingMesh, holoCone);
+        scene.add(holoGroup);
+
         rebuildWharfTower();
         buildJumperAvatar();
+        renderHoloFrame(0);
 
         // First synchronous paint
         renderer.render(scene, camera);
@@ -1107,6 +1232,15 @@
 
           // Update Jumper Avatar Physics & Animation
           updateJumpAnimation(dt, t);
+
+          // Update Live Video-to-Hologram Processor & 3D Floating Pool Beam
+          renderHoloFrame(t);
+          if (holoGroup) {
+            holoGroup.visible = poolHoloEnabled;
+            holoGroup.position.y = 5.15 + Math.sin(t * 1.6) * 0.18;
+            if (holoRingMesh) holoRingMesh.rotation.z = t * 0.9;
+            if (holoTexture) holoTexture.needsUpdate = true;
+          }
 
           // Update Splash Droplets
           for (let i = droplets.length - 1; i >= 0; i--) {
@@ -1460,8 +1594,290 @@
       const cap = document.getElementById('montageCaption');
       cap.style.display = 'block';
       cap.textContent = `💦 ${clip.jumper} · ${clip.style}${clip.spot ? ' · ' + clip.spot : ''} (${activeClipIdx + 1}/${montageClips.length})`;
+      demoHoloActive = false;
+      updateHoloPreviewVisibility();
       renderMontageQueue();
     }
+
+    // =========================================================================
+    // REAL-TIME VIDEO-TO-HOLOGRAM PROCESSOR (Neon Edge / Plasma / 4-Way Pyramid / .webm Export)
+    // =========================================================================
+    function updateHoloPreviewVisibility() {
+      const v = document.getElementById('montageVideo');
+      const hasVideo = montageClips.length > 0 && v.classList.contains('active');
+      const showCanvas = (holoMode !== 'raw' && (hasVideo || demoHoloActive));
+      holoPreviewCanvas.classList.toggle('active', showCanvas);
+      if (demoHoloActive && !hasVideo) {
+        document.getElementById('montageEmpty').style.display = 'none';
+      } else if (!hasVideo) {
+        document.getElementById('montageEmpty').style.display = 'flex';
+      }
+    }
+
+    function drawDemoHoloSource(ctx, w, h, t) {
+      ctx.fillStyle = '#00030a';
+      ctx.fillRect(0, 0, w, h);
+      const u = (t * 0.52) % 1;
+      // Glowing wharf deck + animated diving V-Manu silhouette + massive plume
+      ctx.strokeStyle = '#00e5ff';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.78);
+      ctx.lineTo(w, h * 0.78);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.moveTo(10, h * 0.42);
+      ctx.lineTo(w * 0.28, h * 0.42);
+      ctx.stroke();
+
+      if (u < 0.55) {
+        const p = u / 0.55;
+        const jx = w * (0.26 + p * 0.34);
+        const jy = h * (0.38 - Math.sin(p * Math.PI) * 0.25 + p * p * 0.4);
+        ctx.save();
+        ctx.translate(jx, jy);
+        ctx.rotate(p * 1.4);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 4;
+        // V-Manu shape!
+        ctx.beginPath();
+        ctx.moveTo(-14, -10);
+        ctx.lineTo(0, 10);
+        ctx.lineTo(15, -10);
+        ctx.stroke();
+        ctx.fillStyle = '#00e5ff';
+        ctx.beginPath();
+        ctx.arc(-15, -14, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else {
+        const sp = (u - 0.55) / 0.45;
+        const cx = w * 0.6;
+        const baseY = h * 0.78;
+        for (let i = 0; i < 18; i++) {
+          const ang = -Math.PI * 0.15 - (i / 17) * Math.PI * 0.7;
+          const dist = sp * (36 + (i % 4) * 18);
+          const px = cx + Math.cos(ang) * dist;
+          const py = baseY + Math.sin(ang) * dist * 1.15 + sp * sp * 28;
+          ctx.fillStyle = i % 3 === 0 ? '#fbbf24' : '#ffffff';
+          ctx.beginPath();
+          ctx.arc(px, py, Math.max(1.5, 4.5 * (1 - sp)), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.strokeStyle = `rgba(0,229,255,${1 - sp})`;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.ellipse(cx, baseY, 14 + sp * 68, 4 + sp * 14, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#7dd3fc';
+      ctx.font = 'bold 11px system-ui';
+      ctx.fillText('FLUID MOTION TV · LIVE HOLO-MANU', 12, 18);
+    }
+
+    function renderPyramidCanvas(srcCanvas) {
+      const s = pyramidCanvas.width;
+      const q = s * 0.34;
+      const half = s / 2;
+      pyramidCtx.fillStyle = '#000';
+      pyramidCtx.fillRect(0, 0, s, s);
+      // 4 rotated Pepper's Ghost views around center black diamond
+      const positions = [
+        { x: half, y: half - q * 0.96, rot: 0 },
+        { x: half, y: half + q * 0.96, rot: Math.PI },
+        { x: half - q * 0.96, y: half, rot: -Math.PI / 2 },
+        { x: half + q * 0.96, y: half, rot: Math.PI / 2 }
+      ];
+      positions.forEach((p) => {
+        pyramidCtx.save();
+        pyramidCtx.translate(p.x, p.y);
+        pyramidCtx.rotate(p.rot);
+        pyramidCtx.drawImage(srcCanvas, -q * 0.72, -q * 0.42, q * 1.44, q * 0.84);
+        pyramidCtx.restore();
+      });
+      // Center alignment cross (subtle)
+      pyramidCtx.strokeStyle = 'rgba(0,229,255,0.22)';
+      pyramidCtx.lineWidth = 1;
+      pyramidCtx.strokeRect(half - 10, half - 10, 20, 20);
+    }
+
+    let lastHoloMs = 0;
+    function renderHoloFrame(t) {
+      const nowMs = performance.now();
+      if (nowMs - lastHoloMs < 33) return; // ~30fps budget for buttery performance
+      lastHoloMs = nowMs;
+
+      const v = document.getElementById('montageVideo');
+      const hasLiveVideo = montageClips.length > 0 && v.readyState >= 2 && !v.ended;
+      const ww = holoWorkCanvas.width;
+      const wh = holoWorkCanvas.height;
+
+      if (hasLiveVideo) {
+        try { holoWorkCtx.drawImage(v, 0, 0, ww, wh); } catch (_) { drawDemoHoloSource(holoWorkCtx, ww, wh, t); }
+      } else if (demoHoloActive) {
+        drawDemoHoloSource(holoWorkCtx, ww, wh, t);
+      } else {
+        return;
+      }
+
+      if (holoMode === 'edge' || holoMode === 'plasma' || holoMode === 'pyramid') {
+        const img = holoWorkCtx.getImageData(0, 0, ww, wh);
+        const d = img.data;
+        const out = holoWorkCtx.createImageData(ww, wh);
+        const o = out.data;
+        const flicker = 0.88 + Math.sin(t * 24) * 0.08;
+
+        for (let y = 1; y < wh - 1; y++) {
+          const scan = (y % 3 === 0) ? 0.62 : 1.0;
+          for (let x = 1; x < ww - 1; x++) {
+            const i = (y * ww + x) * 4;
+            const lum = (d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11);
+            if (holoMode === 'plasma') {
+              // Splash Thermal Hologram: dark water disappears, bright plumes ignite cyan->gold->white!
+              const boost = Math.max(0, (lum - 48) * 1.45) * scan * flicker;
+              o[i] = Math.min(255, boost > 165 ? (boost - 120) * 2.2 : boost * 0.18);
+              o[i + 1] = Math.min(255, boost * 1.05);
+              o[i + 2] = Math.min(255, boost * 1.35 + 28);
+              o[i + 3] = Math.min(255, boost * 1.3);
+            } else {
+              // Neon Edge Sobel Volumetric Hologram
+              const iR = i + 4;
+              const iD = i + ww * 4;
+              const lumR = d[iR] * 0.3 + d[iR + 1] * 0.59 + d[iR + 2] * 0.11;
+              const lumD = d[iD] * 0.3 + d[iD + 1] * 0.59 + d[iD + 2] * 0.11;
+              const edge = Math.min(255, (Math.abs(lum - lumR) + Math.abs(lum - lumD)) * 2.8);
+              const val = Math.min(255, (edge * 0.85 + Math.max(0, lum - 70) * 0.55) * scan * flicker);
+              o[i] = edge > 140 ? Math.min(255, edge * 1.1) : val * 0.15;
+              o[i + 1] = Math.min(255, val * 1.08);
+              o[i + 2] = Math.min(255, val * 1.3 + 22);
+              o[i + 3] = Math.min(255, val * 1.25 + 16);
+            }
+          }
+        }
+        holoWorkCtx.putImageData(out, 0, 0);
+      }
+
+      const pw = holoPreviewCanvas.width;
+      const ph = holoPreviewCanvas.height;
+      holoPreviewCtx.fillStyle = '#000510';
+      holoPreviewCtx.fillRect(0, 0, pw, ph);
+
+      if (holoMode === 'pyramid') {
+        // Draw compact 4-way pyramid preview inside preview canvas too
+        const q = ph * 0.42;
+        const cx = pw / 2, cy = ph / 2;
+        [
+          { x: cx, y: cy - q * 0.72, r: 0 },
+          { x: cx, y: cy + q * 0.72, r: Math.PI },
+          { x: cx - q * 0.88, y: cy, r: -Math.PI / 2 },
+          { x: cx + q * 0.88, y: cy, r: Math.PI / 2 }
+        ].forEach((p) => {
+          holoPreviewCtx.save();
+          holoPreviewCtx.translate(p.x, p.y);
+          holoPreviewCtx.rotate(p.r);
+          holoPreviewCtx.drawImage(holoWorkCanvas, -q * 0.62, -q * 0.35, q * 1.24, q * 0.7);
+          holoPreviewCtx.restore();
+        });
+      } else {
+        holoPreviewCtx.drawImage(holoWorkCanvas, 0, 0, pw, ph);
+        // Holographic HUD scanline sweep & badge
+        const sweepY = ((t * 90) % ph);
+        holoPreviewCtx.fillStyle = 'rgba(0, 229, 255, 0.16)';
+        holoPreviewCtx.fillRect(0, sweepY, pw, 6);
+        holoPreviewCtx.strokeStyle = 'rgba(0, 229, 255, 0.55)';
+        holoPreviewCtx.lineWidth = 2;
+        holoPreviewCtx.strokeRect(6, 6, pw - 12, ph - 12);
+        holoPreviewCtx.fillStyle = '#fbbf24';
+        holoPreviewCtx.font = 'bold 12px system-ui';
+        const label = hasLiveVideo && montageClips[activeClipIdx]
+          ? `💎 HOLO-MANU · ${montageClips[activeClipIdx].jumper.toUpperCase()} (${montageClips[activeClipIdx].style})`
+          : '💎 HOLO-MANU PROJECTOR · UPLOAD CLIP TO BEAM LIVE';
+        holoPreviewCtx.fillText(label, 14, ph - 14);
+      }
+
+      if (pyramidOpen) renderPyramidCanvas(holoWorkCanvas);
+    }
+
+    document.querySelectorAll('[data-holo]').forEach((b) => {
+      b.onclick = () => {
+        holoMode = b.dataset.holo;
+        document.querySelectorAll('[data-holo]').forEach((x) => x.classList.toggle('active', x === b));
+        updateHoloPreviewVisibility();
+        showToast(`💎 Hologram Mode: ${b.textContent}`);
+      };
+    });
+
+    document.getElementById('togglePoolHoloBtn').onclick = () => {
+      poolHoloEnabled = !poolHoloEnabled;
+      const btn = document.getElementById('togglePoolHoloBtn');
+      btn.classList.toggle('active', poolHoloEnabled);
+      btn.textContent = poolHoloEnabled ? '✨ 3D Pool Beam: ON' : '✨ 3D Pool Beam: OFF';
+      showToast(poolHoloEnabled ? '✨ Floating 3D Pool Hologram Beam ON!' : '3D Pool Hologram Beam hidden');
+    };
+
+    document.getElementById('demoHoloBtn').onclick = () => {
+      demoHoloActive = true;
+      poolHoloEnabled = true;
+      if (holoMode === 'raw') holoMode = 'edge';
+      updateHoloPreviewVisibility();
+      showToast('🧪 Live Demo Hologram projecting above 3D Pool!');
+    };
+
+    document.getElementById('openPyramidBtn').onclick = () => {
+      pyramidOpen = true;
+      if (holoMode === 'raw') holoMode = 'edge';
+      document.getElementById('pyramidOverlay').classList.add('open');
+    };
+    document.getElementById('closePyramidBtn').onclick = () => {
+      pyramidOpen = false;
+      document.getElementById('pyramidOverlay').classList.remove('open');
+    };
+
+    document.getElementById('exportHoloBtn').onclick = () => {
+      const btn = document.getElementById('exportHoloBtn');
+      if (holoRecorder && holoRecorder.state === 'recording') {
+        holoRecorder.stop();
+        btn.textContent = '🎬 Export Holo .webm';
+        return;
+      }
+      if (!holoPreviewCanvas.captureStream || typeof MediaRecorder === 'undefined') {
+        showToast('Hologram WebM export requires a modern Chrome/Firefox/Edge browser.');
+        return;
+      }
+      if (holoMode === 'raw') holoMode = 'edge';
+      updateHoloPreviewVisibility();
+      try {
+        const stream = holoPreviewCanvas.captureStream(30);
+        holoRecChunks = [];
+        const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+        holoRecorder = new MediaRecorder(stream, { mimeType: mime });
+        holoRecorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) holoRecChunks.push(ev.data); };
+        holoRecorder.onstop = () => {
+          const blob = new Blob(holoRecChunks, { type: 'video/webm' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const base = (montageClips[activeClipIdx]?.jumper || 'manu-demo').replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+          a.href = url;
+          a.download = `holo-manu-${base}.webm`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          btn.textContent = '🎬 Export Holo .webm';
+          showToast('💎 Downloaded Hologram Video (.webm) for the Montage!');
+        };
+        holoRecorder.start();
+        btn.textContent = '⏹ Stop & Save Holo';
+        showToast('🎬 Recording Hologram .webm... tap Stop to save (or auto-saves in 8s)');
+        setTimeout(() => {
+          if (holoRecorder && holoRecorder.state === 'recording') holoRecorder.stop();
+        }, 8000);
+      } catch (_) {
+        showToast('Could not start hologram recorder on this device.');
+      }
+    };
+
+    updateHoloPreviewVisibility();
 
     document.getElementById('montageVideo').addEventListener('ended', () => {
       if (montageClips.length > 1) playMontageIndex(activeClipIdx + 1);

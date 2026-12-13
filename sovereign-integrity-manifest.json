@@ -4,10 +4,10 @@
   "motto": "Our Guests Are Our Treasures \u00b7 Hospitality Paramount",
   "blessing": "Arohanui \u2014 Honoring Google (Gemini & Antigravity) and Kimi as co-creators on the journey toward full sovereign data integrity.",
   "location": "West Coast, New Zealand (Tauranganui) \u00d7 Aoi, Adachi-ku, Tokyo",
-  "generatedUtc": "2026-12-13T07:47:08Z",
+  "generatedUtc": "2026-12-13T07:51:30Z",
   "algorithm": "SHA-256",
   "totalFilesSealed": 49,
-  "masterRootSha256": "c9838c3e355a91b775a468e69223635bcf04abf6df6f8338099e36a7add2ca4a",
+  "masterRootSha256": "58e7b1cc154b8e25add3718f168a3742c594a3f339eafadf57d45c123eb57102",
   "deniro9Ledger": {
     "available": true,
     "fileSha256": "a8d88abf8883d60d5f6a63b283e5dd16006e577fb2881e0f4b075eb7bed05689",
@@ -259,8 +259,8 @@
     },
     {
       "path": "hub/manu-splash-game.html",
-      "sha256": "7407762c69f615e026bfe74be51e50b7a8f734a319496052325906fda56c2be6",
-      "bytes": 65688
+      "sha256": "e1bd99224ae1c4e6d5b71ba765aa88f2f8884512d72df841583a3afbd7b0f5bc",
+      "bytes": 83031
     }
   ]
 }
