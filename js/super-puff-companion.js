@@ -6,6 +6,7 @@
  */
 
 const IS_LOCAL = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+const SITE_ROOT = location.pathname.includes('/hub/') ? '../' : './';
 const API_BASE = IS_LOCAL ? '' : 'https://api.fluidmotiontv.tech';
 const PAYPAL = 'fluidmotion.tv@gmail.com';
 const IPN_URL = 'https://api.fluidmotiontv.tech/paypal-ipn';
@@ -93,6 +94,7 @@ const PHRASES = [
 
 function getPageTip() {
   const p = location.pathname.toLowerCase();
+  if (p.includes('lounge')) return 'Welcome to our 9-Michelin-Star Beanbag Read & Learn Lounge! Choose your seat, ring 🛎️ Table Service for kombucha or matcha, mix ocean/hearth soundscapes, and open 📖 Read & Books.';
   if (p.includes('super-puff-avatar')) return 'You are with Super Puff the Magic Dragon! Switch between Walk, Fly, Swim, Musician (432Hz guitar!), Talk, and Provider Gifts!';
   if (p.includes('fluid-motion-future')) return 'You are inside The Fluid Motion of the Future 3D Book World — tap Chapters I–VI to explore the 54-minute hour, twin 18m Apex buffers, 432Hz coastline & Lotus Nexus!';
   if (p.includes('living-library')) return 'Welcome to the Living Literature 3D Academy — tap Plato, Jules Verne, Mary Shelley, Marcus Aurelius, or Dr. Agonine for interactive 3D lessons, read-aloud narration & reflections!';
@@ -163,10 +165,91 @@ function playTone(freqs) {
   } catch (_) {}
 }
 
+// === Universal Zero-Cost Voice Engine (Native TTS + 432Hz/528Hz Harmonic Voice Fallback + Live Subtitles) ===
+let spVoices = [];
+let spVoiceEnabled = true;
+let spCaptionTimer = null;
+
+function refreshVoices() {
+  try {
+    if (window.speechSynthesis) {
+      spVoices = window.speechSynthesis.getVoices() || [];
+    }
+  } catch (_) { spVoices = []; }
+}
+refreshVoices();
+if (typeof window !== 'undefined' && window.speechSynthesis && 'onvoiceschanged' in window.speechSynthesis) {
+  window.speechSynthesis.onvoiceschanged = refreshVoices;
+}
+
+function showVoiceCaption(text, modeLabel) {
+  let cap = document.getElementById('d9-voice-caption');
+  if (!cap) {
+    cap = document.createElement('div');
+    cap.id = 'd9-voice-caption';
+    cap.style.cssText = 'position:fixed;left:50%;bottom:66px;transform:translateX(-50%);z-index:75;max-width:min(540px,92vw);padding:9px 14px;border-radius:14px;background:rgba(4,12,28,0.92);border:1px solid rgba(251,191,36,0.55);color:#eef8ff;font-size:12.5px;line-height:1.45;text-align:center;backdrop-filter:blur(12px);box-shadow:0 12px 32px rgba(0,0,0,0.55);pointer-events:none;transition:opacity 0.25s ease;opacity:0;';
+    document.body.appendChild(cap);
+  }
+  const clean = String(text || '').slice(0, 220);
+  cap.innerHTML = `<span style="color:#fbbf24;font-weight:800;margin-right:6px;">${modeLabel}</span>${clean.replace(/</g, '&lt;')}`;
+  cap.style.opacity = '1';
+  clearTimeout(spCaptionTimer);
+  spCaptionTimer = setTimeout(() => { cap.style.opacity = '0'; }, Math.min(8500, Math.max(3200, clean.length * 48)));
+}
+
+function playHarmonicSpeechCadence(text) {
+  // Zero-cost melodic 432Hz pentatonic voice cadence for browsers with 0 native TTS voices
+  const scale = [324, 384, 432, 486, 528, 648];
+  const words = String(text || '').split(/\s+/).filter(Boolean).slice(0, 9);
+  const freqs = words.map((w, i) => scale[(w.length + i) % scale.length]);
+  playTone(freqs.length ? freqs : [432, 528]);
+}
+
+function d9Speak(text, opts = {}) {
+  if (!spVoiceEnabled && !opts.force) return { mode: 'muted' };
+  const clean = String(text || '').replace(/[*#`_]/g, '').trim();
+  if (!clean) return { mode: 'empty' };
+  const lang = opts.lang || 'en-NZ';
+  refreshVoices();
+
+  let usedNative = false;
+  try {
+    if (window.speechSynthesis && spVoices.length > 0) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = lang;
+      u.rate = opts.rate || 0.96;
+      u.pitch = opts.pitch || 1.03;
+      const prefix = lang.slice(0, 2).toLowerCase();
+      const preferred = spVoices.find((v) => v.lang && v.lang.toLowerCase().startsWith(lang.toLowerCase()))
+        || spVoices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix))
+        || spVoices[0];
+      if (preferred) u.voice = preferred;
+      window.speechSynthesis.speak(u);
+      usedNative = true;
+    }
+  } catch (_) {}
+
+  if (!usedNative) {
+    playHarmonicSpeechCadence(clean);
+  }
+  showVoiceCaption(clean, usedNative ? '🔊 Super Puff:' : '✨ 432Hz Voice:');
+  return { mode: usedNative ? 'native-tts' : 'harmonic-fallback', voices: spVoices.length };
+}
+
+function d9StopSpeak() {
+  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
+  const cap = document.getElementById('d9-voice-caption');
+  if (cap) cap.style.opacity = '0';
+}
+
+window.D9Speak = d9Speak;
+window.D9StopSpeak = d9StopSpeak;
+
 let rawAudio = null;
 function toggleRawPower(btn) {
   if (!rawAudio) {
-    rawAudio = new Audio('./audio/raw-power.mp3');
+    rawAudio = new Audio(`${SITE_ROOT}audio/raw-power.mp3`);
     rawAudio.preload = 'none';
     rawAudio.loop = true;
     rawAudio.volume = 0.35;
@@ -392,30 +475,39 @@ function mountCompanion() {
       bodyEl.innerHTML = `
         <div>${activeForm.desc}</div>
         <div class="sp-actions">
+          <a class="sp-btn gold" href="${SITE_ROOT}hub/lounge.html">🛋️ 9★ Beanbag Lounge</a>
           <a class="sp-btn gold" href="${pp9}" target="_blank" rel="noopener">💳 $9 Edition (+81 D9)</a>
-          <a class="sp-btn" href="./ice-plant-aoi.html">🌸 Ice Plant Aoi</a>
+          <button type="button" class="sp-btn" id="sp-voice-toggle">${spVoiceEnabled ? '🔊 Voice: ON' : '🔇 Voice: OFF'}</button>
+          <a class="sp-btn" href="${SITE_ROOT}ice-plant-aoi.html">🌸 Ice Plant Aoi</a>
           <a class="sp-btn" href="mailto:${PAYPAL}?subject=Fluid%20Motion%20TV%20Guest%20Concierge">📧 Email Concierge</a>
-          <a class="sp-btn" href="./deniro9.html">🪙 Deniro 9 Vault</a>
-          <a class="sp-btn" href="./thank-you.html">✨ Hospitality Page</a>
+          <a class="sp-btn" href="${SITE_ROOT}thank-you.html">✨ Delivery Vault</a>
         </div>
       `;
+      const vt = bodyEl.querySelector('#sp-voice-toggle');
+      if (vt) vt.onclick = () => {
+        spVoiceEnabled = !spVoiceEnabled;
+        vt.textContent = spVoiceEnabled ? '🔊 Voice: ON' : '🔇 Voice: OFF';
+        if (spVoiceEnabled) d9Speak('Kia ora treasured guest! Super Puff concierge voice is active.', { force: true });
+        else d9StopSpeak();
+      };
     } else if (activeForm.id === 'guide') {
       bodyEl.innerHTML = `
         <div style="margin-bottom:6px;"><strong>Right Here:</strong> ${getPageTip()}</div>
         <div class="sp-actions">
-          <a class="sp-btn" href="./constellation.html">✨ Highway</a>
-          <a class="sp-btn" href="./webgl.html">🌊 FlowTouch 3D</a>
-          <a class="sp-btn" href="./aetheria.html">📚 Aetheria</a>
-          <a class="sp-btn" href="./science-mountain.html">🌋 Science Mtn</a>
-          <a class="sp-btn" href="./wwdws-radio.html">📻 Radio</a>
-          <a class="sp-btn" href="./holo-cinema.html">📺 Holo Cinema</a>
-          <a class="sp-btn" href="./infinity-flow.html">🎲 InfinityFlow</a>
-          <a class="sp-btn" href="./ice-plant-aoi.html">🌸 Ice Plant Aoi</a>
-          <a class="sp-btn" href="./sovereign-vault.html">🏦 Swiss Vault</a>
-          <a class="sp-btn" href="./living-library-3d.html">🏛️ 3D Literature</a>
-          <a class="sp-btn" href="./fluid-motion-future-3d.html">📖 Future 3D Book</a>
-          <a class="sp-btn" href="./super-puff-avatar.html">🐉 Dragon Avatar</a>
-          <a class="sp-btn gold" href="./super-puff-stage.html">👑 3D Dance Stage</a>
+          <a class="sp-btn gold" href="${SITE_ROOT}hub/lounge.html">🛋️ Beanbag Lounge</a>
+          <a class="sp-btn" href="${SITE_ROOT}constellation.html">✨ Highway</a>
+          <a class="sp-btn" href="${SITE_ROOT}webgl.html">🌊 FlowTouch 3D</a>
+          <a class="sp-btn" href="${SITE_ROOT}aetheria.html">📚 Aetheria</a>
+          <a class="sp-btn" href="${SITE_ROOT}science-mountain.html">🌋 Science Mtn</a>
+          <a class="sp-btn" href="${SITE_ROOT}wwdws-radio.html">📻 Radio</a>
+          <a class="sp-btn" href="${SITE_ROOT}holo-cinema.html">📺 Holo Cinema</a>
+          <a class="sp-btn" href="${SITE_ROOT}infinity-flow.html">🎲 InfinityFlow</a>
+          <a class="sp-btn" href="${SITE_ROOT}ice-plant-aoi.html">🌸 Ice Plant Aoi</a>
+          <a class="sp-btn" href="${SITE_ROOT}sovereign-vault.html">🏦 Swiss Vault</a>
+          <a class="sp-btn" href="${SITE_ROOT}living-library-3d.html">🏛️ 3D Literature</a>
+          <a class="sp-btn" href="${SITE_ROOT}fluid-motion-future-3d.html">📖 Future 3D Book</a>
+          <a class="sp-btn" href="${SITE_ROOT}super-puff-avatar.html">🐉 Dragon Avatar</a>
+          <a class="sp-btn gold" href="${SITE_ROOT}super-puff-stage.html">👑 3D Dance Stage</a>
         </div>
       `;
     } else if (activeForm.id === 'translator') {
@@ -506,9 +598,13 @@ function mountCompanion() {
       });
       if (!r.ok) throw new Error('offline');
       const d = await r.json();
-      replyEl.textContent = (d.reply || cloudConciergeAnswer(q)) + '\n\n⚡ Live Dragon 9 Node';
+      const ans = d.reply || cloudConciergeAnswer(q);
+      replyEl.textContent = ans + '\n\n⚡ Live Dragon 9 Node';
+      d9Speak(ans);
     } catch (_) {
-      replyEl.textContent = cloudConciergeAnswer(q) + '\n\n☁️ Instant Cloud Concierge (24/7)';
+      const ans = cloudConciergeAnswer(q);
+      replyEl.textContent = ans + '\n\n☁️ Instant Cloud Concierge (24/7)';
+      d9Speak(ans);
     }
   };
 

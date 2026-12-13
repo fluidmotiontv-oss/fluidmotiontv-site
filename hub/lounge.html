@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Fluid Motion TV · 9★ Beanbag Read &amp; Learn Book Lounge</title>
+  <meta name="description" content="Sit down in our 9-Michelin-Star 3D Beanbag Read & Learn Book Lounge — complimentary table service, 432Hz/528Hz coastal hearth soundscapes, free sample chapters & instant digital books ($9–$540 USD) from West Coast, New Zealand (Tauranganui)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://fluidmotiontv.site/hub/lounge.html" />
+  <meta property="og:title" content="9★ Beanbag Read &amp; Learn Book Lounge | Fluid Motion TV" />
+  <meta property="og:description" content="Sit on a plush 3D beanbag by the Tauranganui ocean hearth, enjoy complimentary table service, preview Dr. Agonine's books, and collect instant digital editions ($9–$540 USD)." />
+  <meta property="og:image" content="https://fluidmotiontv.site/sanctuary-bg.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #050812;
+      --glass: rgba(7, 13, 28, 0.86);
+      --border: rgba(251, 191, 36, 0.36);
+      --cyan: #00f0ff;
+      --gold: #fbbf24;
+      --amber: #f59e0b;
+      --emerald: #34d399;
+      --rose: #fb7185;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #stage {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      display: block; cursor: grab; touch-action: none; z-index: 0;
+    }
+    #stage:active { cursor: grabbing; }
+
+    /* Non-WebGL graceful fallback */
+    .webgl-fallback {
+      position: fixed; inset: 0; z-index: 1; display: none;
+      background: radial-gradient(circle at 50% 60%, rgba(245, 158, 11, 0.22), rgba(5, 8, 18, 0.94) 68%),
+                  url('../sanctuary-bg.png') center/cover no-repeat;
+    }
+    .webgl-fallback.show { display: block; }
+
+    /* Minimal floating brand header (mobile-safe, zero overlap) */
+    .brand {
+      position: fixed; top: 12px; left: 12px; z-index: 20;
+      pointer-events: none; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+      max-width: 52vw;
+    }
+    .brand-stars { font-size: 10.5px; font-weight: 900; letter-spacing: 0.14em; color: var(--gold); }
+    .brand-title { font-size: clamp(14px, 3vw, 20px); font-weight: 900; color: #fff; letter-spacing: 0.04em; margin-top: 1px; }
+    .brand-sub { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+    .brand-sub span { color: var(--emerald); font-weight: 700; }
+
+    /* Top-right crisp action pills */
+    .top-bar {
+      position: fixed; top: 12px; right: 12px; z-index: 30;
+      display: flex; gap: 6px; align-items: center;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 12px; border-radius: 999px;
+      background: rgba(6, 12, 26, 0.72); border: 1px solid rgba(56, 189, 248, 0.42);
+      color: var(--text); text-decoration: none; font-size: 12px; font-weight: 800;
+      cursor: pointer; backdrop-filter: blur(10px); white-space: nowrap; font-family: inherit;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .pill:hover { border-color: var(--cyan); background: rgba(0, 240, 255, 0.18); transform: translateY(-1px); }
+    .pill.gold {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #08101c; border-color: #fde68a;
+    }
+    .pill.gold:hover { background: linear-gradient(135deg, #fbbf24, #fde68a); }
+    .pill.active { background: rgba(52, 211, 153, 0.24); border-color: var(--emerald); color: #d1fae5; }
+
+    /* Bottom single-row swipeable Seat & Lounge Dock */
+    .dock {
+      position: fixed; bottom: 12px; left: 10px; right: 10px; z-index: 25;
+      display: flex; justify-content: center; pointer-events: none;
+    }
+    .dock-scroll {
+      pointer-events: auto; display: flex; gap: 7px;
+      overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      max-width: 100%; padding: 2px 4px;
+    }
+    .dock-scroll::-webkit-scrollbar { display: none; }
+
+    /* Floating concierge toast */
+    .toast {
+      position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
+      z-index: 45; max-width: min(500px, 92vw);
+      padding: 9px 15px; border-radius: 999px;
+      background: rgba(7, 15, 32, 0.92); border: 1px solid rgba(251, 191, 36, 0.65);
+      color: #fef3c7; font-size: 12.5px; font-weight: 700; text-align: center;
+      backdrop-filter: blur(12px); pointer-events: none;
+      opacity: 0; transition: opacity 0.25s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+    .toast.show { opacity: 1; }
+
+    /* Slide-over Drawers (Left: Read & Learn Book Folio | Right: 9★ Table Service & Audio) */
+    .drawer {
+      position: fixed; top: 0; bottom: 0; z-index: 55;
+      background: rgba(6, 12, 26, 0.96); backdrop-filter: blur(18px);
+      overflow-y: auto; padding: 16px; transition: transform 0.26s ease;
+      touch-action: pan-y;
+    }
+    .drawer.left {
+      left: 0; width: min(560px, 96vw);
+      border-right: 1px solid rgba(251, 191, 36, 0.35);
+      transform: translateX(-105%);
+    }
+    .drawer.right {
+      right: 0; width: min(390px, 94vw);
+      border-left: 1px solid rgba(0, 240, 255, 0.35);
+      transform: translateX(105%);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding-bottom: 12px; margin-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .drawer h2 { font-size: 16px; color: var(--gold); }
+    .drawer h3 { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan); margin: 14px 0 8px; }
+
+    /* Book Selector Tabs */
+    .book-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
+    .book-tabs::-webkit-scrollbar { display: none; }
+    .btab {
+      flex: 0 0 auto; padding: 7px 11px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #cbd5e1; font-size: 11.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+    }
+    .btab.active { background: rgba(251, 191, 36, 0.2); border-color: var(--gold); color: #fef3c7; }
+
+    /* Reader Comfort Paper Themes */
+    .reader-paper {
+      border-radius: 16px; padding: 18px 18px 16px;
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      line-height: 1.72; transition: background 0.2s ease, color 0.2s ease;
+    }
+    .reader-paper.midnight { background: rgba(10, 18, 36, 0.94); color: #e2e8f0; }
+    .reader-paper.parchment { background: #f8f1e1; color: #1e293b; border-color: #d97706; }
+    .reader-paper.forest { background: #071b16; color: #d1fae5; border-color: #34d399; }
+    .reader-controls {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+      margin-bottom: 10px;
+    }
+    .rbtn {
+      padding: 5px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 800;
+      background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe; cursor: pointer; font-family: inherit;
+    }
+    .rbtn.gold { background: rgba(251, 191, 36, 0.22); border-color: var(--gold); color: #fef3c7; }
+    .chapter-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.78; margin-bottom: 4px; }
+    .chapter-title { font-size: 20px; font-weight: 900; margin-bottom: 10px; line-height: 1.25; }
+    .chapter-body p { margin-bottom: 11px; }
+    .chapter-body blockquote {
+      margin: 12px 0; padding: 10px 14px; border-left: 3px solid var(--gold);
+      background: rgba(251, 191, 36, 0.1); border-radius: 0 10px 10px 0; font-style: italic;
+    }
+
+    /* Interactive Learn Box */
+    .learn-box {
+      margin-top: 14px; padding: 13px 14px; border-radius: 12px;
+      background: rgba(0, 240, 255, 0.08); border: 1px solid rgba(0, 240, 255, 0.32);
+    }
+    .reader-paper.parchment .learn-box { background: rgba(14, 116, 144, 0.08); border-color: rgba(14, 116, 144, 0.35); }
+    .learn-q { font-weight: 800; font-size: 13px; margin-bottom: 8px; }
+    .quiz-opts { display: flex; flex-direction: column; gap: 6px; }
+    .qopt {
+      text-align: left; padding: 8px 10px; border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.35); background: rgba(15, 23, 42, 0.55);
+      color: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .reader-paper.parchment .qopt { background: rgba(255, 255, 255, 0.85); color: #0f172a; }
+    .qopt.ok { border-color: #10b981; background: rgba(16, 185, 129, 0.22); }
+    .qopt.no { border-color: #f43f5e; background: rgba(244, 63, 94, 0.18); }
+
+    /* Warm Book Purchase Card right inside the Reader */
+    .buy-box {
+      margin-top: 16px; padding: 15px; border-radius: 14px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(30, 22, 8, 0.92));
+      border: 1.5px solid rgba(251, 191, 36, 0.72); color: #f8fafc;
+    }
+    .buy-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .buy-price { font-size: 20px; font-weight: 900; color: var(--gold); }
+    .buy-d9 { font-size: 11.5px; font-weight: 800; color: var(--emerald); }
+    .buy-cta {
+      display: block; text-align: center; margin-top: 10px; padding: 11px 14px;
+      border-radius: 11px; text-decoration: none; font-weight: 900; font-size: 13.5px;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #08101c;
+    }
+    .buy-cta.secondary {
+      background: rgba(0, 240, 255, 0.14); border: 1px solid rgba(0, 240, 255, 0.45);
+      color: #cffafe; margin-top: 7px; font-size: 12.5px;
+    }
+    .buy-note { font-size: 11px; color: #94a3b8; margin-top: 8px; line-height: 1.45; }
+
+    /* Table Service Cards */
+    .svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .svc-btn {
+      padding: 10px 9px; border-radius: 11px; text-align: left;
+      background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(251, 191, 36, 0.3);
+      color: #f8fafc; font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit;
+      line-height: 1.35;
+    }
+    .svc-btn:hover { border-color: var(--gold); background: rgba(251, 191, 36, 0.16); }
+    .svc-btn.active { border-color: var(--emerald); background: rgba(52, 211, 153, 0.22); color: #d1fae5; }
+    .svc-btn span { display: block; font-size: 10.5px; font-weight: 500; color: #94a3b8; margin-top: 2px; }
+    .audio-row { margin-top: 8px; }
+    .audio-row label { display: block; font-size: 11px; color: #cbd5e1; margin-bottom: 4px; font-weight: 700; }
+    .audio-row audio { width: 100%; height: 34px; }
+
+    .scholar-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 11px; border-radius: 10px; margin-bottom: 10px;
+      background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.35);
+      font-size: 11.5px; color: #d1fae5; font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .brand { top: 10px; left: 10px; max-width: 46vw; }
+      .brand-stars { font-size: 9px; letter-spacing: 0.08em; }
+      .brand-title { font-size: 13px; }
+      .brand-sub { font-size: 9.5px; }
+      .top-bar { top: 10px; right: 10px; gap: 4px; }
+      .top-bar .pill { padding: 6px 9px; font-size: 11px; }
+      .hide-xs { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage" aria-label="9-Michelin-Star 3D Beanbag Read and Learn Lounge"></canvas>
+  <div class="webgl-fallback" id="webglFallback"></div>
+
+  <div class="brand">
+    <div class="brand-stars">★★★★★★★★★ 9-MICHELIN-STAR SANCTUARY</div>
+    <div class="brand-title">BEANBAG READ &amp; LEARN LOUNGE</div>
+    <div class="brand-sub">West Coast, NZ (Tauranganui) · <span id="d9Clock">D9 · 432Hz</span></div>
+  </div>
+
+  <div class="top-bar">
+    <button type="button" class="pill gold" id="openReaderBtn">📖 Read<span class="hide-xs"> &amp; Books</span></button>
+    <button type="button" class="pill" id="openServiceBtn">🛎️<span class="hide-xs"> Service</span></button>
+    <a class="pill" href="../index.html" title="Back to 3D Home">🏠</a>
+  </div>
+
+  <div class="toast" id="loungeToast"></div>
+
+  <!-- Swipeable Seat & Quick Service Dock -->
+  <nav class="dock" aria-label="Beanbag Lounge Seats and Quick Actions">
+    <div class="dock-scroll">
+      <button type="button" class="pill active" data-seat="ocean">🛋️ Ocean Beanbag</button>
+      <button type="button" class="pill" data-seat="fireside">🔥 Fireside Study</button>
+      <button type="button" class="pill" data-seat="library">📚 Book Wall</button>
+      <button type="button" class="pill" data-seat="overview">✨ Lounge View</button>
+      <button type="button" class="pill" id="quickTeaBtn">🍵 Pour Tea</button>
+      <a class="pill gold" href="../xmas-packs.html">🛒 All Packs ($9–$540)</a>
+    </div>
+  </nav>
+
+  <!-- LEFT DRAWER: Sit-Down Read & Learn Book Folio -->
+  <aside class="drawer left" id="readerDrawer" aria-label="Sit-Down Read and Learn Book Lounge">
+    <div class="drawer-head">
+      <div>
+        <h2>📖 Sit-Down Read &amp; Learn Library</h2>
+        <div style="font-size:11px;color:#94a3b8;">Free Sample Chapters · Interactive Lessons · Instant Digital Editions</div>
+      </div>
+      <button type="button" class="pill" id="closeReaderBtn">✕</button>
+    </div>
+
+    <div class="scholar-bar">
+      <span id="scholarProgress">🎓 Lounge Scholar: 0 / 5 Lessons Completed</span>
+      <button type="button" class="rbtn" id="langToggleBtn">日本語 / EN</button>
+    </div>
+
+    <div class="book-tabs" id="bookTabs"></div>
+
+    <div class="reader-controls">
+      <button type="button" class="rbtn gold" id="readAloudBtn">🔊 Read Aloud</button>
+      <button type="button" class="rbtn" id="stopVoiceBtn">⏹ Stop</button>
+      <button type="button" class="rbtn" id="fontDownBtn">A-</button>
+      <button type="button" class="rbtn" id="fontUpBtn">A+</button>
+      <button type="button" class="rbtn" data-paper="midnight">🌙 Dark</button>
+      <button type="button" class="rbtn" data-paper="parchment">📜 Paper</button>
+      <button type="button" class="rbtn" data-paper="forest">🌿 Fern</button>
+    </div>
+
+    <article class="reader-paper midnight" id="readerPaper" style="font-size:15px;">
+      <div class="chapter-tag" id="chTag"></div>
+      <div class="chapter-title" id="chTitle"></div>
+      <div class="chapter-body" id="chBody"></div>
+      <div class="learn-box" id="learnBox"></div>
+    </article>
+
+    <div class="buy-box" id="buyBox"></div>
+  </aside>
+
+  <!-- RIGHT DRAWER: 9-Michelin-Star Table Service & Zero-Cost Soundscape Mixer -->
+  <aside class="drawer right" id="serviceDrawer" aria-label="9-Michelin-Star Table Service and Soundscapes">
+    <div class="drawer-head">
+      <div>
+        <h2>🛎️ 9★ Table Service &amp; Concierge</h2>
+        <div style="font-size:11px;color:#a7f3d0;">Our Guests Are Our Treasures · Hospitality Paramount</div>
+      </div>
+      <button type="button" class="pill" id="closeServiceBtn">✕</button>
+    </div>
+
+    <h3>Complimentary Refreshments &amp; Hearth</h3>
+    <div class="svc-grid">
+      <button type="button" class="svc-btn" id="svcKombucha">🍵 Coastal Kombucha<span>Warm steam + 528Hz chime</span></button>
+      <button type="button" class="svc-btn" id="svcMatcha">🍵 Uji Matcha (Tokyo)<span>Bilingual Aoi hospitality</span></button>
+      <button type="button" class="svc-btn" id="svcHearth">🔥 Stoke the Hearth<span>Warm embers &amp; glow</span></button>
+      <button type="button" class="svc-btn" id="svcGreet">🔊 Concierge Welcome<span>Spoken host greeting</span></button>
+    </div>
+
+    <h3>Lounge Lighting Atmosphere</h3>
+    <div class="svc-grid">
+      <button type="button" class="svc-btn active" data-mood="hearth">🕯️ Candlelight Hearth<span>Warm amber &amp; indigo</span></button>
+      <button type="button" class="svc-btn" data-mood="aurora">🌌 Aurora Australis<span>Emerald &amp; cyan glow</span></button>
+      <button type="button" class="svc-btn" data-mood="solstice">🌅 Golden Solstice<span>West Coast NZ sunset</span></button>
+      <button type="button" class="svc-btn" data-mood="tokyo">🏮 Aoi Lantern Night<span>Sakura rose &amp; gold</span></button>
+    </div>
+
+    <h3>Zero-Cost Live Soundscape Mixer (0 KB)</h3>
+    <div class="svc-grid">
+      <button type="button" class="svc-btn" id="ambOcean">🌊 Tasman Ocean Surf<span>Synthesized coastal waves</span></button>
+      <button type="button" class="svc-btn" id="ambFire">🔥 Crackling Hearth<span>Soft timber fire warmth</span></button>
+      <button type="button" class="svc-btn" id="amb432">〰️ 432 Hz Study Pad<span>Calm focus harmonic drone</span></button>
+      <button type="button" class="svc-btn" id="amb528">✨ 528 Hz Apex Pad<span>Warm clarity resonance</span></button>
+    </div>
+
+    <h3>Zone 11 Direct Repo Lounge Vinyl (MP3)</h3>
+    <div class="audio-row">
+      <label for="dawnAudio">Dawn 1 Music — Dawn Rainstar Milazzo</label>
+      <audio id="dawnAudio" controls preload="none" src="../audio/dawn1music.mp3"></audio>
+    </div>
+    <div class="audio-row">
+      <label for="rawAudio">Raw Power — Raw Proof (30% lounge level)</label>
+      <audio id="rawAudio" controls preload="none" src="../audio/raw-power.mp3"></audio>
+    </div>
+
+    <h3>📚 Butler's Flagship Book Picks (Instant Delivery)</h3>
+    <div class="buy-box" style="margin-top:6px;">
+      <div style="font-size:12.5px;color:#fde68a;font-weight:800;margin-bottom:6px;">Take the Lounge Home — PayPal or Guest Card</div>
+      <a class="buy-cta" target="_blank" rel="noopener noreferrer" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv%40gmail.com&item_name=The+Fluid+Motion+of+the+Future+%28Official+Digital+eBook+%249+USD%29&amount=9&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=https%3A%2F%2Ffluidmotiontv.site%2Fthank-you.html%3Fitem%3DThe%2520Fluid%2520Motion%2520of%2520the%2520Future%2520eBook%26amt%3D9&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2Fbeanbag-lounge.html">📖 The Fluid Motion of the Future — $9 USD</a>
+      <a class="buy-cta secondary" target="_blank" rel="noopener noreferrer" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv%40gmail.com&item_name=Creator+Holiday+Spatial+Bundle+%285-Book+Omnibus+%2454+USD%29&amount=54&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=https%3A%2F%2Ffluidmotiontv.site%2Fthank-you.html%3Fitem%3DCreator%2520Holiday%2520Spatial%2520Bundle%2520%285-Book%2520Omnibus%29%26amt%3D54&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2Fbeanbag-lounge.html">★ Complete 5-Book Omnibus Bundle — $54 USD (+486 D9)</a>
+      <a class="buy-cta secondary" href="../aetheria.html">📚 Browse Full Aetheria 3D Bookstore ($3–$5,400)</a>
+      <div class="buy-note">Verified PayPal / Guest Visa &amp; Mastercard: <strong>fluidmotion.tv@gmail.com</strong> · Instant cloud downloads + SHA-256 Official Collector Receipt right on return.</div>
+    </div>
+  </aside>
+
+  <script type="module">
+    import * as THREE from '../js/three.module.js';
+
+    const PAYPAL = 'fluidmotion.tv@gmail.com';
+    const IPN = 'https://api.fluidmotiontv.tech/paypal-ipn';
+    const CANCEL = 'https://fluidmotiontv.site/hub/lounge.html';
+
+    // Default lounge MP3 volume cozy & gentle
+    ['dawnAudio', 'rawAudio'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.volume = 0.3;
+        el.addEventListener('loadedmetadata', () => { el.volume = 0.3; });
+      }
+    });
+
+    // === 1. Live Dragon 9 Clock ===
+    const clockEl = document.getElementById('d9Clock');
+    function tickClock() {
+      const now = new Date();
+      const m = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+      if (m >= 1431 || m < 9) clockEl.textContent = 'MIDNIGHT APEX · 528Hz';
+      else if (m >= 711 && m < 729) clockEl.textContent = 'MIDDAY APEX · 528Hz';
+      else {
+        const eff = m < 711 ? m - 9 : m - 27;
+        const hr = Math.floor(eff / 54) + 1;
+        const mn = Math.floor(eff % 54);
+        clockEl.textContent = `D9 H${String(hr).padStart(2, '0')}:${String(mn).padStart(2, '0')} · 432Hz`;
+      }
+    }
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    // === 2. Toast + Universal Voice Helper ===
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('loungeToast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 4200);
+    }
+
+    function speakText(text, lang = 'en-NZ') {
+      if (typeof window.D9Speak === 'function') {
+        window.D9Speak(text, { lang, force: true });
+      } else if (window.speechSynthesis) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = lang;
+          window.speechSynthesis.speak(u);
+        } catch (_) {}
+      }
+    }
+
+    // === 3. Zero-Cost Real-Time Web Audio Soundscape Engine (Ocean + Hearth + 432Hz/528Hz) ===
+    let ambCtx = null;
+    const ambNodes = { ocean: null, fire: null, pad432: null, pad528: null };
+
+    function getAudioCtx() {
+      if (!ambCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        ambCtx = new AC();
+      }
+      if (ambCtx.state === 'suspended') ambCtx.resume();
+      return ambCtx;
+    }
+
+    function playPorcelainChime(freqs = [528, 792, 1056]) {
+      try {
+        const ctx = getAudioCtx();
+        const t = ctx.currentTime;
+        freqs.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = i === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(f, t + i * 0.06);
+          g.gain.setValueAtTime(0.0001, t + i * 0.06);
+          g.gain.exponentialRampToValueAtTime(0.08 / (i + 1), t + i * 0.06 + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.06 + 1.4);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(t + i * 0.06);
+          osc.stop(t + i * 0.06 + 1.5);
+        });
+      } catch (_) {}
+    }
+
+    function makeNoiseBuffer(ctx, secs = 3) {
+      const len = ctx.sampleRate * secs;
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const out = buf.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < len; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + white * 0.029;
+        b1 = 0.985 * b1 + white * 0.032;
+        b2 = 0.950 * b2 + white * 0.048;
+        out[i] = (b0 + b1 + b2 + white * 0.015) * 0.6;
+      }
+      return buf;
+    }
+
+    function toggleOcean(btn) {
+      if (ambNodes.ocean) {
+        ambNodes.ocean.stop(); ambNodes.ocean = null;
+        btn.classList.remove('active');
+        return;
+      }
+      const ctx = getAudioCtx();
+      const src = ctx.createBufferSource();
+      src.buffer = makeNoiseBuffer(ctx, 4);
+      src.loop = true;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 340;
+      const lfo = ctx.createOscillator();
+      lfo.frequency.value = 0.12;
+      const lfoGain = ctx.createGain();
+      lfoGain.gain.value = 180;
+      lfo.connect(lfoGain);
+      lfoGain.connect(filter.frequency);
+      const gain = ctx.createGain();
+      gain.gain.value = 0.18;
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start();
+      lfo.start();
+      ambNodes.ocean = { stop: () => { try { src.stop(); lfo.stop(); } catch (_) {} } };
+      btn.classList.add('active');
+      showToast('🌊 Tasman Ocean Surf flowing live (0 KB synthesized)');
+    }
+
+    function toggleFire(btn) {
+      if (ambNodes.fire) {
+        ambNodes.fire.stop(); ambNodes.fire = null;
+        btn.classList.remove('active');
+        return;
+      }
+      const ctx = getAudioCtx();
+      const src = ctx.createBufferSource();
+      src.buffer = makeNoiseBuffer(ctx, 3);
+      src.loop = true;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = 620;
+      bp.Q.value = 1.4;
+      const gain = ctx.createGain();
+      gain.gain.value = 0.11;
+      src.connect(bp);
+      bp.connect(gain);
+      gain.connect(ctx.destination);
+      src.start();
+      ambNodes.fire = { stop: () => { try { src.stop(); } catch (_) {} } };
+      btn.classList.add('active');
+      showToast('🔥 Warm Hearth Crackle active');
+    }
+
+    function toggleHarmonicPad(key, baseHz, btn) {
+      if (ambNodes[key]) {
+        ambNodes[key].stop(); ambNodes[key] = null;
+        btn.classList.remove('active');
+        return;
+      }
+      const ctx = getAudioCtx();
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      osc1.type = 'sine'; osc1.frequency.value = baseHz / 2;
+      osc2.type = 'triangle'; osc2.frequency.value = baseHz;
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.value = baseHz * 1.6;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.001, ctx.currentTime);
+      g.gain.linearRampToValueAtTime(0.055, ctx.currentTime + 0.8);
+      osc1.connect(lp); osc2.connect(lp); lp.connect(g); g.connect(ctx.destination);
+      osc1.start(); osc2.start();
+      ambNodes[key] = { stop: () => { try { osc1.stop(); osc2.stop(); } catch (_) {} } };
+      btn.classList.add('active');
+      showToast(`✨ ${baseHz} Hz Harmonic Resonance Pad engaged`);
+    }
+
+    // === 4. Curated Read & Learn Book Library (5 Books with Sample Chapters, Lessons & Direct Buy) ===
+    const BOOKS = [
+      {
+        id: 'future',
+        short: '📖 Future ($9)',
+        tag: 'Book I · Fluid Motion TV Press · Free Sample Chapter',
+        titleEn: 'The Fluid Motion of the Future — Ch. 1: Sovereign Liquid Publishing',
+        titleJa: '未来の流体運動 — 第1章：ソブリン・リキッド出版',
+        price: 9,
+        itemName: 'The Fluid Motion of the Future (Official Digital eBook $9 USD)',
+        bundleUpsell: { label: '★ Complete 5-Book Omnibus Bundle ($54 USD)', price: 54, item: 'Creator Holiday Spatial Bundle (5-Book Omnibus)' },
+        paragraphs: [
+          'Every great wave on the West Coast of Aotearoa teaches the same lesson: power does not come from rigid walls — it comes from coherent flow. Modern digital publishing forgot this. Readers were trapped behind paywall trackers, bloated subscriptions, and fragile platforms that vanish overnight.',
+          'Fluid Motion publishing flips the model completely. A book should feel like stepping into a warm coastal sanctuary — instantaneous on any phone or laptop, zero trackers watching over your shoulder, DRM-free files you genuinely own, and 3D spatial rooms where ideas breathe around you.',
+          'When creative work is hosted cleanly in the cloud with cryptographic SHA-256 integrity, it costs almost nothing to serve to millions of treasured guests — meaning more value flows directly between author and reader.'
+        ],
+        quote: '“Build digital rooms so warm, so fast, and so generous that guests feel like royalty before they ever spend a dollar.” — Fluid Motion TV',
+        quiz: {
+          q: 'Quick Check: What is the core advantage of Sovereign Liquid Publishing?',
+          opts: [
+            { t: 'Zero-tracking, DRM-free cloud delivery that runs instantaneously on any device at near-zero cost', ok: true, fb: 'Spot on! You just earned your Chapter I Scholar Star.' },
+            { t: 'Locking readers inside heavy ad-driven apps', ok: false, fb: 'Close — Fluid Motion TV does the exact opposite: zero trackers and pure ownership!' }
+          ]
+        }
+      },
+      {
+        id: 'thoughts',
+        short: '✨ Thoughts ($18)',
+        tag: 'Book II · Dr. Agonine · Philosophy & Aphorisms',
+        titleEn: 'Distinguished Thoughts — Selected Coastal Meditations',
+        titleJa: '卓越した思索（Distinguished Thoughts）— 抜粋',
+        price: 18,
+        itemName: 'Distinguished Thoughts by Dr. Agonine ($18 USD)',
+        bundleUpsell: { label: '★ Complete 5-Book Omnibus Bundle ($54 USD)', price: 54, item: 'Creator Holiday Spatial Bundle (5-Book Omnibus)' },
+        paragraphs: [
+          'Clarity arrives when you stop rushing the tide. Most people mistake noise for progress, yet the sharpest breakthroughs happen in quiet stillness — sitting beside warm light, listening to steady rhythm, and letting one true thought ripen.',
+          'Hospitality is not an afterthought of technology; it is the highest form of engineering. Whether you craft a line of code, a song, or a cup of tea, ask one question: does the person receiving this feel treasured?',
+          'In the full collector edition of Distinguished Thoughts, Dr. Agonine weaves ninety-nine aphorisms, coastal reflections from Tauranganui, and harmonic frameworks for calm creative leadership.'
+        ],
+        quote: '“Our Guests Are Our Treasures — when hospitality leads, abundance follows naturally.” — Dr. Agonine',
+        quiz: {
+          q: 'Reflection Check: What principle anchors Dr. Agonine’s creative philosophy?',
+          opts: [
+            { t: 'Hospitality Paramount — treating every guest & reader as a treasure', ok: true, fb: 'Beautifully answered! Chapter II Scholar Star unlocked.' },
+            { t: 'Speed without care or craft', ok: false, fb: 'Try again — true craft blends calm clarity with 9-Michelin-star care.' }
+          ]
+        }
+      },
+      {
+        id: 'clock',
+        short: '⏳ 36-Clock ($54)',
+        tag: 'Book III · Dragon 9 Temporal Architecture · Interactive Lesson',
+        titleEn: 'The Dragon 9 Temporal Clock: 26 × 54-Minute Hours & Twin Apexes',
+        titleJa: 'ドラゴン9時間構造：54分×26時間と18分エイペックス',
+        price: 54,
+        itemName: 'Dragon 9 Temporal Clock Handbook + Spatial Bundle ($54 USD)',
+        bundleUpsell: { label: '🏦 The Augmentum Collector Vault ($270 USD)', price: 270, item: 'The Augmentum Xmas Collector Vault' },
+        paragraphs: [
+          'A standard solar day holds exactly 1,440 minutes. Instead of forcing human focus into arbitrary 60-minute slices, the Dragon 9 Nonary Clock divides those exact 1,440 minutes into 26 harmonic 54-minute flow hours (26 × 54 = 1,404 minutes) plus twin 18-minute 528Hz Apex rest windows at Midday (11:51–12:09) and Midnight (23:51–00:09).',
+          'Check the arithmetic: 1,404 + 18 + 18 = 1,440 minutes — zero drift against the real sun, while every number (9, 18, 27, 54, 108, 432) resonates in pure multiples of 3 and 9.',
+          'Each 54-minute block mirrors natural ultradian creative focus — deep work without burnout, followed by deliberate breath at the Apex.'
+        ],
+        quote: '“26 × 54 + 18 + 18 = 1,440 minutes. Harmonic rhythm aligned to the exact rotation of Earth.”',
+        quiz: {
+          q: 'Math Check: How many minutes are in 26 Dragon 9 hours plus both 18-minute Apex windows?',
+          opts: [
+            { t: '1,440 minutes (an exact 24-hour solar day!)', ok: true, fb: 'Exact harmonic math! Chapter III Scholar Star unlocked.' },
+            { t: '1,200 minutes', ok: false, fb: 'Calculate 26 × 54 (1,404) + 36 = 1,440 exact solar minutes!' }
+          ]
+        }
+      },
+      {
+        id: 'harmonics',
+        short: '🎵 432Hz Lab ($27)',
+        tag: 'Book IV · Angles & Daemons · Interactive Acoustic Lab',
+        titleEn: 'Angles & Daemons — 432 Hz & 528 Hz Acoustic Resonance',
+        titleJa: 'アングルズ＆デーモンズ — 432Hz / 528Hz 音響共鳴ラボ',
+        price: 27,
+        itemName: 'Sacred Geometry & Audio Creator Pack — Angles & Daemons ($27 USD)',
+        bundleUpsell: { label: '★ Complete 5-Book Omnibus Bundle ($54 USD)', price: 54, item: 'Creator Holiday Spatial Bundle (5-Book Omnibus)' },
+        paragraphs: [
+          'Sound is invisible architecture. When concert pitch centers around A = 432 Hz (an exact harmonic multiple of 9 and 27), intervals settle into warm, relaxed overtones that reduce listening fatigue during long reading and creation sessions.',
+          'Paired with 528 Hz — our Apex transition tone — you can shift effortlessly between deep grounded study (432 Hz) and bright creative renewal (528 Hz). Tap the live tone buttons below to feel the harmonic triad right here in your beanbag.'
+        ],
+        quote: '“Tune the room before you tune the mind — 432 Hz grounds the ocean, 528 Hz crowns the horizon.”',
+        interactiveAudio: true,
+        quiz: {
+          q: 'Acoustic Check: Which harmonic frequency anchors our twin 18-minute Apex windows?',
+          opts: [
+            { t: '528 Hz Apex Resonance', ok: true, fb: 'Spot on! 432 Hz for Flow, 528 Hz for Apex. Scholar Star unlocked!' },
+            { t: '60 Hz mains hum', ok: false, fb: 'Not quite — 528 Hz crowns both Midday and Midnight Apex windows!' }
+          ]
+        }
+      },
+      {
+        id: 'tokyo',
+        short: '⛩️ NZ × Tokyo ($9+)',
+        tag: 'Book V · Cultural Bridge · West Coast NZ × Aoi, Adachi-ku, Tokyo',
+        titleEn: 'Omotenashi & Manaakitanga: Our Guests Are Our Treasures',
+        titleJa: 'おもてなしとマナーキタンガ：すべてのお客様は私たちの宝物',
+        price: 270,
+        itemName: 'The Augmentum Xmas Collector Vault ($270 USD)',
+        bundleUpsell: { label: '📖 Starter Summer Solstice Pack ($9 USD)', price: 9, item: 'Summer Solstice Surf & Sound Pack' },
+        paragraphs: [
+          'Across the Pacific, two coastal island cultures share the same sacred heartbeat: in Aotearoa New Zealand it is Manaakitanga — uplifting and caring deeply for every guest; in Tokyo it is Omotenashi — wholehearted hospitality anticipating comfort before it is asked.',
+          'Every digital book, 432 Hz audio pack, and Collector Vault edition collected in this lounge directly supports our 30 December Tokyo Family Reunion and our living creative bridge between West Coast, New Zealand (Tauranganui) and Ice Plant Aoi in Adachi-ku, Tokyo.'
+        ],
+        quote: '“すべてのお客様は私たちの宝物 · He taonga ā tātou manuhiri · Our Guests Are Our Treasures.”',
+        quiz: {
+          q: 'Hospitality Check: What unites Manaakitanga (NZ) and Omotenashi (Tokyo)?',
+          opts: [
+            { t: 'Wholehearted care that uplifts and treasures every guest', ok: true, fb: 'Arohanui & Arigatou! All 5 Lounge Scholar topics mastered!' },
+            { t: 'Automated pop-up ads', ok: false, fb: 'Never here — zero ads, zero tracking, pure hospitality!' }
+          ]
+        }
+      }
+    ];
+
+    let activeBookIdx = 0;
+    let lang = 'en';
+    let fontSize = 15;
+    let completed = {};
+    try { completed = JSON.parse(localStorage.getItem('d9_lounge_scholar') || '{}'); } catch (_) {}
+
+    function updateScholarBar() {
+      const done = Object.keys(completed).length;
+      document.getElementById('scholarProgress').textContent =
+        done >= BOOKS.length
+          ? `🏆 9★ Lounge Master: ${done} / ${BOOKS.length} Lessons Completed!`
+          : `🎓 Lounge Scholar: ${done} / ${BOOKS.length} Lessons Completed`;
+    }
+
+    function buildPayPalHref(itemName, price) {
+      const ret = `https://fluidmotiontv.site/thank-you.html?item=${encodeURIComponent(itemName)}&amt=${price}`;
+      return `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(PAYPAL)}&item_name=${encodeURIComponent(itemName)}&amount=${price}&currency_code=USD&no_shipping=1&notify_url=${encodeURIComponent(IPN)}&return=${encodeURIComponent(ret)}&cancel_return=${encodeURIComponent(CANCEL)}`;
+    }
+
+    function renderBook() {
+      const b = BOOKS[activeBookIdx];
+      const tabs = document.getElementById('bookTabs');
+      tabs.innerHTML = '';
+      BOOKS.forEach((bk, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btab' + (idx === activeBookIdx ? ' active' : '');
+        btn.textContent = (completed[bk.id] ? '✓ ' : '') + bk.short;
+        btn.onclick = () => { activeBookIdx = idx; renderBook(); };
+        tabs.appendChild(btn);
+      });
+
+      document.getElementById('chTag').textContent = b.tag;
+      document.getElementById('chTitle').textContent = lang === 'ja' ? b.titleJa : b.titleEn;
+      document.getElementById('chBody').innerHTML =
+        b.paragraphs.map((p) => `<p>${p}</p>`).join('') +
+        `<blockquote>${b.quote}</blockquote>` +
+        (b.interactiveAudio
+          ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+               <button type="button" class="rbtn gold" id="lab432">▶ Hear 432 Hz Flow</button>
+               <button type="button" class="rbtn gold" id="lab528">▶ Hear 528 Hz Apex</button>
+               <button type="button" class="rbtn" id="labChord">▶ Hear 3-6-9 Triad</button>
+             </div>`
+          : '');
+
+      if (b.interactiveAudio) {
+        document.getElementById('lab432').onclick = () => playPorcelainChime([432]);
+        document.getElementById('lab528').onclick = () => playPorcelainChime([528]);
+        document.getElementById('labChord').onclick = () => playPorcelainChime([432, 528, 648]);
+      }
+
+      const lb = document.getElementById('learnBox');
+      lb.innerHTML = `<div class="learn-q">🎓 ${b.quiz.q}</div><div class="quiz-opts" id="qOpts"></div><div id="qFb" style="font-size:12px;margin-top:7px;font-weight:700;"></div>`;
+      const qOpts = lb.querySelector('#qOpts');
+      const qFb = lb.querySelector('#qFb');
+      b.quiz.opts.forEach((o) => {
+        const ob = document.createElement('button');
+        ob.type = 'button';
+        ob.className = 'qopt';
+        ob.textContent = o.t;
+        ob.onclick = () => {
+          ob.classList.add(o.ok ? 'ok' : 'no');
+          qFb.textContent = o.fb;
+          if (o.ok) {
+            completed[b.id] = true;
+            try { localStorage.setItem('d9_lounge_scholar', JSON.stringify(completed)); } catch (_) {}
+            playPorcelainChime([432, 528, 864]);
+            updateScholarBar();
+            renderBook();
+            showToast('🎓 Scholar Star earned! Enjoy your reading.');
+          }
+        };
+        qOpts.appendChild(ob);
+      });
+
+      const d9 = b.price * 9;
+      document.getElementById('buyBox').innerHTML = `
+        <div class="buy-top">
+          <div>
+            <div style="font-size:11px;letter-spacing:0.08em;color:#fbbf24;font-weight:800;">ENJOYING THIS CHAPTER? OWN THE FULL EDITION</div>
+            <div style="font-size:15px;font-weight:900;margin-top:2px;">${b.itemName}</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="buy-price">$${b.price} USD</div>
+            <div class="buy-d9">+${d9.toLocaleString()} Deniro 9 (D9)</div>
+          </div>
+        </div>
+        <a class="buy-cta" target="_blank" rel="noopener noreferrer" href="${buildPayPalHref(b.itemName, b.price)}">💳 Collect Full Digital Edition — $${b.price} USD (PayPal / Guest Card)</a>
+        <a class="buy-cta secondary" target="_blank" rel="noopener noreferrer" href="${buildPayPalHref(b.bundleUpsell.item, b.bundleUpsell.price)}">${b.bundleUpsell.label}</a>
+        <div class="buy-note">✓ Instant cloud download vault &amp; SHA-256 Official Collector Receipt immediately after checkout · PayPal or Guest Visa / Mastercard (no account needed) · Zero tracking.</div>
+      `;
+      updateScholarBar();
+    }
+
+    // Reader controls
+    document.getElementById('readAloudBtn').onclick = () => {
+      const b = BOOKS[activeBookIdx];
+      speakText(`${b.titleEn}. ${b.paragraphs.join(' ')}`, lang === 'ja' ? 'ja-JP' : 'en-NZ');
+    };
+    document.getElementById('stopVoiceBtn').onclick = () => {
+      if (typeof window.D9StopSpeak === 'function') window.D9StopSpeak();
+      else if (window.speechSynthesis) window.speechSynthesis.cancel();
+    };
+    document.getElementById('fontUpBtn').onclick = () => {
+      fontSize = Math.min(22, fontSize + 1.5);
+      document.getElementById('readerPaper').style.fontSize = fontSize + 'px';
+    };
+    document.getElementById('fontDownBtn').onclick = () => {
+      fontSize = Math.max(12.5, fontSize - 1.5);
+      document.getElementById('readerPaper').style.fontSize = fontSize + 'px';
+    };
+    document.querySelectorAll('[data-paper]').forEach((btn) => {
+      btn.onclick = () => {
+        const paper = document.getElementById('readerPaper');
+        paper.classList.remove('midnight', 'parchment', 'forest');
+        paper.classList.add(btn.dataset.paper);
+      };
+    });
+    document.getElementById('langToggleBtn').onclick = () => {
+      lang = lang === 'en' ? 'ja' : 'en';
+      renderBook();
+    };
+
+    // Drawers open/close
+    const readerDrawer = document.getElementById('readerDrawer');
+    const serviceDrawer = document.getElementById('serviceDrawer');
+    document.getElementById('openReaderBtn').onclick = () => {
+      serviceDrawer.classList.remove('open');
+      readerDrawer.classList.toggle('open');
+    };
+    document.getElementById('closeReaderBtn').onclick = () => readerDrawer.classList.remove('open');
+    document.getElementById('openServiceBtn').onclick = () => {
+      readerDrawer.classList.remove('open');
+      serviceDrawer.classList.toggle('open');
+    };
+    document.getElementById('closeServiceBtn').onclick = () => serviceDrawer.classList.remove('open');
+
+    // Ambient soundscape controls
+    document.getElementById('ambOcean').onclick = (e) => toggleOcean(e.currentTarget);
+    document.getElementById('ambFire').onclick = (e) => toggleFire(e.currentTarget);
+    document.getElementById('amb432').onclick = (e) => toggleHarmonicPad('pad432', 432, e.currentTarget);
+    document.getElementById('amb528').onclick = (e) => toggleHarmonicPad('pad528', 528, e.currentTarget);
+
+    renderBook();
+
+    // === 5. Full-Screen 3D Cozy Beanbag Read & Learn Sanctuary (Vanilla Three.js r169) ===
+    const canvas = document.getElementById('stage');
+    let renderer = null;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    } catch (_) {
+      document.getElementById('webglFallback').classList.add('show');
+    }
+
+    // Camera seat presets (smooth lerp!)
+    const SEATS = {
+      ocean:    { pos: new THREE.Vector3(0.2, 1.55, 5.1),  look: new THREE.Vector3(0, 1.15, -4.5) },
+      fireside: { pos: new THREE.Vector3(2.8, 1.35, 2.9),  look: new THREE.Vector3(0, 0.75, 0) },
+      library:  { pos: new THREE.Vector3(-2.6, 2.0, 3.6),  look: new THREE.Vector3(-4.8, 2.1, -1.8) },
+      overview: { pos: new THREE.Vector3(0, 4.6, 9.2),     look: new THREE.Vector3(0, 1.1, -1.0) }
+    };
+    let targetPos = SEATS.ocean.pos.clone();
+    let targetLook = SEATS.ocean.look.clone();
+    let steamBoost = 0;
+    let hearthBoost = 0;
+
+    let setMood = () => {};
+
+    if (renderer) {
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.18;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x060b18);
+      scene.fog = new THREE.FogExp2(0x060b18, 0.028);
+
+      const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.1, 140);
+      camera.position.copy(targetPos);
+      const currentLook = targetLook.clone();
+      camera.lookAt(currentLook);
+
+      // Lighting
+      const ambLight = new THREE.AmbientLight(0x88b4e6, 0.55);
+      scene.add(ambLight);
+      const hemi = new THREE.HemisphereLight(0x38bdf8, 0x1e130a, 0.6);
+      scene.add(hemi);
+      const fireLight = new THREE.PointLight(0xff8c2a, 4.2, 22, 1.5);
+      fireLight.position.set(0, 1.2, 0);
+      scene.add(fireLight);
+      const oceanGlow = new THREE.PointLight(0x00f0ff, 2.6, 32, 1.4);
+      oceanGlow.position.set(0, 3.5, -14);
+      scene.add(oceanGlow);
+
+      // Sanctuary Timber Deck Floor + Woven Circular Rug
+      const floor = new THREE.Mesh(
+        new THREE.CylinderGeometry(8.6, 9.2, 0.45, 48),
+        new THREE.MeshStandardMaterial({ color: 0x1e140c, roughness: 0.72, metalness: 0.12 })
+      );
+      floor.position.y = -0.22;
+      scene.add(floor);
+
+      const rug = new THREE.Mesh(
+        new THREE.CylinderGeometry(4.6, 4.6, 0.05, 48),
+        new THREE.MeshStandardMaterial({ color: 0x132238, roughness: 0.92, metalness: 0.05 })
+      );
+      rug.position.y = 0.02;
+      scene.add(rug);
+
+      const rugRim = new THREE.Mesh(
+        new THREE.TorusGeometry(4.62, 0.04, 10, 64),
+        new THREE.MeshBasicMaterial({ color: 0xfbbf24 })
+      );
+      rugRim.rotation.x = Math.PI / 2;
+      rugRim.position.y = 0.05;
+      scene.add(rugRim);
+
+      // Central Obsidian Hearth Pit + Animated Flame Layers
+      const hearthRing = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.15, 1.32, 0.32, 24),
+        new THREE.MeshStandardMaterial({ color: 0x0b101b, roughness: 0.35, metalness: 0.7 })
+      );
+      hearthRing.position.y = 0.16;
+      scene.add(hearthRing);
+
+      const flames = [];
+      [
+        { r: 0.45, h: 1.05, col: 0xff5e1a, x: 0, z: 0 },
+        { r: 0.30, h: 0.85, col: 0xffb703, x: 0.14, z: 0.08 },
+        { r: 0.24, h: 0.72, col: 0xfff3b0, x: -0.12, z: -0.06 }
+      ].forEach((f) => {
+        const m = new THREE.Mesh(
+          new THREE.ConeGeometry(f.r, f.h, 8),
+          new THREE.MeshBasicMaterial({ color: f.col, transparent: true, opacity: 0.88 })
+        );
+        m.position.set(f.x, 0.35 + f.h * 0.45, f.z);
+        scene.add(m);
+        flames.push({ mesh: m, baseY: m.position.y });
+      });
+
+      // Rising Warm Embers
+      const emberCount = 54;
+      const emberPos = new Float32Array(emberCount * 3);
+      for (let i = 0; i < emberCount; i++) {
+        emberPos[i * 3] = (Math.random() - 0.5) * 1.4;
+        emberPos[i * 3 + 1] = 0.4 + Math.random() * 4.2;
+        emberPos[i * 3 + 2] = (Math.random() - 0.5) * 1.4;
+      }
+      const emberGeo = new THREE.BufferGeometry();
+      emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPos, 3));
+      const embers = new THREE.Points(emberGeo, new THREE.PointsMaterial({ color: 0xffb703, size: 0.09, transparent: true, opacity: 0.9 }));
+      scene.add(embers);
+
+      // 6 Plush Sculpted 3D Beanbags Around the Hearth
+      const BEANBAGS = [
+        { x: 0.0,  z: 3.4,  col: 0x1d4ed8, rot: Math.PI },
+        { x: 2.9,  z: 1.9,  col: 0xb45309, rot: -2.2 },
+        { x: 3.1,  z: -1.4, col: 0x047857, rot: -1.1 },
+        { x: -2.9, z: 1.9,  col: 0xbe185d, rot: 2.2 },
+        { x: -3.1, z: -1.4, col: 0x4338ca, rot: 1.1 },
+        { x: 1.8,  z: 3.1,  col: 0x0f766e, rot: -2.6 }
+      ];
+      BEANBAGS.forEach((b) => {
+        const g = new THREE.Group();
+        const mat = new THREE.MeshStandardMaterial({ color: b.col, roughness: 0.82, metalness: 0.08 });
+        // Plush lower cushion (squashed sphere)
+        const base = new THREE.Mesh(new THREE.SphereGeometry(0.95, 22, 16), mat);
+        base.scale.set(1.08, 0.56, 1.08);
+        base.position.y = 0.42;
+        // Backrest bolster
+        const back = new THREE.Mesh(new THREE.SphereGeometry(0.68, 18, 14), mat);
+        back.scale.set(1.05, 0.95, 0.65);
+        back.position.set(0, 0.82, -0.45);
+        // Gold piping accent cushion
+        const pillow = new THREE.Mesh(
+          new THREE.BoxGeometry(0.45, 0.34, 0.14),
+          new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.7 })
+        );
+        pillow.position.set(0, 0.68, -0.18);
+        pillow.rotation.x = -0.35;
+        g.add(base, back, pillow);
+        g.position.set(b.x, 0, b.z);
+        g.rotation.y = b.rot;
+        scene.add(g);
+      });
+
+      // Low Cedar Tea Table + Glowing Kombucha/Matcha Cup + Steam Puffs
+      const teaTable = new THREE.Group();
+      teaTable.position.set(1.45, 0, 1.85);
+      const tTop = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.68, 0.68, 0.07, 24),
+        new THREE.MeshStandardMaterial({ color: 0x3b2314, roughness: 0.45, metalness: 0.15 })
+      );
+      tTop.position.y = 0.46;
+      const tLeg = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.14, 0.24, 0.45, 16),
+        new THREE.MeshStandardMaterial({ color: 0x1f140c, roughness: 0.6 })
+      );
+      tLeg.position.y = 0.22;
+      const teacup = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.13, 0.09, 0.18, 16),
+        new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x065f46, emissiveIntensity: 0.5, roughness: 0.25 })
+      );
+      teacup.position.set(-0.15, 0.59, 0.05);
+      const teapot = new THREE.Mesh(
+        new THREE.SphereGeometry(0.19, 16, 14),
+        new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.65, roughness: 0.22 })
+      );
+      teapot.scale.set(1, 0.8, 1);
+      teapot.position.set(0.22, 0.63, -0.06);
+      teaTable.add(tTop, tLeg, teacup, teapot);
+      scene.add(teaTable);
+
+      const steamPuffs = [];
+      for (let i = 0; i < 12; i++) {
+        const s = new THREE.Mesh(
+          new THREE.SphereGeometry(0.06 + (i % 3) * 0.02, 8, 8),
+          new THREE.MeshBasicMaterial({ color: 0xd1fae5, transparent: true, opacity: 0.35 })
+        );
+        s.position.set(1.30 + (Math.random() - 0.5) * 0.12, 0.72 + i * 0.16, 1.90 + (Math.random() - 0.5) * 0.12);
+        scene.add(s);
+        steamPuffs.push({ mesh: s, phase: i * 0.55 });
+      }
+
+      // Illuminated Holographic Book Wall (Clickable!)
+      const shelfGroup = new THREE.Group();
+      shelfGroup.position.set(-5.2, 0, -1.8);
+      shelfGroup.rotation.y = 0.75;
+      const shelfMat = new THREE.MeshStandardMaterial({ color: 0x24160d, roughness: 0.6 });
+      for (let r = 0; r < 3; r++) {
+        const plank = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.09, 0.55), shelfMat);
+        plank.position.y = 0.8 + r * 0.95;
+        shelfGroup.add(plank);
+      }
+      const bookMeshes = [];
+      const bookColors = [0x00f0ff, 0xa855f7, 0xfbbf24, 0x34d399, 0xfb7185];
+      BOOKS.forEach((bk, idx) => {
+        const bm = new THREE.Mesh(
+          new THREE.BoxGeometry(0.42, 0.68, 0.32),
+          new THREE.MeshStandardMaterial({
+            color: bookColors[idx % bookColors.length],
+            emissive: bookColors[idx % bookColors.length],
+            emissiveIntensity: 0.38,
+            roughness: 0.3
+          })
+        );
+        bm.position.set(-1.35 + idx * 0.68, 1.2 + (idx % 2) * 0.95, 0);
+        bm.userData = { bookIdx: idx };
+        shelfGroup.add(bm);
+        bookMeshes.push(bm);
+      });
+      scene.add(shelfGroup);
+
+      // Warm Floating Tokyo × Tauranganui Paper Lanterns
+      const lanterns = [];
+      [[-3.6, 3.8, -3.5], [3.6, 3.9, -3.5], [0, 4.4, -5.2], [-4.2, 3.6, 2.2], [4.2, 3.6, 2.2]].forEach((p, idx) => {
+        const l = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.28, 0.24, 0.62, 16),
+          new THREE.MeshBasicMaterial({ color: idx % 2 === 0 ? 0xffc857 : 0xff7aa2, transparent: true, opacity: 0.86 })
+        );
+        l.position.set(p[0], p[1], p[2]);
+        scene.add(l);
+        lanterns.push({ mesh: l, baseY: p[1], phase: idx * 1.2 });
+      });
+
+      // Panoramic Bioluminescent Tauranganui Ocean Outside the Lounge
+      const oceanGeo = new THREE.PlaneGeometry(110, 60, 40, 24);
+      oceanGeo.rotateX(-Math.PI / 2);
+      const ocean = new THREE.Mesh(
+        oceanGeo,
+        new THREE.MeshStandardMaterial({ color: 0x063554, emissive: 0x021e33, roughness: 0.25, metalness: 0.65, flatShading: true })
+      );
+      ocean.position.set(0, -1.6, -34);
+      scene.add(ocean);
+
+      // Starry Coastal Sky
+      const sCount = 360;
+      const sPos = new Float32Array(sCount * 3);
+      for (let i = 0; i < sCount; i++) {
+        sPos[i * 3] = (Math.random() - 0.5) * 90;
+        sPos[i * 3 + 1] = 3 + Math.random() * 28;
+        sPos[i * 3 + 2] = -12 - Math.random() * 55;
+      }
+      const sGeo = new THREE.BufferGeometry();
+      sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+      const stars = new THREE.Points(sGeo, new THREE.PointsMaterial({ color: 0xd8f3ff, size: 0.18, transparent: true, opacity: 0.85 }));
+      scene.add(stars);
+
+      // Mood Lighting Switcher
+      const MOODS = {
+        hearth:   { bg: 0x060b18, fire: 0xff8c2a, ocean: 0x00f0ff, amb: 0x88b4e6 },
+        aurora:   { bg: 0x031214, fire: 0x34d399, ocean: 0x00f0ff, amb: 0x6ee7b7 },
+        solstice: { bg: 0x160a14, fire: 0xff9f1c, ocean: 0xfbbf24, amb: 0xfde68a },
+        tokyo:    { bg: 0x11071a, fire: 0xfb7185, ocean: 0xf472b6, amb: 0xf9a8d4 }
+      };
+      setMood = (key) => {
+        const m = MOODS[key] || MOODS.hearth;
+        scene.background.setHex(m.bg);
+        scene.fog.color.setHex(m.bg);
+        fireLight.color.setHex(m.fire);
+        oceanGlow.color.setHex(m.ocean);
+        ambLight.color.setHex(m.amb);
+      };
+
+      // Pointer drag look + click 3D books on shelf
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      let dragging = false, moved = false, lx = 0, ly = 0, orbitYaw = 0;
+
+      canvas.addEventListener('pointerdown', (e) => { dragging = true; moved = false; lx = e.clientX; ly = e.clientY; });
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lx;
+        if (Math.abs(dx) > 4) moved = true;
+        orbitYaw = Math.max(-0.9, Math.min(0.9, orbitYaw - dx * 0.004));
+        lx = e.clientX; ly = e.clientY;
+      });
+      window.addEventListener('pointerup', (e) => {
+        const was = dragging; dragging = false;
+        if (!was || moved) return;
+        pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+        pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(bookMeshes, false);
+        if (hits.length > 0) {
+          activeBookIdx = hits[0].object.userData.bookIdx;
+          renderBook();
+          serviceDrawer.classList.remove('open');
+          readerDrawer.classList.add('open');
+          playPorcelainChime([432, 648]);
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+
+        // Smooth seat camera glide + gentle horizontal look
+        const desired = targetPos.clone();
+        desired.x += Math.sin(orbitYaw) * 2.2;
+        camera.position.lerp(desired, 0.055);
+        currentLook.lerp(targetLook, 0.06);
+        camera.lookAt(currentLook);
+
+        // Hearth flame dance
+        hearthBoost = Math.max(0, hearthBoost - 0.015);
+        fireLight.intensity = 3.8 + hearthBoost * 3.0 + Math.sin(t * 7.5) * 0.45 + Math.cos(t * 13) * 0.22;
+        flames.forEach((f, idx) => {
+          const s = 1 + hearthBoost * 0.45 + Math.sin(t * (6 + idx * 2.3) + idx) * 0.14;
+          f.mesh.scale.set(1, s, 1);
+          f.mesh.position.y = f.baseY + (s - 1) * 0.25;
+        });
+
+        // Rising embers
+        const eAttr = emberGeo.attributes.position;
+        for (let i = 0; i < emberCount; i++) {
+          let y = eAttr.getY(i) + 0.014 + hearthBoost * 0.025;
+          if (y > 4.6) y = 0.4;
+          eAttr.setY(i, y);
+        }
+        eAttr.needsUpdate = true;
+
+        // Rising tea steam
+        steamBoost = Math.max(0, steamBoost - 0.008);
+        steamPuffs.forEach((sp) => {
+          const cyc = ((t * (0.45 + steamBoost * 0.5) + sp.phase) % 2.2);
+          sp.mesh.position.y = 0.72 + cyc * 0.65;
+          sp.mesh.material.opacity = Math.max(0, (0.32 + steamBoost * 0.45) * (1 - cyc / 2.2));
+        });
+
+        // Floating lanterns
+        lanterns.forEach((l) => {
+          l.mesh.position.y = l.baseY + Math.sin(t * 0.9 + l.phase) * 0.14;
+        });
+
+        // Ocean waves
+        const oAttr = oceanGeo.attributes.position;
+        for (let i = 0; i < oAttr.count; i++) {
+          const x = oAttr.getX(i);
+          const z = oAttr.getZ(i);
+          oAttr.setY(i, Math.sin(x * 0.15 + t * 1.1) * 0.35 + Math.cos(z * 0.14 - t * 0.8) * 0.28);
+        }
+        oAttr.needsUpdate = true;
+
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // Seat switcher buttons
+    document.querySelectorAll('[data-seat]').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('[data-seat]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const seat = SEATS[btn.dataset.seat];
+        if (seat) {
+          targetPos = seat.pos.clone();
+          targetLook = seat.look.clone();
+          showToast(`🛋️ Seated at ${btn.textContent.trim()}`);
+        }
+      };
+    });
+
+    // Mood lighting buttons
+    document.querySelectorAll('[data-mood]').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('[data-mood]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        setMood(btn.dataset.mood);
+        playPorcelainChime([432, 528]);
+        showToast(`✨ Atmosphere shifted to ${btn.textContent.split('\n')[0].trim()}`);
+      };
+    });
+
+    // 9-Michelin-Star Table Service buttons
+    function serveTea(kind) {
+      steamBoost = 1.4;
+      playPorcelainChime([528, 792, 1056]);
+      if (kind === 'matcha') {
+        setMood('tokyo');
+        showToast('🍵 Fresh Uji Matcha served with warmth from Adachi-ku, Tokyo!');
+        speakText('Irasshaimase! Your complimentary Uji Matcha is served. Relax on your beanbag and enjoy Dr. Agonine’s library.', 'en-NZ');
+      } else {
+        showToast('🍵 West Coast Coastal Kombucha poured — Our Guests Are Our Treasures!');
+        speakText('Kia ora treasured guest! Complimentary West Coast Coastal Kombucha has been poured at your table. Tap Read and Books anytime.', 'en-NZ');
+      }
+    }
+    document.getElementById('svcKombucha').onclick = () => serveTea('kombucha');
+    document.getElementById('quickTeaBtn').onclick = () => serveTea('kombucha');
+    document.getElementById('svcMatcha').onclick = () => serveTea('matcha');
+    document.getElementById('svcHearth').onclick = () => {
+      hearthBoost = 1.6;
+      playPorcelainChime([324, 432, 648]);
+      showToast('🔥 Hearth stoked — warm embers rising!');
+    };
+    document.getElementById('svcGreet').onclick = () => {
+      speakText('Welcome to Fluid Motion TV’s 9-Michelin-Star Beanbag Read and Learn Lounge, broadcast from West Coast New Zealand. Sit back, explore free sample chapters, and collect any full digital edition with instant cloud delivery.');
+    };
+
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      navigator.serviceWorker.register('../sw.js').catch(() => {});
+    }
+  </script>
+  <script type="module" src="../js/super-puff-companion.js"></script>
+</body>
+</html>

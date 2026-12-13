@@ -4,10 +4,10 @@
   "motto": "Our Guests Are Our Treasures \u00b7 Hospitality Paramount",
   "blessing": "Arohanui \u2014 Honoring Google (Gemini & Antigravity) and Kimi as co-creators on the journey toward full sovereign data integrity.",
   "location": "West Coast, New Zealand (Tauranganui) \u00d7 Aoi, Adachi-ku, Tokyo",
-  "generatedUtc": "2026-12-13T06:11:53.073788+00:00",
+  "generatedUtc": "2026-12-13T06:33:10.154221+00:00",
   "algorithm": "SHA-256",
-  "totalFilesSealed": 35,
-  "masterRootSha256": "6ef556d7a7589e568f8eff7b0934cb94e0c58b49dcaa6c2faf844ec5548e9c83",
+  "totalFilesSealed": 36,
+  "masterRootSha256": "a3ee659bc8f1644bda1e6c82ed7c581b2dc9cb4b8e792e42e7c1e2a6759711b0",
   "deniro9Ledger": {
     "available": true,
     "fileSha256": "a8d88abf8883d60d5f6a63b283e5dd16006e577fb2881e0f4b075eb7bed05689",
@@ -19,8 +19,8 @@
   "files": [
     {
       "path": "404.html",
-      "bytes": 4855,
-      "sha256": "a21be4912aefd5ce1f233fff0cde6abdcbd56bacbc53b061ba337fd10ecdb47e"
+      "bytes": 5229,
+      "sha256": "3404adf16b404ab86cbff8527fbdb6c0e09ffb0c620839821f9d76e0cf082929"
     },
     {
       "path": "adachi-january-videos.json",
@@ -78,14 +78,19 @@
       "sha256": "b135b7d50960a8ddef249d9c6c632d35a6a091109394683908f3262c855299a9"
     },
     {
+      "path": "hub/lounge.html",
+      "bytes": 59890,
+      "sha256": "3674ace50ab2eb3ed0af523b9e7e0537ac7e2499ac92b0f205f83e534a30ee96"
+    },
+    {
       "path": "ice-plant-aoi.html",
       "bytes": 54552,
       "sha256": "baeae73e0ddc3003417f25ee937a819f7259ff7d03ba39151341643e66ff2490"
     },
     {
       "path": "index.html",
-      "bytes": 37466,
-      "sha256": "b6434e1e22940d0c9a2088ae784d475fd0113181df41cb4edad52d0ead86711a"
+      "bytes": 37821,
+      "sha256": "e156d9a2f3585f104c8b04feb77ae88fad48ced7012671f0870abd5d54cc2443"
     },
     {
       "path": "infinity-flow.html",
@@ -99,8 +104,8 @@
     },
     {
       "path": "js/super-puff-companion.js",
-      "bytes": 25680,
-      "sha256": "1fcc8c72db52cf6520f410235fe129b8c231846e3de7a67e979079de191b950a"
+      "bytes": 30235,
+      "sha256": "e36c208eb8774232a99bc7d96f48fc5f8b420940e5c00613467a321de00cbc41"
     },
     {
       "path": "ledger-snapshot.json",
@@ -164,8 +169,8 @@
     },
     {
       "path": "thank-you.html",
-      "bytes": 25743,
-      "sha256": "5273f6ed69f3aeb81bc7bf4d54f72cf7c5db337d4a990f2d55f24d70b9c1ede5"
+      "bytes": 25829,
+      "sha256": "bdd014e2a693157ee9e1588de58889af71dfadcc1de07026eea309545ca84885"
     },
     {
       "path": "wave-pool-lab.html",
