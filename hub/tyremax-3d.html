@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>🛞 Tyremax NZ × Bobby's Tyres · 3D FlowTouch Wheel &amp; Tyre Showroom</title>
+  <meta name="description" content="Interactive 3D FlowTouch Wheel &amp; Tyre Showroom for Tyremax NZ &amp; Bobby's Tyres (1 Madill St, Tuakau) — inspect 4x4 M/T, A/T &amp; alloy finishes in 3D, run Spin Dyno tests, and generate instant bay fitting &amp; dispatch quotes." />
+  <meta property="og:title" content="🛞 Tyremax NZ × Bobby's Tyres · 3D FlowTouch Showroom" />
+  <meta property="og:description" content="Spin 3D Mud-Terrain, All-Terrain &amp; Flow-Formed Alloy wheels on illuminated FlowTouch pedestals and book 1 Madill St, Tuakau bay fitting." />
+  <style>
+    :root {
+      --bg: #080b12;
+      --glass: rgba(14, 18, 28, 0.86);
+      --glass-strong: rgba(10, 14, 22, 0.96);
+      --border: rgba(255, 184, 28, 0.38);
+      --gold: #ffb81c;
+      --amber: #ff6b2b;
+      --teal: #18e0b8;
+      --sky: #38bdf8;
+      --text: #f3f5f8;
+      --muted: #98a3b3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #1c2233 0%, #080b12 68%, #030408 100%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+    #stage:active { cursor: grabbing; }
+
+    .topbar {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      left: 10px;
+      right: 10px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .topbar > * { pointer-events: auto; }
+    .top-left, .top-right { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      font-size: 12px;
+      font-weight: 900;
+      color: #fde68a;
+      white-space: nowrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .pill:hover { border-color: var(--gold); color: var(--gold); }
+    .pill.gold { background: linear-gradient(135deg, var(--gold), var(--amber)); color: #080b12; border-color: transparent; }
+    .pill.teal { border-color: rgba(24, 224, 184, 0.72); color: var(--teal); }
+    .pill.active { background: rgba(255, 184, 28, 0.22); border-color: var(--gold); color: #fef3c7; }
+
+    .banner {
+      position: fixed;
+      top: max(50px, calc(env(safe-area-inset-top) + 42px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(12, 16, 26, 0.84);
+      border: 1px solid rgba(24, 224, 184, 0.45);
+      backdrop-filter: blur(10px);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #99f6e4;
+      max-width: 94vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bottom-dock {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      z-index: 22;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      pointer-events: none;
+    }
+    .spot-card {
+      pointer-events: auto;
+      width: min(96vw, 590px);
+      padding: 12px 14px;
+      border-radius: 20px;
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 46px rgba(0, 0, 0, 0.6);
+    }
+    .spot-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .spot-sku { font-size: 10.5px; font-weight: 900; letter-spacing: 0.08em; color: var(--teal); text-transform: uppercase; }
+    .spot-title { font-size: 16px; font-weight: 900; color: #fff; margin-top: 2px; }
+    .spot-specs { font-size: 11.5px; color: #cbd5e1; margin-top: 2px; }
+    .spot-price { font-size: 18px; font-weight: 900; color: var(--gold); white-space: nowrap; text-align: right; }
+    .spot-subprice { font-size: 10px; color: var(--muted); text-align: right; }
+
+    .ctrl-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin: 8px 0;
+    }
+    .ctrl-strip::-webkit-scrollbar { display: none; }
+    .mini-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .mini-btn.active { background: rgba(255, 184, 28, 0.24); border-color: var(--gold); color: #fef3c7; }
+    .mini-btn.teal-on { background: rgba(24, 224, 184, 0.24); border-color: var(--teal); color: #ccfbf1; }
+
+    .action-row { display: flex; gap: 7px; flex-wrap: wrap; }
+    .cta-btn {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .cta-btn.gold { background: linear-gradient(135deg, var(--gold), var(--amber)); color: #080b12; }
+    .cta-btn.teal { background: rgba(24, 224, 184, 0.16); border-color: rgba(24, 224, 184, 0.6); color: #ccfbf1; }
+    .cta-btn.teal.on { background: linear-gradient(135deg, var(--teal), #0ea5e9); color: #05101c; }
+
+    .carousel-row {
+      pointer-events: auto;
+      display: flex;
+      gap: 6px;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 4px;
+    }
+    .carousel-row::-webkit-scrollbar { display: none; }
+    .sku-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(14, 18, 28, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      color: #e2e8f0;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .sku-chip.active { background: rgba(255, 184, 28, 0.24); border-color: var(--gold); color: #fef3c7; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(96vw, 445px);
+      z-index: 55;
+      background: rgba(10, 14, 22, 0.97);
+      border-left: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      padding: max(14px, env(safe-area-inset-top)) 14px max(22px, env(safe-area-inset-bottom));
+      overflow-y: auto;
+      transform: translateX(104%);
+      transition: transform 0.24s ease;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      margin-bottom: 12px;
+    }
+    .box {
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: rgba(18, 24, 38, 0.9);
+      border: 1px solid rgba(255, 184, 28, 0.24);
+      margin-bottom: 10px;
+    }
+    .sku-card {
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: rgba(12, 16, 26, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .sku-card.selected { border-color: var(--gold); background: rgba(255, 184, 28, 0.08); }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+    .field label { font-size: 11px; font-weight: 800; color: var(--teal); }
+    .field input, .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(6, 9, 16, 0.95);
+      color: #fff;
+      font-size: 12.5px;
+    }
+    .calc-row { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 0; color: #cbd5e1; }
+    .calc-total { display: flex; justify-content: space-between; font-size: 16px; font-weight: 900; color: var(--gold); padding-top: 8px; margin-top: 6px; border-top: 1px dashed rgba(255, 184, 28, 0.4); }
+    .docket-box {
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: rgba(4, 10, 20, 0.96);
+      border: 1px dashed var(--teal);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #ccfbf1;
+      white-space: pre-wrap;
+      margin-top: 9px;
+      display: none;
+    }
+    .toast {
+      position: fixed;
+      top: max(92px, calc(env(safe-area-inset-top) + 84px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 65;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(10, 14, 22, 0.95);
+      border: 1px solid var(--teal);
+      color: #ccfbf1;
+      font-size: 12px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+
+    .show-xs { display: none; }
+    @media (max-width: 600px) {
+      .topbar { left: 7px; right: 7px; gap: 4px; }
+      .pill { padding: 6px 9px; font-size: 11px; }
+      .brand-chip { display: none; }
+      .hide-xs { display: none; }
+      .show-xs { display: inline; }
+      .spot-card { padding: 10px 11px; border-radius: 16px; }
+      .spot-title { font-size: 14.5px; }
+      .spot-price { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage" aria-label="Tyremax NZ 3D FlowTouch Wheel and Tyre Showroom"></canvas>
+
+  <header class="topbar">
+    <div class="top-left">
+      <a class="pill" href="../index.html">← <span class="hide-xs">Fluid Motion TV</span><span class="show-xs">🏠</span></a>
+      <span class="brand-chip">🛞 Tyremax NZ × Bobby's Tyres · 1 Madill St, Tuakau</span>
+    </div>
+    <div class="top-right">
+      <button type="button" class="pill teal" id="openCatBtn">📋 <span class="hide-xs">Tyremax SKUs</span><span class="show-xs">SKUs</span></button>
+      <button type="button" class="pill gold" id="openBayBtn">🛠️ <span class="hide-xs">Bay Quote</span><span class="show-xs">Quote</span></button>
+      <button type="button" class="pill" id="openPitchBtn">🤝 <span class="hide-xs">Partner</span></button>
+    </div>
+  </header>
+
+  <div class="banner" id="bannerEl">
+    🛞 Tyremax NZ Wholesale 3D Configurator · Drag 360° to inspect tread lugs, rim finish &amp; brake clearance!
+  </div>
+
+  <div class="toast" id="toastEl"></div>
+
+  <section class="bottom-dock" aria-label="Active Tyremax 3D Product">
+    <article class="spot-card">
+      <div class="spot-head">
+        <div>
+          <div class="spot-sku" id="spotSku">TMX-RAZR-MT772 · TYREMAX HERO M/T</div>
+          <h1 class="spot-title" id="spotTitle">Maxxis RAZR MT-772 Extreme Mud Terrain</h1>
+          <div class="spot-specs" id="spotSpecs">33x12.50R20LT 114Q 10PR · 80,000 km Mileage Guarantee</div>
+        </div>
+        <div>
+          <div class="spot-price" id="spotPrice">$389 NZD</div>
+          <div class="spot-subprice">inc GST · Set of 4: Free Fit</div>
+        </div>
+      </div>
+
+      <div class="ctrl-strip" id="treadFinishRow">
+        <button type="button" class="mini-btn active" data-tread="mud">⛰️ Mud M/T</button>
+        <button type="button" class="mini-btn" data-tread="allterrain">🛣️ All-Terrain A/T</button>
+        <button type="button" class="mini-btn" data-tread="street">🏎️ Street UHP</button>
+        <button type="button" class="mini-btn active" data-finish="machined">✨ Machined</button>
+        <button type="button" class="mini-btn" data-finish="gunmetal">🌑 Gunmetal</button>
+        <button type="button" class="mini-btn" data-finish="bronze">🏜️ Bronze</button>
+        <button type="button" class="mini-btn" data-finish="gold">👑 Gold</button>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="cta-btn teal" id="dynoSpinBtn">⚡ Spin Dyno Test</button>
+        <button type="button" class="cta-btn gold" id="bookBayBtn">🛠️ Book 1 Madill St Bay Quote</button>
+      </div>
+    </article>
+
+    <div class="carousel-row" id="skuCarousel"></div>
+  </section>
+
+  <!-- Tyremax NZ Catalogue Drawer -->
+  <aside class="drawer" id="catDrawer" aria-label="Tyremax NZ Catalogue">
+    <div class="drawer-head">
+      <div>
+        <strong style="font-size:15px;color:#ffb81c;">📋 Tyremax NZ Wholesale Catalogue</strong>
+        <div style="font-size:11px;color:#18e0b8;margin-top:2px;">Tap any SKU to load live onto the 3D FlowTouch Pedestal</div>
+      </div>
+      <button type="button" class="pill" id="closeCatBtn">✕</button>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;" id="catFilterRow">
+      <button type="button" class="mini-btn active" data-filter="all">All SKUs</button>
+      <button type="button" class="mini-btn" data-filter="mud">4×4 Mud M/T</button>
+      <button type="button" class="mini-btn" data-filter="allterrain">All-Terrain A/T</button>
+      <button type="button" class="mini-btn" data-filter="alloy">Alloy Wheels</button>
+    </div>
+    <div id="catListWrap"></div>
+  </aside>
+
+  <!-- 1 Madill St Bay Fitting & Dispatch Engine Drawer -->
+  <aside class="drawer" id="bayDrawer" aria-label="1 Madill Street Bay Fitting and Dispatch">
+    <div class="drawer-head">
+      <div>
+        <strong style="font-size:15px;color:#ffb81c;">🛠️ 1 Madill St Fitting &amp; Dispatch</strong>
+        <div style="font-size:11px;color:#98a3b3;margin-top:2px;">Bobby's Tyres · 1 Madill Street, Tuakau 2121 · Ph 09 236 8282</div>
+      </div>
+      <button type="button" class="pill" id="closeBayBtn">✕</button>
+    </div>
+
+    <div class="box">
+      <div class="calc-row"><span>Selected SKU:</span><strong id="qName" style="color:#fff;">Maxxis RAZR MT-772</strong></div>
+      <div class="calc-row"><span>Unit Price (NZD):</span><strong id="qUnit" style="color:var(--gold);">$389.00</strong></div>
+
+      <div class="field" style="margin-top:8px;">
+        <label for="qDriverName">Driver / Trade Account Name (optional)</label>
+        <input id="qDriverName" type="text" placeholder="e.g. Dave · Hilux SR5 4x4" />
+      </div>
+      <div class="field">
+        <label for="qQty">Quantity</label>
+        <select id="qQty">
+          <option value="1">1 Single Tyre / Wheel</option>
+          <option value="2">2 Axle Pair</option>
+          <option value="4" selected>4 Full Vehicle Set (FREE Fit &amp; Balance!)</option>
+          <option value="5">5 Full Set + Matching Spare</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="qDispatch">Fitting / Delivery Zone</label>
+        <select id="qDispatch">
+          <option value="bay" selected>In-Bay Click &amp; Fit (1 Madill St, Tuakau)</option>
+          <option value="zone1">Zone 1 Delivery (Tuakau / Pokeno / Harrisville · $25)</option>
+          <option value="zone2">Zone 2 Delivery (Pukekohe / Bombay / Mercer · $45)</option>
+          <option value="zone3">Zone 3 Delivery (Te Kauwhata / West Coast NZ · $65)</option>
+          <option value="crossdock">Tyremax Auckland DC Cross-Dock Shuttle ($35)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="qSlot">Preferred Bay Window</label>
+        <select id="qSlot">
+          <option value="Morning Express (08:30–11:30)">Morning Express (08:30–11:30)</option>
+          <option value="Midday Turnaround (12:00–14:30)" selected>Midday Turnaround (12:00–14:30)</option>
+          <option value="Afternoon Rush (15:00–17:30)">Afternoon Rush (15:00–17:30)</option>
+        </select>
+      </div>
+
+      <div class="calc-row"><span>Product Subtotal:</span><span id="qSub">$1,556.00</span></div>
+      <div class="calc-row"><span>Fitting, Laser Balance &amp; Disposal:</span><span id="qFit">FREE (Set of 4)</span></div>
+      <div class="calc-row"><span>Freight / Dispatch:</span><span id="qFreight">$0.00</span></div>
+      <div class="calc-row"><span>GST (15% Included):</span><span id="qGst">$202.96</span></div>
+      <div class="calc-total"><span>Total Quote (NZD):</span><span id="qTotal">$1,556.00</span></div>
+
+      <button type="button" class="cta-btn gold" id="genDocketBtn" style="width:100%;margin-top:10px;">🎟️ Generate &amp; Copy Bay Dispatch Docket</button>
+      <div class="docket-box" id="docketBox"></div>
+    </div>
+
+    <div class="box" style="font-size:11.5px;color:#cbd5e1;line-height:1.55;">
+      <strong style="color:#18e0b8;">📍 Bobby's Tyres Workshop Base</strong><br/>
+      1 Madill Street, Tuakau 2121, North Waikato · Phone: <strong>09 236 8282</strong><br/>
+      Corghi Heavy-Duty Tyre Changers · Hunter DSP 3D Laser Balancers · Nitrogen Inflation Station.
+    </div>
+  </aside>
+
+  <!-- Tyremax Partner Pitch & Live Rep Customizer Drawer -->
+  <aside class="drawer" id="pitchDrawer" aria-label="Tyremax NZ Partner Pitch and Rep Editor">
+    <div class="drawer-head">
+      <div>
+        <strong style="font-size:15px;color:#ffb81c;">🤝 Tyremax NZ × Fluid Motion Pitch</strong>
+        <div style="font-size:11px;color:#18e0b8;margin-top:2px;">Zero-Cost Cloud 3D Configurator &amp; In-Bay QR Showroom</div>
+      </div>
+      <button type="button" class="pill" id="closePitchBtn">✕</button>
+    </div>
+
+    <div class="box" style="font-size:12px;color:#dbe2ec;line-height:1.55;">
+      <strong style="color:#ffb81c;">Why This 3D FlowTouch Showroom Converts Drivers:</strong>
+      <ul style="margin:6px 0 0 16px;">
+        <li><strong>Instant 360° 3D Inspection:</strong> Drivers compare M/T vs A/T tread depth, machined vs bronze alloys &amp; spin dyno right on their phone in the bay.</li>
+        <li><strong>$0 Monthly Hosting Cost:</strong> Static cloud WebGL with zero server bottlenecks — works on any iPhone, Android, or workshop counter tablet.</li>
+        <li><strong>Contra &amp; Co-Op Ready:</strong> Co-branded QR displays at 1 Madill St, Tuakau linked straight to Tyremax NZ hero SKUs &amp; live bay booking dockets.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <strong style="font-size:12.5px;color:#18e0b8;display:block;margin-bottom:8px;">✏️ Quick Rep Price Edit (Active SKU)</strong>
+      <div class="field">
+        <label for="repPriceInput">Update Unit Price NZD (saves locally + shareable link)</label>
+        <input id="repPriceInput" type="number" step="1" min="50" />
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="cta-btn gold" id="repSavePriceBtn">💾 Update Price</button>
+        <button type="button" class="cta-btn teal" id="repShareLinkBtn">🔗 Copy Custom Catalogue Link</button>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <a class="pill" href="./apb-bodyboard.html">🏄 APB Bodyboard 3D</a>
+      <a class="pill" href="./manu-splash-game.html">💦 Manu Splash 3D</a>
+      <a class="pill" href="./misaki-menu.html">🍨 Misaki 3D Menu</a>
+    </div>
+  </aside>
+
+  <script type="module">
+    import * as THREE from '../js/three.module.js';
+
+    const STORAGE_KEY = 'tyremax_bobbys_3d_skus_v1';
+    const DEFAULT_SKUS = [
+      {
+        code: 'TMX-RAZR-MT772', brand: 'Maxxis', name: 'RAZR MT-772 Extreme Mud Terrain',
+        size: '33x12.50R20LT 114Q 10PR', type: 'mud', finish: 'machined', isAlloy: false,
+        price: 389, badge: 'Tyremax Hero M/T', warranty: '80,000 km Mileage Guarantee',
+        specs: ['10-Ply Dual-Cord Armor', 'Chiseled Shoulder Lugs', 'Stone Ejector Grooves']
+      },
+      {
+        code: 'TMX-RAZR-AT811', brand: 'Maxxis', name: 'RAZR AT-811 Next-Gen All-Terrain',
+        size: '265/70R17 115T', type: 'allterrain', finish: 'gunmetal', isAlloy: false,
+        price: 325, badge: 'Tyremax Flagship A/T', warranty: '90,000 km Mileage Guarantee',
+        specs: ['3D Interlocking Sipes', 'Cut & Chip Resistant', 'Quiet Highway Pitch']
+      },
+      {
+        code: 'TMX-COOP-STTPRO', brand: 'Cooper', name: 'Discoverer STT Pro Tough Terrain',
+        size: '285/75R16 126Q', type: 'mud', finish: 'bronze', isAlloy: false,
+        price: 365, badge: 'Heavy Duty 4x4', warranty: 'Commercial Rated',
+        specs: ['Armor-Tek3 Carcass', 'Alternating Mud Scoops', 'Silica Tread Compound']
+      },
+      {
+        code: 'TMX-KMC-KM544', brand: 'KMC Wheels', name: 'KM544 Mesa Matte Desert Bronze',
+        size: '17x9 6x139.7 ET-12', type: 'allterrain', finish: 'bronze', isAlloy: true,
+        price: 440, badge: 'Flow Formed Alloy', warranty: 'Lifetime Structural',
+        specs: ['Desert Bronze Finish', 'Simulated Beadlock Ring', 'Load Rating 1134 kg']
+      },
+      {
+        code: 'TMX-BR-BOXER', brand: 'Black Rhino', name: 'Boxer Satin Gunmetal Overland',
+        size: '17x8 5x100 / 5x114.3', type: 'street', finish: 'gunmetal', isAlloy: true,
+        price: 410, badge: 'Rally / Overland', warranty: 'Lifetime Structural',
+        specs: ['Lightweight Monoblock', 'High Brake Clearance', 'Tough Street Lip']
+      },
+      {
+        code: 'TMX-ROTI-STL', brand: 'Rotiform', name: 'STL HD Machined Alloy Monoblock',
+        size: '18x9 6x139.7 ET0', type: 'allterrain', finish: 'machined', isAlloy: true,
+        price: 475, badge: 'Retro Forged Look', warranty: 'Lifetime Structural',
+        specs: ['Machined Face & Clear Coat', 'Industrial Stepped Lip', 'High-Torque Hub']
+      }
+    ];
+
+    const FINISHES = {
+      machined: { color: 0xd8dee9, metalness: 0.9, roughness: 0.16 },
+      gunmetal: { color: 0x3b4252, metalness: 0.78, roughness: 0.3 },
+      bronze: { color: 0x9a6b3e, metalness: 0.8, roughness: 0.28 },
+      gold: { color: 0xfbbf24, metalness: 0.88, roughness: 0.2 }
+    };
+
+    function loadSkus() {
+      try {
+        const m = (location.hash || '').match(/tmx=([^&]+)/);
+        if (m) {
+          const parsed = JSON.parse(atob(decodeURIComponent(m[1])));
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (_) {}
+      return JSON.parse(JSON.stringify(DEFAULT_SKUS));
+    }
+
+    let skus = loadSkus();
+    let activeCode = skus[0].code;
+    let curTread = skus[0].type;
+    let curFinish = skus[0].finish;
+    let catFilter = 'all';
+    let dynoSpin = false;
+    let toastTimer = null;
+
+    function activeSku() { return skus.find((s) => s.code === activeCode) || skus[0]; }
+    function showToast(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    // =========================================================================
+    // THREE.JS 3D FLOWTOUCH WHEEL & TYRE STAGE
+    // =========================================================================
+    const canvas = document.getElementById('stage');
+    let renderer = null, scene = null, camera = null, wheelAssembly = null, spinGroup = null;
+    let yaw = 0.45, pitch = 0.18, dragging = false, lastX = 0, lastY = 0;
+
+    function rebuildWheel3D() {
+      if (!scene) return;
+      if (wheelAssembly) scene.remove(wheelAssembly);
+      wheelAssembly = new THREE.Group();
+      wheelAssembly.position.y = 1.65;
+      spinGroup = new THREE.Group();
+      wheelAssembly.add(spinGroup);
+
+      const fSpec = FINISHES[curFinish] || FINISHES.machined;
+      const rubberMat = new THREE.MeshStandardMaterial({ color: 0x161a22, roughness: 0.86, metalness: 0.08 });
+      const lugMat = new THREE.MeshStandardMaterial({ color: 0x1e2430, roughness: 0.78, metalness: 0.12 });
+      const rimMat = new THREE.MeshStandardMaterial({ color: fSpec.color, metalness: fSpec.metalness, roughness: fSpec.roughness });
+      const rotorMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.85, roughness: 0.3 });
+      const caliperMat = new THREE.MeshStandardMaterial({ color: 0xe11d48, emissive: 0x881337, emissiveIntensity: 0.35, metalness: 0.4, roughness: 0.3 });
+
+      // Main Tyre Carcass (Toroidal sidewall + tread crown)
+      const tyreWidth = curTread === 'mud' ? 0.56 : (curTread === 'allterrain' ? 0.5 : 0.44);
+      const tyre = new THREE.Mesh(new THREE.TorusGeometry(1.18, tyreWidth * 0.72, 24, 56), rubberMat);
+      tyre.scale.set(1, 1, 1.12);
+      spinGroup.add(tyre);
+
+      // Procedural 3D Tread Lugs around circumference!
+      const lugCount = curTread === 'mud' ? 22 : (curTread === 'allterrain' ? 30 : 36);
+      const lugDepth = curTread === 'mud' ? 0.16 : (curTread === 'allterrain' ? 0.1 : 0.045);
+      const lugW = curTread === 'mud' ? 0.2 : (curTread === 'allterrain' ? 0.14 : 0.11);
+      for (let i = 0; i < lugCount; i++) {
+        const a = (i / lugCount) * Math.PI * 2;
+        const rOuter = 1.18 + tyreWidth * 0.68;
+        [-0.24, 0, 0.24].forEach((zOff, row) => {
+          const ang = a + (row === 1 ? Math.PI / lugCount : 0);
+          const lug = new THREE.Mesh(new THREE.BoxGeometry(lugW, lugDepth, 0.22), lugMat);
+          lug.position.set(Math.cos(ang) * rOuter, Math.sin(ang) * rOuter, zOff);
+          lug.rotation.z = ang - Math.PI / 2;
+          spinGroup.add(lug);
+        });
+      }
+
+      // Alloy Rim Barrel + Outer Beadlock Lip
+      const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 0.88, 0.74, 36, 1, true), rimMat);
+      barrel.rotation.x = Math.PI / 2;
+      spinGroup.add(barrel);
+
+      const lip = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.055, 14, 48), rimMat);
+      lip.position.z = 0.36;
+      spinGroup.add(lip);
+
+      // Beadlock bolts around lip
+      const boltMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.9, roughness: 0.2 });
+      for (let b = 0; b < 16; b++) {
+        const a = (b / 16) * Math.PI * 2;
+        const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.05, 8), boltMat);
+        bolt.rotation.x = Math.PI / 2;
+        bolt.position.set(Math.cos(a) * 0.85, Math.sin(a) * 0.85, 0.4);
+        spinGroup.add(bolt);
+      }
+
+      // 6 Split-Spoke Alloy Star Pattern + Center Hub Cap
+      for (let s = 0; s < 6; s++) {
+        const a = (s / 6) * Math.PI * 2;
+        const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.56, 0.09), rimMat);
+        spoke.rotation.z = a;
+        spoke.position.z = 0.2;
+        spinGroup.add(spoke);
+      }
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.26, 0.22, 20), rimMat);
+      hub.rotation.x = Math.PI / 2;
+      hub.position.z = 0.26;
+      const capDot = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.04, 16), new THREE.MeshBasicMaterial({ color: 0x18e0b8 }));
+      capDot.rotation.x = Math.PI / 2;
+      capDot.position.z = 0.38;
+      spinGroup.add(hub, capDot);
+
+      // Ventilated Brake Rotor + Stationary Performance Caliper inside rim
+      const rotor = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.08, 32), rotorMat);
+      rotor.rotation.x = Math.PI / 2;
+      rotor.position.z = -0.02;
+      spinGroup.add(rotor);
+
+      const caliper = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.44, 0.22), caliperMat);
+      caliper.position.set(0.56, 0.2, 0.0);
+      caliper.rotation.z = -0.35;
+      wheelAssembly.add(caliper);
+
+      scene.add(wheelAssembly);
+    }
+
+    function init3D() {
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x080b12);
+        scene.fog = new THREE.FogExp2(0x080b12, 0.042);
+
+        camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(2.4, 2.3, 5.2);
+        camera.lookAt(0, 1.55, 0);
+
+        scene.add(new THREE.AmbientLight(0xdbeafe, 0.9));
+        const key = new THREE.DirectionalLight(0xffedd5, 1.6);
+        key.position.set(5, 7, 5);
+        const rimTeal = new THREE.PointLight(0x18e0b8, 2.4, 18);
+        rimTeal.position.set(-4, 3, -3);
+        const underGold = new THREE.PointLight(0xffb81c, 2.1, 14);
+        underGold.position.set(0, 0.3, 1.5);
+        scene.add(key, rimTeal, underGold);
+
+        // Illuminated 3D FlowTouch Pedestal Stage Base
+        const plinth = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.75, 2.05, 0.36, 48),
+          new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.25, metalness: 0.72 })
+        );
+        plinth.position.y = -0.18;
+        const goldRing = new THREE.Mesh(
+          new THREE.TorusGeometry(1.88, 0.042, 12, 64),
+          new THREE.MeshBasicMaterial({ color: 0xffb81c })
+        );
+        goldRing.rotation.x = Math.PI / 2;
+        goldRing.position.y = 0.02;
+        const tealRing = new THREE.Mesh(
+          new THREE.TorusGeometry(2.35, 0.025, 10, 64),
+          new THREE.MeshBasicMaterial({ color: 0x18e0b8, transparent: true, opacity: 0.55 })
+        );
+        tealRing.rotation.x = Math.PI / 2;
+        tealRing.position.y = -0.34;
+        const floor = new THREE.Mesh(
+          new THREE.CircleGeometry(14, 64),
+          new THREE.MeshStandardMaterial({ color: 0x0b101b, roughness: 0.35, metalness: 0.6 })
+        );
+        floor.rotation.x = -Math.PI / 2;
+        floor.position.y = -0.36;
+        scene.add(plinth, goldRing, tealRing, floor);
+
+        rebuildWheel3D();
+        renderer.render(scene, camera);
+
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        canvas.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+        window.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          yaw -= (e.clientX - lastX) * 0.008;
+          pitch = Math.max(-0.08, Math.min(0.62, pitch + (e.clientY - lastY) * 0.004));
+          lastX = e.clientX;
+          lastY = e.clientY;
+        });
+        window.addEventListener('pointerup', () => { dragging = false; });
+
+        const clock = new THREE.Clock();
+        function animate() {
+          requestAnimationFrame(animate);
+          const dt = Math.min(0.05, clock.getDelta());
+          const t = clock.elapsedTime;
+          if (!dragging) yaw += 0.0035;
+          if (spinGroup) {
+            spinGroup.rotation.z -= dt * (dynoSpin ? 14.0 : 0.75);
+          }
+          if (wheelAssembly) {
+            wheelAssembly.position.y = 1.65 + Math.sin(t * 2) * 0.04;
+          }
+          const dist = window.innerWidth < 600 ? 6.6 : 5.5;
+          camera.position.set(
+            Math.sin(yaw) * Math.cos(pitch) * dist,
+            1.5 + Math.sin(pitch) * dist,
+            Math.cos(yaw) * Math.cos(pitch) * dist
+          );
+          camera.lookAt(0, 1.48, 0);
+          renderer.render(scene, camera);
+        }
+        animate();
+      } catch (_) {}
+    }
+
+    // === UI & 1 Madill St Bay Quote Calculator ===
+    function selectSku(code) {
+      activeCode = code;
+      const s = activeSku();
+      curTread = s.type;
+      curFinish = s.finish;
+      rebuildWheel3D();
+      renderSpotlight();
+      renderCarousel();
+      renderCatList();
+      updateBayCalc();
+      document.getElementById('repPriceInput').value = s.price;
+    }
+
+    function renderSpotlight() {
+      const s = activeSku();
+      document.getElementById('spotSku').textContent = `${s.code} · ${s.badge.toUpperCase()}`;
+      document.getElementById('spotTitle').textContent = `${s.brand} ${s.name}`;
+      document.getElementById('spotSpecs').textContent = `${s.size} · ${s.warranty}`;
+      document.getElementById('spotPrice').textContent = `$${Number(s.price).toFixed(0)} NZD`;
+      document.querySelectorAll('[data-tread]').forEach((b) => b.classList.toggle('active', b.dataset.tread === curTread));
+      document.querySelectorAll('[data-finish]').forEach((b) => b.classList.toggle('teal-on', b.dataset.finish === curFinish));
+    }
+
+    function renderCarousel() {
+      const row = document.getElementById('skuCarousel');
+      row.innerHTML = '';
+      skus.forEach((s) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sku-chip' + (s.code === activeCode ? ' active' : '');
+        b.textContent = `🛞 ${s.brand} ${s.name.split(' ')[0]} · $${s.price}`;
+        b.onclick = () => selectSku(s.code);
+        row.appendChild(b);
+      });
+    }
+
+    function renderCatList() {
+      const wrap = document.getElementById('catListWrap');
+      wrap.innerHTML = '';
+      const filtered = skus.filter((s) => {
+        if (catFilter === 'all') return true;
+        if (catFilter === 'alloy') return s.isAlloy;
+        return s.type === catFilter;
+      });
+      filtered.forEach((s) => {
+        const c = document.createElement('div');
+        c.className = 'sku-card' + (s.code === activeCode ? ' selected' : '');
+        c.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <div>
+              <strong style="font-size:13px;color:#fff;">${s.brand} — ${s.name}</strong>
+              <div style="font-size:11px;color:#98a3b3;margin-top:2px;">${s.code} · ${s.size}</div>
+            </div>
+            <strong style="color:#ffb81c;font-size:13.5px;white-space:nowrap;">$${s.price} NZD</strong>
+          </div>
+          <div style="font-size:11px;color:#18e0b8;margin-top:5px;">${s.specs.join(' · ')}</div>
+        `;
+        c.onclick = () => { selectSku(s.code); openDrawer(null); showToast(`Loaded ${s.brand} ${s.name} in 3D!`); };
+        wrap.appendChild(c);
+      });
+    }
+
+    function updateBayCalc() {
+      const s = activeSku();
+      const qty = Number(document.getElementById('qQty').value);
+      const mode = document.getElementById('qDispatch').value;
+      const sub = s.price * qty;
+      const fitFee = qty >= 4 ? 0 : qty * 35;
+      const freightMap = { bay: 0, zone1: 25, zone2: 45, zone3: 65, crossdock: 35 };
+      const freight = freightMap[mode] || 0;
+      const total = sub + fitFee + freight;
+      const gst = total * 3 / 23;
+
+      document.getElementById('qName').textContent = `${s.brand} ${s.name}`;
+      document.getElementById('qUnit').textContent = `$${Number(s.price).toFixed(2)}`;
+      document.getElementById('qSub').textContent = `$${sub.toFixed(2)}`;
+      document.getElementById('qFit').textContent = fitFee === 0 ? 'FREE (Set of 4 Promo)' : `$${fitFee.toFixed(2)}`;
+      document.getElementById('qFreight').textContent = freight === 0 ? '$0.00 (In-Bay)' : `$${freight.toFixed(2)}`;
+      document.getElementById('qGst').textContent = `$${gst.toFixed(2)}`;
+      document.getElementById('qTotal').textContent = `$${total.toFixed(2)}`;
+      return { s, qty, mode, total };
+    }
+
+    document.getElementById('genDocketBtn').onclick = async () => {
+      const { s, qty, total } = updateBayCalc();
+      const driver = document.getElementById('qDriverName').value.trim() || 'Walk-in Driver';
+      const slot = document.getElementById('qSlot').value;
+      const dispatchLabel = document.getElementById('qDispatch').selectedOptions[0].textContent;
+      const token = 'BTX-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+      const docket = [
+        `🎟️ BOBBY'S TYRES × TYREMAX NZ DOCKET [${token}]`,
+        `👤 Driver: ${driver}`,
+        `🛞 Product: ${s.brand} ${s.name} (${s.code}) × ${qty}`,
+        `📍 Mode: ${dispatchLabel}`,
+        `🕒 Slot: ${slot}`,
+        `💰 Total Quote (inc GST): $${total.toFixed(2)} NZD`,
+        `☎️ Confirm at 1 Madill St, Tuakau · 09 236 8282`
+      ].join('\n');
+      const box = document.getElementById('docketBox');
+      box.style.display = 'block';
+      box.textContent = docket;
+      try {
+        await navigator.clipboard.writeText(docket);
+        showToast(`🎟️ Docket ${token} generated & copied!`);
+      } catch (_) {
+        showToast(`🎟️ Docket ${token} ready below!`);
+      }
+    };
+
+    function openDrawer(which) {
+      document.getElementById('catDrawer').classList.toggle('open', which === 'cat');
+      document.getElementById('bayDrawer').classList.toggle('open', which === 'bay');
+      document.getElementById('pitchDrawer').classList.toggle('open', which === 'pitch');
+    }
+    document.getElementById('openCatBtn').onclick = () => openDrawer('cat');
+    document.getElementById('closeCatBtn').onclick = () => openDrawer(null);
+    document.getElementById('openBayBtn').onclick = () => { updateBayCalc(); openDrawer('bay'); };
+    document.getElementById('bookBayBtn').onclick = () => { updateBayCalc(); openDrawer('bay'); };
+    document.getElementById('closeBayBtn').onclick = () => openDrawer(null);
+    document.getElementById('openPitchBtn').onclick = () => { document.getElementById('repPriceInput').value = activeSku().price; openDrawer('pitch'); };
+    document.getElementById('closePitchBtn').onclick = () => openDrawer(null);
+
+    document.querySelectorAll('[data-tread]').forEach((b) => {
+      b.onclick = () => { curTread = b.dataset.tread; rebuildWheel3D(); renderSpotlight(); };
+    });
+    document.querySelectorAll('[data-finish]').forEach((b) => {
+      b.onclick = () => { curFinish = b.dataset.finish; rebuildWheel3D(); renderSpotlight(); };
+    });
+    document.querySelectorAll('[data-filter]').forEach((b) => {
+      b.onclick = () => {
+        catFilter = b.dataset.filter;
+        document.querySelectorAll('[data-filter]').forEach((x) => x.classList.toggle('active', x === b));
+        renderCatList();
+      };
+    });
+
+    document.getElementById('dynoSpinBtn').onclick = () => {
+      dynoSpin = !dynoSpin;
+      const btn = document.getElementById('dynoSpinBtn');
+      btn.classList.toggle('on', dynoSpin);
+      btn.textContent = dynoSpin ? '🛑 Stop Dyno Spin' : '⚡ Spin Dyno Test';
+      showToast(dynoSpin ? '⚡ Spin Dyno Test running — checking balance!' : 'Dyno stopped');
+    };
+
+    ['qQty', 'qDispatch', 'qSlot'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', updateBayCalc);
+    });
+
+    document.getElementById('repSavePriceBtn').onclick = () => {
+      const val = Number(document.getElementById('repPriceInput').value);
+      if (!val || val < 50) return;
+      const s = activeSku();
+      s.price = val;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(skus)); } catch (_) {}
+      renderSpotlight();
+      renderCarousel();
+      renderCatList();
+      updateBayCalc();
+      showToast(`💾 Updated ${s.code} to $${val} NZD!`);
+    };
+
+    document.getElementById('repShareLinkBtn').onclick = async () => {
+      const encoded = encodeURIComponent(btoa(JSON.stringify(skus)));
+      const url = `${location.origin}${location.pathname}#tmx=${encoded}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast('🔗 Custom Tyremax 3D Catalogue Link copied!');
+      } catch (_) {
+        location.hash = `tmx=${encoded}`;
+        showToast('URL updated — copy address bar to share!');
+      }
+    };
+
+    selectSku(activeCode);
+    init3D();
+  </script>
+  <script type="module" src="../js/super-puff-companion.js"></script>
+</body>
+</html>

@@ -94,6 +94,8 @@ const PHRASES = [
 
 function getPageTip() {
   const p = location.pathname.toLowerCase();
+  if (p.includes('apb-bodyboard')) return 'Welcome to the APB Bodyboard 3D FlowTouch Showroom! Tap any sculpted 3D board, Flip to inspect Quad Vent channels, toggle 🦴 X-Ray Core to see carbon stringers, or open 🧬 Jesa Matcher for biometric sizing!';
+  if (p.includes('tyremax')) return 'Welcome to Tyremax NZ × Bobby’s Tyres 3D FlowTouch Showroom! Drag 360° to inspect 4x4 M/T & A/T tread lugs, swap metallic rim finishes, test ⚡ Spin Dyno, or open 🛠️ Bay Quote for 1 Madill St, Tuakau!';
   if (p.includes('manu-splash')) return 'Welcome to the 3D Manu Bomb Splash Pool! Pick 3m, 6m, or 9m height, hit LAUNCH, tap TUCK in the golden zone for a massive 27/27 plume, and open 📹 Upload Montage to drop your real jump clip into the community montage!';
   if (p.includes('misaki-menu')) return 'Welcome to Ice Plant Aoi 3D FlowTouch Menu Pedestals (足立区青井)! Tap any glowing 3D sundae, shake, soda, or Xmas Pack pedestal to inspect it, build a bilingual order tray, or open 👩‍🍳 Misaki Studio to edit prices & items live!';
   if (p.includes('lotus') || p.includes('audio-suite')) return 'Welcome to Lotus Horizon × Sovereign Audio Production Suite! Tap Beat Lab to jam 432Hz grooves live, or open 7 Instruments to launch Pyro-Drummer 3D, Sequencer, Cathedral Organ, Pianola, Ukulele, Tuner & Album Builder!';
@@ -485,6 +487,8 @@ function mountCompanion() {
           <a class="sp-btn" href="${SITE_ROOT}ice-plant-aoi.html">🌸 Ice Plant Aoi</a>
           <a class="sp-btn gold" href="${SITE_ROOT}hub/misaki-menu.html">🍨 Misaki 3D Menu</a>
           <a class="sp-btn gold" href="${SITE_ROOT}hub/manu-splash-game.html">💦 3D Manu Splash</a>
+          <a class="sp-btn" href="${SITE_ROOT}hub/apb-bodyboard.html">🏄 APB Bodyboards</a>
+          <a class="sp-btn" href="${SITE_ROOT}hub/tyremax-3d.html">🛞 Tyremax 3D</a>
           <a class="sp-btn" href="mailto:${PAYPAL}?subject=Fluid%20Motion%20TV%20Guest%20Concierge">📧 Email Concierge</a>
           <a class="sp-btn" href="${SITE_ROOT}thank-you.html">✨ Delivery Vault</a>
         </div>
@@ -513,6 +517,8 @@ function mountCompanion() {
           <a class="sp-btn" href="${SITE_ROOT}ice-plant-aoi.html">🌸 Ice Plant Aoi</a>
           <a class="sp-btn gold" href="${SITE_ROOT}hub/misaki-menu.html">🍨 Misaki 3D Menu</a>
           <a class="sp-btn gold" href="${SITE_ROOT}hub/manu-splash-game.html">💦 3D Manu Splash</a>
+          <a class="sp-btn" href="${SITE_ROOT}hub/apb-bodyboard.html">🏄 APB Bodyboards</a>
+          <a class="sp-btn" href="${SITE_ROOT}hub/tyremax-3d.html">🛞 Tyremax 3D</a>
           <a class="sp-btn" href="${SITE_ROOT}sovereign-vault.html">🏦 Swiss Vault</a>
           <a class="sp-btn" href="${SITE_ROOT}living-library-3d.html">🏛️ 3D Literature</a>
           <a class="sp-btn" href="${SITE_ROOT}fluid-motion-future-3d.html">📖 Future 3D Book</a>

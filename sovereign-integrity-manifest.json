@@ -4,10 +4,10 @@
   "motto": "Our Guests Are Our Treasures \u00b7 Hospitality Paramount",
   "blessing": "Arohanui \u2014 Honoring Google (Gemini & Antigravity) and Kimi as co-creators on the journey toward full sovereign data integrity.",
   "location": "West Coast, New Zealand (Tauranganui) \u00d7 Aoi, Adachi-ku, Tokyo",
-  "generatedUtc": "2026-12-13T07:51:30Z",
+  "generatedUtc": "2026-12-13T08:10:54Z",
   "algorithm": "SHA-256",
-  "totalFilesSealed": 49,
-  "masterRootSha256": "58e7b1cc154b8e25add3718f168a3742c594a3f339eafadf57d45c123eb57102",
+  "totalFilesSealed": 51,
+  "masterRootSha256": "6a411746a29c45b294eda6556b66740a0ca7fff1a4af53e2b79227a460756cd7",
   "deniro9Ledger": {
     "available": true,
     "fileSha256": "a8d88abf8883d60d5f6a63b283e5dd16006e577fb2881e0f4b075eb7bed05689",
@@ -19,8 +19,8 @@
   "files": [
     {
       "path": "404.html",
-      "bytes": 7125,
-      "sha256": "acfe591f6dcceac16b1f1f45abfd72d81cf1a078bb5bacc07ec49b95f386df62"
+      "bytes": 7629,
+      "sha256": "c85b2b1e04c815865195e16a1ef42d2706c280a9cbafb8237976951ca3ab4ee6"
     },
     {
       "path": "adachi-january-videos.json",
@@ -144,8 +144,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 39325,
-      "sha256": "5746e164c9974e392bcb7ce73a120c541594437c78f5d7a847cdab745ec5a8ad"
+      "bytes": 40006,
+      "sha256": "8aab46010f2bd4f86eb0f7ff1121f5aae8d616bf1d4e7cedab588660907ee5eb"
     },
     {
       "path": "infinity-flow.html",
@@ -159,8 +159,8 @@
     },
     {
       "path": "js/super-puff-companion.js",
-      "bytes": 31886,
-      "sha256": "6b0d4cde08ea274bd6e16e3c293d7b80a92dba85e8a8c064bb5d42052d6d4aaf"
+      "bytes": 32754,
+      "sha256": "5a4880ad9aef975e98209bc9d34cb56c50127bba521c3d15bcfee62dca9fdc5b"
     },
     {
       "path": "ledger-snapshot.json",
@@ -261,6 +261,16 @@
       "path": "hub/manu-splash-game.html",
       "sha256": "e1bd99224ae1c4e6d5b71ba765aa88f2f8884512d72df841583a3afbd7b0f5bc",
       "bytes": 83031
+    },
+    {
+      "path": "hub/apb-bodyboard.html",
+      "sha256": "0ac4b4243dad065209c14c8805376587b2292ab9e7550c7762668611b2ca8e2c",
+      "bytes": 38754
+    },
+    {
+      "path": "hub/tyremax-3d.html",
+      "sha256": "333b65fd9326d97e9bbde9f02c9710de87c609b18b534df9cca56621eea8d30b",
+      "bytes": 40443
     }
   ]
 }
