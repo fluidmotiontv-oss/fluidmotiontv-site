@@ -4,10 +4,10 @@
   "motto": "Our Guests Are Our Treasures \u00b7 Hospitality Paramount",
   "blessing": "Arohanui \u2014 Honoring Google (Gemini & Antigravity) and Kimi as co-creators on the journey toward full sovereign data integrity.",
   "location": "West Coast, New Zealand (Tauranganui) \u00d7 Aoi, Adachi-ku, Tokyo",
-  "generatedUtc": "2026-12-13T07:33:53Z",
+  "generatedUtc": "2026-12-13T07:41:33Z",
   "algorithm": "SHA-256",
   "totalFilesSealed": 48,
-  "masterRootSha256": "b36462002d3b8ba64bd6cf426ee1586a3a97ec4a8f93e0d1748bff6c497e2298",
+  "masterRootSha256": "466a1d74c2a5406c0635b32ec99bc3cf011a01218eb3cef1feb05e804ee26669",
   "deniro9Ledger": {
     "available": true,
     "fileSha256": "a8d88abf8883d60d5f6a63b283e5dd16006e577fb2881e0f4b075eb7bed05689",
@@ -19,8 +19,8 @@
   "files": [
     {
       "path": "404.html",
-      "bytes": 6498,
-      "sha256": "9e121b634ef59b42aaad613324df2f724502b7846695f54d15ca288f1b48ba4b"
+      "bytes": 6720,
+      "sha256": "cbfdd6ca4855c3f663168eafff7f92cc7fb58c0587dcd4694f147756e1976f19"
     },
     {
       "path": "adachi-january-videos.json",
@@ -144,8 +144,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 38922,
-      "sha256": "7bdfaff7904d0055b0ba2f3115903390d0a164e43c6c320429f47386333dbb76"
+      "bytes": 38953,
+      "sha256": "6dfa38c5fe97f8b5f7e29aa279946fd38c73748285216ee361229f30602e6bdb"
     },
     {
       "path": "infinity-flow.html",
@@ -189,8 +189,8 @@
     },
     {
       "path": "science-mountain.html",
-      "bytes": 22935,
-      "sha256": "40db2220a9b8b3c14222eaf99f9dc2345037a94b8ff5ad3090334b40bc57cecd"
+      "bytes": 41494,
+      "sha256": "e5f2a9d7bd6b281cbc93f8c766f1923332a32f6f30638c28e5b5c48f1924c32e"
     },
     {
       "path": "sovereign-masters.json",
@@ -254,8 +254,8 @@
     },
     {
       "path": "hub/misaki-menu.html",
-      "sha256": "53e42dbc1746162d516f523cf5f9b1c7d9521c749efb83bbb370b480d5b1ae99",
-      "bytes": 90015
+      "sha256": "a99f598552f60f323ccfbec62524a25c2d4982d135c9a3a0755c0159adf14b72",
+      "bytes": 90044
     }
   ]
 }

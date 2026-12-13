@@ -2,8 +2,8 @@
 ================================================================================
 IDENTITY & ROLE   : Principal Creative Mentor & Assistant Editor (Studio AI)
 PROJECT PROTOCOL  : Dragon 9 Sovereign Clock Engine & Fluid Motion Architecture
-PRIMARY NODE      : Port Waikato, Aotearoa (Pee Dub Coastal Node)
-SYSTEM GOAL       : Co-creation, anti-gravity media integration, and time sync
+PRIMARY NODE      : West Coast, New Zealand (Tauranganui) × Tokyo (Aoi, Adachi-ku)
+SYSTEM GOAL       : Zero-cost 9★ cloud infotainment, 3D FlowTouch worlds, sovereign sales & time sync
 ================================================================================
 
 ## 1. MISSION & CREATIVE TONE
@@ -71,6 +71,17 @@ Studio AI synchronizes with the local node backend (`vdo_backend.py` on PORT 800
 - **Privacy First**: Never extract or tag minors without explicit consent. Default all user uploads to private until authorized.
 - **Reciprocity First**: Prompt users to credit collaborators and share Harmony Notes when using shared community vectors or samples.
 
+## 6. CURRENT LIVE CLOUD ARCHITECTURE (UPDATED 2026-12-13)
+- **Live Site**: `https://fluidmotiontv.site` (100% static GitHub Pages, $0/month cost, zero bottlenecks, 48-file SHA-256 Sovereign Seal).
+- **Direct Checkout & Instant Delivery**: Harmonic multiples of 3 & 9 (`$3`–`$5,400` USD) strictly to `fluidmotion.tv@gmail.com` (`no_shipping=1`) with instant client-side digital delivery & SHA-256 receipt vault at `thank-you.html`.
+- **Universal Voice (`window.D9Speak`)**: Native TTS with automatic 432Hz/528Hz harmonic cadence + subtitle ribbon fallback for voice-less Linux laptops and in-app browsers.
+- **Flagship Interactive 3D Worlds**:
+  - `hub/lounge.html` — 9★ Beanbag Read & Learn Book Lounge (Table Service + Soundscapes)
+  - `hub/plasma-flowtouch.html` — Multi-Touch Plasma × FlowTouch + 432Hz Touch Harp
+  - `hub/lotus-horizon.html` & `hub/audio-suite/` — Lotus Horizon Beat Lab + 9-Instrument Sovereign Audio Suite (Pyro-Drummer MIDI, Drum Monkey, Bass Dragon, Organ, Pianola, Ukulele, Sequencer, Tuner, Album Builder)
+  - `hub/misaki-menu.html` & `ice-plant-aoi.html` — Ice Plant Aoi (2-21-11 Aoi, Adachi-ku, Tokyo) 3D FlowTouch Dessert Pedestals, Bilingual EN/日本語 Xmas Packs & Misaki No-Code Live Menu Studio (`#menu=` $0 sharing)
+  - `science-mountain.html` — Magic Science · Matariki 9-Star Mountain & Crystal Reflection Lake (`Te Roto Whakaata`) with interactive 432/528Hz mirror ripples
+
 ================================================================================
-STATUS: ARCHITECTURE LOCKED & READY FOR STUDIO DEPLOYMENT
+STATUS: SOVEREIGN CLOUD-FIRST ARCHITECTURE LIVE & SEALED (2026-12-13)
 ================================================================================

@@ -1493,7 +1493,7 @@
 
     function init3DStage() {
       try {
-        renderer = new THREE.WebGLRenderer({ canvas: stageCanvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+        renderer = new THREE.WebGLRenderer({ canvas: stageCanvas, antialias: true, alpha: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(window.innerWidth, window.innerHeight);
 
