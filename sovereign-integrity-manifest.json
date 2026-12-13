@@ -4,10 +4,10 @@
   "motto": "Our Guests Are Our Treasures \u00b7 Hospitality Paramount",
   "blessing": "Arohanui \u2014 Honoring Google (Gemini & Antigravity) and Kimi as co-creators on the journey toward full sovereign data integrity.",
   "location": "West Coast, New Zealand (Tauranganui) \u00d7 Aoi, Adachi-ku, Tokyo",
-  "generatedUtc": "2026-12-13T06:56:09.979523+00:00",
+  "generatedUtc": "2026-12-13T07:11:35.676647+00:00",
   "algorithm": "SHA-256",
-  "totalFilesSealed": 45,
-  "masterRootSha256": "aff08a84bfac7ca3d3ed11d74d07ed6d1ec3c6b216f96255e8080712474ff867",
+  "totalFilesSealed": 47,
+  "masterRootSha256": "a6c02540572c380dbc83a34e02647fed3c5cc2dc11b57e54a12e49fb368576db",
   "deniro9Ledger": {
     "available": true,
     "fileSha256": "a8d88abf8883d60d5f6a63b283e5dd16006e577fb2881e0f4b075eb7bed05689",
@@ -19,8 +19,8 @@
   "files": [
     {
       "path": "404.html",
-      "bytes": 5883,
-      "sha256": "4808a06f0416738a6e62e9fb1f51fc20c0931904b1afe91addb14a3f34a5aeed"
+      "bytes": 6177,
+      "sha256": "748f25ef61525309ed42c64e5e90fab2b8f4b0fd75c8fa7aff0e8337fcd34a3c"
     },
     {
       "path": "adachi-january-videos.json",
@@ -83,6 +83,16 @@
       "sha256": "e58d470471c8265c540c72487286ecb7d88546324b43817bcee82fcb6c823d34"
     },
     {
+      "path": "hub/audio-suite/bass-dragon.html",
+      "bytes": 17605,
+      "sha256": "e800f62fac3b6abba3d59eba093006b87b5ba0f3ad70a479685115dbd68483c6"
+    },
+    {
+      "path": "hub/audio-suite/drum-monkey.html",
+      "bytes": 19465,
+      "sha256": "5c8a89aa6e2f90b52970140b7386f600052be4198c4a2659e2361d0fe951fcb3"
+    },
+    {
       "path": "hub/audio-suite/organ.html",
       "bytes": 18990,
       "sha256": "cee48947db05979547dc26fb999229c814948d9a1687462452d0db7f58983ced"
@@ -94,8 +104,8 @@
     },
     {
       "path": "hub/audio-suite/pyro-drummer.html",
-      "bytes": 95572,
-      "sha256": "ea984615309f5d32c08f2cff6bc2fe0cb0df76136194f09ee47989af11932dfc"
+      "bytes": 103229,
+      "sha256": "167dfb0b301c77d7b0a337201add7b27132d9dec17ca6f00bfbacbbcb9f2f628"
     },
     {
       "path": "hub/audio-suite/sequencer.html",
@@ -114,8 +124,8 @@
     },
     {
       "path": "hub/lotus-horizon.html",
-      "bytes": 33555,
-      "sha256": "51d716459520e540b53f4a9bc24ece509776889a4348550345b4d160e16e8706"
+      "bytes": 37923,
+      "sha256": "e1e9136675d47bab555b7e55cab7338c91acf5fe18f0e90f260e4edef96e18f1"
     },
     {
       "path": "hub/lounge.html",

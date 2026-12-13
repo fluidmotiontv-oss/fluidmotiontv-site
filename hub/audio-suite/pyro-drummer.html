@@ -1569,6 +1569,10 @@
             padMesh.position.y = padMesh.userData.originalY - 0.08;
             padMesh.userData.skinMesh.material.emissiveIntensity = 2.0;
 
+            if (typeof window.__pyroRecordMidiHit === 'function') {
+                window.__pyroRecordMidiHit(padId);
+            }
+
             setTimeout(() => {
                 padMesh.position.y = padMesh.userData.originalY;
                 padMesh.userData.skinMesh.material.emissiveIntensity = padMesh.userData.originalEmissive;
@@ -1758,6 +1762,140 @@
                 triggerPadHit(padId);
             }
         });
+
+        // --- 7B. PYRO-DRUMMER WEB MIDI CONTROLLER & .MID EXPORTER (GM CH.10) ---
+        (function initPyroMidi() {
+            const GM_NOTE = { kick: 36, snare: 38, hat: 42, tomLow: 45, tomHigh: 48, crash: 49 };
+            const NOTE_TO_PAD = {
+                35: 'kick', 36: 'kick',
+                38: 'snare', 39: 'snare', 40: 'snare',
+                42: 'hat', 44: 'hat', 46: 'hat',
+                41: 'tomLow', 43: 'tomLow', 45: 'tomLow',
+                47: 'tomHigh', 48: 'tomHigh', 50: 'tomHigh',
+                49: 'crash', 51: 'crash', 52: 'crash', 55: 'crash', 57: 'crash'
+            };
+            const PAD_ORDER = ['kick', 'snare', 'hat', 'tomLow', 'tomHigh', 'crash'];
+
+            let midiRecording = false;
+            let recStartMs = 0;
+            let midiEvents = [];
+
+            const bar = document.createElement('div');
+            bar.className = 'interactive-panel';
+            bar.style.cssText = 'position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9998;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:7px 12px;border-radius:999px;background:rgba(4,10,24,0.9);border:1px solid rgba(0,229,255,0.45);backdrop-filter:blur(10px);font:700 11.5px system-ui,sans-serif;color:#eef8ff;max-width:95vw;';
+            bar.innerHTML = `
+                <button type="button" id="pmMidiBtn" style="padding:5px 10px;border-radius:999px;border:1px solid #00e5ff;background:rgba(0,229,255,0.16);color:#cffafe;font:800 11px system-ui;cursor:pointer;">🎹 Connect MIDI</button>
+                <button type="button" id="pmRecBtn" style="padding:5px 10px;border-radius:999px;border:1px solid #fb7185;background:rgba(251,113,133,0.18);color:#ffe4e6;font:800 11px system-ui;cursor:pointer;">● Rec MIDI</button>
+                <button type="button" id="pmExpBtn" style="padding:5px 10px;border-radius:999px;border:1px solid #fbbf24;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#08101c;font:800 11px system-ui;cursor:pointer;">⬇ Export .mid (<span id="pmCnt">0</span>)</button>
+                <span id="pmStatus" style="color:#94a3b8;font-size:11px;">GM Ch.10 Ready</span>
+            `;
+            document.body.appendChild(bar);
+
+            window.__pyroRecordMidiHit = (padId) => {
+                if (!midiRecording) return;
+                const tMs = performance.now() - recStartMs;
+                midiEvents.push({ tMs, note: GM_NOTE[padId] || 36, vel: 112 });
+                document.getElementById('pmCnt').textContent = midiEvents.length;
+            };
+
+            document.getElementById('pmMidiBtn').onclick = async () => {
+                const st = document.getElementById('pmStatus');
+                if (!navigator.requestMIDIAccess) {
+                    st.textContent = 'Web MIDI needs Chrome/Edge/Opera (export still works!)';
+                    return;
+                }
+                try {
+                    const access = await navigator.requestMIDIAccess();
+                    let count = 0;
+                    const bind = (input) => {
+                        count++;
+                        input.onmidimessage = (msg) => {
+                            const [status, note, vel] = msg.data;
+                            if ((status & 0xf0) === 0x90 && vel > 0) {
+                                const pad = NOTE_TO_PAD[note] || PAD_ORDER[note % PAD_ORDER.length];
+                                triggerPadHit(pad);
+                            }
+                        };
+                    };
+                    access.inputs.forEach(bind);
+                    access.onstatechange = () => access.inputs.forEach(bind);
+                    st.style.color = '#34d399';
+                    st.textContent = count > 0 ? `✓ ${count} MIDI Device(s) Live!` : 'MIDI Ready — Plug in USB/BT controller';
+                } catch (_) {
+                    st.textContent = 'MIDI permission denied';
+                }
+            };
+
+            document.getElementById('pmRecBtn').onclick = () => {
+                const btn = document.getElementById('pmRecBtn');
+                const st = document.getElementById('pmStatus');
+                midiRecording = !midiRecording;
+                if (midiRecording) {
+                    midiEvents = [];
+                    recStartMs = performance.now();
+                    document.getElementById('pmCnt').textContent = '0';
+                    btn.textContent = '⏹ Stop Rec';
+                    btn.style.background = '#e11d48';
+                    st.style.color = '#fb7185';
+                    st.textContent = 'Recording live hits...';
+                } else {
+                    btn.textContent = '● Rec MIDI';
+                    btn.style.background = 'rgba(251,113,133,0.18)';
+                    st.style.color = '#34d399';
+                    st.textContent = `Recorded ${midiEvents.length} hits — tap Export .mid!`;
+                }
+            };
+
+            function encodeVLQ(v) {
+                let b = [v & 0x7f];
+                while ((v >>= 7) > 0) b.unshift((v & 0x7f) | 0x80);
+                return b;
+            }
+
+            document.getElementById('pmExpBtn').onclick = () => {
+                const bpmEl = document.getElementById('slider-bpm');
+                const bpm = bpmEl ? (parseInt(bpmEl.value, 10) || 120) : 120;
+                const tpq = 480;
+                const events = midiEvents.length > 0 ? midiEvents : [
+                    { tMs: 0, note: 36, vel: 118 }, { tMs: 250, note: 42, vel: 90 },
+                    { tMs: 500, note: 38, vel: 115 }, { tMs: 750, note: 42, vel: 90 },
+                    { tMs: 1000, note: 36, vel: 118 }, { tMs: 1250, note: 48, vel: 105 },
+                    { tMs: 1500, note: 38, vel: 115 }, { tMs: 1750, note: 49, vel: 110 }
+                ];
+                const raw = [];
+                events.forEach((ev) => {
+                    const tick = Math.max(0, Math.round((ev.tMs / 1000) * (bpm / 60) * tpq));
+                    raw.push({ tick, bytes: [0x99, ev.note & 0x7f, ev.vel & 0x7f] });
+                    raw.push({ tick: tick + 120, bytes: [0x89, ev.note & 0x7f, 0x00] });
+                });
+                raw.sort((a, b) => a.tick - b.tick);
+
+                const mpq = Math.round(60000000 / bpm);
+                const trk = [
+                    0x00, 0xff, 0x51, 0x03, (mpq >> 16) & 0xff, (mpq >> 8) & 0xff, mpq & 0xff
+                ];
+                let prev = 0;
+                raw.forEach((r) => {
+                    trk.push(...encodeVLQ(Math.max(0, r.tick - prev)), ...r.bytes);
+                    prev = r.tick;
+                });
+                trk.push(0x00, 0xff, 0x2f, 0x00);
+
+                const hdr = [
+                    0x4d, 0x54, 0x68, 0x64, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x01,
+                    (tpq >> 8) & 0xff, tpq & 0xff,
+                    0x4d, 0x54, 0x72, 0x6b,
+                    (trk.length >> 24) & 0xff, (trk.length >> 16) & 0xff, (trk.length >> 8) & 0xff, trk.length & 0xff
+                ];
+                const blob = new Blob([new Uint8Array([...hdr, ...trk])], { type: 'audio/midi' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `PyroDrummer-Dragon9-${bpm}bpm.mid`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+                document.getElementById('pmStatus').textContent = `✓ Exported .mid (${bpm} BPM, GM Ch.10)`;
+            };
+        })();
 
 
         // --- 8. UI SLIDERS & SIDEBAR LOGIC ---

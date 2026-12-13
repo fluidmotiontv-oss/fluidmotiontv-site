@@ -185,7 +185,8 @@
 
   <div class="top-bar">
     <button type="button" class="pill gold" id="openConsoleBtn">🎛️<span class="hide-xs"> Beat Lab</span></button>
-    <button type="button" class="pill" id="openRackBtn">🎹<span class="hide-xs"> 7 Instruments</span></button>
+    <button type="button" class="pill" id="openRackBtn">🎹<span class="hide-xs"> 9 Instruments</span></button>
+    <button type="button" class="pill active" id="artPlasmaBtn" title="Toggle Lotus Art + Plasma Arcs">⚡<span class="hide-xs"> Art+Plasma</span></button>
     <button type="button" class="pill" id="quickPlayBtn" title="Start / Stop Lotus Groove">▶</button>
     <a class="pill" href="../index.html" title="Back to 3D Home">🏠</a>
   </div>
@@ -193,15 +194,17 @@
   <!-- Swipeable Bottom Instrument & Portal Dock -->
   <nav class="dock" aria-label="Audio Production Suite Instruments">
     <div class="dock-scroll">
-      <a class="pill gold" href="./audio-suite/pyro-drummer.html">🥁 Pyro-Drummer 3D</a>
+      <a class="pill gold" href="./audio-suite/pyro-drummer.html">🥁 Pyro-Drummer MIDI</a>
+      <a class="pill gold" href="./audio-suite/drum-monkey.html">🐒 Drum Monkey</a>
+      <a class="pill gold" href="./audio-suite/bass-dragon.html">🐉 Bass Dragon</a>
       <a class="pill" href="./audio-suite/sequencer.html">🎛️ Sequencer</a>
-      <a class="pill" href="./audio-suite/organ.html">🎹 Cathedral Organ</a>
+      <a class="pill" href="./audio-suite/organ.html">🎹 Organ</a>
       <a class="pill" href="./audio-suite/pianola.html">🎼 Pianola</a>
       <a class="pill" href="./audio-suite/ukulele.html">🎸 Ukulele</a>
-      <a class="pill" href="./audio-suite/tuner.html">🎚️ 432Hz Tuner</a>
+      <a class="pill" href="./audio-suite/tuner.html">🎚️ Tuner</a>
       <a class="pill" href="./audio-suite/album-builder.html">💿 Album Builder</a>
       <a class="pill" href="./plasma-flowtouch.html">⚡ Plasma × FlowTouch</a>
-      <a class="pill" href="./lounge.html">🛋️ 9★ Beanbag Lounge</a>
+      <a class="pill" href="./lounge.html">🛋️ 9★ Lounge</a>
     </div>
   </nav>
 
@@ -221,6 +224,7 @@
     <h3>16-Step Sovereign Groove Sequencer</h3>
     <div class="seq-controls">
       <button type="button" class="sbtn gold" id="seqPlayBtn">▶ Play Groove</button>
+      <button type="button" class="sbtn" id="seqMidiBtn">⬇ .mid</button>
       <button type="button" class="sbtn" id="seqClearBtn">Clear</button>
       <span style="font-size:11px;color:#cbd5e1;font-weight:700;margin-left:auto;">BPM: <strong id="bpmVal" style="color:#fbbf24;">108</strong></span>
       <input type="range" id="bpmSlider" min="72" max="144" value="108" style="width:96px;accent-color:#fbbf24;" />
@@ -248,16 +252,24 @@
   <aside class="drawer right" id="rackDrawer" aria-label="Sovereign Audio Production Suite Rack">
     <div class="drawer-head">
       <div>
-        <h2>🎹 SOVEREIGN AUDIO SUITE (7 APPS)</h2>
-        <div style="font-size:11px;color:#a7f3d0;">100% Browser-Native · Zero Tracking · $0 Cost</div>
+        <h2>🎹 SOVEREIGN AUDIO SUITE (9 APPS)</h2>
+        <div style="font-size:11px;color:#a7f3d0;">Web MIDI + .mid Export · 432Hz/528Hz · Zero Tracking</div>
       </div>
       <button type="button" class="pill" id="closeRackBtn">✕</button>
     </div>
 
     <div class="rack-grid">
-      <a class="rack-card" href="./audio-suite/pyro-drummer.html">
-        <div><div class="rack-title">🥁 Pyro-Drummer 3D</div><div class="rack-desc">3D drum synthesizer with real-time pyrotechnic bursts &amp; kits.</div></div>
-        <div class="rack-tag">Launch Studio →</div>
+      <a class="rack-card" href="./audio-suite/pyro-drummer.html" style="border-color:rgba(251,191,36,0.55);">
+        <div><div class="rack-title">🥁 Pyro-Drummer MIDI</div><div class="rack-desc">3D drum synth, fireworks, USB MIDI controller &amp; GM .mid export.</div></div>
+        <div class="rack-tag" style="color:#fbbf24;">Launch MIDI Drums →</div>
+      </a>
+      <a class="rack-card" href="./audio-suite/drum-monkey.html" style="border-color:rgba(251,191,36,0.55);">
+        <div><div class="rack-title">🐒 Drum Monkey</div><div class="rack-desc">12 algorithmic genre generators, 8 voices, saturator, swing &amp; .mid export.</div></div>
+        <div class="rack-tag" style="color:#fbbf24;">Generate Loops →</div>
+      </a>
+      <a class="rack-card" href="./audio-suite/bass-dragon.html" style="border-color:rgba(52,211,153,0.55);">
+        <div><div class="rack-title">🐉 Bass Dragon</div><div class="rack-desc">432Hz/108Hz Sub-Bass, LFO wobble, drive, MIDI keyboard &amp; .mid export.</div></div>
+        <div class="rack-tag" style="color:#34d399;">Launch Sub-Bass →</div>
       </a>
       <a class="rack-card" href="./audio-suite/sequencer.html">
         <div><div class="rack-title">🎛️ Sovereign Sequencer</div><div class="rack-desc">Full step sequencer &amp; harmonic beat workstation.</div></div>
@@ -518,6 +530,28 @@
       ['k', 's', 'h', 'b'].forEach((tr) => { grid[tr] = new Array(16).fill(0); });
       renderSeq();
     };
+    document.getElementById('seqMidiBtn').onclick = () => {
+      const tpq = 480, stT = tpq / 4, mpq = Math.round(60000000 / bpm);
+      const vlq = (v) => { let b = [v & 0x7f]; while ((v >>= 7) > 0) b.unshift((v & 0x7f) | 0x80); return b; };
+      const notes = { k: 36, s: 38, h: 42, b: 35 };
+      const evs = [];
+      for (let bar = 0; bar < 2; bar++) {
+        for (let i = 0; i < 16; i++) {
+          const tk = (bar * 16 + i) * stT;
+          ['k', 's', 'h', 'b'].forEach((tr) => {
+            if (grid[tr][i]) { evs.push({ tk, bytes: [0x99, notes[tr], 112] }); evs.push({ tk: tk + 80, bytes: [0x89, notes[tr], 0] }); }
+          });
+        }
+      }
+      evs.sort((a, b) => a.tk - b.tk);
+      const trk = [0x00, 0xff, 0x51, 0x03, (mpq >> 16) & 0xff, (mpq >> 8) & 0xff, mpq & 0xff];
+      let prev = 0;
+      evs.forEach((e) => { trk.push(...vlq(Math.max(0, e.tk - prev)), ...e.bytes); prev = e.tk; });
+      trk.push(0x00, 0xff, 0x2f, 0x00);
+      const hdr = [0x4d,0x54,0x68,0x64,0,0,0,6,0,0,0,1,(tpq>>8)&255,tpq&255,0x4d,0x54,0x72,0x6b,(trk.length>>24)&255,(trk.length>>16)&255,(trk.length>>8)&255,trk.length&255];
+      const blob = new Blob([new Uint8Array([...hdr, ...trk])], { type: 'audio/midi' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `LotusHorizon-432Hz-${bpm}bpm.mid`; a.click();
+    };
     document.getElementById('bpmSlider').oninput = (e) => {
       bpm = parseInt(e.target.value, 10);
       document.getElementById('bpmVal').textContent = bpm;
@@ -557,6 +591,22 @@
       PADS[7].fn(); // Lotus 3-6-9 harmonic chord bloom on tap!
     });
 
+    let artPlasmaOn = true;
+    const lotusArtImg = new Image();
+    lotusArtImg.src = './art/lotus-core-stage.png';
+    document.getElementById('artPlasmaBtn').onclick = (e) => {
+      artPlasmaOn = !artPlasmaOn;
+      e.currentTarget.classList.toggle('active', artPlasmaOn);
+    };
+
+    function drawLotusPlasmaArc(x1, y1, x2, y2, depth, disp) {
+      if (depth <= 0) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); return; }
+      const mx = (x1 + x2) * 0.5 + (Math.random() - 0.5) * disp;
+      const my = (y1 + y2) * 0.5 + (Math.random() - 0.5) * disp;
+      drawLotusPlasmaArc(x1, y1, mx, my, depth - 1, disp * 0.55);
+      drawLotusPlasmaArc(mx, my, x2, y2, depth - 1, disp * 0.55);
+    }
+
     let t = 0;
     function drawLotus() {
       requestAnimationFrame(drawLotus);
@@ -580,6 +630,17 @@
       sky.addColorStop(1, '#020712');
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, W, H);
+
+      // Subtle Lotus Core Art Stage Blend when Art+Plasma mode is ON
+      if (artPlasmaOn && lotusArtImg.complete && lotusArtImg.naturalWidth > 0) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        ctx.globalAlpha = 0.24 + energy * 0.16;
+        const aw = Math.min(W * 0.85, 680);
+        const ah = aw * (lotusArtImg.naturalHeight / lotusArtImg.naturalWidth);
+        ctx.drawImage(lotusArtImg, cx - aw / 2, cy - ah / 2, aw, ah);
+        ctx.restore();
+      }
 
       const horY = H * 0.65;
       // Glowing Horizon Sun / Moon Aura
@@ -652,6 +713,20 @@
           ctx.restore();
         }
       });
+
+      // Live Plasma Filaments radiating from the Lotus Core when Art+Plasma mode is ON
+      if (artPlasmaOn) {
+        ctx.save();
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 9; i++) {
+          const a = (i / 9) * Math.PI * 2 + t * 0.4;
+          const reach = baseR * (1.28 + energy * 0.28);
+          ctx.strokeStyle = i % 2 === 0 ? 'rgba(0, 240, 255, 0.55)' : 'rgba(244, 114, 182, 0.52)';
+          ctx.lineWidth = 1.6;
+          drawLotusPlasmaArc(0, 0, Math.cos(a) * reach, Math.sin(a) * reach, 3, 24 + energy * 18);
+        }
+        ctx.restore();
+      }
 
       // Radiant Lotus Core Jewel
       const jewel = ctx.createRadialGradient(0, 0, 2, 0, 0, baseR * 0.26);

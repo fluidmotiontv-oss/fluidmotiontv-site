@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>🐉 Bass Dragon — 432Hz Sub-Bass &amp; Wobble Synth | Fluid Motion TV</title>
+  <meta name="description" content="Bass Dragon — 432Hz/108Hz Sovereign Sub-Bass, LFO Wobble, Saturator, Web MIDI & .mid Exporter from West Coast, New Zealand (Tauranganui)." />
+  <style>
+    :root { --bg:#03060f; --panel:rgba(8,14,30,0.9); --cyan:#00f0ff; --gold:#fbbf24; --emerald:#34d399; --rose:#fb7185; --text:#f1f5f9; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,sans-serif; min-height:100vh; overflow-x:hidden; padding:14px; }
+    .wrap { max-width:1040px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid rgba(52,211,153,0.28); padding-bottom:10px; }
+    h1 { font-size:clamp(18px,4vw,24px); color:var(--emerald); letter-spacing:0.04em; }
+    .sub { font-size:12px; color:var(--muted); }
+    .nav { display:flex; flex-wrap:wrap; gap:6px; }
+    .pill { display:inline-flex; align-items:center; gap:5px; padding:6px 11px; border-radius:999px; background:rgba(15,23,42,0.85); border:1px solid rgba(56,189,248,0.4); color:var(--text); text-decoration:none; font-size:12px; font-weight:800; cursor:pointer; font-family:inherit; }
+    .pill.gold { background:linear-gradient(135deg,#f59e0b,#fbbf24); color:#08101c; border-color:#fde68a; }
+    .pill.active { background:rgba(52,211,153,0.25); border-color:var(--emerald); color:#d1fae5; }
+    #scope { width:100%; height:190px; border-radius:16px; border:1px solid rgba(52,211,153,0.35); background:#02050c; display:block; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:12px; }
+    .card { background:var(--panel); border:1px solid rgba(56,189,248,0.25); border-radius:16px; padding:14px; }
+    .card h2 { font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color:var(--gold); margin-bottom:10px; }
+    .presets { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+    .pbtn { padding:9px 8px; border-radius:10px; border:1px solid rgba(52,211,153,0.32); background:rgba(15,23,42,0.8); color:#e2e8f0; font-size:12px; font-weight:800; cursor:pointer; font-family:inherit; text-align:left; }
+    .pbtn.active { background:rgba(52,211,153,0.24); border-color:var(--emerald); color:#fff; }
+    .row { margin-bottom:9px; }
+    .row label { display:flex; justify-content:space-between; font-size:11.5px; color:#cbd5e1; margin-bottom:4px; font-weight:700; }
+    .row strong { color:var(--cyan); }
+    input[type="range"] { width:100%; accent-color:var(--emerald); }
+    .keys { display:grid; grid-template-columns:repeat(6,1fr); gap:7px; }
+    @media (min-width:720px) { .keys { grid-template-columns:repeat(12,1fr); } }
+    .key { padding:22px 4px 12px; border-radius:12px; border:1.5px solid rgba(52,211,153,0.45); background:linear-gradient(180deg,#0c1b2e,#07101f); color:#f8fafc; font-weight:900; font-size:13px; cursor:pointer; text-align:center; touch-action:none; font-family:inherit; }
+    .key span { display:block; font-size:9.5px; color:var(--muted); margin-top:4px; font-weight:600; }
+    .key.sharp { background:linear-gradient(180deg,#1a1030,#090612); border-color:rgba(244,114,182,0.45); }
+    .key.down { background:linear-gradient(180deg,#10b981,#047857); border-color:#fff; color:#04120c; transform:scale(0.96); box-shadow:0 0 22px rgba(52,211,153,0.65); }
+    .midi-bar { display:flex; flex-wrap:wrap; gap:7px; align-items:center; justify-content:space-between; background:var(--panel); border:1px solid rgba(251,191,36,0.35); border-radius:14px; padding:10px 14px; font-size:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>🐉 BASS DRAGON — 432Hz SOVEREIGN SUB-BASS SYNTH</h1>
+        <div class="sub">West Coast, New Zealand (Tauranganui) · 108Hz / 432Hz Tuned · Web MIDI + .mid Export · Zero Tracking</div>
+      </div>
+      <div class="nav">
+        <a class="pill gold" href="../lotus-horizon.html">🪷 Lotus Horizon</a>
+        <a class="pill" href="./drum-monkey.html">🐒 Drum Monkey</a>
+        <a class="pill" href="./pyro-drummer.html">🥁 Pyro-Drummer</a>
+        <a class="pill" href="../plasma-flowtouch.html">⚡ Plasma</a>
+      </div>
+    </header>
+
+    <canvas id="scope" width="1000" height="190"></canvas>
+
+    <div class="midi-bar">
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+        <button type="button" class="pill" id="midiConnectBtn">🎹 Connect MIDI Keyboard</button>
+        <button type="button" class="pill" id="riffPlayBtn">▶ Play Bassline Loop</button>
+        <button type="button" class="pill gold" id="midiExportBtn">⬇ Export Bass .mid</button>
+      </div>
+      <span id="midiStatus" style="color:var(--emerald);font-weight:700;">432Hz Tuning Active · Keys A–L or Touch Pads</span>
+    </div>
+
+    <section class="card">
+      <h2>🎹 12-Note 432Hz Sub-Bass Keyboard (Octave C1–B1 · Touch / Mouse / Keyboard A W S E D F T G Y H U J)</h2>
+      <div class="keys" id="keyGrid"></div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>🐉 Bass Dragon Sound Presets</h2>
+        <div class="presets">
+          <button type="button" class="pbtn active" data-preset="sub808">🔥 Dragon 808 Sub<br><span style="font-size:10px;color:#94a3b8;">Deep 432Hz sine punch</span></button>
+          <button type="button" class="pbtn" data-preset="dub">🌊 West Coast Dub<br><span style="font-size:10px;color:#94a3b8;">Warm lowpass skank</span></button>
+          <button type="button" class="pbtn" data-preset="wobble">⚡ Cyber Wobble<br><span style="font-size:10px;color:#94a3b8;">Aggressive LFO grit</span></button>
+          <button type="button" class="pbtn" data-preset="gfunk">👑 G-Funk Glide<br><span style="font-size:10px;color:#94a3b8;">Silky portamento lead</span></button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>🎛️ Filter, Wobble LFO &amp; Dragon Grit</h2>
+        <div class="row"><label><span>Filter Cutoff</span><strong id="vCut">480 Hz</strong></label><input type="range" id="slCut" min="90" max="2800" value="480" /></div>
+        <div class="row"><label><span>Wobble LFO Rate</span><strong id="vLfo">2.5 Hz</strong></label><input type="range" id="slLfo" min="0" max="14" step="0.5" value="2.5" /></div>
+        <div class="row"><label><span>Wobble Depth</span><strong id="vDepth">180</strong></label><input type="range" id="slDepth" min="0" max="1400" value="180" /></div>
+        <div class="row"><label><span>Dragon Saturator Drive</span><strong id="vDrive">35%</strong></label><input type="range" id="slDrive" min="0" max="100" value="35" /></div>
+      </section>
+
+      <section class="card">
+        <h2>📚 Own the 432Hz Audio &amp; Book Editions</h2>
+        <p style="font-size:12px;color:#cbd5e1;line-height:1.5;margin-bottom:10px;">Unlock the full Sacred Geometry &amp; 432Hz Audio Creator Pack, Dr. Agonine digital books, and DRM-free studio masters.</p>
+        <a class="pill gold" style="display:block;text-align:center;padding:10px;" target="_blank" rel="noopener noreferrer" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv%40gmail.com&item_name=Sacred+Geometry+%26+Audio+Creator+Pack+%28%2427+USD%29&amount=27&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=https%3A%2F%2Ffluidmotiontv.site%2Fthank-you.html%3Fitem%3DSacred%2520Geometry%2520%2526%2520Audio%2520Creator%2520Pack%26amt%3D27&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2Fhub%2Faudio-suite%2Fbass-dragon.html">🎵 Audio Creator Pack — $27 USD (+243 D9)</a>
+        <a class="pill" style="display:block;text-align:center;padding:9px;margin-top:7px;" href="../lounge.html">🛋️ Relax in 9★ Beanbag Book Lounge</a>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // 432Hz Exact Midi Note Frequency: f = 432 * 2^((n - 69)/12)
+    function midiTo432(n) { return 432 * Math.pow(2, (n - 69) / 12); }
+
+    const NOTES = [
+      { n: 36, lbl: 'C1', k: 'a' }, { n: 37, lbl: 'C#', k: 'w', sharp: true },
+      { n: 38, lbl: 'D1', k: 's' }, { n: 39, lbl: 'D#', k: 'e', sharp: true },
+      { n: 40, lbl: 'E1', k: 'd' }, { n: 41, lbl: 'F1', k: 'f' },
+      { n: 42, lbl: 'F#', k: 't', sharp: true }, { n: 43, lbl: 'G1', k: 'g' },
+      { n: 44, lbl: 'G#', k: 'y', sharp: true }, { n: 45, lbl: 'A1', k: 'h' },
+      { n: 46, lbl: 'A#', k: 'u', sharp: true }, { n: 47, lbl: 'B1', k: 'j' }
+    ];
+
+    const PRESETS = {
+      sub808: { cut: 360, lfo: 0, depth: 0, drive: 25, osc2: 'triangle', oct: 0, decay: 0.9 },
+      dub:    { cut: 280, lfo: 1.5, depth: 120, drive: 18, osc2: 'sine', oct: 0, decay: 0.7 },
+      wobble: { cut: 620, lfo: 6.0, depth: 820, drive: 78, osc2: 'sawtooth', oct: 0, decay: 0.85 },
+      gfunk:  { cut: 1650, lfo: 4.5, depth: 110, drive: 30, osc2: 'sawtooth', oct: 24, decay: 0.6 }
+    };
+
+    const st = { cut: 480, lfo: 2.5, depth: 180, drive: 35, osc2: 'triangle', oct: 0, decay: 0.85 };
+    let ctx = null, analyser = null, wave = null;
+    const recorded = [];
+    let riffTimer = null;
+
+    function getCtx() {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        ctx = new AC();
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 512;
+        wave = new Uint8Array(analyser.frequencyBinCount);
+        analyser.connect(ctx.destination);
+      }
+      if (ctx.state === 'suspended') ctx.resume();
+      return ctx;
+    }
+
+    function makeDistortionCurve(amount) {
+      const k = amount * 2.2, n = 44100, curve = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        const x = (i * 2) / n - 1;
+        curve[i] = ((3 + k) * x * 20 * (Math.PI / 180)) / (Math.PI + k * Math.abs(x));
+      }
+      return curve;
+    }
+
+    function playBass(midiNote, vel = 110) {
+      const c = getCtx(), now = c.currentTime;
+      const freq = midiTo432(midiNote + st.oct);
+      const o1 = c.createOscillator(), o2 = c.createOscillator();
+      o1.type = 'sine'; o1.frequency.setValueAtTime(freq, now);
+      o2.type = st.osc2; o2.frequency.setValueAtTime(freq * 1.004, now);
+
+      const filt = c.createBiquadFilter();
+      filt.type = 'lowpass'; filt.Q.value = 4.2;
+      filt.frequency.setValueAtTime(st.cut, now);
+
+      if (st.lfo > 0 && st.depth > 0) {
+        const lfo = c.createOscillator(), lg = c.createGain();
+        lfo.frequency.value = st.lfo;
+        lg.gain.value = st.depth;
+        lfo.connect(lg); lg.connect(filt.frequency);
+        lfo.start(now); lfo.stop(now + st.decay + 0.1);
+      }
+
+      const shaper = c.createWaveShaper();
+      shaper.curve = makeDistortionCurve(st.drive);
+
+      const g = c.createGain();
+      const peak = Math.min(0.45, (vel / 127) * 0.42);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.exponentialRampToValueAtTime(peak, now + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + st.decay);
+
+      o1.connect(filt); o2.connect(filt);
+      filt.connect(shaper); shaper.connect(g); g.connect(analyser);
+      o1.start(now); o2.start(now);
+      o1.stop(now + st.decay + 0.05); o2.stop(now + st.decay + 0.05);
+
+      recorded.push({ note: midiNote + st.oct, t: performance.now() });
+      if (recorded.length > 64) recorded.shift();
+    }
+
+    // Build 12-Key Bass Keyboard
+    const keyGrid = document.getElementById('keyGrid');
+    const keyEls = {};
+    NOTES.forEach((nt) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'key' + (nt.sharp ? ' sharp' : '');
+      b.innerHTML = `${nt.lbl}<span>${Math.round(midiTo432(nt.n))}Hz [${nt.k.toUpperCase()}]</span>`;
+      const hit = () => {
+        playBass(nt.n);
+        b.classList.add('down');
+        setTimeout(() => b.classList.remove('down'), 180);
+      };
+      b.addEventListener('pointerdown', hit);
+      keyGrid.appendChild(b);
+      keyEls[nt.k] = hit;
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.repeat || e.target.tagName === 'INPUT') return;
+      const fn = keyEls[e.key.toLowerCase()];
+      if (fn) fn();
+    });
+
+    // Presets & Sliders
+    document.querySelectorAll('[data-preset]').forEach((btn) => {
+      btn.onclick = () => {
+        const p = PRESETS[btn.dataset.preset];
+        Object.assign(st, p);
+        document.getElementById('slCut').value = st.cut; document.getElementById('vCut').textContent = st.cut + ' Hz';
+        document.getElementById('slLfo').value = st.lfo; document.getElementById('vLfo').textContent = st.lfo + ' Hz';
+        document.getElementById('slDepth').value = st.depth; document.getElementById('vDepth').textContent = st.depth;
+        document.getElementById('slDrive').value = st.drive; document.getElementById('vDrive').textContent = st.drive + '%';
+        document.querySelectorAll('[data-preset]').forEach((x) => x.classList.toggle('active', x === btn));
+        playBass(36);
+      };
+    });
+    document.getElementById('slCut').oninput = (e) => { st.cut = +e.target.value; document.getElementById('vCut').textContent = st.cut + ' Hz'; };
+    document.getElementById('slLfo').oninput = (e) => { st.lfo = +e.target.value; document.getElementById('vLfo').textContent = st.lfo + ' Hz'; };
+    document.getElementById('slDepth').oninput = (e) => { st.depth = +e.target.value; document.getElementById('vDepth').textContent = st.depth; };
+    document.getElementById('slDrive').oninput = (e) => { st.drive = +e.target.value; document.getElementById('vDrive').textContent = st.drive + '%'; };
+
+    // Demo Bassline Riff Loop
+    const RIFF = [36, 36, 39, 41, 43, 39, 38, 36];
+    let ri = 0;
+    document.getElementById('riffPlayBtn').onclick = (e) => {
+      if (riffTimer) {
+        clearInterval(riffTimer); riffTimer = null;
+        e.currentTarget.textContent = '▶ Play Bassline Loop';
+        e.currentTarget.classList.remove('active');
+      } else {
+        ri = 0; playBass(RIFF[0]);
+        riffTimer = setInterval(() => { ri = (ri + 1) % RIFF.length; playBass(RIFF[ri]); }, 340);
+        e.currentTarget.textContent = '⏹ Stop Loop';
+        e.currentTarget.classList.add('active');
+      }
+    };
+
+    // Web MIDI Keyboard Input
+    document.getElementById('midiConnectBtn').onclick = async () => {
+      const mEl = document.getElementById('midiStatus');
+      if (!navigator.requestMIDIAccess) { mEl.textContent = 'Use Chrome/Edge for USB MIDI (Export .mid works everywhere!)'; return; }
+      try {
+        const acc = await navigator.requestMIDIAccess();
+        let cnt = 0;
+        acc.inputs.forEach((inp) => {
+          cnt++;
+          inp.onmidimessage = (m) => { if ((m.data[0] & 0xf0) === 0x90 && m.data[2] > 0) playBass(m.data[1], m.data[2]); };
+        });
+        mEl.textContent = cnt ? `✓ ${cnt} MIDI Keyboard Connected (432Hz Tuned!)` : 'MIDI Ready — Plug in USB/BT controller';
+      } catch (_) { mEl.textContent = 'MIDI permission denied'; }
+    };
+
+    // Export .mid Bassline
+    document.getElementById('midiExportBtn').onclick = () => {
+      const tpq = 480, bpm = 108, mpq = Math.round(60000000 / bpm);
+      const vlq = (v) => { let b = [v & 0x7f]; while ((v >>= 7) > 0) b.unshift((v & 0x7f) | 0x80); return b; };
+      const notes = recorded.length >= 2 ? recorded.map((r, i) => ({ note: r.note, step: i })) : RIFF.map((n, i) => ({ note: n, step: i }));
+      const trk = [0x00, 0xff, 0x51, 0x03, (mpq >> 16) & 0xff, (mpq >> 8) & 0xff, mpq & 0xff];
+      notes.forEach((n) => {
+        trk.push(...vlq(0), 0x90, n.note & 0x7f, 112);
+        trk.push(...vlq(240), 0x80, n.note & 0x7f, 0);
+      });
+      trk.push(0x00, 0xff, 0x2f, 0x00);
+      const hdr = [0x4d,0x54,0x68,0x64,0,0,0,6,0,0,0,1,(tpq>>8)&255,tpq&255,0x4d,0x54,0x72,0x6b,(trk.length>>24)&255,(trk.length>>16)&255,(trk.length>>8)&255,trk.length&255];
+      const blob = new Blob([new Uint8Array([...hdr, ...trk])], { type: 'audio/midi' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'BassDragon-432Hz-Line.mid'; a.click();
+    };
+
+    // Oscilloscope Canvas (renders frame 0!)
+    const sc = document.getElementById('scope'), sctx = sc.getContext('2d');
+    let phase = 0;
+    function drawScope() {
+      requestAnimationFrame(drawScope);
+      phase += 0.04;
+      sctx.fillStyle = 'rgba(2, 5, 12, 0.25)';
+      sctx.fillRect(0, 0, sc.width, sc.height);
+      sctx.strokeStyle = '#34d399';
+      sctx.lineWidth = 2.5;
+      sctx.shadowColor = '#00f0ff';
+      sctx.shadowBlur = 12;
+      sctx.beginPath();
+      if (analyser && wave) {
+        analyser.getByteTimeDomainData(wave);
+        for (let i = 0; i < wave.length; i++) {
+          const x = (i / (wave.length - 1)) * sc.width;
+          const y = (wave[i] / 255) * sc.height;
+          if (i === 0) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+        }
+      } else {
+        for (let x = 0; x <= sc.width; x += 6) {
+          const y = sc.height / 2 + Math.sin(x * 0.02 + phase) * 24 * Math.sin(x / sc.width * Math.PI);
+          if (x === 0) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+        }
+      }
+      sctx.stroke();
+      sctx.shadowBlur = 0;
+    }
+    drawScope();
+  </script>
+  <script type="module" src="../../js/super-puff-companion.js"></script>
+</body>
+</html>
