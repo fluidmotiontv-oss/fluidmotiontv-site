@@ -4,10 +4,10 @@
   "motto": "Our Guests Are Our Treasures \u00b7 Hospitality Paramount",
   "blessing": "Arohanui \u2014 Honoring Google (Gemini & Antigravity) and Kimi as co-creators on the journey toward full sovereign data integrity.",
   "location": "West Coast, New Zealand (Tauranganui) \u00d7 Aoi, Adachi-ku, Tokyo",
-  "generatedUtc": "2026-12-13T07:11:35.676647+00:00",
+  "generatedUtc": "2026-12-13T07:33:53Z",
   "algorithm": "SHA-256",
-  "totalFilesSealed": 47,
-  "masterRootSha256": "a6c02540572c380dbc83a34e02647fed3c5cc2dc11b57e54a12e49fb368576db",
+  "totalFilesSealed": 48,
+  "masterRootSha256": "b36462002d3b8ba64bd6cf426ee1586a3a97ec4a8f93e0d1748bff6c497e2298",
   "deniro9Ledger": {
     "available": true,
     "fileSha256": "a8d88abf8883d60d5f6a63b283e5dd16006e577fb2881e0f4b075eb7bed05689",
@@ -19,8 +19,8 @@
   "files": [
     {
       "path": "404.html",
-      "bytes": 6177,
-      "sha256": "748f25ef61525309ed42c64e5e90fab2b8f4b0fd75c8fa7aff0e8337fcd34a3c"
+      "bytes": 6498,
+      "sha256": "9e121b634ef59b42aaad613324df2f724502b7846695f54d15ca288f1b48ba4b"
     },
     {
       "path": "adachi-january-videos.json",
@@ -139,13 +139,13 @@
     },
     {
       "path": "ice-plant-aoi.html",
-      "bytes": 54552,
-      "sha256": "baeae73e0ddc3003417f25ee937a819f7259ff7d03ba39151341643e66ff2490"
+      "bytes": 54750,
+      "sha256": "b4b3e8dc5e954dd42f2c133490e992405d11b8cd36dff5d3d5313d0d5e0971ec"
     },
     {
       "path": "index.html",
-      "bytes": 38538,
-      "sha256": "7d888ff150d50cc01282a23fcca3c3ce3fa00eda8f89907330998ff9f4479f7b"
+      "bytes": 38922,
+      "sha256": "7bdfaff7904d0055b0ba2f3115903390d0a164e43c6c320429f47386333dbb76"
     },
     {
       "path": "infinity-flow.html",
@@ -159,8 +159,8 @@
     },
     {
       "path": "js/super-puff-companion.js",
-      "bytes": 30940,
-      "sha256": "bd75e7524e95718bd2553e07e22fd66a08dd2ccb93dd567b35cbd15c97da57ff"
+      "bytes": 31419,
+      "sha256": "305768f07ef810387bc16d8415140dae64ac3511464171f7dd3a96180f31af8c"
     },
     {
       "path": "ledger-snapshot.json",
@@ -251,6 +251,11 @@
       "path": "youtube-holo-assets.json",
       "bytes": 3369,
       "sha256": "b195ae9347b4ff6d034d95b9255689d664b7cd5c4c6db3b49a30230c57e62ddc"
+    },
+    {
+      "path": "hub/misaki-menu.html",
+      "sha256": "53e42dbc1746162d516f523cf5f9b1c7d9521c749efb83bbb370b480d5b1ae99",
+      "bytes": 90015
     }
   ]
 }

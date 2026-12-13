@@ -1,0 +1,2265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ice Plant Aoi · 3D FlowTouch Menu Pedestals &amp; Misaki Studio (日本語 / EN)</title>
+  <meta name="description" content="Ice Plant Aoi (2-21-11 Aoi, Adachi-ku, Tokyo) interactive 3D FlowTouch menu pedestals for sundaes, shakes, sodas, kakigori &amp; bilingual Xmas Packs, with Misaki's live no-code menu studio." />
+  <meta property="og:title" content="Ice Plant Aoi · 3D FlowTouch Menu &amp; Bilingual Xmas Packs (足立区青井)" />
+  <meta property="og:description" content="Spin 3D FlowTouch dessert pedestals, build your bilingual order tray, collect Xmas Packs, or customize the menu live in Misaki's Studio." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://fluidmotiontv.site/hub/misaki-menu.html" />
+  <style>
+    :root {
+      --bg: #070917;
+      --glass: rgba(11, 14, 34, 0.84);
+      --glass-strong: rgba(8, 11, 28, 0.94);
+      --border: rgba(249, 168, 212, 0.36);
+      --sakura: #f9a8d4;
+      --rose: #f43f5e;
+      --ice: #38bdf8;
+      --gold: #fbbf24;
+      --emerald: #34d399;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #161538 0%, #070917 65%, #03040b 100%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+    #stage:active { cursor: grabbing; }
+
+    /* Fallback if WebGL disabled */
+    #fallbackStage {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 42%, rgba(244, 114, 182, 0.22), rgba(56, 189, 248, 0.08) 45%, #070917 78%);
+    }
+    #fallbackStage.show { display: flex; }
+    .fallback-pedestal {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      border: 2px solid rgba(251, 191, 36, 0.6);
+      box-shadow: 0 0 60px rgba(244, 114, 182, 0.35), inset 0 0 36px rgba(56, 189, 248, 0.25);
+      display: grid;
+      place-items: center;
+      font-size: 64px;
+      transform: translateY(-48px);
+    }
+
+    /* Top Header */
+    .topbar {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      left: 10px;
+      right: 10px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .topbar > * { pointer-events: auto; }
+    .top-left, .top-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      backdrop-filter: blur(12px);
+      font-size: 12px;
+      font-weight: 800;
+      color: #e0f2fe;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+      transition: border-color 0.15s, transform 0.12s, background 0.15s;
+    }
+    .pill:hover { border-color: var(--gold); color: var(--gold); }
+    .pill:active { transform: scale(0.96); }
+    .pill.active {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: var(--gold);
+      color: #fef3c7;
+    }
+    .pill.gold {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #08101c;
+      border-color: #fbbf24;
+    }
+    .pill.sakura {
+      background: linear-gradient(135deg, #ec4899, #f472b6);
+      color: #090512;
+      border-color: #f9a8d4;
+    }
+    .pill.ice {
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #bae6fd;
+    }
+    .pill.emerald {
+      border-color: rgba(52, 211, 153, 0.68);
+      color: #a7f3d0;
+    }
+    .pill.rose {
+      border-color: rgba(244, 63, 94, 0.7);
+      color: #fecdd3;
+    }
+    .badge-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #08101c;
+      color: #fbbf24;
+      font-size: 10.5px;
+      font-weight: 900;
+    }
+
+    /* Banner & Category Filter Bar */
+    .subbar {
+      position: fixed;
+      top: max(50px, calc(env(safe-area-inset-top) + 42px));
+      left: 10px;
+      right: 10px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .shop-banner {
+      pointer-events: auto;
+      max-width: min(94vw, 680px);
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(15, 11, 34, 0.78);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      backdrop-filter: blur(10px);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fde68a;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cat-row {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 4px;
+    }
+    .cat-row::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      padding: 5px 11px;
+      font-size: 11.5px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: max(124px, calc(env(safe-area-inset-top) + 116px));
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      z-index: 60;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(8, 13, 32, 0.94);
+      border: 1px solid rgba(52, 211, 153, 0.78);
+      color: #a7f3d0;
+      font-size: 12px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Bottom Dock: Spotlight Card + Item Carousel */
+    .bottom-dock {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      z-index: 22;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .spotlight-card {
+      pointer-events: auto;
+      width: min(96vw, 560px);
+      padding: 13px 15px;
+      border-radius: 20px;
+      background: var(--glass-strong);
+      border: 1px solid rgba(249, 168, 212, 0.42);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.52);
+    }
+    .spot-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .spot-titles { min-width: 0; }
+    .spot-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+    .spot-tag {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #fde68a;
+    }
+    .spot-tag.soldout {
+      background: rgba(244, 63, 94, 0.2);
+      border-color: rgba(244, 63, 94, 0.7);
+      color: #fecdd3;
+    }
+    .spot-tag.xmas {
+      background: rgba(52, 211, 153, 0.2);
+      border-color: rgba(52, 211, 153, 0.6);
+      color: #a7f3d0;
+    }
+    .spot-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .spot-sub {
+      font-size: 11.5px;
+      color: var(--sakura);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .spot-price-box {
+      text-align: right;
+      flex: 0 0 auto;
+    }
+    .spot-price {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .spot-price-sub {
+      font-size: 10.5px;
+      color: #93c5fd;
+      white-space: nowrap;
+    }
+    .spot-desc {
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--muted);
+      margin: 7px 0 10px;
+    }
+    .spot-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .cta-btn {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .cta-btn.primary {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #08101c;
+    }
+    .cta-btn.sakura {
+      background: linear-gradient(135deg, #ec4899, #f472b6);
+      color: #090512;
+    }
+    .cta-btn.ice {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #e0f2fe;
+    }
+    .cta-btn.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .icon-btn {
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+    .icon-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Pedestal Quick-Jump Carousel */
+    .carousel-row {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 4px;
+    }
+    .carousel-row::-webkit-scrollbar { display: none; }
+    .item-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(11, 14, 34, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: #e2e8f0;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .item-chip .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+    .item-chip.active {
+      background: rgba(251, 191, 36, 0.22);
+      border-color: var(--gold);
+      color: #fef3c7;
+    }
+    .item-chip.soldout {
+      opacity: 0.52;
+      text-decoration: line-through;
+    }
+
+    /* Slide-over Drawers (Tray & Misaki Studio) */
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(96vw, 440px);
+      z-index: 50;
+      background: rgba(7, 10, 26, 0.97);
+      border-left: 1px solid rgba(249, 168, 212, 0.42);
+      backdrop-filter: blur(18px);
+      padding: max(14px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
+      overflow-y: auto;
+      transform: translateX(104%);
+      transition: transform 0.24s ease;
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.65);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      margin-bottom: 12px;
+    }
+    .drawer-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+    }
+    .drawer-sub {
+      font-size: 11px;
+      color: var(--sakura);
+      margin-top: 2px;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(244, 114, 182, 0.2);
+      border-color: var(--sakura);
+      color: #fff;
+    }
+
+    /* Form Controls inside Studio & Tray */
+    .card-box {
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: rgba(15, 20, 44, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      margin-bottom: 10px;
+    }
+    .studio-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: rgba(14, 18, 42, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      margin-bottom: 7px;
+    }
+    .studio-item-row.editing {
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.08);
+    }
+    .studio-item-meta { min-width: 0; flex: 1; }
+    .studio-item-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .studio-item-sub {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+    .mini-btn {
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mini-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .mini-btn.ok { border-color: rgba(52, 211, 153, 0.65); color: #6ee7b7; }
+    .mini-btn.warn { border-color: rgba(244, 63, 94, 0.65); color: #fda4af; }
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #93c5fd;
+      letter-spacing: 0.03em;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      background: rgba(4, 7, 20, 0.92);
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--gold);
+    }
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+    }
+    .swatch.active {
+      border-color: #fff;
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+    .slip-box {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(3, 8, 22, 0.94);
+      border: 1px dashed rgba(251, 191, 36, 0.55);
+      font-size: 12px;
+      line-height: 1.58;
+      color: #fef3c7;
+      white-space: pre-wrap;
+      margin: 10px 0;
+    }
+    .info-strip {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #e0f2fe;
+      margin-top: 10px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .show-xs { display: none; }
+    @media (max-width: 600px) {
+      .topbar { left: 7px; right: 7px; gap: 4px; }
+      .pill { padding: 6px 9px; font-size: 11px; }
+      .brand-chip { display: none; }
+      .hide-xs { display: none; }
+      .show-xs { display: inline; }
+      .spotlight-card { padding: 11px 12px; border-radius: 16px; }
+      .spot-title { font-size: 14.5px; }
+      .spot-price { font-size: 16.5px; }
+      .spot-desc { font-size: 11.5px; margin: 5px 0 8px; }
+      .cta-btn { padding: 9px 10px; font-size: 11.5px; }
+      .field-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage" aria-label="Ice Plant Aoi 3D FlowTouch Menu Pedestals"></canvas>
+
+  <div id="fallbackStage" aria-hidden="true">
+    <div class="fallback-pedestal" id="fallbackEmoji">🍨</div>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="top-left">
+      <a class="pill" href="../ice-plant-aoi.html" title="Back to Adachi Shrine &amp; Ice Plant Aoi">← <span class="hide-xs" data-i18n="backShrine">Adachi Shrine</span><span class="show-xs">⛩️</span></a>
+      <span class="brand-chip" id="brandChip">🍨 Ice Plant Aoi · 足立区青井</span>
+    </div>
+    <div class="top-right">
+      <button type="button" class="pill ice" id="langToggleBtn" aria-label="Switch language">日本語</button>
+      <button type="button" class="pill gold" id="openTrayBtn">🛒 <span class="hide-xs" data-i18n="tray">Tray</span> <span class="badge-count" id="trayCount">0</span></button>
+      <button type="button" class="pill sakura" id="openStudioBtn">👩‍🍳 <span class="hide-xs" data-i18n="misakiStudio">Misaki Studio</span><span class="show-xs" data-i18n="editShort">Edit</span></button>
+    </div>
+  </header>
+
+  <!-- Shop Banner + Category Filters -->
+  <div class="subbar">
+    <div class="shop-banner" id="shopBanner">
+      🎄 Ice Plant Aoi · 2-21-11 Aoi, Adachi-ku · 11:00–19:00 (Closed Mon/Tue) · Tap any 3D pedestal!
+    </div>
+    <nav class="cat-row" id="catRow" aria-label="Menu Categories"></nav>
+  </div>
+
+  <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+
+  <!-- Bottom Spotlight Card + Pedestal Quick-Jump -->
+  <section class="bottom-dock" aria-label="Selected Menu Item">
+    <article class="spotlight-card" id="spotlightCard">
+      <div class="spot-head">
+        <div class="spot-titles">
+          <div class="spot-badge-row" id="spotBadges"></div>
+          <h1 class="spot-title" id="spotTitle">Aoi Crystal Strawberry Sundae</h1>
+          <div class="spot-sub" id="spotSub">青井クリスタル苺サンデー</div>
+        </div>
+        <div class="spot-price-box">
+          <div class="spot-price" id="spotPrice">¥780</div>
+          <div class="spot-price-sub" id="spotPriceSub">In-Shop · 店内 / テイクアウト</div>
+        </div>
+      </div>
+      <p class="spot-desc" id="spotDesc"></p>
+      <div class="spot-actions" id="spotActions"></div>
+    </article>
+
+    <div class="carousel-row" id="carouselRow" aria-label="3D Pedestal Quick Selector"></div>
+  </section>
+
+  <!-- Customer Order Tray & Bilingual Counter Slip Drawer -->
+  <aside class="drawer" id="trayDrawer" aria-label="Customer Order Tray">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-title" id="trayTitle">🛒 Order Tray &amp; Bilingual Counter Slip</div>
+        <div class="drawer-sub" id="traySub">Show Misaki at the counter or copy for @ice_plant_aoi Instagram DM</div>
+      </div>
+      <button type="button" class="pill" id="closeTrayBtn">✕</button>
+    </div>
+
+    <div id="trayItemsWrap"></div>
+
+    <div class="card-box">
+      <div class="field">
+        <label for="guestNameInput" id="guestNameLabel">Your Name / Pickup Time (optional · お名前・受取時間)</label>
+        <input id="guestNameInput" type="text" placeholder="e.g. Yuki · 14:30 pickup / 店内" />
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;">
+        <span style="font-size:12px;color:#93c5fd;font-weight:800;" id="trayTotalLabel">Estimated Total · 合計</span>
+        <strong style="font-size:18px;color:#fbbf24;" id="trayTotalValue">¥0</strong>
+      </div>
+    </div>
+
+    <div class="slip-box" id="bilingualSlip">Your tray is empty — tap any 3D pedestal to add sundaes, shakes, sodas, or Xmas Packs!</div>
+
+    <div class="btn-row">
+      <button type="button" class="cta-btn primary" id="copySlipBtn">📋 Copy Bilingual Order (EN + 日本語)</button>
+      <a class="cta-btn sakura" href="https://www.instagram.com/ice_plant_aoi/" target="_blank" rel="noopener">📸 Open @ice_plant_aoi</a>
+    </div>
+    <div class="btn-row" id="trayPaypalRow" style="display:none;"></div>
+    <div class="btn-row">
+      <button type="button" class="mini-btn" id="speakSlipBtn">🔊 Read Order Aloud</button>
+      <button type="button" class="mini-btn warn" id="clearTrayBtn">🗑️ Clear Tray</button>
+    </div>
+
+    <div class="info-strip" id="shopInfoCard">
+      <strong>🌸 Ice Plant Aoi (アイスプラント青井)</strong><br />
+      📍 <strong>2-21-11 Aoi, Adachi-ku, Tokyo</strong> (東京都足立区青井2-21-11)<br />
+      🕚 <span id="infoHours">11:00 – 19:00 · Closed Mondays &amp; Tuesdays (月曜・火曜定休)</span><br />
+      <div class="btn-row" style="margin-top:8px;">
+        <a class="pill ice" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B6%B3%E7%AB%8B%E5%8C%BA%E9%9D%92%E4%BA%952-21-11" target="_blank" rel="noopener">📍 Google Maps</a>
+        <a class="pill" href="https://www.instagram.com/ice_plant_aoi/" target="_blank" rel="noopener">📸 @ice_plant_aoi</a>
+        <a class="pill emerald" href="../ice-plant-aoi.html">⛩️ Adachi Shrine 3D</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Misaki's No-Code Bilingual Menu Studio Drawer -->
+  <aside class="drawer" id="studioDrawer" aria-label="Misaki Menu Studio">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-title" id="studioTitle">👩‍🍳 Misaki Menu Studio · オーナー編集</div>
+        <div class="drawer-sub" id="studioSub">Customize 3D pedestals, prices, Sold-Out badges &amp; Xmas Packs live ($0 cost)</div>
+      </div>
+      <button type="button" class="pill" id="closeStudioBtn">✕</button>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="items" id="tabItemsBtn">🍨 Items / メニュー</button>
+      <button type="button" class="tab-btn" data-tab="shop" id="tabShopBtn">🎄 Season / 店舗</button>
+      <button type="button" class="tab-btn" data-tab="share" id="tabShareBtn">🔗 Publish / 共有</button>
+    </div>
+
+    <!-- Tab 1: Items List & Inline Editor -->
+    <div id="studioTabItems">
+      <div class="btn-row" style="margin-top:0;margin-bottom:10px;">
+        <button type="button" class="cta-btn sakura" id="addNewItemBtn">➕ Add New Menu Item · 新メニュー追加</button>
+      </div>
+
+      <div class="card-box" id="itemEditorBox" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:13px;color:#fbbf24;" id="editorHeading">✏️ Edit 3D Pedestal Item</strong>
+          <button type="button" class="mini-btn" id="closeEditorBtn">Done / 完了</button>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="edNameEn">English Name</label>
+            <input id="edNameEn" type="text" />
+          </div>
+          <div class="field">
+            <label for="edNameJa">日本語名 (Japanese)</label>
+            <input id="edNameJa" type="text" />
+          </div>
+          <div class="field">
+            <label for="edCategory">Category / カテゴリ</label>
+            <select id="edCategory">
+              <option value="sundae">🍨 Sundae (サンデー)</option>
+              <option value="shake">🥤 Shake (シェイク)</option>
+              <option value="soda">🫧 Soda (ソーダ)</option>
+              <option value="kakigori">🍧 Kakigori (かき氷)</option>
+              <option value="xmas">🎄 Xmas Pack (クリスマス)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="edShape">3D Pedestal Model</label>
+            <select id="edShape">
+              <option value="sundae">🍨 3D Parfait Sundae</option>
+              <option value="shake">🥤 3D Frosted Shake</option>
+              <option value="soda">🫧 3D Sparkling Soda</option>
+              <option value="kakigori">🍧 3D Shaved Ice Dome</option>
+              <option value="xmas">🎄 3D Xmas Gift Box</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="edPriceJpy">Shop Price (¥ JPY)</label>
+            <input id="edPriceJpy" type="number" min="0" step="10" />
+          </div>
+          <div class="field">
+            <label for="edPriceUsd">Online Xmas Pack ($ USD, optional)</label>
+            <select id="edPriceUsd">
+              <option value="0">In-Shop Only (¥ JPY)</option>
+              <option value="9">$9 USD (PayPal / Card)</option>
+              <option value="18">$18 USD (PayPal / Card)</option>
+              <option value="27">$27 USD (PayPal / Card)</option>
+              <option value="54">$54 USD (PayPal / Card)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="edBadgeEn">Badge EN (e.g. ⭐ Popular)</label>
+            <input id="edBadgeEn" type="text" placeholder="⭐ Popular / 🎄 Xmas" />
+          </div>
+          <div class="field">
+            <label for="edBadgeJa">バッジ 日本語 (例: ⭐ 人気)</label>
+            <input id="edBadgeJa" type="text" placeholder="⭐ 人気 / 🎄 限定" />
+          </div>
+          <div class="field full">
+            <label>3D Pedestal Glow &amp; Flavor Color · カラー</label>
+            <div class="swatches" id="colorSwatches"></div>
+          </div>
+          <div class="field full">
+            <label for="edDescEn">Description (English)</label>
+            <textarea id="edDescEn" rows="2"></textarea>
+          </div>
+          <div class="field full">
+            <label for="edDescJa">説明文 (日本語)</label>
+            <textarea id="edDescJa" rows="2"></textarea>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="cta-btn primary" id="saveItemBtn">💾 Save to 3D Stage · 保存</button>
+          <button type="button" class="mini-btn warn" id="deleteItemBtn">🗑️ Delete / 削除</button>
+        </div>
+      </div>
+
+      <div id="studioItemsList"></div>
+    </div>
+
+    <!-- Tab 2: Shop Info & Season Atmosphere -->
+    <div id="studioTabShop" style="display:none;">
+      <div class="card-box">
+        <div class="field">
+          <label for="seasonSelect">3D Stage Season Atmosphere · 季節演出</label>
+          <select id="seasonSelect">
+            <option value="xmas">🎄 Xmas &amp; Winter Snowfall (クリスマス冬)</option>
+            <option value="sakura">🌸 Sakura Petals Spring (桜・春)</option>
+            <option value="summer">☀️ Summer Kakigori Sparkle (夏・かき氷)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bannerEnInput">Top Welcome Banner (English)</label>
+          <input id="bannerEnInput" type="text" />
+        </div>
+        <div class="field">
+          <label for="bannerJaInput">トップお知らせ (日本語)</label>
+          <input id="bannerJaInput" type="text" />
+        </div>
+        <div class="field">
+          <label for="hoursEnInput">Hours &amp; Closed Days (English)</label>
+          <input id="hoursEnInput" type="text" />
+        </div>
+        <div class="field">
+          <label for="hoursJaInput">営業時間・定休日 (日本語)</label>
+          <input id="hoursJaInput" type="text" />
+        </div>
+        <button type="button" class="cta-btn primary" id="saveShopBtn" style="width:100%;">✨ Apply Shop &amp; 3D Season</button>
+      </div>
+    </div>
+
+    <!-- Tab 3: Zero-Cost Instant Publish & Backup -->
+    <div id="studioTabShare" style="display:none;">
+      <div class="card-box">
+        <strong style="font-size:13px;color:#34d399;">🔗 Zero-Cost Instant Menu Publishing ($0)</strong>
+        <p style="font-size:11.5px;color:#cbd5e1;line-height:1.55;margin:6px 0 10px;">
+          Every edit auto-saves on this device. Tap below to copy a <strong>Live Custom Menu Link</strong> containing your exact 3D pedestals, prices, Sold-Out toggles &amp; Xmas Packs — paste it in your <strong>@ice_plant_aoi Instagram Bio, Stories, or LINE</strong> so every customer sees your live menu immediately!
+        </p>
+        <p style="font-size:11px;color:#f9a8d4;line-height:1.5;margin-bottom:10px;">
+          変更はこの端末に自動保存されます。下の「共有リンクをコピー」でインスタのプロフィールやLINEに貼るだけで、お客様全員が最新メニューを見られます！
+        </p>
+        <button type="button" class="cta-btn primary" id="copyShareUrlBtn" style="width:100%;">🔗 Copy Live Menu Link (Instagram / LINE)</button>
+      </div>
+
+      <div class="card-box">
+        <strong style="font-size:12.5px;color:#93c5fd;">💾 Backup &amp; Restore Menu JSON</strong>
+        <div class="btn-row">
+          <button type="button" class="mini-btn ok" id="exportJsonBtn">📥 Export JSON</button>
+          <button type="button" class="mini-btn" id="importJsonBtn">📤 Import JSON</button>
+          <button type="button" class="mini-btn warn" id="resetDefaultBtn">↺ Reset Defaults</button>
+        </div>
+        <input type="file" id="importFileInput" accept="application/json" style="display:none;" />
+      </div>
+    </div>
+  </aside>
+
+  <script type="module">
+    import * as THREE from '../js/three.module.js';
+
+    const PAYPAL = 'fluidmotion.tv@gmail.com';
+    const IPN_URL = 'https://api.fluidmotiontv.tech/paypal-ipn';
+    const RETURN_BASE = 'https://fluidmotiontv.site/thank-you.html';
+    const CANCEL_URL = 'https://fluidmotiontv.site/hub/misaki-menu.html';
+    const STORAGE_KEY = 'ice_plant_aoi_misaki_menu_v1';
+
+    const SWATCH_COLORS = [
+      { hex: '#f472b6', name: 'Sakura Berry' },
+      { hex: '#38bdf8', name: 'Aoi Ice Blue' },
+      { hex: '#34d399', name: 'Uji Matcha' },
+      { hex: '#fbbf24', name: 'Mango Gold' },
+      { hex: '#f43f5e', name: 'Xmas Holly' },
+      { hex: '#c084fc', name: 'Grape Aurora' },
+      { hex: '#d97706', name: 'Caramel Choco' },
+      { hex: '#e2e8f0', name: 'Hokkaido Milk' }
+    ];
+
+    const DEFAULT_STATE = {
+      season: 'xmas',
+      bannerEn: '🎄 Ice Plant Aoi · 2-21-11 Aoi, Adachi-ku · 11:00–19:00 (Closed Mon/Tue) · Tap any 3D pedestal!',
+      bannerJa: '🎄 アイスプラント青井 · 足立区青井2-21-11 · 11:00〜19:00（月・火定休）· 3D台座をタップ！',
+      hoursEn: '11:00 – 19:00 · Closed Mondays & Tuesdays',
+      hoursJa: '11:00〜19:00 · 月曜・火曜定休',
+      items: [
+        {
+          id: 'aoi-strawberry-sundae',
+          category: 'sundae',
+          shape: 'sundae',
+          color: '#f472b6',
+          accent: '#fef3c7',
+          priceJpy: 780,
+          priceUsd: 0,
+          available: true,
+          badgeEn: '⭐ Popular',
+          badgeJa: '⭐ 一番人気',
+          nameEn: 'Aoi Crystal Strawberry Sundae',
+          nameJa: '青井クリスタル苺サンデー',
+          descEn: 'Fresh Japanese strawberries, velvety Hokkaido soft cream, ruby berry coulis & crisp golden wafer.',
+          descJa: '旬の国産いちご、濃厚北海道ソフトクリーム、特製ベリーソースとサクサクウェハースの贅沢サンデー。'
+        },
+        {
+          id: 'xmas-holly-sundae',
+          category: 'sundae',
+          shape: 'sundae',
+          color: '#f43f5e',
+          accent: '#34d399',
+          priceJpy: 880,
+          priceUsd: 0,
+          available: true,
+          badgeEn: '🎄 Xmas Special',
+          badgeJa: '🎄 クリスマス限定',
+          nameEn: 'Xmas Holly Choco-Berry Sundae',
+          nameJa: 'クリスマス・チョコベリーサンデー',
+          descEn: 'Limited winter dark chocolate ganache, raspberry snow, emerald mint cream & golden star cookie.',
+          descJa: '冬限定の濃厚チョコガナッシュ、ラズベリースノー、ミントクリームと星型クッキーの特別サンデー。'
+        },
+        {
+          id: 'matcha-kuromitsu-sundae',
+          category: 'sundae',
+          shape: 'sundae',
+          color: '#34d399',
+          accent: '#fbbf24',
+          priceJpy: 820,
+          priceUsd: 0,
+          available: true,
+          badgeEn: '🍵 Kyoto Uji',
+          badgeJa: '🍵 宇治抹茶',
+          nameEn: 'Matcha & Kuromitsu Parfait Sundae',
+          nameJa: '宇治抹茶と黒蜜の和サンデー',
+          descEn: 'Stone-milled Uji matcha cream, Okinawa brown sugar syrup, soft mochi pearls & toasted kinako.',
+          descJa: '石臼挽き宇治抹茶クリーム、沖縄黒蜜、もちもち白玉と香ばしいきな粉の和風パフェサンデー。'
+        },
+        {
+          id: 'xmas-sweet-pack-9',
+          category: 'xmas',
+          shape: 'xmas',
+          color: '#f43f5e',
+          accent: '#fbbf24',
+          priceJpy: 1350,
+          priceUsd: 9,
+          available: true,
+          badgeEn: '🎄 Xmas Gift · $9',
+          badgeJa: '🎄 ギフトパック',
+          nameEn: 'Ice Plant Aoi Xmas Sweet Gift Pack',
+          nameJa: 'アイスプラント青井・クリスマスギフトパック',
+          descEn: 'Festive bilingual holiday keepsake + Ice Plant Aoi Winter Menu Collector Card + Super Puff 3D Storybook (instant cloud delivery).',
+          descJa: '日英バイリンガル記念カード＋冬のメニューコレクション＋Super Puff 3D絵本付き（即時デジタル配信対応）。'
+        },
+        {
+          id: 'xmas-duo-pack-18',
+          category: 'xmas',
+          shape: 'xmas',
+          color: '#fbbf24',
+          accent: '#38bdf8',
+          priceJpy: 2700,
+          priceUsd: 18,
+          available: true,
+          badgeEn: '🎄 Best Value · $18',
+          badgeJa: '🎄 ペア人気',
+          nameEn: 'Tokyo Winter Duo Xmas Pack',
+          nameJa: '東京ウィンター・ペア・クリスマスパック',
+          descEn: 'Celebrate Adachi winter with our bilingual Duo Pack: Adachi Shrine & Ice Plant Aoi Folio + 432Hz Winter Chill Audio + Dual Digital Edition.',
+          descJa: '足立区青井の冬を楽しむペア向けパック。龍と狐の神社デジタル画集＋432Hzリラックス音源＋2名様特典付き。'
+        },
+        {
+          id: 'xmas-family-box-27',
+          category: 'xmas',
+          shape: 'xmas',
+          color: '#34d399',
+          accent: '#f43f5e',
+          priceJpy: 4050,
+          priceUsd: 27,
+          available: true,
+          badgeEn: '🎄 Family Party · $27',
+          badgeJa: '🎄 ファミリーBOX',
+          nameEn: 'Adachi Family Party Xmas Box',
+          nameJa: '足立ファミリー・クリスマスパーティーBOX',
+          descEn: 'Share the holiday joy! Bilingual Party Pack featuring our complete Aoi Winter Art Collection, 3D Books & priority festive greeting.',
+          descJa: 'ご家族・ご友人で楽しめるクリスマス特別BOX。青井アート全集・3D書籍・特別ホリデーメッセージ付き。'
+        },
+        {
+          id: 'aoi-sky-shake',
+          category: 'shake',
+          shape: 'shake',
+          color: '#38bdf8',
+          accent: '#f8fafc',
+          priceJpy: 650,
+          priceUsd: 0,
+          available: true,
+          badgeEn: '❄️ Signature',
+          badgeJa: '❄️ 看板メニュー',
+          nameEn: 'Aoi Sky Vanilla & Ramune Shake',
+          nameJa: '青井スカイ・バニラ＆ラムネシェイク',
+          descEn: 'Ice Plant Aoi signature sky-blue vanilla shake swirled with crisp Japanese ramune sparkle & cloud cream.',
+          descJa: 'アイスプラント青井の看板メニュー！爽やかな青空ラムネと濃厚バニラのふわとろシェイク。'
+        },
+        {
+          id: 'caramel-espresso-shake',
+          category: 'shake',
+          shape: 'shake',
+          color: '#d97706',
+          accent: '#fef3c7',
+          priceJpy: 680,
+          priceUsd: 0,
+          available: true,
+          badgeEn: '☕ Roasted',
+          badgeJa: '☕ ほろ苦',
+          nameEn: 'Rich Caramel Espresso Shake',
+          nameJa: '濃厚キャラメル・エスプレッソシェイク',
+          descEn: 'Velvety cold-brew espresso blended with Hokkaido milk, whipped cream & warm salted amber caramel.',
+          descJa: '香り高いエスプレッソと北海道ミルクをブレンドし、塩キャラメルソースをとろりとかけた大人のシェイク。'
+        },
+        {
+          id: 'yuzu-sakura-soda',
+          category: 'soda',
+          shape: 'soda',
+          color: '#c084fc',
+          accent: '#fbbf24',
+          priceJpy: 580,
+          priceUsd: 0,
+          available: true,
+          badgeEn: '🫧 Refreshing',
+          badgeJa: '🫧 シュワッと',
+          nameEn: 'Yuzu & Sakura Sparkle Soda',
+          nameJa: 'ゆず＆桜スパークルソーダ',
+          descEn: 'Crisp sparkling craft soda infused with aromatic Japanese yuzu peel, sakura blossom syrup & crystal ice.',
+          descJa: '香り豊かな国産ゆずと優しい桜シロップが弾ける、見た目も華やかなクラフトスパークルソーダ。'
+        },
+        {
+          id: 'mango-kakigori',
+          category: 'kakigori',
+          shape: 'kakigori',
+          color: '#fbbf24',
+          accent: '#f8fafc',
+          priceJpy: 900,
+          priceUsd: 0,
+          available: false,
+          badgeEn: '☀️ Summer Seasonal',
+          badgeJa: '☀️ 夏季限定',
+          nameEn: 'Aoi Fluffy Mango & Milk Kakigori',
+          nameJa: '青井ふわふわマンゴーミルクかき氷',
+          descEn: 'Feather-light Japanese shaved ice crowned with ripe Alphonso mango puree & sweet condensed milk (toggle ON in Misaki Studio anytime!).',
+          descJa: '口どけふわふわの純氷に完熟マンゴーと練乳をたっぷり（オーナー編集からワンタップで販売再開できます）。'
+        }
+      ]
+    };
+
+    const CATEGORIES = [
+      { id: 'all', en: '✨ All', ja: '✨ すべて' },
+      { id: 'xmas', en: '🎄 Xmas Packs', ja: '🎄 クリスマス' },
+      { id: 'sundae', en: '🍨 Sundaes', ja: '🍨 サンデー' },
+      { id: 'shake', en: '🥤 Shakes', ja: '🥤 シェイク' },
+      { id: 'soda', en: '🫧 Sodas', ja: '🫧 ソーダ' },
+      { id: 'kakigori', en: '🍧 Kakigori', ja: '🍧 かき氷' }
+    ];
+
+    const SHAPE_EMOJI = {
+      sundae: '🍨',
+      shake: '🥤',
+      soda: '🫧',
+      kakigori: '🍧',
+      xmas: '🎄'
+    };
+
+    // === State Loading (URL hash share > localStorage > Default) ===
+    function deepClone(o) { return JSON.parse(JSON.stringify(o)); }
+
+    function decodeSharedMenu() {
+      try {
+        const hash = location.hash || '';
+        const m = hash.match(/menu=([^&]+)/);
+        if (!m) return null;
+        const bin = atob(decodeURIComponent(m[1]));
+        const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+        const json = new TextDecoder().decode(bytes);
+        const parsed = JSON.parse(json);
+        if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
+          return Object.assign(deepClone(DEFAULT_STATE), parsed);
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function encodeSharedMenu(st) {
+      const json = JSON.stringify(st);
+      const bytes = new TextEncoder().encode(json);
+      let bin = '';
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      return encodeURIComponent(btoa(bin));
+    }
+
+    function loadState() {
+      const fromUrl = decodeSharedMenu();
+      if (fromUrl) return fromUrl;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
+            return Object.assign(deepClone(DEFAULT_STATE), parsed);
+          }
+        }
+      } catch (_) {}
+      return deepClone(DEFAULT_STATE);
+    }
+
+    let state = loadState();
+    let lang = (navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'en';
+    let activeCat = 'all';
+    let selectedId = state.items[0]?.id || '';
+    let editingId = null;
+    let tray = {}; // { itemId: qty }
+    let toastTimer = null;
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    // === Gentle 432Hz / 528Hz FlowTouch Bell Chime ===
+    let chimeCtx = null;
+    function playChime(freqs = [432, 648]) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!chimeCtx) chimeCtx = new AC();
+        if (chimeCtx.state === 'suspended') chimeCtx.resume();
+        const now = chimeCtx.currentTime;
+        freqs.forEach((f, idx) => {
+          const osc = chimeCtx.createOscillator();
+          const gain = chimeCtx.createGain();
+          osc.type = idx === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(f, now + idx * 0.045);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.045);
+          gain.gain.exponentialRampToValueAtTime(0.09 / (idx + 1), now + idx * 0.045 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.045 + 0.72);
+          osc.connect(gain);
+          gain.connect(chimeCtx.destination);
+          osc.start(now + idx * 0.045);
+          osc.stop(now + idx * 0.045 + 0.78);
+        });
+      } catch (_) {}
+    }
+
+    function buildPayPalUrl(itemName, amountUsd) {
+      const retUrl = `${RETURN_BASE}?item=${encodeURIComponent(itemName)}&amt=${encodeURIComponent(String(amountUsd))}`;
+      return `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(PAYPAL)}&item_name=${encodeURIComponent(itemName)}&amount=${encodeURIComponent(String(amountUsd))}&currency_code=USD&no_shipping=1&notify_url=${encodeURIComponent(IPN_URL)}&return=${encodeURIComponent(retUrl)}&cancel_return=${encodeURIComponent(CANCEL_URL)}`;
+    }
+
+    function getVisibleItems() {
+      if (activeCat === 'all') return state.items;
+      return state.items.filter((it) => it.category === activeCat);
+    }
+
+    function ensureSelectedVisible() {
+      const vis = getVisibleItems();
+      if (!vis.length) return null;
+      if (!vis.some((it) => it.id === selectedId)) {
+        selectedId = vis[0].id;
+      }
+      return vis.find((it) => it.id === selectedId) || vis[0];
+    }
+
+    // =========================================================================
+    // THREE.JS 3D FLOWTOUCH PEDESTAL STAGE
+    // =========================================================================
+    let renderer = null;
+    let scene = null;
+    let camera = null;
+    let webglReady = false;
+    let carouselGroup = null;
+    let particlesMesh = null;
+    let pedestals = []; // { id, group, model, halo, hitMesh, basePos, colorHex }
+    let ripples = []; // { mesh, age }
+    let targetRingAngle = 0;
+    let currentRingAngle = 0;
+    let userOrbitY = 0;
+    let userTiltX = 0.24;
+    let dragging = false;
+    let dragMoved = false;
+    let lastX = 0;
+    let lastY = 0;
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    const stageCanvas = document.getElementById('stage');
+
+    function createTreatModel(shape, primaryHex, accentHex, available) {
+      const g = new THREE.Group();
+      const baseCol = new THREE.Color(available ? (primaryHex || '#f472b6') : '#64748b');
+      const accCol = new THREE.Color(available ? (accentHex || '#fef3c7') : '#94a3b8');
+
+      const matPrimary = new THREE.MeshStandardMaterial({
+        color: baseCol,
+        emissive: baseCol.clone().multiplyScalar(available ? 0.26 : 0.05),
+        roughness: 0.28,
+        metalness: 0.14
+      });
+      const matAccent = new THREE.MeshStandardMaterial({
+        color: accCol,
+        emissive: accCol.clone().multiplyScalar(available ? 0.18 : 0.04),
+        roughness: 0.32,
+        metalness: 0.1
+      });
+      const matGlass = new THREE.MeshStandardMaterial({
+        color: 0xe0f2fe,
+        emissive: 0x1e3a8a,
+        emissiveIntensity: 0.22,
+        transparent: true,
+        opacity: 0.52,
+        roughness: 0.12,
+        metalness: 0.35
+      });
+      const matGold = new THREE.MeshStandardMaterial({
+        color: 0xfbbf24,
+        emissive: 0xb45309,
+        emissiveIntensity: 0.38,
+        roughness: 0.2,
+        metalness: 0.72
+      });
+
+      if (shape === 'sundae') {
+        // Parfait glass stem + base + bowl
+        const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.42, 0.08, 24), matGlass);
+        foot.position.y = 0.04;
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 0.28, 16), matGlass);
+        stem.position.y = 0.22;
+        const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.24, 0.68, 24, 1, false), matGlass);
+        cup.position.y = 0.68;
+        // Layered syrup core inside glass
+        const core = new THREE.Mesh(new THREE.CylinderGeometry(0.41, 0.2, 0.56, 20), matPrimary);
+        core.position.y = 0.66;
+        // Soft-serve / ice cream scoops
+        const scoop1 = new THREE.Mesh(new THREE.SphereGeometry(0.36, 22, 18), matAccent);
+        scoop1.position.set(0, 1.08, 0);
+        const scoop2 = new THREE.Mesh(new THREE.SphereGeometry(0.25, 20, 16), matPrimary);
+        scoop2.position.set(-0.14, 1.32, 0.08);
+        const swirl = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.42, 18), matAccent);
+        swirl.position.set(0.06, 1.46, -0.04);
+        // Ruby berry topper
+        const cherry = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 14), new THREE.MeshStandardMaterial({
+          color: 0xf43f5e, emissive: 0x9f1239, emissiveIntensity: 0.4, roughness: 0.18
+        }));
+        cherry.position.set(0.06, 1.72, -0.04);
+        // Crispy golden wafer stick
+        const wafer = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.68, 12), matGold);
+        wafer.position.set(0.28, 1.44, 0.08);
+        wafer.rotation.z = -0.45;
+        g.add(foot, stem, cup, core, scoop1, scoop2, swirl, cherry, wafer);
+      } else if (shape === 'shake') {
+        const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.28, 0.96, 24), matPrimary);
+        cup.position.y = 0.52;
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.04, 12, 24), matGlass);
+        rim.rotation.x = Math.PI / 2;
+        rim.position.y = 1.0;
+        const dome = new THREE.Mesh(new THREE.SphereGeometry(0.43, 22, 14, 0, Math.PI * 2, 0, Math.PI / 2), matGlass);
+        dome.position.y = 1.0;
+        const whip = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.42, 18), matAccent);
+        whip.position.y = 1.18;
+        const straw = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.85, 12), matGold);
+        straw.position.set(0.16, 1.42, 0);
+        straw.rotation.z = -0.22;
+        g.add(cup, rim, dome, whip, straw);
+      } else if (shape === 'soda') {
+        const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.32, 1.12, 24), matGlass);
+        glass.position.y = 0.58;
+        const liquid = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.29, 0.92, 20), matPrimary);
+        liquid.position.y = 0.52;
+        const citrus = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.06, 18), matAccent);
+        citrus.position.set(0.26, 1.1, 0.04);
+        citrus.rotation.z = 0.7;
+        const straw = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.35, 12), matGold);
+        straw.position.set(-0.14, 0.98, 0);
+        straw.rotation.z = 0.16;
+        g.add(glass, liquid, citrus, straw);
+        for (let b = 0; b < 6; b++) {
+          const bub = new THREE.Mesh(new THREE.SphereGeometry(0.055 + (b % 2) * 0.025, 12, 10), matAccent);
+          bub.position.set(Math.cos(b * 1.4) * 0.18, 0.35 + b * 0.18, Math.sin(b * 1.4) * 0.18);
+          g.add(bub);
+        }
+      } else if (shape === 'kakigori') {
+        const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.3, 0.34, 24), matGlass);
+        bowl.position.y = 0.2;
+        const iceDome = new THREE.Mesh(new THREE.SphereGeometry(0.54, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.65), matAccent);
+        iceDome.scale.set(1, 1.32, 1);
+        iceDome.position.y = 0.42;
+        const syrupCap = new THREE.Mesh(new THREE.SphereGeometry(0.48, 22, 14, 0, Math.PI * 2, 0, Math.PI * 0.42), matPrimary);
+        syrupCap.scale.set(1, 1.28, 1);
+        syrupCap.position.y = 0.54;
+        const spoon = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.78, 10), matGold);
+        spoon.position.set(0.38, 0.92, 0.12);
+        spoon.rotation.z = -0.58;
+        g.add(bowl, iceDome, syrupCap, spoon);
+      } else {
+        // Festive Xmas Pack 3D Holographic Gift Box + Ribbon + Star
+        const box = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.76, 0.86), matPrimary);
+        box.position.y = 0.46;
+        const lid = new THREE.Mesh(new THREE.BoxGeometry(0.94, 0.16, 0.94), matPrimary);
+        lid.position.y = 0.88;
+        const rib1 = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.92, 0.16), matGold);
+        rib1.position.y = 0.5;
+        const rib2 = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.92, 0.96), matGold);
+        rib2.position.y = 0.5;
+        const bow1 = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.055, 12, 20), matGold);
+        bow1.position.set(-0.14, 1.08, 0);
+        bow1.rotation.y = 0.5;
+        const bow2 = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.055, 12, 20), matGold);
+        bow2.position.set(0.14, 1.08, 0);
+        bow2.rotation.y = -0.5;
+        const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.2, 0), matAccent);
+        star.position.y = 1.48;
+        g.add(box, lid, rib1, rib2, bow1, bow2, star);
+      }
+      return g;
+    }
+
+    function spawnRipple(pos, hexColor) {
+      if (!scene || !webglReady) return;
+      const geo = new THREE.RingGeometry(0.68, 0.84, 36);
+      const mat = new THREE.MeshBasicMaterial({
+        color: new THREE.Color(hexColor || '#fbbf24'),
+        transparent: true,
+        opacity: 0.92,
+        side: THREE.DoubleSide
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.rotation.x = -Math.PI / 2;
+      mesh.position.copy(pos);
+      mesh.position.y += 0.06;
+      scene.add(mesh);
+      ripples.push({ mesh, age: 0 });
+    }
+
+    function rebuildParticles() {
+      if (!scene) return;
+      if (particlesMesh) {
+        scene.remove(particlesMesh);
+        particlesMesh.geometry.dispose();
+        particlesMesh.material.dispose();
+        particlesMesh = null;
+      }
+      const count = 220;
+      const positions = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 26;
+        positions[i * 3 + 1] = Math.random() * 14 - 2;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 26;
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      const color = state.season === 'sakura' ? 0xf9a8d4 : (state.season === 'summer' ? 0x38bdf8 : 0xe0f2fe);
+      const mat = new THREE.PointsMaterial({
+        color,
+        size: state.season === 'sakura' ? 0.18 : 0.14,
+        transparent: true,
+        opacity: 0.78
+      });
+      particlesMesh = new THREE.Points(geo, mat);
+      scene.add(particlesMesh);
+    }
+
+    function rebuildPedestals() {
+      if (!webglReady || !carouselGroup) return;
+      while (carouselGroup.children.length > 0) {
+        carouselGroup.remove(carouselGroup.children[0]);
+      }
+      pedestals = [];
+      const vis = getVisibleItems();
+      const count = vis.length;
+      if (!count) return;
+      const radius = count === 1 ? 0 : Math.min(6.4, Math.max(3.6, count * 0.72));
+
+      vis.forEach((item, idx) => {
+        const angle = (idx / count) * Math.PI * 2;
+        const pGroup = new THREE.Group();
+        const x = Math.sin(angle) * radius;
+        const z = Math.cos(angle) * radius;
+        pGroup.position.set(x, 0, z);
+
+        const glowCol = new THREE.Color(item.available ? (item.color || '#f472b6') : '#475569');
+
+        // Illuminated 3D FlowTouch Pedestal Base
+        const plinth = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.92, 1.08, 0.34, 32),
+          new THREE.MeshStandardMaterial({
+            color: 0x101736,
+            emissive: glowCol.clone().multiplyScalar(item.available ? 0.22 : 0.05),
+            roughness: 0.22,
+            metalness: 0.65
+          })
+        );
+        plinth.position.y = -0.18;
+
+        const topGlass = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.86, 0.86, 0.05, 32),
+          new THREE.MeshStandardMaterial({
+            color: glowCol,
+            emissive: glowCol,
+            emissiveIntensity: item.available ? 0.5 : 0.12,
+            transparent: true,
+            opacity: 0.45,
+            roughness: 0.15
+          })
+        );
+        topGlass.position.y = 0.02;
+
+        const halo = new THREE.Mesh(
+          new THREE.TorusGeometry(1.04, 0.036, 12, 48),
+          new THREE.MeshBasicMaterial({
+            color: glowCol,
+            transparent: true,
+            opacity: item.available ? 0.88 : 0.35
+          })
+        );
+        halo.rotation.x = Math.PI / 2;
+        halo.position.y = 0.02;
+
+        // Holographic energy pillar underneath
+        const underRing = new THREE.Mesh(
+          new THREE.TorusGeometry(0.76, 0.022, 10, 36),
+          new THREE.MeshBasicMaterial({
+            color: 0x38bdf8,
+            transparent: true,
+            opacity: 0.45
+          })
+        );
+        underRing.rotation.x = Math.PI / 2;
+        underRing.position.y = -0.44;
+
+        // 3D Treat Model hovering above pedestal
+        const model = createTreatModel(item.shape, item.color, item.accent, item.available);
+        model.position.y = 0.16;
+
+        // Invisible larger hit target for easy finger tapping
+        const hitMesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.15, 1.15, 2.6, 12),
+          new THREE.MeshBasicMaterial({ visible: false })
+        );
+        hitMesh.position.y = 0.9;
+        hitMesh.userData.itemId = item.id;
+
+        pGroup.add(plinth, topGlass, halo, underRing, model, hitMesh);
+        carouselGroup.add(pGroup);
+        pedestals.push({
+          id: item.id,
+          angle,
+          group: pGroup,
+          model,
+          halo,
+          hitMesh,
+          colorHex: item.color
+        });
+      });
+
+      focusSelectedPedestal(false);
+    }
+
+    function focusSelectedPedestal(withRipple = true) {
+      const target = pedestals.find((p) => p.id === selectedId);
+      if (!target) return;
+      targetRingAngle = -target.angle;
+      userOrbitY = 0;
+      if (withRipple && carouselGroup) {
+        const worldPos = new THREE.Vector3();
+        target.group.getWorldPosition(worldPos);
+        spawnRipple(worldPos, target.colorHex);
+      }
+    }
+
+    function init3DStage() {
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas: stageCanvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x070917);
+        scene.fog = new THREE.FogExp2(0x070917, 0.042);
+
+        camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 3.0, 9.6);
+        camera.lookAt(0, 0.75, 0);
+
+        const amb = new THREE.AmbientLight(0xdbeafe, 0.92);
+        const key = new THREE.DirectionalLight(0xfff1f2, 1.35);
+        key.position.set(5, 9, 7);
+        const rimIce = new THREE.PointLight(0x38bdf8, 2.2, 24);
+        rimIce.position.set(-6, 4, 4);
+        const rimSakura = new THREE.PointLight(0xf472b6, 2.1, 24);
+        rimSakura.position.set(6, 3.5, 4);
+        const warmFront = new THREE.PointLight(0xfbbf24, 1.4, 16);
+        warmFront.position.set(0, 2.8, 7.5);
+        scene.add(amb, key, rimIce, rimSakura, warmFront);
+
+        // Boutique Reflective Stage Floor + Harmonic Concentric Rings
+        const floor = new THREE.Mesh(
+          new THREE.CircleGeometry(14, 64),
+          new THREE.MeshStandardMaterial({
+            color: 0x0b1026,
+            roughness: 0.35,
+            metalness: 0.55
+          })
+        );
+        floor.rotation.x = -Math.PI / 2;
+        floor.position.y = -0.55;
+        scene.add(floor);
+
+        [2.6, 5.2, 7.8].forEach((r, idx) => {
+          const ring = new THREE.Mesh(
+            new THREE.RingGeometry(r - 0.025, r + 0.025, 64),
+            new THREE.MeshBasicMaterial({
+              color: idx === 1 ? 0xf9a8d4 : 0x38bdf8,
+              transparent: true,
+              opacity: 0.24,
+              side: THREE.DoubleSide
+            })
+          );
+          ring.rotation.x = -Math.PI / 2;
+          ring.position.y = -0.53;
+          scene.add(ring);
+        });
+
+        carouselGroup = new THREE.Group();
+        scene.add(carouselGroup);
+        webglReady = true;
+
+        rebuildParticles();
+        rebuildPedestals();
+        currentRingAngle = targetRingAngle;
+        carouselGroup.rotation.y = currentRingAngle;
+
+        // Synchronous first frame render for instant visual paint
+        renderer.render(scene, camera);
+
+        window.addEventListener('resize', () => {
+          if (!renderer || !camera) return;
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        let t = 0;
+        function animate() {
+          requestAnimationFrame(animate);
+          t += 0.016;
+
+          // Shortest-angle smooth lerp toward spotlighted pedestal
+          let diff = targetRingAngle - currentRingAngle;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          currentRingAngle += diff * 0.085;
+          carouselGroup.rotation.y = currentRingAngle + userOrbitY;
+
+          // Gentle float + highlight scale on active pedestal
+          pedestals.forEach((p, idx) => {
+            const isSel = p.id === selectedId;
+            p.model.rotation.y += isSel ? 0.014 : 0.006;
+            p.model.position.y = 0.18 + Math.sin(t * 2.1 + idx) * 0.075 + (isSel ? 0.14 : 0);
+            const targetScale = isSel ? 1.24 : 0.88;
+            p.group.scale.x += (targetScale - p.group.scale.x) * 0.1;
+            p.group.scale.y += (targetScale - p.group.scale.y) * 0.1;
+            p.group.scale.z += (targetScale - p.group.scale.z) * 0.1;
+            p.halo.scale.setScalar(isSel ? 1.06 + Math.sin(t * 4) * 0.04 : 1.0);
+          });
+
+          // Camera subtle elevation based on user vertical tilt
+          const camY = 2.6 + userTiltX * 3.2;
+          const camDist = window.innerWidth < 600 ? 10.6 : 9.2;
+          camera.position.y += (camY - camera.position.y) * 0.08;
+          camera.position.z += (camDist - camera.position.z) * 0.08;
+          camera.lookAt(0, 0.55, 0);
+
+          // Animate seasonal particles (snow / sakura / summer sparkle)
+          if (particlesMesh) {
+            const posAttr = particlesMesh.geometry.attributes.position;
+            const speed = state.season === 'summer' ? 0.014 : -0.018;
+            for (let i = 0; i < posAttr.count; i++) {
+              let y = posAttr.getY(i) + speed;
+              if (y < -2) y = 12;
+              if (y > 12) y = -2;
+              posAttr.setY(i, y);
+            }
+            posAttr.needsUpdate = true;
+            particlesMesh.rotation.y += 0.0012;
+          }
+
+          // Animate FlowTouch expanding ripple rings
+          for (let i = ripples.length - 1; i >= 0; i--) {
+            const r = ripples[i];
+            r.age += 0.025;
+            r.mesh.scale.setScalar(1 + r.age * 2.4);
+            r.mesh.material.opacity = Math.max(0, 0.92 * (1 - r.age));
+            if (r.age >= 1) {
+              scene.remove(r.mesh);
+              r.mesh.geometry.dispose();
+              r.mesh.material.dispose();
+              ripples.splice(i, 1);
+            }
+          }
+
+          renderer.render(scene, camera);
+        }
+        animate();
+      } catch (err) {
+        webglReady = false;
+        document.getElementById('fallbackStage').classList.add('show');
+      }
+    }
+
+    // Pointer / Touch Drag + Tap Raycast on 3D Pedestals
+    stageCanvas.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      dragMoved = false;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragMoved = true;
+      userOrbitY += dx * 0.0075;
+      userTiltX = Math.max(-0.15, Math.min(0.65, userTiltX + dy * 0.0035));
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    window.addEventListener('pointerup', (e) => {
+      if (!dragging) return;
+      dragging = false;
+      if (!dragMoved && webglReady && camera && pedestals.length) {
+        const rect = stageCanvas.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(pedestals.map((p) => p.hitMesh), false);
+        if (hits.length > 0) {
+          const hitId = hits[0].object.userData.itemId;
+          if (hitId) {
+            selectItem(hitId, true);
+          }
+        }
+      }
+    });
+
+    // =========================================================================
+    // UI RENDERING (Bilingual EN / 日本語)
+    // =========================================================================
+    function t(en, ja) { return lang === 'ja' ? ja : en; }
+
+    function selectItem(id, chime = true) {
+      selectedId = id;
+      focusSelectedPedestal(true);
+      if (chime) playChime([432, 648]);
+      renderSpotlight();
+      renderCarouselPills();
+    }
+
+    function renderTopAndBanner() {
+      document.getElementById('langToggleBtn').textContent = lang === 'ja' ? 'English' : '日本語';
+      document.getElementById('shopBanner').textContent = lang === 'ja' ? state.bannerJa : state.bannerEn;
+      document.getElementById('infoHours').textContent = lang === 'ja' ? state.hoursJa : state.hoursEn;
+      document.getElementById('trayTitle').textContent = t('🛒 Order Tray & Bilingual Counter Slip', '🛒 ご注文トレー（日英カウンター伝票）');
+      document.getElementById('traySub').textContent = t('Show Misaki at the counter or copy for @ice_plant_aoi Instagram DM', '店頭で美咲さんに見せるか、@ice_plant_aoi のDMにコピーして送信できます');
+      document.getElementById('studioTitle').textContent = t('👩‍🍳 Misaki Menu Studio · Owner Editor', '👩‍🍳 美咲メニュー工房 · オーナー編集');
+      document.getElementById('studioSub').textContent = t('Customize 3D pedestals, prices, Sold-Out badges & Xmas Packs live ($0 cost)', '3D台座・価格・売切表示・クリスマスパックをその場で編集（維持費0円）');
+    }
+
+    function renderCategories() {
+      const wrap = document.getElementById('catRow');
+      wrap.innerHTML = '';
+      CATEGORIES.forEach((c) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pill cat-pill' + (activeCat === c.id ? ' active' : '');
+        b.textContent = lang === 'ja' ? c.ja : c.en;
+        b.onclick = () => {
+          activeCat = c.id;
+          ensureSelectedVisible();
+          renderCategories();
+          rebuildPedestals();
+          renderSpotlight();
+          renderCarouselPills();
+          playChime([528]);
+        };
+        wrap.appendChild(b);
+      });
+    }
+
+    function renderSpotlight() {
+      const item = ensureSelectedVisible();
+      const badgeWrap = document.getElementById('spotBadges');
+      const actionsWrap = document.getElementById('spotActions');
+      if (!item) {
+        document.getElementById('spotTitle').textContent = t('No items in this category yet', 'このカテゴリにはまだメニューがありません');
+        document.getElementById('spotSub').textContent = t('Open Misaki Studio to add one!', '「美咲メニュー工房」から追加できます！');
+        document.getElementById('spotPrice').textContent = '—';
+        document.getElementById('spotPriceSub').textContent = '';
+        document.getElementById('spotDesc').textContent = '';
+        badgeWrap.innerHTML = '';
+        actionsWrap.innerHTML = '';
+        return;
+      }
+
+      document.getElementById('fallbackEmoji').textContent = SHAPE_EMOJI[item.shape] || '🍨';
+      document.getElementById('spotTitle').textContent = lang === 'ja' ? item.nameJa : item.nameEn;
+      document.getElementById('spotSub').textContent = lang === 'ja' ? item.nameEn : item.nameJa;
+      document.getElementById('spotDesc').textContent = lang === 'ja' ? item.descJa : item.descEn;
+
+      if (item.priceUsd > 0) {
+        document.getElementById('spotPrice').textContent = `$${item.priceUsd} USD`;
+        document.getElementById('spotPriceSub').textContent = `≈ ¥${Number(item.priceJpy || item.priceUsd * 150).toLocaleString()} · ${t('Instant Cloud + Gift', 'オンライン決済対応')}`;
+      } else {
+        document.getElementById('spotPrice').textContent = `¥${Number(item.priceJpy || 0).toLocaleString()}`;
+        document.getElementById('spotPriceSub').textContent = t('In-Shop / Takeout · Aoi Tokyo', '足立区青井 · 店頭メニュー');
+      }
+
+      badgeWrap.innerHTML = '';
+      const badgeTxt = lang === 'ja' ? item.badgeJa : item.badgeEn;
+      if (badgeTxt) {
+        const sp = document.createElement('span');
+        sp.className = 'spot-tag' + (item.category === 'xmas' ? ' xmas' : '');
+        sp.textContent = badgeTxt;
+        badgeWrap.appendChild(sp);
+      }
+      const avTag = document.createElement('span');
+      avTag.className = 'spot-tag' + (item.available ? ' xmas' : ' soldout');
+      avTag.textContent = item.available ? t('✓ Available Today', '✓ 本日販売中') : t('⛔ Sold Out / Seasonal', '⛔ 売切 / 季節限定');
+      badgeWrap.appendChild(avTag);
+
+      actionsWrap.innerHTML = '';
+      if (item.priceUsd > 0 && item.available) {
+        const buyLink = document.createElement('a');
+        buyLink.className = 'cta-btn primary';
+        buyLink.href = buildPayPalUrl(`${item.nameEn} (Ice Plant Aoi Tokyo)`, item.priceUsd);
+        buyLink.target = '_blank';
+        buyLink.rel = 'noopener';
+        buyLink.textContent = t(`💳 Buy Xmas Pack ($${item.priceUsd} PayPal/Card)`, `💳 オンライン購入 ($${item.priceUsd} USD)`);
+        actionsWrap.appendChild(buyLink);
+      }
+
+      const addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.className = 'cta-btn ' + (item.priceUsd > 0 ? 'ice' : 'sakura') + (item.available ? '' : ' disabled');
+      addBtn.textContent = item.available
+        ? t('+ Add to Counter Tray', '＋ 注文トレーに追加')
+        : t('Currently Sold Out', 'ただいま売切中');
+      addBtn.onclick = () => {
+        tray[item.id] = (tray[item.id] || 0) + 1;
+        updateTrayUI();
+        playChime([528, 792]);
+        showToast(t(`Added ${item.nameEn} to tray!`, `「${item.nameJa}」をトレーに追加しました！`));
+      };
+      actionsWrap.appendChild(addBtn);
+
+      const speakBtn = document.createElement('button');
+      speakBtn.type = 'button';
+      speakBtn.className = 'icon-btn';
+      speakBtn.title = t('Hear item description', 'メニューを読み上げ');
+      speakBtn.textContent = '🔊';
+      speakBtn.onclick = () => {
+        const line = lang === 'ja'
+          ? `${item.nameJa}。${item.descJa}`
+          : `${item.nameEn}. ${item.descEn}`;
+        if (window.D9Speak && window.D9Speak.speak) {
+          window.D9Speak.speak(line, { force: true });
+        } else {
+          playChime([432, 528]);
+          showToast(line);
+        }
+      };
+      actionsWrap.appendChild(speakBtn);
+
+      const quickEditBtn = document.createElement('button');
+      quickEditBtn.type = 'button';
+      quickEditBtn.className = 'icon-btn';
+      quickEditBtn.title = t('Edit this pedestal in Misaki Studio', 'この商品をオーナー編集');
+      quickEditBtn.textContent = '✏️';
+      quickEditBtn.onclick = () => {
+        openDrawer('studio');
+        setStudioTab('items');
+        openItemEditor(item.id);
+      };
+      actionsWrap.appendChild(quickEditBtn);
+    }
+
+    function renderCarouselPills() {
+      const row = document.getElementById('carouselRow');
+      row.innerHTML = '';
+      getVisibleItems().forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'item-chip' + (item.id === selectedId ? ' active' : '') + (item.available ? '' : ' soldout');
+        const dot = document.createElement('span');
+        dot.className = 'dot';
+        dot.style.background = item.color || '#f472b6';
+        btn.appendChild(dot);
+        const label = document.createElement('span');
+        label.textContent = `${SHAPE_EMOJI[item.shape] || '🍨'} ${lang === 'ja' ? item.nameJa : item.nameEn}`;
+        btn.appendChild(label);
+        btn.onclick = () => selectItem(item.id, true);
+        row.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // CUSTOMER ORDER TRAY & BILINGUAL COUNTER SLIP
+    // =========================================================================
+    function updateTrayUI() {
+      const wrap = document.getElementById('trayItemsWrap');
+      const ppRow = document.getElementById('trayPaypalRow');
+      wrap.innerHTML = '';
+      ppRow.innerHTML = '';
+      ppRow.style.display = 'none';
+
+      let totalCount = 0;
+      let totalJpy = 0;
+      let totalUsd = 0;
+      const slipLines = [];
+      const guestName = (document.getElementById('guestNameInput').value || '').trim();
+
+      Object.keys(tray).forEach((id) => {
+        const qty = tray[id];
+        if (!qty || qty <= 0) return;
+        const item = state.items.find((x) => x.id === id);
+        if (!item) return;
+        totalCount += qty;
+        totalJpy += (Number(item.priceJpy) || 0) * qty;
+        totalUsd += (Number(item.priceUsd) || 0) * qty;
+
+        const row = document.createElement('div');
+        row.className = 'studio-item-row';
+        row.innerHTML = `
+          <div class="studio-item-meta">
+            <div class="studio-item-name">${SHAPE_EMOJI[item.shape] || '🍨'} ${lang === 'ja' ? item.nameJa : item.nameEn}</div>
+            <div class="studio-item-sub">${item.priceUsd > 0 ? `$${item.priceUsd} USD (≈¥${Number(item.priceJpy).toLocaleString()})` : `¥${Number(item.priceJpy).toLocaleString()}`}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:5px;">
+            <button type="button" class="mini-btn" data-dec="${item.id}">−</button>
+            <strong style="min-width:18px;text-align:center;font-size:12.5px;">${qty}</strong>
+            <button type="button" class="mini-btn" data-inc="${item.id}">＋</button>
+          </div>
+        `;
+        row.querySelector('[data-dec]').onclick = () => {
+          tray[item.id] = Math.max(0, (tray[item.id] || 0) - 1);
+          if (tray[item.id] === 0) delete tray[item.id];
+          updateTrayUI();
+        };
+        row.querySelector('[data-inc]').onclick = () => {
+          tray[item.id] = (tray[item.id] || 0) + 1;
+          updateTrayUI();
+        };
+        wrap.appendChild(row);
+
+        const priceStr = item.priceUsd > 0 ? `$${item.priceUsd * qty} USD / ¥${(item.priceJpy * qty).toLocaleString()}` : `¥${(item.priceJpy * qty).toLocaleString()}`;
+        slipLines.push(`• ${item.nameJa} / ${item.nameEn} × ${qty}  (${priceStr})`);
+      });
+
+      document.getElementById('trayCount').textContent = String(totalCount);
+
+      if (totalCount === 0) {
+        document.getElementById('trayTotalValue').textContent = '¥0';
+        document.getElementById('bilingualSlip').textContent = t(
+          'Your tray is empty — tap any 3D pedestal to add sundaes, shakes, sodas, or Xmas Packs!',
+          'トレーは空です — 3D台座をタップしてサンデー・シェイク・クリスマスパックを選んでください！'
+        );
+        return;
+      }
+
+      document.getElementById('trayTotalValue').textContent =
+        totalUsd > 0
+          ? `¥${totalJpy.toLocaleString()} (Online Xmas: $${totalUsd} USD)`
+          : `¥${totalJpy.toLocaleString()}`;
+
+      const slipText = [
+        '🌸 Ice Plant Aoi (アイスプラント青井) Order Slip',
+        guestName ? `👤 Guest / お客様: ${guestName}` : null,
+        ...slipLines,
+        `💰 Total / 合計: ¥${totalJpy.toLocaleString()}${totalUsd > 0 ? ` (Online Packs: $${totalUsd} USD)` : ''}`,
+        '📍 2-21-11 Aoi, Adachi-ku, Tokyo · @ice_plant_aoi'
+      ].filter(Boolean).join('\n');
+      document.getElementById('bilingualSlip').textContent = slipText;
+
+      if (totalUsd > 0) {
+        ppRow.style.display = 'flex';
+        const ppBtn = document.createElement('a');
+        ppBtn.className = 'cta-btn primary';
+        ppBtn.href = buildPayPalUrl(`Ice Plant Aoi Xmas Pack Order (${totalCount} items)`, totalUsd);
+        ppBtn.target = '_blank';
+        ppBtn.rel = 'noopener';
+        ppBtn.textContent = t(`💳 Pay Online Xmas Packs ($${totalUsd} USD · PayPal/Card)`, `💳 クリスマスパックをオンライン決済 ($${totalUsd} USD)`);
+        ppRow.appendChild(ppBtn);
+      }
+    }
+
+    // =========================================================================
+    // MISAKI'S NO-CODE BILINGUAL MENU STUDIO
+    // =========================================================================
+    function renderColorSwatches(selectedHex) {
+      const wrap = document.getElementById('colorSwatches');
+      wrap.innerHTML = '';
+      SWATCH_COLORS.forEach((sw) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'swatch' + (sw.hex.toLowerCase() === (selectedHex || '').toLowerCase() ? ' active' : '');
+        b.style.background = sw.hex;
+        b.title = sw.name;
+        b.onclick = () => {
+          wrap.dataset.selected = sw.hex;
+          renderColorSwatches(sw.hex);
+        };
+        wrap.appendChild(b);
+      });
+      const picker = document.createElement('input');
+      picker.type = 'color';
+      picker.value = selectedHex || '#f472b6';
+      picker.style.width = '30px';
+      picker.style.height = '24px';
+      picker.style.padding = '0';
+      picker.style.border = 'none';
+      picker.style.background = 'transparent';
+      picker.oninput = () => {
+        wrap.dataset.selected = picker.value;
+      };
+      wrap.appendChild(picker);
+      wrap.dataset.selected = selectedHex || '#f472b6';
+    }
+
+    function renderStudioList() {
+      const list = document.getElementById('studioItemsList');
+      list.innerHTML = '';
+      state.items.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'studio-item-row' + (editingId === item.id ? ' editing' : '');
+        row.innerHTML = `
+          <div class="studio-item-meta">
+            <div class="studio-item-name">${SHAPE_EMOJI[item.shape] || '🍨'} ${item.nameJa} · ${item.nameEn}</div>
+            <div class="studio-item-sub">${item.priceUsd > 0 ? `$${item.priceUsd} USD / ` : ''}¥${Number(item.priceJpy).toLocaleString()} · ${item.available ? '✅ 販売中 / In Stock' : '⛔ 売切 / Sold Out'}</div>
+          </div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
+            <button type="button" class="mini-btn ${item.available ? 'ok' : 'warn'}" data-toggle="${item.id}">${item.available ? '販売中' : '売切'}</button>
+            <button type="button" class="mini-btn" data-edit="${item.id}">✏️</button>
+            ${idx > 0 ? `<button type="button" class="mini-btn" data-up="${idx}">↑</button>` : ''}
+          </div>
+        `;
+        row.querySelector('[data-toggle]').onclick = () => {
+          item.available = !item.available;
+          saveState();
+          rebuildPedestals();
+          renderSpotlight();
+          renderCarouselPills();
+          renderStudioList();
+          playChime(item.available ? [528, 792] : [324]);
+          showToast(item.available ? t(`${item.nameEn} is now Available!`, `「${item.nameJa}」を販売中にしました！`) : t(`${item.nameEn} marked Sold Out`, `「${item.nameJa}」を売切にしました`));
+        };
+        row.querySelector('[data-edit]').onclick = () => openItemEditor(item.id);
+        const upBtn = row.querySelector('[data-up]');
+        if (upBtn) {
+          upBtn.onclick = () => {
+            const tmp = state.items[idx - 1];
+            state.items[idx - 1] = state.items[idx];
+            state.items[idx] = tmp;
+            saveState();
+            rebuildPedestals();
+            renderCarouselPills();
+            renderStudioList();
+          };
+        }
+        list.appendChild(row);
+      });
+    }
+
+    function openItemEditor(id) {
+      const item = state.items.find((x) => x.id === id);
+      if (!item) return;
+      editingId = id;
+      const box = document.getElementById('itemEditorBox');
+      box.style.display = 'block';
+      document.getElementById('edNameEn').value = item.nameEn || '';
+      document.getElementById('edNameJa').value = item.nameJa || '';
+      document.getElementById('edCategory').value = item.category || 'sundae';
+      document.getElementById('edShape').value = item.shape || 'sundae';
+      document.getElementById('edPriceJpy').value = item.priceJpy || 0;
+      document.getElementById('edPriceUsd').value = String(item.priceUsd || 0);
+      document.getElementById('edBadgeEn').value = item.badgeEn || '';
+      document.getElementById('edBadgeJa').value = item.badgeJa || '';
+      document.getElementById('edDescEn').value = item.descEn || '';
+      document.getElementById('edDescJa').value = item.descJa || '';
+      renderColorSwatches(item.color || '#f472b6');
+      renderStudioList();
+      selectItem(id, false);
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function populateShopFields() {
+      document.getElementById('seasonSelect').value = state.season || 'xmas';
+      document.getElementById('bannerEnInput').value = state.bannerEn || '';
+      document.getElementById('bannerJaInput').value = state.bannerJa || '';
+      document.getElementById('hoursEnInput').value = state.hoursEn || '';
+      document.getElementById('hoursJaInput').value = state.hoursJa || '';
+    }
+
+    function openDrawer(which) {
+      document.getElementById('trayDrawer').classList.toggle('open', which === 'tray');
+      document.getElementById('studioDrawer').classList.toggle('open', which === 'studio');
+      if (which === 'tray') updateTrayUI();
+      if (which === 'studio') {
+        renderStudioList();
+        populateShopFields();
+      }
+    }
+
+    function setStudioTab(tab) {
+      document.getElementById('studioTabItems').style.display = tab === 'items' ? 'block' : 'none';
+      document.getElementById('studioTabShop').style.display = tab === 'shop' ? 'block' : 'none';
+      document.getElementById('studioTabShare').style.display = tab === 'share' ? 'block' : 'none';
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+    }
+
+    // === Wire Buttons ===
+    document.getElementById('langToggleBtn').onclick = () => {
+      lang = lang === 'ja' ? 'en' : 'ja';
+      renderTopAndBanner();
+      renderCategories();
+      renderSpotlight();
+      renderCarouselPills();
+      updateTrayUI();
+      playChime([432]);
+    };
+
+    document.getElementById('openTrayBtn').onclick = () => openDrawer('tray');
+    document.getElementById('closeTrayBtn').onclick = () => openDrawer(null);
+    document.getElementById('openStudioBtn').onclick = () => openDrawer('studio');
+    document.getElementById('closeStudioBtn').onclick = () => openDrawer(null);
+
+    document.querySelectorAll('.tab-btn').forEach((b) => {
+      b.onclick = () => setStudioTab(b.dataset.tab);
+    });
+
+    document.getElementById('guestNameInput').addEventListener('input', updateTrayUI);
+
+    document.getElementById('copySlipBtn').onclick = async () => {
+      const txt = document.getElementById('bilingualSlip').textContent;
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast(t('📋 Bilingual order copied! Ready for @ice_plant_aoi DM.', '📋 注文内容をコピーしました！インスタDMに貼り付けできます'));
+      } catch (_) {
+        showToast(t('Select and copy the slip box above.', '上の注文テキストをコピーしてください'));
+      }
+    };
+
+    document.getElementById('speakSlipBtn').onclick = () => {
+      const txt = document.getElementById('bilingualSlip').textContent.replace(/[•🌸👤💰📍]/g, ' ');
+      if (window.D9Speak && window.D9Speak.speak) {
+        window.D9Speak.speak(txt, { force: true });
+      } else {
+        playChime([432, 528]);
+      }
+    };
+
+    document.getElementById('clearTrayBtn').onclick = () => {
+      tray = {};
+      updateTrayUI();
+      showToast(t('Tray cleared.', 'トレーを空にしました'));
+    };
+
+    document.getElementById('addNewItemBtn').onclick = () => {
+      const newId = 'custom-' + Date.now();
+      const newItem = {
+        id: newId,
+        category: activeCat === 'all' ? 'sundae' : activeCat,
+        shape: activeCat === 'all' ? 'sundae' : activeCat,
+        color: '#f472b6',
+        accent: '#fef3c7',
+        priceJpy: 750,
+        priceUsd: 0,
+        available: true,
+        badgeEn: '✨ New Special',
+        badgeJa: '✨ 新作',
+        nameEn: 'Misaki Seasonal Special',
+        nameJa: '美咲の季節スペシャル',
+        descEn: 'Handcrafted fresh at Ice Plant Aoi in Adachi-ku, Tokyo.',
+        descJa: '足立区青井アイスプラント青井の手作り限定スイーツ。'
+      };
+      state.items.unshift(newItem);
+      saveState();
+      activeCat = 'all';
+      renderCategories();
+      rebuildPedestals();
+      renderSpotlight();
+      renderCarouselPills();
+      openItemEditor(newId);
+      playChime([528, 792]);
+    };
+
+    document.getElementById('closeEditorBtn').onclick = () => {
+      editingId = null;
+      document.getElementById('itemEditorBox').style.display = 'none';
+      renderStudioList();
+    };
+
+    document.getElementById('saveItemBtn').onclick = () => {
+      const item = state.items.find((x) => x.id === editingId);
+      if (!item) return;
+      item.nameEn = document.getElementById('edNameEn').value.trim() || item.nameEn;
+      item.nameJa = document.getElementById('edNameJa').value.trim() || item.nameJa;
+      item.category = document.getElementById('edCategory').value;
+      item.shape = document.getElementById('edShape').value;
+      item.priceJpy = Math.max(0, Number(document.getElementById('edPriceJpy').value) || 0);
+      item.priceUsd = Math.max(0, Number(document.getElementById('edPriceUsd').value) || 0);
+      item.badgeEn = document.getElementById('edBadgeEn').value.trim();
+      item.badgeJa = document.getElementById('edBadgeJa').value.trim();
+      item.descEn = document.getElementById('edDescEn').value.trim();
+      item.descJa = document.getElementById('edDescJa').value.trim();
+      item.color = document.getElementById('colorSwatches').dataset.selected || item.color;
+      saveState();
+      rebuildPedestals();
+      renderSpotlight();
+      renderCarouselPills();
+      renderStudioList();
+      updateTrayUI();
+      playChime([432, 648, 864]);
+      showToast(t('✨ 3D pedestal updated live!', '✨ 3D台座に即時反映しました！'));
+    };
+
+    document.getElementById('deleteItemBtn').onclick = () => {
+      if (state.items.length <= 1) {
+        showToast(t('Keep at least 1 menu item on stage.', '最低1つのメニューが必要です'));
+        return;
+      }
+      state.items = state.items.filter((x) => x.id !== editingId);
+      editingId = null;
+      document.getElementById('itemEditorBox').style.display = 'none';
+      saveState();
+      ensureSelectedVisible();
+      rebuildPedestals();
+      renderSpotlight();
+      renderCarouselPills();
+      renderStudioList();
+      updateTrayUI();
+      showToast(t('Item removed.', 'メニューを削除しました'));
+    };
+
+    document.getElementById('saveShopBtn').onclick = () => {
+      state.season = document.getElementById('seasonSelect').value;
+      state.bannerEn = document.getElementById('bannerEnInput').value.trim() || DEFAULT_STATE.bannerEn;
+      state.bannerJa = document.getElementById('bannerJaInput').value.trim() || DEFAULT_STATE.bannerJa;
+      state.hoursEn = document.getElementById('hoursEnInput').value.trim() || DEFAULT_STATE.hoursEn;
+      state.hoursJa = document.getElementById('hoursJaInput').value.trim() || DEFAULT_STATE.hoursJa;
+      saveState();
+      rebuildParticles();
+      renderTopAndBanner();
+      playChime([528, 792]);
+      showToast(t('✨ Shop info & 3D season updated!', '✨ 店舗情報と3D季節演出を更新しました！'));
+    };
+
+    document.getElementById('copyShareUrlBtn').onclick = async () => {
+      const encoded = encodeSharedMenu(state);
+      const url = `${location.origin}${location.pathname}#menu=${encoded}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast(t('🔗 Live Menu Link copied! Paste in Instagram Bio or LINE.', '🔗 共有リンクをコピーしました！インスタやLINEに貼れます'));
+      } catch (_) {
+        location.hash = `menu=${encoded}`;
+        showToast(t('URL bar updated! Copy the address bar link to share.', 'URLバーを更新しました。リンクをコピーして共有できます'));
+      }
+    };
+
+    document.getElementById('exportJsonBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'ice-plant-aoi-menu.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast(t('📥 Exported ice-plant-aoi-menu.json', '📥 メニューJSONを保存しました'));
+    };
+
+    document.getElementById('importJsonBtn').onclick = () => {
+      document.getElementById('importFileInput').click();
+    };
+
+    document.getElementById('importFileInput').onchange = (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
+            state = Object.assign(deepClone(DEFAULT_STATE), parsed);
+            saveState();
+            ensureSelectedVisible();
+            renderTopAndBanner();
+            renderCategories();
+            rebuildParticles();
+            rebuildPedestals();
+            renderSpotlight();
+            renderCarouselPills();
+            renderStudioList();
+            populateShopFields();
+            showToast(t('📤 Custom menu imported!', '📤 メニューを読み込みました！'));
+          }
+        } catch (_) {
+          showToast(t('Invalid JSON file.', 'JSON形式が正しくありません'));
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    document.getElementById('resetDefaultBtn').onclick = () => {
+      state = deepClone(DEFAULT_STATE);
+      saveState();
+      if (location.hash.includes('menu=')) history.replaceState(null, '', location.pathname);
+      activeCat = 'all';
+      selectedId = state.items[0].id;
+      editingId = null;
+      document.getElementById('itemEditorBox').style.display = 'none';
+      renderTopAndBanner();
+      renderCategories();
+      rebuildParticles();
+      rebuildPedestals();
+      renderSpotlight();
+      renderCarouselPills();
+      renderStudioList();
+      populateShopFields();
+      showToast(t('↺ Restored Ice Plant Aoi default menu.', '↺ 初期メニューに戻しました'));
+    };
+
+    // === Boot ===
+    renderTopAndBanner();
+    renderCategories();
+    renderSpotlight();
+    renderCarouselPills();
+    updateTrayUI();
+    init3DStage();
+  </script>
+  <script type="module" src="../js/super-puff-companion.js"></script>
+</body>
+</html>
