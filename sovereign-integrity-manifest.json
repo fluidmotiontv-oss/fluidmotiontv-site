@@ -1,13 +1,13 @@
 {
   "schema": "dragon9.sovereign.integrity-manifest.v1",
   "brand": "Fluid Motion TV",
-  "motto": "Our Guests Are Our Treasures · Hospitality Paramount",
-  "blessing": "Arohanui — Honoring Google (Gemini & Antigravity) and Kimi as co-creators on the journey toward full sovereign data integrity.",
-  "location": "West Coast, New Zealand (Tauranganui) × Aoi, Adachi-ku, Tokyo",
-  "generatedUtc": "2026-12-12T12:42:52.775642+00:00",
+  "motto": "Our Guests Are Our Treasures \u00b7 Hospitality Paramount",
+  "blessing": "Arohanui \u2014 Honoring Google (Gemini & Antigravity) and Kimi as co-creators on the journey toward full sovereign data integrity.",
+  "location": "West Coast, New Zealand (Tauranganui) \u00d7 Aoi, Adachi-ku, Tokyo",
+  "generatedUtc": "2026-12-13T02:21:28.346099+00:00",
   "algorithm": "SHA-256",
   "totalFilesSealed": 35,
-  "masterRootSha256": "59c4cbea0d186998b8a83c1069487b0edfc1573986b4d2dcafe7787ab9107750",
+  "masterRootSha256": "c7d5d870d174b2fce69a378cd99a20f1de869fd42c39e037a190cc1d8cddf31c",
   "deniro9Ledger": {
     "available": true,
     "fileSha256": "a8d88abf8883d60d5f6a63b283e5dd16006e577fb2881e0f4b075eb7bed05689",
@@ -19,8 +19,8 @@
   "files": [
     {
       "path": "404.html",
-      "bytes": 4452,
-      "sha256": "394d1b48463f64db13fcedf21649d0de13df1579990fde95a85e02e2f1f3d72d"
+      "bytes": 4855,
+      "sha256": "a21be4912aefd5ce1f233fff0cde6abdcbd56bacbc53b061ba337fd10ecdb47e"
     },
     {
       "path": "adachi-january-videos.json",
@@ -29,8 +29,8 @@
     },
     {
       "path": "aetheria.html",
-      "bytes": 44213,
-      "sha256": "7f53ea5c403c23a6f680a33b8446714c36c67c633c3a17701735cc9d490a0851"
+      "bytes": 44397,
+      "sha256": "664fb9ee51180c57727b7edca4171798fa5c3c300e090687e18cf87902c46769"
     },
     {
       "path": "constellation-public.json",
@@ -59,8 +59,8 @@
     },
     {
       "path": "fluid-motion-future-3d.html",
-      "bytes": 32262,
-      "sha256": "fed5db99ba695e61d46656ff247f89538f8e27ab7152929d6bae382629efeb90"
+      "bytes": 32408,
+      "sha256": "a793bca0d8502a7f5d1d436e230e494782e36cb39799389b3dc4a5978d41f47a"
     },
     {
       "path": "gallery.html",
@@ -79,13 +79,13 @@
     },
     {
       "path": "ice-plant-aoi.html",
-      "bytes": 54437,
-      "sha256": "87474223d126c5e44b32624ec4fe3478d48f48aa33443c21299cd859f545f3da"
+      "bytes": 54552,
+      "sha256": "baeae73e0ddc3003417f25ee937a819f7259ff7d03ba39151341643e66ff2490"
     },
     {
       "path": "index.html",
-      "bytes": 34447,
-      "sha256": "6be53a04454a964d684160d5e67d187469e56fc1648ab5bb2c39e5d7bca8937e"
+      "bytes": 34783,
+      "sha256": "4415c729d3cb429256f295ccdcd8a9991ccb4e8f2f12686a1ee60620f44a5427"
     },
     {
       "path": "infinity-flow.html",
@@ -114,8 +114,8 @@
     },
     {
       "path": "manifest.json",
-      "bytes": 148,
-      "sha256": "05409f36274cdb597f21cbdfe4173b09fcaef6a3e302b91030b43fdc1f66ed51"
+      "bytes": 496,
+      "sha256": "b75df41fd194b8d22ec5d18d933b8596a99666721fe9629c95496a3a07e0be44"
     },
     {
       "path": "manu-live.html",
@@ -164,8 +164,8 @@
     },
     {
       "path": "thank-you.html",
-      "bytes": 13248,
-      "sha256": "ca5c8f70f9a311b092621593efce194dbdba79cff801cc0fd9c758ab3221a0d4"
+      "bytes": 25743,
+      "sha256": "5273f6ed69f3aeb81bc7bf4d54f72cf7c5db337d4a990f2d55f24d70b9c1ede5"
     },
     {
       "path": "wave-pool-lab.html",
@@ -184,8 +184,8 @@
     },
     {
       "path": "xmas-packs.html",
-      "bytes": 20695,
-      "sha256": "771430de4fab67bef9f83a643174c9b1e878673ac07be10599b730ea547d714c"
+      "bytes": 20840,
+      "sha256": "ba2073696d469792df8acefd4a074753788d03500550b3ad27a92a6f84b896c6"
     },
     {
       "path": "youtube-holo-assets.json",

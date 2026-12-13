@@ -216,7 +216,7 @@
     <div class="book-actions">
       <button type="button" class="btn" id="prevBookBtn">&larr; Prev</button>
       <button type="button" class="btn" id="nextBookBtn">Next &rarr;</button>
-      <a id="paypalBtn" class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Distinguished+Thoughts&amount=18.00&currency_code=USD&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=https%3A%2F%2Ffluidmotiontv.site%2Fthank-you.html&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2Faetheria.html">PayPal $18</a>
+      <a id="paypalBtn" class="btn gold" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv%40gmail.com&item_name=Distinguished+Thoughts&amount=18.00&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=https%3A%2F%2Ffluidmotiontv.site%2Fthank-you.html%3Fitem%3DDistinguished%2520Thoughts%26amt%3D18&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2Faetheria.html">PayPal $18</a>
       <a id="previewBtn" class="btn" target="_blank" rel="noopener" style="display:none;" href="#">Read Sample PDF</a>
       <span style="font-size:10px;color:#94a3b8;">Checkout: fluidmotion.tv@gmail.com</span>
     </div>
@@ -613,8 +613,9 @@
       document.getElementById('bookDesc').textContent = b.desc;
 
       const pp = document.getElementById('paypalBtn');
+      const retUrl = `https://fluidmotiontv.site/thank-you.html?item=${encodeURIComponent(b.title)}&amt=${Number(b.price)}`;
       pp.textContent = `PayPal $${b.price}`;
-      pp.href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=${encodeURIComponent(b.title)}&amount=${Number(b.price).toFixed(2)}&currency_code=USD&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=https%3A%2F%2Ffluidmotiontv.site%2Fthank-you.html&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2Faetheria.html`;
+      pp.href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv%40gmail.com&item_name=${encodeURIComponent(b.title)}&amount=${Number(b.price).toFixed(2)}&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=${encodeURIComponent(retUrl)}&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2Faetheria.html`;
 
       const prev = document.getElementById('previewBtn');
       if (b.previewUrl) {

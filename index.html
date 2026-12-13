@@ -206,6 +206,7 @@
 
   <!-- Top-right minimal pills -->
   <div class="top-actions">
+    <a class="pill gold" href="xmas-packs.html" title="Instant Digital Editions &amp; Creator Packs ($9+ USD)">🛒 Shop ($9+)</a>
     <button type="button" class="pill" id="audioToggleBtn" title="Play Raw Power by Raw Proof (35% volume)">🔊 Audio</button>
     <button type="button" class="pill" id="menuBtn">☰ Explore</button>
   </div>
@@ -279,7 +280,7 @@
       <em>Distinguished Thoughts</em> · <em>The Fluid Motion of the Future</em> · <em>Angles &amp; Daemons</em> · <em>The Augmentum</em>
     </div>
     <div class="tier-grid" id="tierGrid"></div>
-    <a class="pay-btn" id="paypalBtn" target="_blank" rel="noopener noreferrer" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=Distinguished+Thoughts+by+Dr.+Agonine+%28Tier+%249%29&amount=9&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=https%3A%2F%2Ffluidmotiontv.site%2Fthank-you.html&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2F">
+    <a class="pay-btn" id="paypalBtn" target="_blank" rel="noopener noreferrer" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv%40gmail.com&item_name=Distinguished+Thoughts+by+Dr.+Agonine+%28Tier+%249%29&amount=9&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=https%3A%2F%2Ffluidmotiontv.site%2Fthank-you.html%3Fitem%3DDistinguished%2520Thoughts%2520by%2520Dr.%2520Agonine%26amt%3D9&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2F">
       Acquire Digital Edition via PayPal ($9 USD)
     </a>
     <div class="drawer-note">
@@ -392,8 +393,10 @@
           activeTier = amt;
           renderTiers();
           if (paypalBtn) {
+            const label = `Fluid Motion TV Digital Edition by Dr. Agonine (Tier $${amt})`;
+            const retUrl = `https://fluidmotiontv.site/thank-you.html?item=${encodeURIComponent(label)}&amt=${amt}`;
             paypalBtn.textContent = `Acquire Digital Edition via PayPal ($${amt.toLocaleString()} USD)`;
-            paypalBtn.href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv%40gmail.com&item_name=${encodeURIComponent(`Fluid Motion TV Digital Edition by Dr. Agonine (Tier $${amt})`)}&amount=${amt}&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=https%3A%2F%2Ffluidmotiontv.site%2Fthank-you.html&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2F`;
+            paypalBtn.href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv%40gmail.com&item_name=${encodeURIComponent(label)}&amount=${amt}&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=${encodeURIComponent(retUrl)}&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2F`;
           }
         };
         tierGrid.appendChild(b);

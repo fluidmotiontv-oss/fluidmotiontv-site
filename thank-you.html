@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Fluid Motion TV · Guest Hospitality Concierge</title>
+  <title>Fluid Motion TV · Instant Digital Delivery &amp; Guest Concierge</title>
   <style>
     :root {
       --bg: #020814;
-      --glass: rgba(5, 16, 36, 0.72);
+      --glass: rgba(5, 16, 36, 0.78);
       --border: rgba(56, 189, 248, 0.34);
       --cyan: #00f0ff;
       --gold: #fbbf24;
@@ -66,10 +66,10 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 74px 16px 36px;
+      padding: 74px 16px 40px;
     }
     .card {
-      width: min(640px, 100%);
+      width: min(740px, 100%);
       background: var(--glass);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -93,18 +93,25 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+    h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin: 18px 0 10px;
+    }
     .sub {
       color: var(--muted);
       font-size: 14px;
       line-height: 1.6;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .receipt {
-      background: rgba(2, 10, 24, 0.72);
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: rgba(2, 10, 24, 0.78);
+      border: 1px solid rgba(52, 211, 153, 0.42);
       border-radius: 14px;
       padding: 14px 16px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       font-size: 13px;
       line-height: 1.75;
     }
@@ -121,18 +128,39 @@
     .v { font-weight: 700; color: #f8fafc; }
     .v.gold { color: var(--gold); }
     .v.emerald { color: var(--emerald); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: #7dd3fc; word-break: break-all; }
+    .selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .selector select, .selector input {
+      background: rgba(2, 10, 24, 0.9);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+    }
+    .selector select { flex: 1; min-width: 220px; }
+    .selector input { width: 155px; }
     .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 9px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 15px;
+      padding: 10px 14px;
       border-radius: 12px;
       font-size: 13px;
       font-weight: 800;
@@ -141,13 +169,56 @@
       background: rgba(14, 165, 233, 0.16);
       color: #e0f2fe;
       cursor: pointer;
+      font-family: inherit;
     }
     .btn.gold {
       background: linear-gradient(135deg, #f59e0b, #fbbf24);
       color: #08101c;
-      border-color: rgba(251, 191, 36, 0.9);
+      border-color: rgba(251, 191, 36, 0.95);
+    }
+    .btn.green {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(52, 211, 153, 0.65);
+      color: #d1fae5;
     }
     .btn:hover { transform: translateY(-1px); }
+    .delivery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .dl-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(4, 14, 30, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+    }
+    .dl-title { font-size: 13px; font-weight: 800; color: #f8fafc; }
+    .dl-meta { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+    .dl-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(0, 240, 255, 0.14);
+      border: 1px solid rgba(0, 240, 255, 0.42);
+      color: #cffafe;
+    }
+    .dl-link.gold {
+      background: rgba(251, 191, 36, 0.18);
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #fef3c7;
+    }
     .portals {
       display: flex;
       gap: 8px;
@@ -178,34 +249,128 @@
 
   <main class="wrap">
     <section class="card">
-      <div class="motto" id="mottoText">OUR GUESTS ARE OUR TREASURES · HOSPITALITY PARAMOUNT</div>
-      <h1 id="headlineText">Thank You — Welcome to Fluid Motion TV</h1>
+      <div class="motto" id="mottoText">OUR GUESTS ARE OUR TREASURES · INSTANT CLOUD DELIVERY</div>
+      <h1 id="headlineText">Thank You — Your Digital Edition Is Ready</h1>
       <p class="sub" id="subText">
-        Your cloud PayPal checkout with <strong>fluidmotion.tv@gmail.com</strong> is active 24/7 worldwide — completely independent of home hardware. Your digital edition delivery &amp; Deniro 9 (D9) harmonic reward credit are queued automatically.
+        Your PayPal / Card settlement to <strong>fluidmotion.tv@gmail.com</strong> is active 24/7 worldwide. Access your interactive 3D editions, DRM-free audio/video masters, and SHA-256 Official Collector Receipt immediately below — 100% cloud-delivered, independent of home hardware.
       </p>
 
       <div class="receipt" id="receiptBox">
         <div class="row"><span class="k" id="lblItem">Edition</span><span class="v" id="valItem">Fluid Motion TV Sovereign Digital Edition</span></div>
         <div class="row"><span class="k" id="lblAmt">Settlement</span><span class="v gold" id="valAmt">Verified via PayPal (USD)</span></div>
         <div class="row"><span class="k" id="lblD9">Deniro 9 Reward</span><span class="v emerald" id="valD9">9× Harmonic Multiplier (432Hz Anchor)</span></div>
-        <div class="row"><span class="k" id="lblTx">Reference</span><span class="v" id="valTx">Cloud PayPal Receipt</span></div>
+        <div class="row"><span class="k" id="lblTx">PayPal Reference</span><span class="v" id="valTx">Cloud PayPal Receipt</span></div>
+        <div class="row"><span class="k">SHA-256 Delivery Seal</span><span class="mono" id="valSeal">Computing Web Crypto SHA-256…</span></div>
+      </div>
+
+      <div class="selector">
+        <select id="editionSelect" aria-label="Select purchased edition for receipt">
+          <option value="">Customize Receipt Edition (Optional)…</option>
+          <option value="Summer Solstice Surf & Sound Pack|9">Summer Solstice Surf &amp; Sound Pack ($9 USD)</option>
+          <option value="The Fluid Motion of the Future (Official Digital eBook)|9">The Fluid Motion of the Future eBook ($9 USD)</option>
+          <option value="Distinguished Thoughts — Dr. Agonine Holiday Codex Pack|18">Distinguished Thoughts · Holiday Codex ($18 USD)</option>
+          <option value="Sacred Geometry & Audio Creator Pack (Angles & Daemons)|27">Sacred Geometry &amp; Audio Creator Pack ($27 USD)</option>
+          <option value="Creator Holiday Spatial Bundle (5-Book Omnibus)|54">Creator Holiday Spatial Bundle ($54 USD)</option>
+          <option value="The Augmentum Xmas Collector Vault|270">The Augmentum Collector Vault ($270 USD)</option>
+          <option value="Grand Holiday Sovereign Creator Suite|540">Grand Holiday Sovereign Suite ($540 USD)</option>
+        </select>
+        <input id="txInput" type="text" placeholder="PayPal TX ID (optional)" aria-label="Optional PayPal Transaction ID" />
       </div>
 
       <div class="actions">
-        <a class="btn gold" id="conciergeMail" href="mailto:fluidmotion.tv@gmail.com?subject=Fluid%20Motion%20TV%20Guest%20Concierge%20Delivery">📧 Priority Concierge Email</a>
-        <a class="btn" href="./aetheria.html">📚 Open Aetheria 3D Books</a>
-        <a class="btn" href="./deniro9.html">🪙 View Deniro 9 Vault</a>
+        <button type="button" class="btn gold" id="downloadReceiptBtn">⬇ Download Official Receipt &amp; License</button>
+        <a class="btn green" id="conciergeMail" href="mailto:fluidmotion.tv@gmail.com?subject=Fluid%20Motion%20TV%20Guest%20Concierge%20Delivery">📧 Send Confirmation to Concierge</a>
+        <button type="button" class="btn" id="copyReceiptBtn">📋 Copy Receipt</button>
+      </div>
+
+      <h2>📚 Instant Interactive Digital Editions</h2>
+      <div class="delivery-grid">
+        <div class="dl-item">
+          <div>
+            <div class="dl-title">The Fluid Motion of the Future</div>
+            <div class="dl-meta">Complete 6-chapter interactive 3D spatial book &amp; audio notes.</div>
+          </div>
+          <a class="dl-link gold" href="./fluid-motion-future-3d.html">Open 3D Book →</a>
+        </div>
+        <div class="dl-item">
+          <div>
+            <div class="dl-title">Aetheria 3D Bookstore &amp; Codex</div>
+            <div class="dl-meta">Dr. Agonine holographic pedestals, Distinguished Thoughts &amp; folios.</div>
+          </div>
+          <a class="dl-link gold" href="./aetheria.html">Open Aetheria →</a>
+        </div>
+        <div class="dl-item">
+          <div>
+            <div class="dl-title">Living Literature 3D Academy</div>
+            <div class="dl-meta">Interactive philosophy salon: Plato, Verne, Shelley &amp; Dr. Agonine.</div>
+          </div>
+          <a class="dl-link" href="./living-library-3d.html">Enter Academy →</a>
+        </div>
+        <div class="dl-item">
+          <div>
+            <div class="dl-title">Super Puff 3D Avatar &amp; Stage</div>
+            <div class="dl-meta">Interactive Dragon 9 companion experience &amp; music stage.</div>
+          </div>
+          <a class="dl-link" href="./super-puff-avatar.html">Launch Avatar →</a>
+        </div>
+      </div>
+
+      <h2>⬇️ Instant DRM-Free Audio &amp; Sovereign Video Masters</h2>
+      <div class="delivery-grid">
+        <div class="dl-item">
+          <div>
+            <div class="dl-title">Raw Power — Raw Proof (MP3)</div>
+            <div class="dl-meta">Zone 11 Official 432Hz Track · Direct DRM-Free Master (3.9 MB).</div>
+          </div>
+          <a class="dl-link" href="./audio/raw-power.mp3" download="Raw-Power-Raw-Proof-432Hz.mp3">⬇ Download MP3</a>
+        </div>
+        <div class="dl-item">
+          <div>
+            <div class="dl-title">Dawn 1 Music — Dawn Rainstar (MP3)</div>
+            <div class="dl-meta">Zone 11 Full-Length Mix · Direct DRM-Free Master (21 MB).</div>
+          </div>
+          <a class="dl-link" href="./audio/dawn1music.mp3" download="Dawn-Rainstar-Milazzo-Mix.mp3">⬇ Download MP3</a>
+        </div>
+        <div class="dl-item">
+          <div>
+            <div class="dl-title">Dragon 9 Act 1 Sovereign Master</div>
+            <div class="dl-meta">Self-hosted HD WebM broadcast master (7.1 MB).</div>
+          </div>
+          <a class="dl-link" href="./videos/dragon9-act1-highlight.webm" download="Dragon9-Act1-Sovereign-Master.webm">⬇ Download HD Video</a>
+        </div>
+        <div class="dl-item">
+          <div>
+            <div class="dl-title">Super Puff Act 03 Jikan Gire</div>
+            <div class="dl-meta">Bilingual Dragon 9 narrative WebM master (2.0 MB).</div>
+          </div>
+          <a class="dl-link" href="./videos/superpuff-act3-jikan-gire.webm" download="SuperPuff-Act03-Jikan-Gire.webm">⬇ Download HD Video</a>
+        </div>
+        <div class="dl-item">
+          <div>
+            <div class="dl-title">Creative Suite Trailer</div>
+            <div class="dl-meta">Fluid Motion TV showcase WebM master (1.2 MB).</div>
+          </div>
+          <a class="dl-link" href="./videos/fmtv-creative-suite-trailer.webm" download="FluidMotionTV-Creative-Suite-Trailer.webm">⬇ Download HD Video</a>
+        </div>
+        <div class="dl-item">
+          <div>
+            <div class="dl-title">Synchronise Time 432Hz Master</div>
+            <div class="dl-meta">Dragon 9 Nonary Temporal Clock HD WebM (806 KB).</div>
+          </div>
+          <a class="dl-link" href="./videos/synchronise-time-master.webm" download="Dragon9-Synchronise-Time-432Hz.webm">⬇ Download HD Video</a>
+        </div>
       </div>
 
       <div class="portals">
+        <a class="pill" href="./sovereign-vault.html">🏦 Verify SHA-256 Seal</a>
+        <a class="pill" href="./holo-cinema.html">📺 8-Film Sovereign Cinema</a>
+        <a class="pill" href="./ice-plant-aoi.html">⛩️ Adachi Shrine · Tokyo</a>
         <a class="pill" href="./webgl.html">🌊 FlowTouch 3D Mall</a>
-        <a class="pill" href="./wwdws-radio.html">📻 WwDWS 3D Radio</a>
-        <a class="pill" href="./gallery.html">🎨 Visual Art Library</a>
         <a class="pill" href="./xmas-packs.html">🎄 Xmas Packs</a>
       </div>
 
       <p class="foot" id="footText">
-        Fluid Motion TV · West Coast, New Zealand (Tauranganui) · Zero third-party tracking · Digital publications &amp; curated holographic infotainment · Hosted independently in the cloud.
+        Fluid Motion TV · West Coast, New Zealand (Tauranganui) · PayPal: <strong>fluidmotion.tv@gmail.com</strong> · Zero third-party tracking · Need bespoke delivery or multi-volume concierge support? Tap <strong>Send Confirmation to Concierge</strong> above and we'll respond personally.
       </p>
     </section>
   </main>
@@ -213,30 +378,105 @@
   <script type="module">
     import * as THREE from './js/three.module.js';
 
-    // Parse PayPal return query params if provided
     const q = new URLSearchParams(location.search);
-    const item = q.get('item_name') || q.get('item') || 'Fluid Motion TV Sovereign Digital Edition';
-    const amtNum = parseFloat(q.get('amt') || q.get('amount') || '');
-    const tx = q.get('tx') || q.get('txn_id') || 'Check your PayPal receipt email';
-    const cc = (q.get('cc') || 'USD').toUpperCase();
+    const state = {
+      item: q.get('item_name') || q.get('item') || 'Fluid Motion TV Sovereign Digital Edition',
+      amt: parseFloat(q.get('amt') || q.get('amount') || '') || 0,
+      tx: q.get('tx') || q.get('txn_id') || 'PayPal Cloud Settlement',
+      cc: (q.get('cc') || 'USD').toUpperCase(),
+      ts: new Date().toISOString(),
+      seal: ''
+    };
 
-    document.getElementById('valItem').textContent = item;
-    if (Number.isFinite(amtNum) && amtNum > 0) {
-      const d9 = Math.round(amtNum * 9);
-      document.getElementById('valAmt').textContent = `$${amtNum.toLocaleString()} ${cc}`;
-      document.getElementById('valD9').textContent = `+${d9.toLocaleString()} D9 (9× Harmonic Reward)`;
+    async function computeSeal() {
+      const raw = `${state.item}|${state.amt}|${state.cc}|${state.tx}|${state.ts}|fluidmotion.tv@gmail.com`;
+      try {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+        state.seal = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      } catch (_) {
+        state.seal = 'D9-CLOUD-' + Math.random().toString(16).slice(2, 18).toUpperCase();
+      }
+      renderReceipt();
     }
-    document.getElementById('valTx').textContent = tx;
 
-    const mailSubj = encodeURIComponent(`Fluid Motion TV Guest Concierge — ${item}`);
-    const mailBody = encodeURIComponent(
-      `Kia ora Fluid Motion TV Concierge,\n\n` +
-      `I just completed my order:\n` +
-      `- Edition: ${item}\n` +
-      `- Reference: ${tx}\n\n` +
-      `Please confirm digital delivery & Deniro 9 credit.\n`
-    );
-    document.getElementById('conciergeMail').href = `mailto:fluidmotion.tv@gmail.com?subject=${mailSubj}&body=${mailBody}`;
+    function receiptText() {
+      const d9 = state.amt > 0 ? `+${Math.round(state.amt * 9).toLocaleString()} D9` : '9x Harmonic Reward';
+      const amtStr = state.amt > 0 ? `$${state.amt.toLocaleString()} ${state.cc}` : `Verified via PayPal (${state.cc})`;
+      return [
+        'FLUID MOTION TV — OFFICIAL DIGITAL DELIVERY RECEIPT & COLLECTOR LICENSE',
+        'West Coast, New Zealand (Tauranganui) | PayPal: fluidmotion.tv@gmail.com',
+        '-----------------------------------------------------------------------',
+        `Edition:          ${state.item}`,
+        `Settlement:       ${amtStr}`,
+        `Deniro 9 Reward:  ${d9} (432Hz Anchor)`,
+        `PayPal Reference: ${state.tx}`,
+        `Timestamp (UTC):  ${state.ts}`,
+        `SHA-256 Seal:     ${state.seal}`,
+        '-----------------------------------------------------------------------',
+        'Instant Cloud Access: https://fluidmotiontv.site/thank-you.html',
+        'Our Guests Are Our Treasures · Hospitality Paramount'
+      ].join('\n');
+    }
+
+    function renderReceipt() {
+      document.getElementById('valItem').textContent = state.item;
+      if (state.amt > 0) {
+        const d9 = Math.round(state.amt * 9);
+        document.getElementById('valAmt').textContent = `$${state.amt.toLocaleString()} ${state.cc}`;
+        document.getElementById('valD9').textContent = `+${d9.toLocaleString()} D9 (9× Harmonic Reward)`;
+      } else {
+        document.getElementById('valAmt').textContent = `Verified via PayPal (${state.cc})`;
+        document.getElementById('valD9').textContent = '9× Harmonic Multiplier (432Hz Anchor)';
+      }
+      document.getElementById('valTx').textContent = state.tx;
+      document.getElementById('valSeal').textContent = state.seal || 'Pending…';
+
+      const mailSubj = encodeURIComponent(`Fluid Motion TV Order Delivery — ${state.item}`);
+      const mailBody = encodeURIComponent(
+        `Kia ora Fluid Motion TV Concierge,\n\n` +
+        `Please log my purchase & confirm any bespoke extras:\n\n` +
+        receiptText() + '\n'
+      );
+      document.getElementById('conciergeMail').href = `mailto:fluidmotion.tv@gmail.com?subject=${mailSubj}&body=${mailBody}`;
+    }
+
+    document.getElementById('editionSelect').addEventListener('change', (e) => {
+      if (!e.target.value) return;
+      const [name, price] = e.target.value.split('|');
+      state.item = name;
+      state.amt = parseFloat(price) || 0;
+      computeSeal();
+    });
+
+    document.getElementById('txInput').addEventListener('input', (e) => {
+      state.tx = e.target.value.trim() || 'PayPal Cloud Settlement';
+      computeSeal();
+    });
+
+    document.getElementById('copyReceiptBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('copyReceiptBtn');
+      try {
+        await navigator.clipboard.writeText(receiptText());
+        btn.textContent = '✓ Copied Receipt!';
+        setTimeout(() => { btn.textContent = '📋 Copy Receipt'; }, 2200);
+      } catch (_) {
+        prompt('Copy your Official Receipt:', receiptText());
+      }
+    });
+
+    document.getElementById('downloadReceiptBtn').addEventListener('click', () => {
+      const d9 = state.amt > 0 ? `+${Math.round(state.amt * 9).toLocaleString()} D9` : '9× Harmonic Reward';
+      const amtStr = state.amt > 0 ? `$${state.amt.toLocaleString()} ${state.cc}` : `Verified via PayPal (${state.cc})`;
+      const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Fluid Motion TV Official Collector License</title><style>body{background:#050b16;color:#eef8ff;font-family:system-ui,sans-serif;padding:32px;max-width:720px;margin:auto}h1{color:#00f0ff}.box{border:2px solid #fbbf24;border-radius:16px;padding:24px;background:#0a1529}.row{margin:8px 0;font-size:14px}.mono{font-family:monospace;color:#7dd3fc;word-break:break-all}</style></head><body><div class="box"><div style="color:#fbbf24;font-weight:800;letter-spacing:1px">FLUID MOTION TV · OFFICIAL COLLECTOR RECEIPT &amp; LICENSE</div><h1>${state.item.replace(/</g,'&lt;')}</h1><div class="row"><strong>Settlement:</strong> ${amtStr}</div><div class="row"><strong>Deniro 9 Collector Credit:</strong> ${d9}</div><div class="row"><strong>PayPal Reference:</strong> ${state.tx.replace(/</g,'&lt;')}</div><div class="row"><strong>Issued (UTC):</strong> ${state.ts}</div><div class="row"><strong>Merchant:</strong> fluidmotion.tv@gmail.com · West Coast, New Zealand (Tauranganui)</div><div class="row"><strong>SHA-256 Cryptographic Seal:</strong><div class="mono">${state.seal}</div></div><p style="margin-top:18px;font-size:13px;color:#93b4d2">Permanent Cloud Portal: https://fluidmotiontv.site/thank-you.html<br>Our Guests Are Our Treasures · Hospitality Paramount.</p></div></body></html>`;
+      const blob = new Blob([html], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `FluidMotionTV-License-${state.seal.slice(0, 8)}.html`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    });
+
+    computeSeal();
 
     // Bilingual EN / JA hospitality toggle
     let lang = 'en';
@@ -245,14 +485,14 @@
       lang = lang === 'en' ? 'ja' : 'en';
       langBtn.textContent = lang === 'en' ? '日本語' : 'EN';
       document.getElementById('mottoText').textContent = lang === 'en'
-        ? 'OUR GUESTS ARE OUR TREASURES · HOSPITALITY PARAMOUNT'
-        : 'すべてのお客様は私たちの宝物 · 最高のおもてなし';
+        ? 'OUR GUESTS ARE OUR TREASURES · INSTANT CLOUD DELIVERY'
+        : 'すべてのお客様は私たちの宝物 · クラウド即時デジタル納品';
       document.getElementById('headlineText').textContent = lang === 'en'
-        ? 'Thank You — Welcome to Fluid Motion TV'
-        : 'ありがとうございます — Fluid Motion TVへようこそ';
+        ? 'Thank You — Your Digital Edition Is Ready'
+        : 'ありがとうございます — デジタル版のご準備が整いました';
       document.getElementById('subText').innerHTML = lang === 'en'
-        ? 'Your cloud PayPal checkout with <strong>fluidmotion.tv@gmail.com</strong> is active 24/7 worldwide — completely independent of home hardware. Your digital edition delivery &amp; Deniro 9 (D9) harmonic reward credit are queued automatically.'
-        : '<strong>fluidmotion.tv@gmail.com</strong> 宛てのクラウドPayPal決済は24時間365日稼働しています。デジタル版のお届けとDeniro 9 (D9) ハーモニック特典は自動で処理されます。';
+        ? 'Your PayPal / Card settlement to <strong>fluidmotion.tv@gmail.com</strong> is active 24/7 worldwide. Access your interactive 3D editions, DRM-free audio/video masters, and SHA-256 Official Collector Receipt immediately below — 100% cloud-delivered, independent of home hardware.'
+        : '<strong>fluidmotion.tv@gmail.com</strong> 宛てのPayPal/カード決済は24時間365日稼働しています。インタラクティブ3D書籍、DRMフリー音源・動画マスター、SHA-256公式領収証を下からすぐにご利用いただけます。';
     };
 
     // Dragon 9 Clock

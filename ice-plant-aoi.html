@@ -494,7 +494,8 @@
     }
 
     function buildPayPalUrl(title, usd) {
-      return `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(PAYPAL)}&item_name=${encodeURIComponent(`Ice Plant Aoi Adachi Shrine x Fluid Motion TV: ${title} ($${usd} USD)`)}&amount=${usd}&currency_code=USD&no_shipping=1&notify_url=${encodeURIComponent(IPN)}&return=${encodeURIComponent(RET)}&cancel_return=${encodeURIComponent(CANCEL)}`;
+      const retWithItem = `${RET}?item=${encodeURIComponent('Ice Plant Aoi Tokyo: ' + title)}&amt=${usd}`;
+      return `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(PAYPAL)}&item_name=${encodeURIComponent(`Ice Plant Aoi Adachi Shrine x Fluid Motion TV: ${title} ($${usd} USD)`)}&amount=${usd}&currency_code=USD&no_shipping=1&notify_url=${encodeURIComponent(IPN)}&return=${encodeURIComponent(retWithItem)}&cancel_return=${encodeURIComponent(CANCEL)}`;
     }
 
     function renderEditions() {

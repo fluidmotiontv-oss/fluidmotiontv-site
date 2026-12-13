@@ -338,7 +338,9 @@
     const grid = document.getElementById('packGrid');
     XMAS_PACKS.forEach(p => {
       const d9 = p.price * 9;
-      const ppUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(PAYPAL)}&item_name=${encodeURIComponent('Fluid Motion TV Xmas Pack: ' + p.name + ' ($' + p.price + ' USD)')}&amount=${p.price}&currency_code=USD&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=https%3A%2F%2Ffluidmotiontv.site%2Fthank-you.html&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2Fxmas-packs.html`;
+      const itemLabel = 'Fluid Motion TV Xmas Pack: ' + p.name + ' ($' + p.price + ' USD)';
+      const retUrl = `https://fluidmotiontv.site/thank-you.html?item=${encodeURIComponent(p.name)}&amt=${p.price}`;
+      const ppUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(PAYPAL)}&item_name=${encodeURIComponent(itemLabel)}&amount=${p.price}&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=${encodeURIComponent(retUrl)}&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2Fxmas-packs.html`;
       const mailUrl = `mailto:${PAYPAL}?subject=${encodeURIComponent('Xmas Special Creator Pack [$' + p.price + ' USD]: ' + p.name)}&body=${encodeURIComponent('Hi Fluid Motion TV,\n\nI would like to claim the Xmas Special Creator Pack: ' + p.name + ' ($' + p.price + ' USD / +' + d9 + ' D9).\n')}`;
 
       const card = document.createElement('article');
