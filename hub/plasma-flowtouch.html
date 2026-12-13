@@ -76,8 +76,8 @@
 
     .touch-hint {
       position: fixed; bottom: 56px; left: 50%; transform: translateX(-50%);
-      z-index: 15; pointer-events: none; white-space: nowrap;
-      font-size: 11.5px; font-weight: 700; color: rgba(226, 244, 255, 0.78);
+      z-index: 15; pointer-events: none; max-width: 92vw; text-align: center;
+      font-size: 11px; font-weight: 700; color: rgba(226, 244, 255, 0.8);
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
       transition: opacity 0.4s ease;
     }
@@ -156,7 +156,7 @@
   <div class="top-bar">
     <button type="button" class="pill active" id="synthTogglePill" title="Play 432Hz/528Hz harmonic tones as you touch the plasma">🎵<span class="hide-xs"> Touch Harp</span></button>
     <button type="button" class="pill" id="snapBtn" title="Save your Plasma artwork as PNG">📸</button>
-    <button type="button" class="pill gold" id="controlsBtn">⚡<span class="hide-xs"> Controls</span></button>
+    <button type="button" class="pill gold" id="controlsBtn">⚙<span class="hide-xs"> Controls</span></button>
     <a class="pill" href="../index.html" title="Back to 3D Home">🏠</a>
   </div>
 
@@ -171,6 +171,7 @@
       <button type="button" class="pill" data-preset="kong">🦍 Kong Primal</button>
       <button type="button" class="pill" data-preset="sakura">🌸 Adachi Sakura</button>
       <a class="pill gold" href="./lounge.html">🛋️ 9★ Beanbag Lounge</a>
+      <a class="pill" href="./lotus-horizon.html">🪷 Lotus Audio Suite</a>
       <a class="pill" href="../webgl.html">🌊 14-Zone Mall</a>
     </div>
   </nav>

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Lotus Horizon × Sovereign Audio Production Suite | Fluid Motion TV</title>
+  <meta name="description" content="Lotus Horizon 432Hz/528Hz Sacred Geometry Stage & Complete Sovereign Audio Production Suite — live 16-step beat sequencer, 8-pad MPC, Pyro-Drummer, Cathedral Organ, Pianola, Ukulele, Tuner & Album Builder." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://fluidmotiontv.site/hub/lotus-horizon.html" />
+  <meta property="og:title" content="Lotus Horizon × Sovereign Audio Production Suite | Fluid Motion TV" />
+  <meta property="og:description" content="Play 432Hz/528Hz beats live on the blooming Lotus Horizon stage and launch all 7 sovereign instruments — zero tracking, zero cost, instant browser audio production." />
+  <meta property="og:image" content="https://fluidmotiontv.site/sanctuary-bg.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #040611;
+      --glass: rgba(7, 12, 26, 0.86);
+      --cyan: #00f0ff;
+      --gold: #fbbf24;
+      --rose: #f472b6;
+      --emerald: #34d399;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none; -webkit-user-select: none;
+    }
+    #lotusCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      display: block; touch-action: none; cursor: pointer; z-index: 0;
+    }
+
+    /* Clean top brand & action pills (mobile-safe, zero overlap) */
+    .brand {
+      position: fixed; top: 12px; left: 12px; z-index: 20;
+      pointer-events: none; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+      max-width: 50vw;
+    }
+    .brand-tag { font-size: 10px; font-weight: 900; letter-spacing: 0.14em; color: var(--rose); text-transform: uppercase; }
+    .brand-title { font-size: clamp(14px, 3vw, 20px); font-weight: 900; color: #fff; letter-spacing: 0.04em; }
+    .brand-meta { font-size: 10.5px; color: #cbd5e1; margin-top: 2px; }
+    .brand-meta span { color: var(--gold); font-weight: 800; }
+
+    .top-bar {
+      position: fixed; top: 12px; right: 12px; z-index: 30;
+      display: flex; gap: 6px; align-items: center;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 11px; border-radius: 999px;
+      background: rgba(7, 12, 26, 0.74); border: 1px solid rgba(244, 114, 182, 0.45);
+      color: var(--text); text-decoration: none; font-size: 12px; font-weight: 800;
+      cursor: pointer; backdrop-filter: blur(10px); white-space: nowrap; font-family: inherit;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .pill:hover { border-color: var(--cyan); background: rgba(0, 240, 255, 0.18); transform: translateY(-1px); }
+    .pill.gold { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #08101c; border-color: #fde68a; }
+    .pill.active { background: rgba(52, 211, 153, 0.24); border-color: var(--emerald); color: #d1fae5; }
+
+    /* Bottom Swipeable Audio Suite Instrument Dock */
+    .dock {
+      position: fixed; bottom: 12px; left: 10px; right: 10px; z-index: 25;
+      display: flex; justify-content: center; pointer-events: none;
+    }
+    .dock-scroll {
+      pointer-events: auto; display: flex; gap: 7px;
+      overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      max-width: 100%; padding: 2px 4px;
+    }
+    .dock-scroll::-webkit-scrollbar { display: none; }
+
+    /* Slide-over Drawers (Left: Live Studio Console | Right: 7-Instrument Rack & Books) */
+    .drawer {
+      position: fixed; top: 0; bottom: 0; z-index: 55;
+      background: rgba(6, 10, 24, 0.96); backdrop-filter: blur(18px);
+      padding: 16px; overflow-y: auto; transition: transform 0.25s ease;
+      touch-action: pan-y;
+    }
+    .drawer.left {
+      left: 0; width: min(500px, 96vw);
+      border-right: 1px solid rgba(244, 114, 182, 0.36);
+      transform: translateX(-105%);
+    }
+    .drawer.right {
+      right: 0; width: min(400px, 94vw);
+      border-left: 1px solid rgba(0, 240, 255, 0.36);
+      transform: translateX(105%);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding-bottom: 11px; margin-bottom: 11px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .drawer h2 { font-size: 15px; color: var(--gold); }
+    .drawer h3 { font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan); margin: 13px 0 8px; }
+
+    /* 8-Pad Live MPC Grid */
+    .pad-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .pad {
+      padding: 12px 6px; border-radius: 11px; text-align: center;
+      background: rgba(15, 23, 42, 0.9); border: 1.5px solid rgba(244, 114, 182, 0.42);
+      color: #f8fafc; font-size: 11.5px; font-weight: 900; cursor: pointer; font-family: inherit;
+      transition: transform 0.08s ease, box-shadow 0.12s ease;
+    }
+    .pad span { display: block; font-size: 9.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .pad.hit { transform: scale(0.95); background: rgba(244, 114, 182, 0.35); border-color: #fff; box-shadow: 0 0 18px rgba(244, 114, 182, 0.65); }
+
+    /* 16-Step Groove Sequencer */
+    .seq-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 9px; }
+    .sbtn {
+      padding: 6px 10px; border-radius: 9px; font-size: 11.5px; font-weight: 800;
+      background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.36);
+      color: #e0f2fe; cursor: pointer; font-family: inherit;
+    }
+    .sbtn.gold { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #08101c; border-color: #fde68a; }
+    .sbtn.active { background: rgba(52, 211, 153, 0.25); border-color: var(--emerald); color: #d1fae5; }
+    .seq-row { display: grid; grid-template-columns: 52px repeat(16, 1fr); gap: 3px; align-items: center; margin-bottom: 5px; }
+    .seq-lbl { font-size: 10px; font-weight: 800; color: #cbd5e1; }
+    .step {
+      height: 24px; border-radius: 5px; border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.78); cursor: pointer; padding: 0;
+    }
+    .step:nth-child(4n+2) { border-color: rgba(251, 191, 36, 0.35); }
+    .step.on { background: var(--cyan); border-color: #fff; }
+    .step.on.k { background: var(--rose); }
+    .step.on.s { background: var(--gold); }
+    .step.on.h { background: var(--emerald); }
+    .step.now { box-shadow: 0 0 10px #fff; transform: scale(1.08); }
+
+    /* 7-Instrument Rack Cards */
+    .rack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .rack-card {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+      padding: 11px; border-radius: 12px; text-decoration: none;
+      background: rgba(12, 20, 40, 0.86); border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #f8fafc; transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .rack-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .rack-title { font-size: 12.5px; font-weight: 900; color: #fff; }
+    .rack-desc { font-size: 10.5px; color: var(--muted); line-height: 1.35; }
+    .rack-tag { font-size: 10px; font-weight: 800; color: var(--cyan); }
+
+    .audio-row { margin-bottom: 8px; }
+    .audio-row label { display: block; font-size: 11px; color: #cbd5e1; margin-bottom: 4px; font-weight: 700; }
+    .audio-row audio { width: 100%; height: 34px; }
+
+    .buy-card {
+      margin-top: 8px; padding: 13px; border-radius: 14px;
+      background: linear-gradient(145deg, rgba(12, 22, 42, 0.96), rgba(30, 20, 8, 0.92));
+      border: 1.5px solid rgba(251, 191, 36, 0.68);
+    }
+    .buy-btn {
+      display: block; text-align: center; padding: 10px 12px; margin-top: 7px;
+      border-radius: 10px; text-decoration: none; font-weight: 900; font-size: 12.5px;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #08101c;
+    }
+    .buy-btn.sec { background: rgba(0, 240, 255, 0.14); border: 1px solid rgba(0, 240, 255, 0.45); color: #cffafe; }
+    .note { font-size: 10.5px; color: var(--muted); margin-top: 7px; line-height: 1.45; }
+
+    @media (max-width: 640px) {
+      .brand { top: 10px; left: 10px; max-width: 46vw; }
+      .brand-tag { font-size: 8.5px; }
+      .brand-title { font-size: 13px; }
+      .brand-meta { font-size: 9.5px; }
+      .top-bar { top: 10px; right: 10px; gap: 4px; }
+      .top-bar .pill { padding: 6px 8px; font-size: 11px; }
+      .hide-xs { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="lotusCanvas" aria-label="Lotus Horizon Interactive 432Hz Audio Stage"></canvas>
+
+  <div class="brand">
+    <div class="brand-tag">LOTUS HORIZON · 432Hz / 528Hz</div>
+    <div class="brand-title">AUDIO PRODUCTION SUITE</div>
+    <div class="brand-meta">West Coast, NZ (Tauranganui) · <span id="d9Clock">D9 · 432Hz</span></div>
+  </div>
+
+  <div class="top-bar">
+    <button type="button" class="pill gold" id="openConsoleBtn">🎛️<span class="hide-xs"> Beat Lab</span></button>
+    <button type="button" class="pill" id="openRackBtn">🎹<span class="hide-xs"> 7 Instruments</span></button>
+    <button type="button" class="pill" id="quickPlayBtn" title="Start / Stop Lotus Groove">▶</button>
+    <a class="pill" href="../index.html" title="Back to 3D Home">🏠</a>
+  </div>
+
+  <!-- Swipeable Bottom Instrument & Portal Dock -->
+  <nav class="dock" aria-label="Audio Production Suite Instruments">
+    <div class="dock-scroll">
+      <a class="pill gold" href="./audio-suite/pyro-drummer.html">🥁 Pyro-Drummer 3D</a>
+      <a class="pill" href="./audio-suite/sequencer.html">🎛️ Sequencer</a>
+      <a class="pill" href="./audio-suite/organ.html">🎹 Cathedral Organ</a>
+      <a class="pill" href="./audio-suite/pianola.html">🎼 Pianola</a>
+      <a class="pill" href="./audio-suite/ukulele.html">🎸 Ukulele</a>
+      <a class="pill" href="./audio-suite/tuner.html">🎚️ 432Hz Tuner</a>
+      <a class="pill" href="./audio-suite/album-builder.html">💿 Album Builder</a>
+      <a class="pill" href="./plasma-flowtouch.html">⚡ Plasma × FlowTouch</a>
+      <a class="pill" href="./lounge.html">🛋️ 9★ Beanbag Lounge</a>
+    </div>
+  </nav>
+
+  <!-- LEFT DRAWER: Live Lotus 432Hz Beat Sequencer, 8-Pad MPC & Direct-MP3 Deck -->
+  <aside class="drawer left" id="consoleDrawer" aria-label="Lotus Horizon Beat Lab">
+    <div class="drawer-head">
+      <div>
+        <h2>🎛️ LOTUS HORIZON LIVE BEAT LAB</h2>
+        <div style="font-size:11px;color:#94a3b8;">Zero-Latency 432Hz/528Hz Synth · 16-Step Sequencer · Keys 1–8</div>
+      </div>
+      <button type="button" class="pill" id="closeConsoleBtn">✕</button>
+    </div>
+
+    <h3>8-Pad Live Touch MPC (432Hz / 528Hz Tuned)</h3>
+    <div class="pad-grid" id="padGrid"></div>
+
+    <h3>16-Step Sovereign Groove Sequencer</h3>
+    <div class="seq-controls">
+      <button type="button" class="sbtn gold" id="seqPlayBtn">▶ Play Groove</button>
+      <button type="button" class="sbtn" id="seqClearBtn">Clear</button>
+      <span style="font-size:11px;color:#cbd5e1;font-weight:700;margin-left:auto;">BPM: <strong id="bpmVal" style="color:#fbbf24;">108</strong></span>
+      <input type="range" id="bpmSlider" min="72" max="144" value="108" style="width:96px;accent-color:#fbbf24;" />
+    </div>
+    <div class="seq-controls">
+      <button type="button" class="sbtn active" data-beat="solstice">✨ 432Hz Solstice</button>
+      <button type="button" class="sbtn" data-beat="dub">🌊 West Coast Dub</button>
+      <button type="button" class="sbtn" data-beat="raw">⚡ Raw Breakbeat</button>
+      <button type="button" class="sbtn" data-beat="tokyo">🌸 Tokyo Lo-Fi</button>
+    </div>
+    <div id="seqGrid"></div>
+
+    <h3>Zone 11 Direct-MP3 Master Deck (Drives Lotus Spectrum)</h3>
+    <div class="audio-row">
+      <label for="rawDeck">Raw Power — Raw Proof (432Hz Zone 11)</label>
+      <audio id="rawDeck" controls preload="none" src="../audio/raw-power.mp3"></audio>
+    </div>
+    <div class="audio-row">
+      <label for="dawnDeck">Dawn 1 Music — Dawn Rainstar Milazzo</label>
+      <audio id="dawnDeck" controls preload="none" src="../audio/dawn1music.mp3"></audio>
+    </div>
+  </aside>
+
+  <!-- RIGHT DRAWER: Complete 7-Instrument Rack + Audio Creator Packs & Books -->
+  <aside class="drawer right" id="rackDrawer" aria-label="Sovereign Audio Production Suite Rack">
+    <div class="drawer-head">
+      <div>
+        <h2>🎹 SOVEREIGN AUDIO SUITE (7 APPS)</h2>
+        <div style="font-size:11px;color:#a7f3d0;">100% Browser-Native · Zero Tracking · $0 Cost</div>
+      </div>
+      <button type="button" class="pill" id="closeRackBtn">✕</button>
+    </div>
+
+    <div class="rack-grid">
+      <a class="rack-card" href="./audio-suite/pyro-drummer.html">
+        <div><div class="rack-title">🥁 Pyro-Drummer 3D</div><div class="rack-desc">3D drum synthesizer with real-time pyrotechnic bursts &amp; kits.</div></div>
+        <div class="rack-tag">Launch Studio →</div>
+      </a>
+      <a class="rack-card" href="./audio-suite/sequencer.html">
+        <div><div class="rack-title">🎛️ Sovereign Sequencer</div><div class="rack-desc">Full step sequencer &amp; harmonic beat workstation.</div></div>
+        <div class="rack-tag">Launch Studio →</div>
+      </a>
+      <a class="rack-card" href="./audio-suite/organ.html">
+        <div><div class="rack-title">🎹 Cathedral Organ</div><div class="rack-desc">Rich polyphonic harmonic pipe organ tuned to Dragon 9.</div></div>
+        <div class="rack-tag">Launch Studio →</div>
+      </a>
+      <a class="rack-card" href="./audio-suite/pianola.html">
+        <div><div class="rack-title">🎼 Synesthetic Pianola</div><div class="rack-desc">Color-reactive visual piano &amp; melody sketchpad.</div></div>
+        <div class="rack-tag">Launch Studio →</div>
+      </a>
+      <a class="rack-card" href="./audio-suite/ukulele.html">
+        <div><div class="rack-title">🎸 Ukulele Instructor</div><div class="rack-desc">Interactive island chord charts &amp; strum trainer.</div></div>
+        <div class="rack-tag">Launch Studio →</div>
+      </a>
+      <a class="rack-card" href="./audio-suite/tuner.html">
+        <div><div class="rack-title">🎚️ Synesthetic Tuner</div><div class="rack-desc">Precision 432Hz &amp; 528Hz acoustic reference generator.</div></div>
+        <div class="rack-tag">Launch Studio →</div>
+      </a>
+      <a class="rack-card" href="./audio-suite/album-builder.html" style="grid-column:span 2;border-color:rgba(251,191,36,0.55);">
+        <div><div class="rack-title">💿 Sovereign Digital Album Builder</div><div class="rack-desc">Assemble tracks, cover art, liner notes &amp; release manifests in your browser.</div></div>
+        <div class="rack-tag" style="color:#fbbf24;">Open Album Builder →</div>
+      </a>
+    </div>
+
+    <h3>📚 Audio Creator Packs &amp; Sovereign Books</h3>
+    <div class="buy-card">
+      <div style="font-size:12px;color:#fde68a;font-weight:800;">Collect Our 432Hz Guides &amp; Editions (Instant Delivery)</div>
+      <a class="buy-btn" target="_blank" rel="noopener noreferrer" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv%40gmail.com&item_name=Sacred+Geometry+%26+Audio+Creator+Pack+%E2%80%94+Angles+%26+Daemons+%28%2427+USD%29&amount=27&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=https%3A%2F%2Ffluidmotiontv.site%2Fthank-you.html%3Fitem%3DSacred%2520Geometry%2520%2526%2520Audio%2520Creator%2520Pack%26amt%3D27&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2Fhub%2Flotus-horizon.html">🎵 Sacred Geometry &amp; Audio Pack — $27 USD (+243 D9)</a>
+      <a class="buy-btn sec" target="_blank" rel="noopener noreferrer" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv%40gmail.com&item_name=Summer+Solstice+Surf+%26+Sound+Pack+%28%249+USD%29&amount=9&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=https%3A%2F%2Ffluidmotiontv.site%2Fthank-you.html%3Fitem%3DSummer%2520Solstice%2520Surf%2520%2526%2520Sound%2520Pack%26amt%3D9&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2Fhub%2Flotus-horizon.html">📖 Summer Solstice Surf &amp; Sound Pack — $9 USD (+81 D9)</a>
+      <a class="buy-btn sec" target="_blank" rel="noopener noreferrer" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv%40gmail.com&item_name=Creator+Holiday+Spatial+Bundle+%285-Book+Omnibus+%2454+USD%29&amount=54&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=https%3A%2F%2Ffluidmotiontv.site%2Fthank-you.html%3Fitem%3DCreator%2520Holiday%2520Spatial%2520Bundle%2520%285-Book%2520Omnibus%29%26amt%3D54&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2Fhub%2Flotus-horizon.html">★ Complete 5-Book Omnibus Bundle — $54 USD (+486 D9)</a>
+      <div class="note">PayPal or Guest Visa / Mastercard → <strong>fluidmotion.tv@gmail.com</strong> · Instant cloud downloads &amp; SHA-256 Official Collector Receipt right on return.</div>
+    </div>
+  </aside>
+
+  <script>
+    // === 1. Live Dragon 9 Clock ===
+    const clockEl = document.getElementById('d9Clock');
+    function tickClock() {
+      const now = new Date();
+      const m = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+      if (m >= 1431 || m < 9) clockEl.textContent = 'MIDNIGHT APEX · 528Hz';
+      else if (m >= 711 && m < 729) clockEl.textContent = 'MIDDAY APEX · 528Hz';
+      else {
+        const eff = m < 711 ? m - 9 : m - 27;
+        clockEl.textContent = `D9 H${String(Math.floor(eff / 54) + 1).padStart(2, '0')}:${String(Math.floor(eff % 54)).padStart(2, '0')} · 432Hz`;
+      }
+    }
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    // === 2. Web Audio 432Hz/528Hz Synth & Direct-MP3 Analyser (Zero Mic!) ===
+    let actx = null, analyser = null, freqData = null;
+    const wiredDecks = new WeakSet();
+    let bloomImpulse = 0;
+
+    function getCtx() {
+      if (!actx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        actx = new AC();
+        analyser = actx.createAnalyser();
+        analyser.fftSize = 128;
+        freqData = new Uint8Array(analyser.frequencyBinCount);
+        analyser.connect(actx.destination);
+      }
+      if (actx.state === 'suspended') actx.resume();
+      return actx;
+    }
+
+    ['rawDeck', 'dawnDeck'].forEach((id) => {
+      const el = document.getElementById(id);
+      el.volume = 0.35;
+      el.addEventListener('play', () => {
+        const ctx = getCtx();
+        if (!wiredDecks.has(el)) {
+          try {
+            const src = ctx.createMediaElementSource(el);
+            src.connect(analyser);
+            wiredDecks.add(el);
+          } catch (_) {}
+        }
+      });
+    });
+
+    function playKick() {
+      const ctx = getCtx(), t = ctx.currentTime;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.setValueAtTime(145, t);
+      o.frequency.exponentialRampToValueAtTime(42, t + 0.16);
+      g.gain.setValueAtTime(0.55, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+      o.connect(g); g.connect(analyser);
+      o.start(t); o.stop(t + 0.26);
+      bloomImpulse = Math.min(1.6, bloomImpulse + 0.55);
+    }
+
+    function playSnare() {
+      const ctx = getCtx(), t = ctx.currentTime;
+      const buf = ctx.createBuffer(1, ctx.sampleRate * 0.15, ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      const n = ctx.createBufferSource(); n.buffer = buf;
+      const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 1100;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.28, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+      n.connect(f); f.connect(g); g.connect(analyser);
+      n.start(t); n.stop(t + 0.15);
+      bloomImpulse = Math.min(1.6, bloomImpulse + 0.32);
+    }
+
+    function playHat() {
+      const ctx = getCtx(), t = ctx.currentTime;
+      const buf = ctx.createBuffer(1, ctx.sampleRate * 0.05, ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      const n = ctx.createBufferSource(); n.buffer = buf;
+      const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 6500;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.16, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+      n.connect(f); f.connect(g); g.connect(analyser);
+      n.start(t); n.stop(t + 0.05);
+    }
+
+    function playTone(freq, type = 'triangle', dur = 0.55, vol = 0.2) {
+      const ctx = getCtx(), t = ctx.currentTime;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+      o.connect(g); g.connect(analyser);
+      o.start(t); o.stop(t + dur + 0.03);
+      bloomImpulse = Math.min(1.6, bloomImpulse + 0.28);
+    }
+
+    // 8 Live MPC Pads
+    const PADS = [
+      { key: '1', name: 'Kick', sub: 'Sub Punch', fn: playKick },
+      { key: '2', name: 'Snare', sub: 'Crisp Snap', fn: playSnare },
+      { key: '3', name: 'Hi-Hat', sub: 'Silk Tick', fn: playHat },
+      { key: '4', name: '808 Sub', sub: '108 Hz', fn: () => playTone(108, 'sine', 0.65, 0.35) },
+      { key: '5', name: '432 Hz', sub: 'Flow Root', fn: () => playTone(432, 'sine', 0.85, 0.18) },
+      { key: '6', name: '528 Hz', sub: 'Apex Bell', fn: () => playTone(528, 'triangle', 0.9, 0.16) },
+      { key: '7', name: '648 Hz', sub: 'Harmonic V', fn: () => playTone(648, 'sine', 0.75, 0.14) },
+      { key: '8', name: 'Lotus Arp', sub: '3-6-9 Triad', fn: () => { [432, 528, 648, 864].forEach((f, i) => setTimeout(() => playTone(f, 'triangle', 0.55, 0.12), i * 70)); } }
+    ];
+
+    const padGrid = document.getElementById('padGrid');
+    const padEls = [];
+    PADS.forEach((p, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pad';
+      btn.innerHTML = `${p.name}<span>[${p.key}] ${p.sub}</span>`;
+      const fire = () => {
+        p.fn();
+        btn.classList.add('hit');
+        setTimeout(() => btn.classList.remove('hit'), 130);
+      };
+      btn.addEventListener('pointerdown', fire);
+      padGrid.appendChild(btn);
+      padEls.push({ btn, fire, key: p.key });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      const found = padEls.find((p) => p.key === e.key);
+      if (found) found.fire();
+    });
+
+    // 16-Step Sequencer
+    const TRACKS = [
+      { id: 'k', label: 'KICK', fn: playKick },
+      { id: 's', label: 'SNARE', fn: playSnare },
+      { id: 'h', label: 'HAT', fn: playHat },
+      { id: 'b', label: '432Hz', fn: (step) => playTone([216, 288, 324, 432][step % 4], 'triangle', 0.35, 0.14) }
+    ];
+    const BEATS = {
+      solstice: { bpm: 108, k: [1,0,0,0,1,0,0,0,1,0,0,0,1,0,1,0], s: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], h: [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,1], b: [1,0,0,1,0,0,1,0,1,0,0,0,0,1,0,0] },
+      dub:      { bpm: 88,  k: [1,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0], s: [0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0], h: [1,0,1,1,1,0,1,0,1,0,1,1,1,0,1,0], b: [1,0,0,0,0,1,0,0,1,0,0,1,0,0,1,0] },
+      raw:      { bpm: 116, k: [1,0,0,1,0,0,1,0,0,0,1,0,0,1,0,0], s: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1], h: [1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,1], b: [1,0,1,0,0,0,1,0,1,0,0,0,1,0,1,0] },
+      tokyo:    { bpm: 84,  k: [1,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0], s: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], h: [0,0,1,0,0,0,1,0,0,0,1,0,0,1,1,0], b: [1,0,0,0,1,0,0,0,0,0,1,0,0,0,1,0] }
+    };
+
+    let grid = { k: [], s: [], h: [], b: [] };
+    let bpm = 108, playing = false, curStep = 0, timerId = null;
+
+    function loadBeat(key) {
+      const b = BEATS[key];
+      bpm = b.bpm;
+      document.getElementById('bpmSlider').value = bpm;
+      document.getElementById('bpmVal').textContent = bpm;
+      ['k', 's', 'h', 'b'].forEach((tr) => { grid[tr] = b[tr].slice(); });
+      document.querySelectorAll('[data-beat]').forEach((btn) => btn.classList.toggle('active', btn.dataset.beat === key));
+      renderSeq();
+    }
+
+    function renderSeq() {
+      const wrap = document.getElementById('seqGrid');
+      wrap.innerHTML = '';
+      TRACKS.forEach((tr) => {
+        const row = document.createElement('div');
+        row.className = 'seq-row';
+        const lbl = document.createElement('div');
+        lbl.className = 'seq-lbl';
+        lbl.textContent = tr.label;
+        row.appendChild(lbl);
+        for (let i = 0; i < 16; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'step ' + tr.id + (grid[tr.id][i] ? ' on' : '') + (playing && curStep === i ? ' now' : '');
+          btn.dataset.tr = tr.id;
+          btn.dataset.st = i;
+          btn.onclick = () => {
+            grid[tr.id][i] = grid[tr.id][i] ? 0 : 1;
+            btn.classList.toggle('on', Boolean(grid[tr.id][i]));
+          };
+          row.appendChild(btn);
+        }
+        wrap.appendChild(row);
+      });
+    }
+
+    function stepTick() {
+      TRACKS.forEach((tr) => { if (grid[tr.id][curStep]) tr.fn(curStep); });
+      document.querySelectorAll('.step.now').forEach((el) => el.classList.remove('now'));
+      document.querySelectorAll(`.step[data-st="${curStep}"]`).forEach((el) => el.classList.add('now'));
+      curStep = (curStep + 1) % 16;
+    }
+
+    function togglePlay() {
+      playing = !playing;
+      const b1 = document.getElementById('seqPlayBtn');
+      const b2 = document.getElementById('quickPlayBtn');
+      if (playing) {
+        getCtx();
+        curStep = 0;
+        stepTick();
+        timerId = setInterval(stepTick, (60000 / bpm) / 4);
+        b1.textContent = '⏹ Stop Groove';
+        b2.textContent = '⏹';
+        b2.classList.add('active');
+      } else {
+        clearInterval(timerId);
+        document.querySelectorAll('.step.now').forEach((el) => el.classList.remove('now'));
+        b1.textContent = '▶ Play Groove';
+        b2.textContent = '▶';
+        b2.classList.remove('active');
+      }
+    }
+
+    document.getElementById('seqPlayBtn').onclick = togglePlay;
+    document.getElementById('quickPlayBtn').onclick = togglePlay;
+    document.getElementById('seqClearBtn').onclick = () => {
+      ['k', 's', 'h', 'b'].forEach((tr) => { grid[tr] = new Array(16).fill(0); });
+      renderSeq();
+    };
+    document.getElementById('bpmSlider').oninput = (e) => {
+      bpm = parseInt(e.target.value, 10);
+      document.getElementById('bpmVal').textContent = bpm;
+      if (playing) {
+        clearInterval(timerId);
+        timerId = setInterval(stepTick, (60000 / bpm) / 4);
+      }
+    };
+    document.querySelectorAll('[data-beat]').forEach((btn) => { btn.onclick = () => loadBeat(btn.dataset.beat); });
+    loadBeat('solstice');
+
+    // Drawers
+    const consoleDrawer = document.getElementById('consoleDrawer');
+    const rackDrawer = document.getElementById('rackDrawer');
+    document.getElementById('openConsoleBtn').onclick = () => { rackDrawer.classList.remove('open'); consoleDrawer.classList.toggle('open'); };
+    document.getElementById('closeConsoleBtn').onclick = () => consoleDrawer.classList.remove('open');
+    document.getElementById('openRackBtn').onclick = () => { consoleDrawer.classList.remove('open'); rackDrawer.classList.toggle('open'); };
+    document.getElementById('closeRackBtn').onclick = () => rackDrawer.classList.remove('open');
+
+    // === 3. Full-Screen Blooming 9-Petal Lotus Horizon + Live Audio Spectrum Canvas ===
+    const canvas = document.getElementById('lotusCanvas');
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0, cx = 0, cy = 0;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx = W / 2; cy = H * 0.48;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    canvas.addEventListener('pointerdown', () => {
+      PADS[7].fn(); // Lotus 3-6-9 harmonic chord bloom on tap!
+    });
+
+    let t = 0;
+    function drawLotus() {
+      requestAnimationFrame(drawLotus);
+      t += 0.014;
+      bloomImpulse *= 0.92;
+
+      let energy = bloomImpulse * 0.5;
+      if (analyser && freqData) {
+        analyser.getByteFrequencyData(freqData);
+        let sum = 0;
+        for (let i = 0; i < 24; i++) sum += freqData[i];
+        energy = Math.max(energy, (sum / (24 * 255)) * 1.4);
+      }
+
+      // Deep Horizon Sky + Sunset Glow
+      const sky = ctx.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, '#040614');
+      sky.addColorStop(0.54, '#130b29');
+      sky.addColorStop(0.64, '#291538');
+      sky.addColorStop(0.68, '#081b33');
+      sky.addColorStop(1, '#020712');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+
+      const horY = H * 0.65;
+      // Glowing Horizon Sun / Moon Aura
+      const sunR = Math.min(W, H) * (0.28 + energy * 0.06);
+      const sun = ctx.createRadialGradient(cx, horY, 10, cx, horY, sunR * 1.4);
+      sun.addColorStop(0, 'rgba(251, 191, 36, 0.42)');
+      sun.addColorStop(0.45, 'rgba(244, 114, 182, 0.18)');
+      sun.addColorStop(1, 'rgba(4, 6, 20, 0)');
+      ctx.fillStyle = sun;
+      ctx.fillRect(0, 0, W, H);
+
+      // Perspective Tasman Horizon Water Grid
+      ctx.save();
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.16)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 12; i++) {
+        const y = horY + Math.pow(i / 11, 1.8) * (H - horY);
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+      for (let i = -8; i <= 8; i++) {
+        ctx.beginPath();
+        ctx.moveTo(cx + i * 26, horY);
+        ctx.lineTo(cx + i * (W * 0.16), H);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Circular FFT Audio Spectrum Halo behind the Lotus
+      const baseR = Math.min(W, H) * 0.21;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.55)';
+      ctx.lineWidth = 2;
+      const bars = 54;
+      for (let i = 0; i < bars; i++) {
+        const a = (i / bars) * Math.PI * 2 + t * 0.15;
+        const bin = freqData ? freqData[i % freqData.length] / 255 : (0.12 + 0.08 * Math.sin(t * 3 + i * 0.5));
+        const len = 10 + (bin + energy * 0.45) * 44;
+        ctx.strokeStyle = i % 2 === 0 ? 'rgba(0,240,255,0.68)' : 'rgba(251,191,36,0.65)';
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * (baseR * 0.85), Math.sin(a) * (baseR * 0.85));
+        ctx.lineTo(Math.cos(a) * (baseR * 0.85 + len), Math.sin(a) * (baseR * 0.85 + len));
+        ctx.stroke();
+      }
+
+      // 3 Concentric Layers of 9-Petal Sacred Lotus Bloom
+      const layers = [
+        { count: 9, len: baseR * (1.08 + energy * 0.14), w: baseR * 0.36, rot: t * 0.12, c1: 'rgba(244,114,182,0.55)', c2: 'rgba(56,189,248,0.18)', stroke: '#f472b6' },
+        { count: 9, len: baseR * (0.84 + energy * 0.12), w: baseR * 0.30, rot: -t * 0.18 + Math.PI / 9, c1: 'rgba(0,240,255,0.52)', c2: 'rgba(244,114,182,0.2)', stroke: '#00f0ff' },
+        { count: 9, len: baseR * (0.56 + energy * 0.10), w: baseR * 0.22, rot: t * 0.24, c1: 'rgba(251,191,36,0.72)', c2: 'rgba(244,114,182,0.25)', stroke: '#fbbf24' }
+      ];
+
+      ctx.globalCompositeOperation = 'lighter';
+      layers.forEach((L) => {
+        for (let i = 0; i < L.count; i++) {
+          ctx.save();
+          ctx.rotate(L.rot + (i / L.count) * Math.PI * 2);
+          const grad = ctx.createLinearGradient(0, 0, 0, -L.len);
+          grad.addColorStop(0, L.c2);
+          grad.addColorStop(1, L.c1);
+          ctx.fillStyle = grad;
+          ctx.strokeStyle = L.stroke;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(L.w, -L.len * 0.55, 0, -L.len);
+          ctx.quadraticCurveTo(-L.w, -L.len * 0.55, 0, 0);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+      });
+
+      // Radiant Lotus Core Jewel
+      const jewel = ctx.createRadialGradient(0, 0, 2, 0, 0, baseR * 0.26);
+      jewel.addColorStop(0, '#ffffff');
+      jewel.addColorStop(0.4, '#fbbf24');
+      jewel.addColorStop(0.8, 'rgba(244, 114, 182, 0.45)');
+      jewel.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = jewel;
+      ctx.beginPath();
+      ctx.arc(0, 0, baseR * 0.26, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    drawLotus();
+
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      navigator.serviceWorker.register('../sw.js').catch(() => {});
+    }
+  </script>
+  <script type="module" src="../js/super-puff-companion.js"></script>
+</body>
+</html>

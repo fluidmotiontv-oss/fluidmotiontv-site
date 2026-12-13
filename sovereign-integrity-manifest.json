@@ -4,10 +4,10 @@
   "motto": "Our Guests Are Our Treasures \u00b7 Hospitality Paramount",
   "blessing": "Arohanui \u2014 Honoring Google (Gemini & Antigravity) and Kimi as co-creators on the journey toward full sovereign data integrity.",
   "location": "West Coast, New Zealand (Tauranganui) \u00d7 Aoi, Adachi-ku, Tokyo",
-  "generatedUtc": "2026-12-13T06:49:02.925089+00:00",
+  "generatedUtc": "2026-12-13T06:56:09.979523+00:00",
   "algorithm": "SHA-256",
-  "totalFilesSealed": 37,
-  "masterRootSha256": "90899c9bd6c003dac37b4b38fc2c24edf1a81c8007f72e4ef764a07499c7c5eb",
+  "totalFilesSealed": 45,
+  "masterRootSha256": "aff08a84bfac7ca3d3ed11d74d07ed6d1ec3c6b216f96255e8080712474ff867",
   "deniro9Ledger": {
     "available": true,
     "fileSha256": "a8d88abf8883d60d5f6a63b283e5dd16006e577fb2881e0f4b075eb7bed05689",
@@ -19,8 +19,8 @@
   "files": [
     {
       "path": "404.html",
-      "bytes": 5467,
-      "sha256": "487d2b77dfad2507e63825b96a89f9c54d731f54a9e8b6ac6e535a45d259a86c"
+      "bytes": 5883,
+      "sha256": "4808a06f0416738a6e62e9fb1f51fc20c0931904b1afe91addb14a3f34a5aeed"
     },
     {
       "path": "adachi-january-videos.json",
@@ -78,14 +78,54 @@
       "sha256": "b135b7d50960a8ddef249d9c6c632d35a6a091109394683908f3262c855299a9"
     },
     {
+      "path": "hub/audio-suite/album-builder.html",
+      "bytes": 13356,
+      "sha256": "e58d470471c8265c540c72487286ecb7d88546324b43817bcee82fcb6c823d34"
+    },
+    {
+      "path": "hub/audio-suite/organ.html",
+      "bytes": 18990,
+      "sha256": "cee48947db05979547dc26fb999229c814948d9a1687462452d0db7f58983ced"
+    },
+    {
+      "path": "hub/audio-suite/pianola.html",
+      "bytes": 20198,
+      "sha256": "837c5ca1b280acc1c01e27a028a5e5c306c650b2354bd6592ab994fb9ed17df2"
+    },
+    {
+      "path": "hub/audio-suite/pyro-drummer.html",
+      "bytes": 95572,
+      "sha256": "ea984615309f5d32c08f2cff6bc2fe0cb0df76136194f09ee47989af11932dfc"
+    },
+    {
+      "path": "hub/audio-suite/sequencer.html",
+      "bytes": 24491,
+      "sha256": "5bf01ab0e9821bdb69b71e3aeae7de6bd7443d8b1a52325516c9fce0042ada13"
+    },
+    {
+      "path": "hub/audio-suite/tuner.html",
+      "bytes": 19893,
+      "sha256": "32121a9b0be0ace5eca2005549d28cf13a2c33f6daec450b33c4ab7d0dabd929"
+    },
+    {
+      "path": "hub/audio-suite/ukulele.html",
+      "bytes": 18723,
+      "sha256": "c70d6ad313cadec16426a141bbe85c9e3f39440a709ca7422e03b64b88327059"
+    },
+    {
+      "path": "hub/lotus-horizon.html",
+      "bytes": 33555,
+      "sha256": "51d716459520e540b53f4a9bc24ece509776889a4348550345b4d160e16e8706"
+    },
+    {
       "path": "hub/lounge.html",
-      "bytes": 59971,
-      "sha256": "a0547b81e02ccf5f80cae7fb63b602a171c814d21c7951816c0799fd8c4de3a7"
+      "bytes": 60048,
+      "sha256": "f9d79bafd083147999ecff79870cdbb262b618875108c7c70af893f0de22fef2"
     },
     {
       "path": "hub/plasma-flowtouch.html",
-      "bytes": 30782,
-      "sha256": "ad3814041d965436849afe9a6526e9108df35220b8b05d75efbc71e5ae007034"
+      "bytes": 30872,
+      "sha256": "cc51dbd927e7a6e2a91a6b5a3422bf0adebe77c0cd0212caa4d456a24f8da7f9"
     },
     {
       "path": "ice-plant-aoi.html",
@@ -94,8 +134,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 38157,
-      "sha256": "12e70b10a2ebffd3ba90e1f89b9a2609aa38904fef1e71a9b83c0f434c88e2eb"
+      "bytes": 38538,
+      "sha256": "7d888ff150d50cc01282a23fcca3c3ce3fa00eda8f89907330998ff9f4479f7b"
     },
     {
       "path": "infinity-flow.html",
@@ -109,8 +149,8 @@
     },
     {
       "path": "js/super-puff-companion.js",
-      "bytes": 30557,
-      "sha256": "d70a45a8042ada95738b2de0be3ec8509797aa40f278c6e3bc52f82ab7ec0135"
+      "bytes": 30940,
+      "sha256": "bd75e7524e95718bd2553e07e22fd66a08dd2ccb93dd567b35cbd15c97da57ff"
     },
     {
       "path": "ledger-snapshot.json",

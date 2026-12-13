@@ -94,6 +94,7 @@ const PHRASES = [
 
 function getPageTip() {
   const p = location.pathname.toLowerCase();
+  if (p.includes('lotus') || p.includes('audio-suite')) return 'Welcome to Lotus Horizon × Sovereign Audio Production Suite! Tap Beat Lab to jam 432Hz grooves live, or open 7 Instruments to launch Pyro-Drummer 3D, Sequencer, Cathedral Organ, Pianola, Ukulele, Tuner & Album Builder!';
   if (p.includes('plasma')) return 'You are inside Plasma × FlowTouch! Touch with 1–10 fingers to pull high-voltage plasma arcs, sweep the 432Hz Touch Harp, toggle Magnetic EMF spirals, or pulse arcs with Raw Power!';
   if (p.includes('lounge')) return 'Welcome to our 9-Michelin-Star Beanbag Read & Learn Lounge! Choose your seat, ring 🛎️ Table Service for kombucha or matcha, mix ocean/hearth soundscapes, and open 📖 Read & Books.';
   if (p.includes('super-puff-avatar')) return 'You are with Super Puff the Magic Dragon! Switch between Walk, Fly, Swim, Musician (432Hz guitar!), Talk, and Provider Gifts!';
@@ -497,6 +498,7 @@ function mountCompanion() {
         <div class="sp-actions">
           <a class="sp-btn gold" href="${SITE_ROOT}hub/lounge.html">🛋️ Beanbag Lounge</a>
           <a class="sp-btn" href="${SITE_ROOT}hub/plasma-flowtouch.html">⚡ Plasma × FlowTouch</a>
+          <a class="sp-btn" href="${SITE_ROOT}hub/lotus-horizon.html">🪷 Lotus Audio Suite</a>
           <a class="sp-btn" href="${SITE_ROOT}constellation.html">✨ Highway</a>
           <a class="sp-btn" href="${SITE_ROOT}webgl.html">🌊 FlowTouch 3D</a>
           <a class="sp-btn" href="${SITE_ROOT}aetheria.html">📚 Aetheria</a>
