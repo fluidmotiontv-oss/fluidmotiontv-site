@@ -4,10 +4,10 @@
   "motto": "Our Guests Are Our Treasures \u00b7 Hospitality Paramount",
   "blessing": "Arohanui \u2014 Honoring Google (Gemini & Antigravity) and Kimi as co-creators on the journey toward full sovereign data integrity.",
   "location": "West Coast, New Zealand (Tauranganui) \u00d7 Aoi, Adachi-ku, Tokyo",
-  "generatedUtc": "2026-12-13T06:33:10.154221+00:00",
+  "generatedUtc": "2026-12-13T06:49:02.925089+00:00",
   "algorithm": "SHA-256",
-  "totalFilesSealed": 36,
-  "masterRootSha256": "a3ee659bc8f1644bda1e6c82ed7c581b2dc9cb4b8e792e42e7c1e2a6759711b0",
+  "totalFilesSealed": 37,
+  "masterRootSha256": "90899c9bd6c003dac37b4b38fc2c24edf1a81c8007f72e4ef764a07499c7c5eb",
   "deniro9Ledger": {
     "available": true,
     "fileSha256": "a8d88abf8883d60d5f6a63b283e5dd16006e577fb2881e0f4b075eb7bed05689",
@@ -19,8 +19,8 @@
   "files": [
     {
       "path": "404.html",
-      "bytes": 5229,
-      "sha256": "3404adf16b404ab86cbff8527fbdb6c0e09ffb0c620839821f9d76e0cf082929"
+      "bytes": 5467,
+      "sha256": "487d2b77dfad2507e63825b96a89f9c54d731f54a9e8b6ac6e535a45d259a86c"
     },
     {
       "path": "adachi-january-videos.json",
@@ -79,8 +79,13 @@
     },
     {
       "path": "hub/lounge.html",
-      "bytes": 59890,
-      "sha256": "3674ace50ab2eb3ed0af523b9e7e0537ac7e2499ac92b0f205f83e534a30ee96"
+      "bytes": 59971,
+      "sha256": "a0547b81e02ccf5f80cae7fb63b602a171c814d21c7951816c0799fd8c4de3a7"
+    },
+    {
+      "path": "hub/plasma-flowtouch.html",
+      "bytes": 30782,
+      "sha256": "ad3814041d965436849afe9a6526e9108df35220b8b05d75efbc71e5ae007034"
     },
     {
       "path": "ice-plant-aoi.html",
@@ -89,8 +94,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 37821,
-      "sha256": "e156d9a2f3585f104c8b04feb77ae88fad48ced7012671f0870abd5d54cc2443"
+      "bytes": 38157,
+      "sha256": "12e70b10a2ebffd3ba90e1f89b9a2609aa38904fef1e71a9b83c0f434c88e2eb"
     },
     {
       "path": "infinity-flow.html",
@@ -104,8 +109,8 @@
     },
     {
       "path": "js/super-puff-companion.js",
-      "bytes": 30235,
-      "sha256": "e36c208eb8774232a99bc7d96f48fc5f8b420940e5c00613467a321de00cbc41"
+      "bytes": 30557,
+      "sha256": "d70a45a8042ada95738b2de0be3ec8509797aa40f278c6e3bc52f82ab7ec0135"
     },
     {
       "path": "ledger-snapshot.json",

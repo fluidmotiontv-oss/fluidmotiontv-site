@@ -94,6 +94,7 @@ const PHRASES = [
 
 function getPageTip() {
   const p = location.pathname.toLowerCase();
+  if (p.includes('plasma')) return 'You are inside Plasma × FlowTouch! Touch with 1–10 fingers to pull high-voltage plasma arcs, sweep the 432Hz Touch Harp, toggle Magnetic EMF spirals, or pulse arcs with Raw Power!';
   if (p.includes('lounge')) return 'Welcome to our 9-Michelin-Star Beanbag Read & Learn Lounge! Choose your seat, ring 🛎️ Table Service for kombucha or matcha, mix ocean/hearth soundscapes, and open 📖 Read & Books.';
   if (p.includes('super-puff-avatar')) return 'You are with Super Puff the Magic Dragon! Switch between Walk, Fly, Swim, Musician (432Hz guitar!), Talk, and Provider Gifts!';
   if (p.includes('fluid-motion-future')) return 'You are inside The Fluid Motion of the Future 3D Book World — tap Chapters I–VI to explore the 54-minute hour, twin 18m Apex buffers, 432Hz coastline & Lotus Nexus!';
@@ -495,6 +496,7 @@ function mountCompanion() {
         <div style="margin-bottom:6px;"><strong>Right Here:</strong> ${getPageTip()}</div>
         <div class="sp-actions">
           <a class="sp-btn gold" href="${SITE_ROOT}hub/lounge.html">🛋️ Beanbag Lounge</a>
+          <a class="sp-btn" href="${SITE_ROOT}hub/plasma-flowtouch.html">⚡ Plasma × FlowTouch</a>
           <a class="sp-btn" href="${SITE_ROOT}constellation.html">✨ Highway</a>
           <a class="sp-btn" href="${SITE_ROOT}webgl.html">🌊 FlowTouch 3D</a>
           <a class="sp-btn" href="${SITE_ROOT}aetheria.html">📚 Aetheria</a>
