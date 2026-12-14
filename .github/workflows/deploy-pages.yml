@@ -26,7 +26,7 @@ jobs:
       - name: Assemble curated public storefront artifact (IP-Protected Allowlist)
         run: |
           mkdir -p _site
-          for f in CNAME .nojekyll 404.html index.html ice-plant-aoi.html sovereign-vault.html wave-pool-lab.html geomagenics.html living-library-3d.html fluid-motion-future-3d.html super-puff-avatar.html constellation.html science-mountain.html super-puff-stage.html holo-cinema.html infinity-flow.html flowtouch-14-zone.html webgl.html aetheria.html gallery.html xmas-packs.html manu-live.html manu-poster.html d9-claim.html wwdws-radio.html deniro9.html thank-you.html stratamesh-snapshot.json ledger-snapshot.json constellation-public.json youtube-holo-assets.json adachi-january-videos.json sovereign-integrity-manifest.json sovereign-masters.json sw.js manifest.json sanctuary-bg.png; do
+          for f in CNAME .nojekyll 404.html index.html ice-plant-aoi.html sovereign-vault.html wave-pool-lab.html geomagenics.html living-library-3d.html fluid-motion-future-3d.html super-puff-avatar.html constellation.html science-mountain.html super-puff-stage.html holo-cinema.html infinity-flow.html flowtouch-14-zone.html webgl.html aetheria.html gallery.html xmas-packs.html manu-live.html manu-poster.html d9-claim.html wwdws-radio.html deniro9.html thank-you.html stratamesh-snapshot.json ledger-snapshot.json constellation-public.json youtube-holo-assets.json adachi-january-videos.json sovereign-integrity-manifest.json sovereign-masters.json sw.js manifest.json sanctuary-bg.png favicon.ico favicon-32x32.png apple-touch-icon.png; do
             [ -f "$f" ] && cp -f "$f" _site/
           done
           touch _site/.nojekyll
