@@ -163,7 +163,49 @@
       margin-bottom: 14px;
     }
     .drawer h3 { font-size: 13px; letter-spacing: 0.1em; color: #00f0ff; margin: 14px 0 8px; text-transform: uppercase; }
+    .drawer-groups { border-top: 1px solid rgba(0, 240, 255, 0.2); margin-bottom: 6px; }
+    .drawer-group { border-bottom: 1px solid rgba(0, 240, 255, 0.2); }
+    .drawer-group > summary {
+      list-style: none;
+      cursor: pointer;
+      min-height: 48px;
+      padding: 12px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #eef8ff;
+      user-select: none;
+      transition: color 180ms ease-out;
+    }
+    .drawer-group > summary::-webkit-details-marker { display: none; }
+    .drawer-group > summary::after {
+      content: "";
+      flex: 0 0 auto;
+      width: 8px;
+      height: 8px;
+      margin-right: 4px;
+      border-right: 2px solid #00f0ff;
+      border-bottom: 2px solid #00f0ff;
+      transform: rotate(-45deg);
+      transition: transform 180ms ease-out, border-color 180ms ease-out;
+    }
+    .drawer-group > summary:hover { color: #00f0ff; }
+    .drawer-group[open] > summary { color: #ffd166; }
+    .drawer-group[open] > summary::after {
+      transform: rotate(45deg);
+      border-color: #ffd166;
+    }
+    .drawer-group > summary:focus-visible {
+      outline: 2px solid #00f0ff;
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
     .drawer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .drawer-group .drawer-links { padding: 2px 0 14px; }
     .dlink {
       display: block;
       text-align: center;
@@ -175,8 +217,11 @@
       text-decoration: none;
       font-size: 12px;
       font-weight: 700;
+      min-width: 0;
+      overflow-wrap: break-word;
     }
     .dlink:hover { border-color: #00f0ff; background: rgba(0, 240, 255, 0.14); }
+    .dlink:focus-visible { outline: 2px solid #00f0ff; outline-offset: 2px; }
     .tier-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .tbtn {
       cursor: pointer;
@@ -237,7 +282,9 @@
       letter-spacing: 0.01em;
     }
     @media (prefers-reduced-motion: reduce) {
-      .pay-btn.hero-shop-cta {
+      .pay-btn.hero-shop-cta,
+      .drawer-group > summary,
+      .drawer-group > summary::after {
         transition: none;
       }
       .pay-btn.hero-shop-cta:hover,
@@ -343,37 +390,60 @@
     </div>
 
     <h3>3D Worlds &amp; Spaces</h3>
-    <div class="drawer-links">
-      <a class="dlink" href="hub/lounge.html" style="border-color:#fbbf24;grid-column:span 2;">🛋️ 9★ Beanbag Read &amp; Learn Book Lounge (Table Service)</a>
-      <a class="dlink" href="hub/plasma-flowtouch.html" style="border-color:#00e5ff;grid-column:span 2;">⚡ Plasma × FlowTouch (Multi-Touch 432Hz Bio-Electric Lab)</a>
-      <a class="dlink" href="hub/lotus-horizon.html" style="border-color:#f472b6;grid-column:span 2;">🪷 Lotus Horizon × Sovereign Audio Production Suite (7 Instruments)</a>
-      <a class="dlink" href="ice-plant-aoi.html" style="border-color:#f9a8d4;grid-column:span 2;">⛩️ Adachi Shrine (Dragon 9 &amp; Fox) × Ice Plant Aoi</a>
-      <a class="dlink" href="hub/misaki-menu.html" style="border-color:#f472b6;grid-column:span 2;">🍨 Ice Plant Aoi · 3D FlowTouch Menu Pedestals &amp; Misaki Studio (EN/日本語)</a>
-      <a class="dlink" href="hub/manu-splash-game.html" style="border-color:#00e5ff;grid-column:span 2;">💦 3D Manu Bomb Splash Pool Game &amp; Local Montage Uploader</a>
-      <a class="dlink" href="hub/apb-bodyboard.html" style="border-color:#38bdf8;grid-column:span 2;">🏄 APB Bodyboard 3D FlowTouch Showroom &amp; Jesa Biometric Matcher</a>
-      <a class="dlink" href="hub/tyremax-3d.html" style="border-color:#ffb81c;grid-column:span 2;">🛞 Tyremax NZ × Bobby's Tyres · 3D FlowTouch Wheel &amp; Tyre Showroom</a>
-      <a class="dlink" href="hub/dr-wellandstrong.html" style="border-color:#34d399;grid-column:span 2;">🩺 Dr. Welland-Strong · 3D Biometric Scanner, Bodyfixer &amp; Mind Care</a>
-      <a class="dlink" href="hub/maxwell-clinic.html" style="border-color:#14b8a6;grid-column:span 2;">☯️ Maxwell Clinic TCM · 3D Meridian Atlas, Five Elements &amp; Herb Codex</a>
-      <a class="dlink" href="wave-pool-lab.html" style="border-color:#34d399;grid-column:span 2;">🌊 Sustainable Living Wave Pool Lab (3D Hydrodynamics)</a>
-      <a class="dlink" href="geomagenics.html" style="border-color:#e879f9;grid-column:span 2;">🧲 GEOMAGENICS · 3D Magnetosphere &amp; Aurora Observatory</a>
-      <a class="dlink" href="fluid-motion-future-3d.html" style="border-color:#00f0ff;grid-column:span 2;">📖 The Fluid Motion of the Future · 3D Book World</a>
-      <a class="dlink" href="super-puff-avatar.html" style="border-color:#34d399;grid-column:span 2;">🐉 Super Puff Magic Dragon (Walk · Fly · Swim · Talk · Music)</a>
-      <a class="dlink" href="living-library-3d.html" style="border-color:#fbbf24;grid-column:span 2;">🏛️ Living Literature 3D Academy (Plato · Verne · Shelley)</a>
-      <a class="dlink" href="constellation.html" style="border-color:#00f0ff;grid-column:span 2;">✨ Constellation 3D Highway (Web Mesh)</a>
-      <a class="dlink" href="science-mountain.html" style="border-color:#34d399;grid-column:span 2;">🏔️ Magic Science · Matariki Star Mountain &amp; Reflection Lake</a>
-      <a class="dlink" href="super-puff-stage.html" style="border-color:#fbbf24;grid-column:span 2;">👑 Wrapper King Super Puff · VDO4N6 Stage</a>
-      <a class="dlink" href="holo-cinema.html" style="border-color:#38bdf8;grid-column:span 2;">📺 @fmtvdragon9 Holographic Smart Cinema</a>
-      <a class="dlink" href="infinity-flow.html" style="border-color:#f472b6;grid-column:span 2;">🎲 InfinityFlow 3D Carousel Randomiser</a>
-      <a class="dlink" href="sovereign-vault.html" style="border-color:#fbbf24;grid-column:span 2;">🏦 Swiss-Grade Sovereign Vault (Deniro 9)</a>
-      <a class="dlink" href="hub/" style="border-color:#f43f5e;">🐉 3D Mall &amp; Xmas Party</a>
-      <a class="dlink" href="webgl.html" style="border-color:#fbbf24;">🌊 FlowTouch 14-Zone 3D</a>
-      <a class="dlink" href="aetheria.html">📚 Aetheria 3D Books</a>
-      <a class="dlink" href="gallery.html">🎨 Visual Art Library</a>
-      <a class="dlink" href="xmas-packs.html">🎄 Xmas Creator Packs</a>
-      <a class="dlink" href="manu-live.html">💦 Manu Bomb Live</a>
-      <a class="dlink" href="wwdws-radio.html">📻 WwDWS 3D Radio</a>
-      <a class="dlink" href="deniro9.html">🪙 Deniro 9 Vault</a>
-      <a class="dlink" href="flowtouch-14-zone.html" style="grid-column:span 2;">🗺️ 14-Zone Storefront Directory</a>
+    <div class="drawer-groups">
+      <details class="drawer-group" open>
+        <summary>Featured &amp; Shopping</summary>
+        <div class="drawer-links">
+          <a class="dlink" href="xmas-packs.html">🎄 Xmas Creator Packs</a>
+          <a class="dlink" href="hub/" style="border-color:#f43f5e;">🐉 3D Mall &amp; Xmas Party</a>
+          <a class="dlink" href="webgl.html" style="border-color:#fbbf24;">🌊 FlowTouch 14-Zone 3D</a>
+          <a class="dlink" href="deniro9.html">🪙 Deniro 9 Vault</a>
+          <a class="dlink" href="sovereign-vault.html" style="border-color:#fbbf24;grid-column:span 2;">🏦 Swiss-Grade Sovereign Vault (Deniro 9)</a>
+          <a class="dlink" href="flowtouch-14-zone.html" style="grid-column:span 2;">🗺️ 14-Zone Storefront Directory</a>
+        </div>
+      </details>
+
+      <details class="drawer-group">
+        <summary>Books, Audio &amp; Art</summary>
+        <div class="drawer-links">
+          <a class="dlink" href="hub/lounge.html" style="border-color:#fbbf24;grid-column:span 2;">🛋️ 9★ Beanbag Read &amp; Learn Book Lounge (Table Service)</a>
+          <a class="dlink" href="fluid-motion-future-3d.html" style="border-color:#00f0ff;grid-column:span 2;">📖 The Fluid Motion of the Future · 3D Book World</a>
+          <a class="dlink" href="living-library-3d.html" style="border-color:#fbbf24;grid-column:span 2;">🏛️ Living Literature 3D Academy (Plato · Verne · Shelley)</a>
+          <a class="dlink" href="aetheria.html">📚 Aetheria 3D Books</a>
+          <a class="dlink" href="gallery.html">🎨 Visual Art Library</a>
+          <a class="dlink" href="hub/lotus-horizon.html" style="border-color:#f472b6;grid-column:span 2;">🪷 Lotus Horizon × Sovereign Audio Production Suite (7 Instruments)</a>
+          <a class="dlink" href="holo-cinema.html" style="border-color:#38bdf8;grid-column:span 2;">📺 @fmtvdragon9 Holographic Smart Cinema</a>
+          <a class="dlink" href="wwdws-radio.html" style="grid-column:span 2;">📻 WwDWS 3D Radio</a>
+        </div>
+      </details>
+
+      <details class="drawer-group">
+        <summary>Games &amp; 3D Worlds</summary>
+        <div class="drawer-links">
+          <a class="dlink" href="hub/plasma-flowtouch.html" style="border-color:#00e5ff;grid-column:span 2;">⚡ Plasma × FlowTouch (Multi-Touch 432Hz Bio-Electric Lab)</a>
+          <a class="dlink" href="hub/manu-splash-game.html" style="border-color:#00e5ff;grid-column:span 2;">💦 3D Manu Bomb Splash Pool Game &amp; Local Montage Uploader</a>
+          <a class="dlink" href="manu-live.html" style="grid-column:span 2;">💦 Manu Bomb Live</a>
+          <a class="dlink" href="wave-pool-lab.html" style="border-color:#34d399;grid-column:span 2;">🌊 Sustainable Living Wave Pool Lab (3D Hydrodynamics)</a>
+          <a class="dlink" href="geomagenics.html" style="border-color:#e879f9;grid-column:span 2;">🧲 GEOMAGENICS · 3D Magnetosphere &amp; Aurora Observatory</a>
+          <a class="dlink" href="super-puff-avatar.html" style="border-color:#34d399;grid-column:span 2;">🐉 Super Puff Magic Dragon (Walk · Fly · Swim · Talk · Music)</a>
+          <a class="dlink" href="constellation.html" style="border-color:#00f0ff;grid-column:span 2;">✨ Constellation 3D Highway (Web Mesh)</a>
+          <a class="dlink" href="science-mountain.html" style="border-color:#34d399;grid-column:span 2;">🏔️ Magic Science · Matariki Star Mountain &amp; Reflection Lake</a>
+          <a class="dlink" href="super-puff-stage.html" style="border-color:#fbbf24;grid-column:span 2;">👑 Wrapper King Super Puff · VDO4N6 Stage</a>
+          <a class="dlink" href="infinity-flow.html" style="border-color:#f472b6;grid-column:span 2;">🎲 InfinityFlow 3D Carousel Randomiser</a>
+        </div>
+      </details>
+
+      <details class="drawer-group">
+        <summary>Partner Showrooms &amp; Wellness</summary>
+        <div class="drawer-links">
+          <a class="dlink" href="ice-plant-aoi.html" style="border-color:#f9a8d4;grid-column:span 2;">⛩️ Adachi Shrine (Dragon 9 &amp; Fox) × Ice Plant Aoi</a>
+          <a class="dlink" href="hub/misaki-menu.html" style="border-color:#f472b6;grid-column:span 2;">🍨 Ice Plant Aoi · 3D FlowTouch Menu Pedestals &amp; Misaki Studio (EN/日本語)</a>
+          <a class="dlink" href="hub/apb-bodyboard.html" style="border-color:#38bdf8;grid-column:span 2;">🏄 APB Bodyboard 3D FlowTouch Showroom &amp; Jesa Biometric Matcher</a>
+          <a class="dlink" href="hub/tyremax-3d.html" style="border-color:#ffb81c;grid-column:span 2;">🛞 Tyremax NZ × Bobby's Tyres · 3D FlowTouch Wheel &amp; Tyre Showroom</a>
+          <a class="dlink" href="hub/dr-wellandstrong.html" style="border-color:#34d399;grid-column:span 2;">🩺 Dr. Welland-Strong · 3D Biometric Scanner, Bodyfixer &amp; Mind Care</a>
+          <a class="dlink" href="hub/maxwell-clinic.html" style="border-color:#14b8a6;grid-column:span 2;">☯️ Maxwell Clinic TCM · 3D Meridian Atlas, Five Elements &amp; Herb Codex</a>
+        </div>
+      </details>
     </div>
 
     <h3>Sovereign Digital Editions (Dr. Agonine)</h3>
