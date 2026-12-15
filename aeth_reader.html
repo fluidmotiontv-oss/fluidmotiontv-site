@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>AETH-2.0 Pick-a-Path 3D Reader // Fluid Motion TV</title>
+<style>
+  html,body{margin:0;height:100%;background:#050811;color:#e6f7ff;font-family:monospace;overflow:hidden}
+  #hud{position:fixed;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;z-index:10;pointer-events:none;flex-wrap:wrap}
+  .panel{pointer-events:auto;background:rgba(10,16,28,.88);border:1px solid #00f0ff55;border-radius:10px;padding:10px 14px;backdrop-filter:blur(6px)}
+  button,label.btn{background:#0f2238;color:#00f0ff;border:1px solid #00f0ff;border-radius:6px;padding:6px 12px;cursor:pointer;font-family:monospace;font-size:12px}
+  button:hover,label.btn:hover{background:#00f0ff;color:#050811}
+  input[type=text]{background:#07101f;color:#e6f7ff;border:1px solid #00f0ff66;border-radius:6px;padding:6px 8px;font-family:monospace;font-size:12px;width:200px}
+  #holoFrame{position:fixed;top:92px;right:14px;width:360px;background:rgba(7,15,29,.92);border:1px solid #00f0ff;border-radius:10px;padding:8px;z-index:10;box-shadow:0 0 24px rgba(0,240,255,.18);display:none}
+  #holoFrame iframe,#holoFrame video{width:100%;height:202px;border:0;border-radius:6px;background:#000}
+  #pathDeck{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:10;max-width:92vw}
+  #choices{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .choice-btn{background:linear-gradient(135deg,#0d253f,#13385c);border:1px solid #00f0ff;color:#fff;padding:8px 14px;font-weight:bold}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script type="importmap">{"imports":{"three":"./js/three.module.js"}}</script>
+</head>
+<body>
+<div id="hud">
+  <div class="panel">
+    <strong id="bTitle" style="color:#00f0ff">THE FLUID MOTION OF THE FUTURE</strong><br/>
+    <span id="bMeta" style="font-size:12px;opacity:.85">Dr. Agonine // AETH-2.0 Pick-a-Path // West Coast, NZ</span>
+  </div>
+  <div class="panel" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+    <input id="ytInput" type="text" placeholder="Paste YouTube or MP4 URL..."/>
+    <button id="ingestBtn" type="button">Holo Ingest</button>
+    <label class="btn">Load .aeth <input id="fileIn" type="file" accept=".aeth,.zip" hidden/></label>
+    <a id="buyBtn" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=The+Fluid+Motion+of+the+Future+(AETH-2.0)&amount=9&currency_code=USD" target="_blank" style="text-decoration:none"><button type="button">Acquire ($9)</button></a>
+  </div>
+</div>
+<div id="holoFrame">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:11px;color:#00f0ff">
+    <span id="holoCaption">HOLOGRAPHIC STREAM</span>
+    <button type="button" onclick="document.getElementById('holoFrame').style.display='none'" style="padding:2px 6px">X</button>
+  </div>
+  <div id="holoSlot"></div>
+</div>
+<div id="pathDeck" class="panel">
+  <div style="display:flex;gap:10px;align-items:center">
+    <button id="backBtn" type="button">&lt; Back</button>
+    <span id="nodeInd" style="font-size:12px;color:#00f0ff">Cover</span>
+    <button id="startBtn" type="button">Enter Story &gt;</button>
+  </div>
+  <div id="choices"></div>
+</div>
+<script type="module">
+import * as THREE from "three";
+const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0x050811, 0.08);
+const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.1, 100);
+camera.position.set(-0.35, 1.35, 3.65); camera.lookAt(0, 0.55, 0);
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth, innerHeight); renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+document.body.appendChild(renderer.domElement);
+scene.add(new THREE.AmbientLight(0x88ccff, 0.95));
+const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(2.5, 4, 3); scene.add(key);
+const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.15, 0.22, 48), new THREE.MeshStandardMaterial({color:0x0b1628, metalness:0.7, roughness:0.25}));
+ped.position.y = -0.35; scene.add(ped);
+const ring = new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.018, 16, 64), new THREE.MeshBasicMaterial({color:0x00f0ff}));
+ring.rotation.x = Math.PI/2; ring.position.y = -0.23; scene.add(ring);
+const canvas = document.createElement("canvas"); canvas.width = 1024; canvas.height = 1360;
+const ctx = canvas.getContext("2d"); const tex = new THREE.CanvasTexture(canvas);
+const bookGroup = new THREE.Group(); bookGroup.position.y = 0.62; scene.add(bookGroup);
+bookGroup.add(new THREE.Mesh(new THREE.BoxGeometry(1.35, 1.8, 0.24), [
+  new THREE.MeshStandardMaterial({color:0x0d1b2a}), new THREE.MeshStandardMaterial({color:0x00f0ff, emissive:0x003344}),
+  new THREE.MeshStandardMaterial({color:0xe8eef5}), new THREE.MeshStandardMaterial({color:0xe8eef5}),
+  new THREE.MeshStandardMaterial({map:tex}), new THREE.MeshStandardMaterial({color:0x091322})
+]));
+let story = {
+  title: "The Fluid Motion of the Future", author: "Dr. Agonine", accent: "#00f0ff",
+  entry: "start", current: null, history: [], bundledBlobs: {},
+  nodes: {
+    start: {
+      heading: "01 // Tauranganui Spatial Gate",
+      body: "You stand before the holographic pedestal on the West Coast of New Zealand. Select a path below to branch through the Dragon 9 archive.",
+      holo_media: {type: "youtube", url: "https://www.youtube-nocookie.com/embed/jfKfPfyJRdk?rel=0", caption: "Spatial Stream Ingest"},
+      choices: [{label: "Path A: Dragon 9 Chronos (26x54m)", target: "chronos"}, {label: "Path B: 432 Hz / 528 Hz Wave Lab", target: "wavelab"}]
+    },
+    chronos: {
+      heading: "02A // The 26x54m Nonary Dial",
+      body: "The 1,440-minute solar day divides into 26 operational hours of 54 minutes starting at 00:09, anchored by twin 18-minute Apex calibration wedges.",
+      choices: [{label: "Cross-link to 432 Hz Wave Lab", target: "wavelab"}, {label: "Return to Tauranganui Gate", target: "start"}]
+    },
+    wavelab: {
+      heading: "02B // Pythagorean 432 Hz & 528 Hz",
+      body: "Oscillators lock to A4 = 432 Hz and 528 Hz carrier intervals. Direct local MP3 stems drive the shader bus without background drones.",
+      choices: [{label: "Inspect Dragon 9 Chronos Dial", target: "chronos"}, {label: "Return to Tauranganui Gate", target: "start"}]
+    }
+  }
+};
+function wrapText(t, x, y, mw, lh) {
+  let ln = "";
+  for (const w of t.split(" ")) {
+    if (ctx.measureText(ln + w + " ").width > mw && ln) { ctx.fillText(ln, x, y); ln = w + " "; y += lh; }
+    else ln += w + " ";
+  }
+  ctx.fillText(ln, x, y);
+}
+function setHoloMedia(m) {
+  const f = document.getElementById("holoFrame"), s = document.getElementById("holoSlot");
+  if (!m || !m.url) { f.style.display = "none"; s.innerHTML = ""; return; }
+  document.getElementById("holoCaption").textContent = (m.caption || "HOLOGRAPHIC INGEST").toUpperCase();
+  const yt = m.url.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);
+  if (m.type === "youtube" || yt) {
+    const u = yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}?rel=0` : m.url;
+    s.innerHTML = `<iframe src="${u}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  } else {
+    s.innerHTML = `<video src="${story.bundledBlobs[m.url] || m.url}" controls playsinline></video>`;
+  }
+  f.style.display = "block";
+}
+function renderNode() {
+  const nd = story.current ? story.nodes[story.current] : null;
+  ctx.fillStyle = !nd ? "#071120" : "#f7f9fc"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = story.accent; ctx.lineWidth = 14; ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
+  const cEl = document.getElementById("choices"); cEl.innerHTML = "";
+  if (!nd) {
+    ctx.fillStyle = story.accent; ctx.font = "bold 40px monospace"; ctx.fillText("AETH-2.0 // PICK-A-PATH 3D", 80, 140);
+    ctx.fillStyle = "#fff"; ctx.font = "bold 66px sans-serif"; wrapText(story.title.toUpperCase(), 80, 310, 860, 82);
+    ctx.fillStyle = "#9ad8ff"; ctx.font = "34px monospace"; ctx.fillText("BY " + story.author.toUpperCase(), 80, 1080); ctx.fillText("WEST COAST, NEW ZEALAND", 80, 1140);
+    document.getElementById("nodeInd").textContent = "Cover"; setHoloMedia(null);
+  } else {
+    ctx.fillStyle = "#0a1628"; ctx.font = "bold 44px sans-serif"; wrapText(nd.heading, 80, 150, 860, 56);
+    ctx.fillStyle = "#1e293b"; ctx.font = "34px Georgia, serif"; wrapText(nd.body, 80, 330, 860, 52);
+    ctx.fillStyle = "#64748b"; ctx.font = "24px monospace"; ctx.fillText(`NODE: ${story.current.toUpperCase()}  |  FLUID MOTION TV`, 80, 1260);
+    document.getElementById("nodeInd").textContent = `Node: ${story.current}`; setHoloMedia(nd.holo_media || null);
+    (nd.choices || []).forEach(ch => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "choice-btn"; b.textContent = ch.label;
+      b.onclick = () => { if (story.current) story.history.push(story.current); story.current = ch.target; renderNode();
+async function loadZipBuffer(buf) {
+  const zip = await JSZip.loadAsync(buf), mf = JSON.parse(await zip.file("manifest.json").async("string"));
+  const nodes = {}, blobs = {};
+  for (const k of Object.keys(zip.files)) {
+    if (k.startsWith("nodes/") && k.endsWith(".json")) { const nd = JSON.parse(await zip.file(k).async("string")); nodes[nd.id] = nd; }
+    else if (k.startsWith("media/") && !zip.files[k].dir) blobs[k] = URL.createObjectURL(await zip.file(k).async("blob"));
+  }
+  story = {title: mf.title, author: mf.author, accent: mf.pedestal?.accent_hex || "#00f0ff", entry: mf.entry_node || Object.keys(nodes)[0], current: null, history: [], bundledBlobs: blobs, nodes};
+  ring.material.color.set(story.accent);
+  document.getElementById("bTitle").textContent = mf.title.toUpperCase();
+  document.getElementById("bMeta").textContent = `${mf.author} // ${mf.format} // $${mf.price_usd} USD`;
+  document.getElementById("buyBtn").href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=${encodeURIComponent(mf.title)}&amount=${mf.price_usd}&currency_code=USD`;
+  renderNode();
+}
+const qBook = new URLSearchParams(location.search).get("book");
+if (qBook) fetch(qBook).then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (b) loadZipBuffer(b); });
+ };
+      cEl.appendChild(b);
+    });
+  }
+  tex.needsUpdate = true;
+}
+renderNode();
+document.getElementById("startBtn").onclick = () => { if (story.current) story.history.push(story.current); story.current = story.entry; renderNode(); };
+document.getElementById("backBtn").onclick = () => { story.current = story.history.length ? story.history.pop() : null; renderNode(); };
+document.getElementById("ingestBtn").onclick = () => {
+  const url = document.getElementById("ytInput").value.trim(); if (!url) return;
+  setHoloMedia({type: /youtu\.be|youtube\.com/.test(url) ? "youtube" : "local_video", url, caption: "Live Holo Video Ingest"});
+};
+document.getElementById("fileIn").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const zip = await JSZip.loadAsync(f), mf = JSON.parse(await zip.file("manifest.json").async("string"));
+  const nodes = {}, blobs = {};
+  for (const k of Object.keys(zip.files)) {
+    if (k.startsWith("nodes/") && k.endsWith(".json")) { const nd = JSON.parse(await zip.file(k).async("string")); nodes[nd.id] = nd; }
+    else if (k.startsWith("media/") && !zip.files[k].dir) blobs[k] = URL.createObjectURL(await zip.file(k).async("blob"));
+  }
+  story = {title: mf.title, author: mf.author, accent: mf.pedestal?.accent_hex || "#00f0ff", entry: mf.entry_node || Object.keys(nodes)[0], current: null, history: [], bundledBlobs: blobs, nodes};
+  ring.material.color.set(story.accent);
+  document.getElementById("bTitle").textContent = mf.title.toUpperCase();
+  document.getElementById("bMeta").textContent = `${mf.author} // ${mf.format} // $${mf.price_usd} USD`;
+  document.getElementById("buyBtn").href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=${encodeURIComponent(mf.title)}&amount=${mf.price_usd}&currency_code=USD`;
+  renderNode();
+};
+let drag = false, px = 0, ry = 0.25;
+renderer.domElement.onpointerdown = e => { drag = true; px = e.clientX; };
+window.onpointerup = () => drag = false;
+window.onpointermove = e => { if (drag) { ry += (e.clientX - px) * 0.01; px = e.clientX; } };
+window.onresize = () => { camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); };
+(function anim(t) { requestAnimationFrame(anim); if (!drag) ry += 0.004; bookGroup.rotation.y = ry; bookGroup.position.y = 0.62 + Math.sin(t*0.002)*0.04; renderer.render(scene, camera); })(0);
+</script>
+</body>
+</html>

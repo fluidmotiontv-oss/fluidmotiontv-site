@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>AETH-2.0 Studio // Pick-a-Path &amp; Holo-Media Maker</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050811;color:#e6f7ff;font-family:monospace;display:flex;flex-direction:column;height:100vh}
+header{background:#0a1222;border-bottom:1px solid #00f0ff44;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input,select,textarea{background:#07101f;color:#e6f7ff;border:1px solid #00f0ff55;border-radius:6px;padding:6px 8px;font-family:monospace;font-size:12px}
+textarea{width:100%;min-height:90px;resize:vertical}
+button,label.btn{background:#0f2238;color:#00f0ff;border:1px solid #00f0ff;border-radius:6px;padding:6px 11px;cursor:pointer;font-family:monospace;font-size:12px}
+button:hover,label.btn:hover{background:#00f0ff;color:#050811}
+button.primary{background:#00f0ff;color:#050811;font-weight:bold}
+main{display:grid;grid-template-columns:240px 1fr 330px;flex:1;overflow:hidden}
+aside,section{padding:12px;overflow-y:auto;border-right:1px solid #00f0ff22}
+section:last-child{border-right:0}
+.node-item{padding:8px 10px;border:1px solid #00f0ff33;border-radius:6px;margin-bottom:6px;cursor:pointer;background:#091324}
+.node-item.active{border-color:#00f0ff;background:#102847}
+.card{background:#091324;border:1px solid #00f0ff33;border-radius:8px;padding:10px;margin-bottom:10px}
+iframe,video{width:100%;height:180px;border:0;border-radius:6px;background:#000}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+</head>
+<body>
+<header>
+  <div class="row">
+    <strong style="color:#00f0ff">AETH-2.0 STUDIO</strong>
+    <input id="mTitle" value="The Fluid Motion of the Future" style="width:200px"/>
+    <input id="mAuthor" value="Dr. Agonine" style="width:120px"/>
+    <input id="mSku" value="xmas-solstice-9" style="width:120px"/>
+    <select id="mPrice">
+      <option value="3">$3</option><option value="9" selected>$9</option><option value="18">$18</option>
+      <option value="27">$27</option><option value="54">$54</option><option value="270">$270</option>
+      <option value="540">$540</option><option value="810">$810</option><option value="1800">$1800</option>
+      <option value="2700">$2700</option><option value="5400">$5400</option>
+    </select>
+    <input id="mAccent" type="color" value="#00f0ff"/>
+  </div>
+  <div class="row">
+    <label class="btn">Import .aeth <input id="importIn" type="file" accept=".aeth,.zip" hidden/></label>
+    <button id="exportBtn" class="primary" type="button">Export .aeth</button>
+    <a href="aeth_reader.html" target="_blank" style="text-decoration:none"><button type="button">3D Reader</button></a>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="row" style="justify-content:space-between;margin-bottom:8px">
+      <strong style="color:#00f0ff">NODES</strong>
+      <button id="addNodeBtn" type="button">+ Node</button>
+    </div>
+    <div id="nodeList"></div>
+  </aside>
+  <section>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <strong style="color:#00f0ff">EDIT NODE</strong>
+        <div class="row">
+          <button id="setEntryBtn" type="button">Set Entry</button>
+          <button id="delNodeBtn" type="button" style="border-color:#ff5577;color:#ff5577">Delete</button>
+        </div>
+      </div>
+      <div style="margin-bottom:6px">ID: <input id="nId" style="width:150px"/></div>
+      <div style="margin-bottom:6px">Heading:<br/><input id="nHead" style="width:100%"/></div>
+      <div>Body:<br/><textarea id="nBody"></textarea></div>
+    </div>
+    <div class="card">
+      <strong style="color:#00f0ff">HOLO-MEDIA INGEST (YOUTUBE / MP4)</strong>
+      <div class="row" style="margin-top:8px">
+        <select id="hType"><option value="youtube">YouTube</option><option value="local_video">MP4/WebM</option></select>
+        <input id="hUrl" placeholder="https://youtu.be/... or MP4 URL" style="flex:1"/>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <input id="hCap" placeholder="Caption" style="flex:1"/>
+        <button id="saveNodeBtn" class="primary" type="button">Apply Node</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px">
+        <strong style="color:#00f0ff">PICK-A-PATH CHOICES</strong>
+        <button id="addChoiceBtn" type="button">+ Choice</button>
+      </div>
+      <div id="choiceRows"></div>
+    </div>
+  </section>
+  <section>
+    <strong style="color:#00f0ff">HOLO &amp; GRAPH PREVIEW</strong>
+    <div id="holoPreview" class="card" style="margin-top:8px;font-size:11px">No media attached.</div>
+    <div class="card">
+      <strong style="color:#00f0ff;font-size:12px">BRANCH MAP</strong>
+      <pre id="graphOut" style="white-space:pre-wrap;font-size:11px;margin:8px 0 0"></pre>
+    </div>
+  </section>
+</main>
+<script>
+let doc={entry:"start",selected:"start",nodes:{
+  start:{id:"start",heading:"01 // Tauranganui Gate",body:"Standing on the West Coast of New Zealand before the holographic pedestal.",holo_media:{type:"youtube",url:"https://www.youtube-nocookie.com/embed/jfKfPfyJRdk?rel=0",caption:"Spatial Stream"},choices:[{label:"Dragon 9 Chronos (26x54m)",target:"chronos"},{label:"432 Hz Wave Lab",target:"wavelab"}]},
+  chronos:{id:"chronos",heading:"02A // 26x54m Chronos",body:"26 x 54-minute hours starting 00:09 with twin 18-minute Apex wedges.",holo_media:null,choices:[{label:"Back to Gate",target:"start"}]},
+  wavelab:{id:"wavelab",heading:"02B // 432 Hz & 528 Hz",body:"Pythagorean A4 = 432 Hz and 528 Hz carrier tuning with local MP3 stems.",holo_media:null,choices:[{label:"Back to Gate",target:"start"}]}
+}};
+const normYt=u=>{const m=(u||"").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);return m?`https://www.youtube-nocookie.com/embed/${m[1]}?rel=0`:u;};
+function renderAll(){
+  const list=document.getElementById("nodeList");list.innerHTML="";
+  Object.keys(doc.nodes).forEach(k=>{
+    const d=document.createElement("div");d.className="node-item"+(k===doc.selected?" active":"");
+    d.innerHTML=`<strong>${k}</strong>${k===doc.entry?" [ENTRY]":""}<br/><span style="font-size:11px;opacity:.8">${doc.nodes[k].heading}</span>`;
+    d.onclick=()=>{doc.selected=k;renderAll();};list.appendChild(d);
+  });
+  const nd=doc.nodes[doc.selected];if(!nd)return;
+  document.getElementById("nId").value=nd.id;document.getElementById("nHead").value=nd.heading;document.getElementById("nBody").value=nd.body;
+  document.getElementById("hType").value=nd.holo_media?.type||"youtube";document.getElementById("hUrl").value=nd.holo_media?.url||"";document.getElementById("hCap").value=nd.holo_media?.caption||"";
+  const cb=document.getElementById("choiceRows");cb.innerHTML="";
+  (nd.choices||[]).forEach((ch,i)=>{
+    const r=document.createElement("div");r.className="row";r.style.marginBottom="6px";
+    r.innerHTML=`<input value="${ch.label}" style="flex:1"/><input value="${ch.target}" style="width:100px"/><button type="button">X</button>`;
+    const ins=r.querySelectorAll("input");ins[0].oninput=e=>{ch.label=e.target.value;renderGraph();};ins[1].oninput=e=>{ch.target=e.target.value;renderGraph();};
+    r.querySelector("button").onclick=()=>{nd.choices.splice(i,1);renderAll();};cb.appendChild(r);
+  });
+  const hp=document.getElementById("holoPreview");
+  if(nd.holo_media?.url){const u=nd.holo_media.type==="youtube"?normYt(nd.holo_media.url):nd.holo_media.url;hp.innerHTML=nd.holo_media.type==="youtube"?`<iframe src="${u}" allowfullscreen></iframe>`:`<video src="${u}" controls></video>`;}
+  else hp.textContent="No media attached.";
+  renderGraph();
+}
+function renderGraph(){
+  document.getElementById("graphOut").textContent=Object.values(doc.nodes).map(n=>`${n.id===doc.entry?"* ":"  "}${n.id} (${n.heading})\n${(n.choices||[]).map(c=>`  -> [${c.label}] => ${c.target}`).join("\n")||"  (leaf)"}`).join("\n\n");
+}
+document.getElementById("addChoiceBtn").onclick=()=>{doc.nodes[doc.selected].choices.push({label:"Next Path",target:doc.entry});renderAll();};
+document.getElementById("addNodeBtn").onclick=()=>{const id="node_"+(Object.keys(doc.nodes).length+1);doc.nodes[id]={id,heading:"New Node",body:"Spatial text.",holo_media:null,choices:[]};doc.selected=id;renderAll();};
+document.getElementById("setEntryBtn").onclick=()=>{doc.entry=doc.selected;renderAll();};
+document.getElementById("delNodeBtn").onclick=()=>{if(Object.keys(doc.nodes).length<=1)return;delete doc.nodes[doc.selected];doc.selected=Object.keys(doc.nodes)[0];if(!doc.nodes[doc.entry])doc.entry=doc.selected;renderAll();};
+document.getElementById("saveNodeBtn").onclick=()=>{
+  const oid=doc.selected,nid=document.getElementById("nId").value.trim()||oid,nd=doc.nodes[oid];
+  nd.id=nid;nd.heading=document.getElementById("nHead").value;nd.body=document.getElementById("nBody").value;
+  const u=document.getElementById("hUrl").value.trim(),t=document.getElementById("hType").value,cap=document.getElementById("hCap").value.trim();
+  nd.holo_media=u?{type:t,url:t==="youtube"?normYt(u):u,caption:cap||"Holo Stream"}:null;
+  if(nid!==oid){doc.nodes[nid]=nd;delete doc.nodes[oid];if(doc.entry===oid)doc.entry=nid;doc.selected=nid;}
+  renderAll();
+};
+document.getElementById("exportBtn").onclick=async()=>{
+  const zip=new JSZip(),title=document.getElementById("mTitle").value.trim()||"Untitled_AETH",price=+document.getElementById("mPrice").value||9;
+  zip.file("manifest.json",JSON.stringify({format:"AETH-2.0",mode:"pick-a-path",engine:"FluidMotionTV-Dragon9-FlowTouch",title,author:document.getElementById("mAuthor").value.trim()||"Dr. Agonine",location:"West Coast, New Zealand",sku:document.getElementById("mSku").value.trim()||"xmas-solstice-9",price_usd:price,paypal_receiver:"fluidmotion.tv@gmail.com",entry_node:doc.entry,node_count:Object.keys(doc.nodes).length,pedestal:{accent_hex:document.getElementById("mAccent").value}},null,2));
+  Object.values(doc.nodes).forEach(n=>zip.file(`nodes/${n.id}.json`,JSON.stringify(n,null,2)));
+  const a=document.createElement("a");a.href=URL.createObjectURL(await zip.generateAsync({type:"blob"}));a.download=title.replace(/[^a-z0-9_-]+/gi,"_")+".aeth";a.click();
+};
+document.getElementById("importIn").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  const zip=await JSZip.loadAsync(f),mf=JSON.parse(await zip.file("manifest.json").async("string")),nodes={};
+  for(const k of Object.keys(zip.files))if(k.startsWith("nodes/")&&k.endsWith(".json")){const nd=JSON.parse(await zip.file(k).async("string"));nodes[nd.id]=nd;}
+  document.getElementById("mTitle").value=mf.title||"";document.getElementById("mAuthor").value=mf.author||"";document.getElementById("mSku").value=mf.sku||"";document.getElementById("mPrice").value=String(mf.price_usd||9);
+  doc={entry:mf.entry_node||Object.keys(nodes)[0],selected:mf.entry_node||Object.keys(nodes)[0],nodes};renderAll();
+};
+renderAll();
+</script>
+</body>
+</html>

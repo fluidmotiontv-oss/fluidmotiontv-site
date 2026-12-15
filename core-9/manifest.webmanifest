@@ -1,0 +1,12 @@
+{
+  "name": "D9 Core 9",
+  "short_name": "D9 Core 9",
+  "description": "D9 Core 9 — Dragon Nine",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0b14",
+  "theme_color": "#0b0b14",
+  "icons": []
+}
