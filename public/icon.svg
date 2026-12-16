@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Fluid Motion TV">
+  <rect width="512" height="512" rx="96" fill="#1f2926"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="256" cy="256" r="172" stroke="#78968a" stroke-width="4"/>
+    <circle cx="256" cy="256" r="128" stroke="#d6be86" stroke-width="4"/>
+    <path d="M256 157C273 157 272 184 290 190C308 196 322 173 335 184C348 195 327 213 337 228C347 243 374 232 378 249C382 266 355 270 355 288C355 306 382 310 378 327C374 344 347 333 337 348C327 363 348 381 335 392C322 403 308 380 290 386C272 392 273 355 256 355C239 355 240 392 222 386C204 380 190 403 177 392C164 381 185 363 175 348C165 333 138 344 134 327C130 310 157 306 157 288C157 270 130 266 134 249C138 232 165 243 175 228C185 213 164 195 177 184C190 173 204 196 222 190C240 184 239 157 256 157Z" stroke="#f3f1e6" stroke-width="5"/>
+    <circle cx="256" cy="256" r="70" stroke="#f3f1e6" stroke-width="3"/>
+  </g>
+  <path d="M256 220L292 256L256 292L220 256Z" fill="#d6a854"/>
+</svg>
