@@ -483,7 +483,11 @@
           PLAYLIST.length = 0;
           data.tracks.forEach(t => PLAYLIST.push(t));
           currentIdx = 0;
-      
+          renderTrackCards();
+        }
+      } catch (_) {}
+    }
+
     function sendErbinDragonPing() {
       const inp = document.getElementById("dragonPingInput");
       const status = document.getElementById("dragonPingStatus");
@@ -498,10 +502,6 @@
       }
     }
 
-    renderTrackCards();
-        }
-      } catch (_) {}
-    }
 
     renderTrackCards();
     applyErbinLang();

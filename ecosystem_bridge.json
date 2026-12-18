@@ -1,0 +1,56 @@
+{
+  "bridge_version": "1.0",
+  "channel": "fmtv_dragon9_bridge",
+  "paypal_business": "fluidmotion.tv@gmail.com",
+  "domains": {
+    "site": {
+      "host": "fluidmotiontv.site",
+      "role": "3D Beachfront Mall, Holographic Pedestals & Storefront"
+    },
+    "tech": {
+      "host": "fluidmotiontv.tech",
+      "role": "Creator Studio, Aetheria.aeth Editions & Co-Author Branches"
+    },
+    "online": {
+      "host": "dragon9.online",
+      "role": "Synchronise Time (36 Clocks @ 12), Deniro 9 (5/3/1) & Dragon Messenger"
+    }
+  },
+  "rooms": [
+    {
+      "id": "mall_rotunda",
+      "page": "index.html",
+      "domain": "fluidmotiontv.site",
+      "title": "Aetheria.aeth Library & 3D Mall"
+    },
+    {
+      "id": "remix_studio",
+      "page": "christmas_remix.html",
+      "domain": "fluidmotiontv.tech",
+      "title": "3-Way Giveaway & Peace to the World Mixer"
+    },
+    {
+      "id": "coastal_mesh",
+      "page": "coastal_mesh.html",
+      "domain": "fluidmotiontv.site",
+      "title": "Tauranganui Summer Coast & Sovereign ISP Mesh"
+    },
+    {
+      "id": "erbin_radio_369",
+      "page": "erbin_radio_369.html",
+      "domain": "dragon9.online",
+      "title": "Erbin Radio 369 & Synchronise Time"
+    },
+    {
+      "id": "bodyboard_room",
+      "page": "bodyboard_room.html",
+      "domain": "fluidmotiontv.site",
+      "title": "Bodyboard Pavilion & Video Showcase"
+    }
+  ],
+  "holographic_dragon": {
+    "enabled": true,
+    "default_sender": "dragon9.online",
+    "default_message": "Dragon 9 ping active across fluidmotiontv.site, fluidmotiontv.tech, and dragon9.online."
+  }
+}

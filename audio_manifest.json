@@ -1,0 +1,24 @@
+{
+  "station": "Erbin Radio 369",
+  "track_count": 3,
+  "tracks": [
+    {
+      "title": "Raw Power",
+      "artist": "Fluid Motion TV / Dragon 9",
+      "src": "audio/raw-power.mp3",
+      "tag": "Core Repo Track"
+    },
+    {
+      "title": "Dawn 1 Music",
+      "artist": "Dawn Rainstar Milazzo",
+      "src": "audio/dawn1music.mp3",
+      "tag": "Featured Collaborator"
+    },
+    {
+      "title": "Peace to the World",
+      "artist": "Fluid Motion TV & Valemma Wright",
+      "src": "audio/peace-to-the-world.mp3",
+      "tag": "Anthem & Remix (432 Hz)"
+    }
+  ]
+}
