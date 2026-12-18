@@ -292,6 +292,7 @@
                     <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" class="flex flex-col sm:flex-row gap-2.5 items-stretch">
                         <input type="hidden" name="cmd" value="_xclick">
                         <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                        <input type="hidden" name="notify_url" value="https://api.fluidmotiontv.tech/paypal-ipn">
                         <input type="hidden" id="pp-book-item-name" name="item_name" value="">
                         <input type="hidden" id="pp-book-amount" name="amount" value="9.00">
                         <input type="hidden" name="currency_code" value="USD">
@@ -339,6 +340,7 @@
                 <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" class="w-full sm:w-auto shrink-0">
                     <input type="hidden" name="cmd" value="_xclick">
                     <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                    <input type="hidden" name="notify_url" value="https://api.fluidmotiontv.tech/paypal-ipn">
                     <input type="hidden" name="item_name" value="Supporter / Single Track & Seed Access ($3 Tier)">
                     <input type="hidden" name="amount" value="3.00">
                     <input type="hidden" name="currency_code" value="USD">
@@ -1392,6 +1394,7 @@
                     <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
                         <input type="hidden" name="cmd" value="_xclick">
                         <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                        <input type="hidden" name="notify_url" value="https://api.fluidmotiontv.tech/paypal-ipn">
                         <input type="hidden" name="item_name" value="${b.title} ($${b.price} Tier)">
                         <input type="hidden" name="amount" value="${b.price}.00">
                         <input type="hidden" name="currency_code" value="USD">

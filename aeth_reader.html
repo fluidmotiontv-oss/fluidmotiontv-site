@@ -30,7 +30,7 @@
     <input id="ytInput" type="text" placeholder="Paste YouTube or MP4 URL..."/>
     <button id="ingestBtn" type="button">Holo Ingest</button>
     <label class="btn">Load .aeth <input id="fileIn" type="file" accept=".aeth,.zip" hidden/></label>
-    <a id="buyBtn" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=The+Fluid+Motion+of+the+Future+(AETH-2.0)&amount=9&currency_code=USD" target="_blank" style="text-decoration:none"><button type="button">Acquire ($9)</button></a>
+    <a id="buyBtn" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=The+Fluid+Motion+of+the+Future+(AETH-2.0)&amount=9&currency_code=USD&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn" target="_blank" style="text-decoration:none"><button type="button">Acquire ($9)</button></a>
   </div>
 </div>
 <div id="holoFrame">
@@ -142,7 +142,7 @@ async function loadZipBuffer(buf) {
   ring.material.color.set(story.accent);
   document.getElementById("bTitle").textContent = mf.title.toUpperCase();
   document.getElementById("bMeta").textContent = `${mf.author} // ${mf.format} // $${mf.price_usd} USD`;
-  document.getElementById("buyBtn").href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=${encodeURIComponent(mf.title)}&amount=${mf.price_usd}&currency_code=USD`;
+  document.getElementById("buyBtn").href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=${encodeURIComponent(mf.title)}&amount=${mf.price_usd}&currency_code=USD&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn`;
   renderNode();
 }
 const qBook = new URLSearchParams(location.search).get("book");
@@ -172,7 +172,7 @@ document.getElementById("fileIn").onchange = async e => {
   ring.material.color.set(story.accent);
   document.getElementById("bTitle").textContent = mf.title.toUpperCase();
   document.getElementById("bMeta").textContent = `${mf.author} // ${mf.format} // $${mf.price_usd} USD`;
-  document.getElementById("buyBtn").href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=${encodeURIComponent(mf.title)}&amount=${mf.price_usd}&currency_code=USD`;
+  document.getElementById("buyBtn").href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv@gmail.com&item_name=${encodeURIComponent(mf.title)}&amount=${mf.price_usd}&currency_code=USD&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn`;
   renderNode();
 };
 let drag = false, px = 0, ry = 0.25;

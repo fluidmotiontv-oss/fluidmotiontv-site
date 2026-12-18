@@ -153,7 +153,7 @@
         a.className = 'tier';
         a.target = '_blank';
         a.rel = 'noopener';
-        a.href = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=' + encodeURIComponent(receiver) + '&item_name=' + encodeURIComponent('Fluid Motion TV Deniro 9 Edition ($' + usd + ' USD)') + '&amount=' + usd + '&currency_code=USD';
+        a.href = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=' + encodeURIComponent(receiver) + '&item_name=' + encodeURIComponent('Fluid Motion TV Deniro 9 Edition ($' + usd + ' USD)') + '&amount=' + usd + '&currency_code=USD&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn';
         a.innerHTML = '<div class="tier-usd">$' + usd + ' USD</div><div class="tier-d9">+' + d9.toLocaleString() + ' D9</div>';
         tGrid.appendChild(a);
       });
