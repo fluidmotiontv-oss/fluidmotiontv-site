@@ -1,0 +1,56 @@
+name: Deploy Fluid Motion TV Site to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Assemble curated public storefront artifact (IP-Protected Allowlist)
+        run: |
+          mkdir -p _site
+          for f in CNAME .nojekyll 404.html index.html portal.html bodyboard_room.html wheeler-dealer.html ferns-preview.html thank-you-d9.html aeth_reader.html aeth_studio.html ice-plant-aoi.html sovereign-vault.html wave-pool-lab.html geomagenics.html living-library-3d.html fluid-motion-future-3d.html super-puff-avatar.html constellation.html science-mountain.html super-puff-stage.html holo-cinema.html infinity-flow.html flowtouch-14-zone.html webgl.html aetheria.html gallery.html xmas-packs.html manu-live.html manu-poster.html d9-claim.html wwdws-radio.html deniro9.html thank-you.html stratamesh-snapshot.json ledger-snapshot.json constellation-public.json youtube-holo-assets.json adachi-january-videos.json sovereign-integrity-manifest.json sovereign-masters.json sw.js manifest.json sanctuary-bg.png favicon.ico favicon-32x32.png apple-touch-icon.png; do
+            [ -f "$f" ] && cp -f "$f" _site/
+          done
+          touch _site/.nojekyll
+          for d in assets books modules js audio gallery hub videos; do
+            [ -d "$d" ] && cp -r "$d" _site/
+          done
+          du -sh _site
+          ls -la _site
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

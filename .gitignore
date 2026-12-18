@@ -1,0 +1,11 @@
+.env
+.env.*
+*.pem
+*.key
+*.aeth
+audio/*.mp3
+audio/*.wav
+node_modules/
+private_vault/
+deniro9_ledger.json
+repomix-output.xml

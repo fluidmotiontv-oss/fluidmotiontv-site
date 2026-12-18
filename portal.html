@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fluid Motion TV // FlowTouch 3D Beachfront Showroom</title>
+  <style>
+    :root {
+      --bg: #05080f;
+      --panel: rgba(11, 16, 26, 0.92);
+      --cyan: #00f0ff;
+      --crimson: #ff3b5c;
+      --gold: #f5b749;
+      --text: #e6eef8;
+      --muted: #8fa3bf;
+      --border: #1d2d44;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 50% 15%, #0d1a2e 0%, var(--bg) 70%);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      overflow-x: hidden;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: rgba(5, 8, 15, 0.95);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand strong {
+      color: var(--cyan);
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+    .brand span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .hud-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .pill {
+      background: #0d1524;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      color: var(--cyan);
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+      max-width: 1400px;
+      margin: 18px auto;
+      padding: 0 18px 36px;
+    }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    #canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 460px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #1f3352;
+      background: linear-gradient(180deg, #071324 0%, #091d32 62%, #192638 100%);
+      touch-action: none;
+    }
+    #flowtouch-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .canvas-overlay {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .spec-badge {
+      background: rgba(5, 8, 15, 0.86);
+      border: 1px solid var(--cyan);
+      border-radius: 8px;
+      padding: 10px 12px;
+      max-width: 72%;
+    }
+    .spec-badge h3 {
+      margin: 0 0 4px;
+      font-size: 13px;
+      color: var(--cyan);
+    }
+    .spec-badge p {
+      margin: 0;
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .pedestal-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    @media (max-width: 640px) {
+      .pedestal-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+    .tab-btn {
+      background: #0d1626;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 8px;
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.15s ease;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      border-color: var(--cyan);
+      background: #13233d;
+      color: var(--cyan);
+    }
+    .audio-bar {
+      margin-top: 14px;
+      padding: 12px;
+      background: #080d17;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .audio-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .track-btn {
+      background: #132036;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .track-btn.playing {
+      background: var(--gold);
+      color: #05080f;
+      font-weight: bold;
+    }
+    audio {
+      height: 30px;
+      max-width: 240px;
+    }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 12px 0;
+    }
+    .tier-btn {
+      background: #111c2e;
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      padding: 7px 4px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .tier-btn.commercial {
+      color: var(--crimson);
+      border-color: var(--crimson);
+    }
+    .tier-btn.selected {
+      background: var(--cyan);
+      color: #05080f;
+    }
+    .tier-btn.commercial.selected {
+      background: var(--crimson);
+      color: #fff;
+    }
+    .cta-btn {
+      width: 100%;
+      background: var(--cyan);
+      color: #05080f;
+      font-family: inherit;
+      font-weight: bold;
+      font-size: 13px;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+    }
+    .cta-btn:hover { filter: brightness(1.08); }
+    .catalog-list {
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+    .catalog-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #080d17;
+      border: 1px solid #18263b;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11px;
+    }
+    .catalog-item button {
+      background: transparent;
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <strong>FLUID MOTION TV // FLOWTOUCH 3D</strong>
+    <span>WEST COAST, NEW ZEALAND — TAURANGANUI // SOVEREIGN BEACHFRONT SHOWROOM</span>
+  </div>
+  <div class="hud-pills">
+    <div class="pill" id="d9-clock">D9 CLOCK: SYNCING...</div>
+    <div class="pill">TUNING: 432 Hz / 528 Hz</div>
+    <div class="pill" style="color:var(--gold);border-color:var(--gold);">TOKYO NODE READY</div>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- LEFT COLUMN: 3D HOLOGRAPHIC PEDESTAL VIEWER + LOCAL MP3 DECK -->
+  <section class="card">
+    <div id="canvas-wrap">
+      <canvas id="flowtouch-canvas"></canvas>
+      <div class="canvas-overlay">
+        <div class="spec-badge">
+          <h3 id="pedestal-title">PEDESTAL 01 // DOLPHIN BODYBOARDS JAPAN</h3>
+          <p id="pedestal-desc">Yokohama Custom Spec • Tuned flex profile for punchy beach breaks • Left/Center/Right plug telemetry • Drag to orbit 360°.</p>
+        </div>
+        <div class="pill" style="background:rgba(5,8,15,0.85);">DRAG / PINCH 3D</div>
+      </div>
+    </div>
+
+    <div class="pedestal-tabs">
+      <button class="tab-btn active" onclick="selectPedestal(0, this)">
+        <strong>01. DOLPHIN JAPAN</strong><br/>Custom Flex & Tail
+      </button>
+      <button class="tab-btn" onclick="selectPedestal(1, this)">
+        <strong>02. SCIENCE APB PRO</strong><br/>Quad Vent / Launch LTD
+      </button>
+      <button class="tab-btn" onclick="selectPedestal(2, this)">
+        <strong>03. DR. AGONINE</strong><br/>Distinguished Thoughts
+      </button>
+      <button class="tab-btn" onclick="selectPedestal(3, this)">
+        <strong>04. SUPER PUFF 3D</strong><br/>Dragon 9 Avatar Pack
+      </button>
+    </div>
+
+    <!-- Local MP3 Deck (No Drone, No Mic Reactivity, No Spotify) -->
+    <div class="audio-bar">
+      <div class="audio-controls">
+        <span style="font-size:11px;color:var(--muted);">LOCAL STUDIO AUDIO:</span>
+        <button class="track-btn playing" id="btn-raw" onclick="loadTrack('raw-power.mp3', 'btn-raw')">▶ RAW POWER</button>
+        <button class="track-btn" id="btn-dawn" onclick="loadTrack('dawn1music.mp3', 'btn-dawn')">▶ DAWN MUSIC</button>
+      </div>
+      <audio id="studio-audio" controls preload="none">
+        <source src="raw-power.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+  </section>
+
+  <!-- RIGHT COLUMN: SUPER PUFF AGENT + HARMONIC PAYPAL CHECKOUT -->
+  <aside class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong style="color:var(--cyan);font-size:15px;">🐉 SUPER PUFF // DRAGON 9 AGENT</strong>
+      <div style="display:flex;gap:4px;">
+        <button type="button" onclick="setPuffLang('en')" style="background:#162235;color:var(--cyan);border:1px solid var(--cyan);padding:3px 7px;border-radius:4px;cursor:pointer;font-size:11px;">EN</button>
+        <button type="button" onclick="setPuffLang('jp')" style="background:#162235;color:var(--cyan);border:1px solid var(--cyan);padding:3px 7px;border-radius:4px;cursor:pointer;font-size:11px;">日本語</button>
+      </div>
+    </div>
+
+    <div id="puff-speech" style="font-size:12.5px;line-height:1.5;color:#d8e2ec;background:#070a10;border:1px solid #1c2a42;border-radius:8px;padding:11px;margin:0 0 10px;min-height:54px;">
+      Skip the fluff. Inspect the 3D pedestals on the left, grab the $27 Dr. Agonine drop, the $54 Super Puff pack, or lock a custom $540 / $2,700 FlowTouch 3D build before Tokyo.
+    </div>
+
+    <!-- Live Chat Bar wired to local puff_server.py (:5002) -->
+    <form id="puff-chat-form" onsubmit="askSuperPuff(event)" style="display:flex;gap:6px;margin-bottom:12px;">
+      <input
+        id="puff-input"
+        type="text"
+        placeholder="Ask Super Puff (board specs, 3D builds, Tokyo drop)..."
+        autocomplete="off"
+        style="flex:1;background:#070a10;color:#fff;border:1px solid #2b3f63;border-radius:6px;padding:8px 10px;font-family:inherit;font-size:12px;outline:none;"
+      />
+      <button
+        type="submit"
+        id="puff-send-btn"
+        style="background:#162235;color:var(--cyan);border:1px solid var(--cyan);border-radius:6px;padding:8px 12px;font-family:inherit;font-weight:bold;font-size:12px;cursor:pointer;"
+      >
+        ASK
+      </button>
+    </form>
+
+    <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">SELECT HARMONIC TIER (USD):</div>
+    <div class="tier-grid">
+      <button type="button" class="tier-btn" onclick="puffPitch(9,'Dragon 9 Nonary Clock & Harmonic Audio Single',this)">$9</button>
+      <button type="button" class="tier-btn" onclick="puffPitch(27,'Distinguished Thoughts by Dr. Agonine (Digital Edition)',this)">$27</button>
+      <button type="button" class="tier-btn selected" onclick="puffPitch(54,'Super Puff 3D Pack + Distinguished Thoughts Bundle',this)">$54</button>
+      <button type="button" class="tier-btn" onclick="puffPitch(270,'Creator 3D Pedestal Embed License',this)">$270</button>
+      <button type="button" class="tier-btn commercial" onclick="puffPitch(540,'Custom FlowTouch 3D Pedestal Build (72h Sprint)',this)">$540</button>
+      <button type="button" class="tier-btn commercial" onclick="puffPitch(810,'Bilingual EN/JP 3D Retail & Surf Showroom Pedestal',this)">$810</button>
+      <button type="button" class="tier-btn commercial" onclick="puffPitch(2700,'Turnkey Commercial 3D WebGL Showroom (dragon9.online)',this)">$2,700</button>
+      <button type="button" class="tier-btn commercial" onclick="puffPitch(5400,'Founding Sovereign Multi-Zone Commercial License',this)">$5,400</button>
+    </div>
+
+    <!-- Sole PayPal Checkout (fluidmotion.tv@gmail.com) -->
+    <form id="puff-pay" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+      <input type="hidden" name="cmd" value="_xclick" />
+      <input type="hidden" name="business" value="fluidmotion.tv@gmail.com" />
+      <input type="hidden" id="puff-item" name="item_name" value="Super Puff 3D Pack + Distinguished Thoughts Bundle" />
+      <input type="hidden" id="puff-amt" name="amount" value="54.00" />
+      <input type="hidden" name="currency_code" value="USD" />
+      <input type="hidden" name="notify_url" value="https://dragon9.online/ipn" />
+      <input type="hidden" name="return" value="https://fluidmotiontv.site/" />
+      <button type="submit" id="puff-cta" class="cta-btn">
+        LOCK IT IN — $54 USD (PAYPAL)
+      </button>
+    </form>
+
+    <!-- Quick-Select Pedestal Offers -->
+    <div class="catalog-list">
+      <div class="catalog-item">
+        <span>📘 <strong>Distinguished Thoughts</strong> — Dr. Agonine</span>
+        <button type="button" onclick="puffPitch(27,'Distinguished Thoughts by Dr. Agonine (Digital Edition)')">$27</button>
+      </div>
+      <div class="catalog-item">
+        <span>🐉 <strong>Super Puff 3D</strong> + Media Bundle</span>
+        <button type="button" onclick="puffPitch(54,'Super Puff 3D Pack + Distinguished Thoughts Bundle')">$54</button>
+      </div>
+      <div class="catalog-item">
+        <span>🏄 <strong>Custom APB / Surf 3D Pedestal</strong> (EN/JP)</span>
+        <button type="button" onclick="puffPitch(810,'Bilingual EN/JP 3D Retail & Surf Showroom Pedestal')">$810</button>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- Three.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  // 1. DRAGON 9 NONARY CLOCK (26 x 54-min hours starting at 00:09 + two 18-min Apex periods)
+  function updateD9Clock() {
+    const now = new Date();
+    const mins = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+    const el = document.getElementById('d9-clock');
+    if (mins >= 1431 || mins < 9) {
+      el.textContent = 'D9 CLOCK: APEX MIDNIGHT (23:51–00:09)';
+      return;
+    }
+    if (mins >= 711 && mins < 729) {
+      el.textContent = 'D9 CLOCK: APEX MIDDAY (11:51–12:09)';
+      return;
+    }
+    let opMins = mins < 711 ? (mins - 9) : (mins - 27);
+    const d9Hour = Math.floor(opMins / 54) + 1;
+    const d9Min = Math.floor(opMins % 54);
+    el.textContent = `D9 CLOCK: H${String(d9Hour).padStart(2,'0')}:${String(d9Min).padStart(2,'0')} / 26`;
+  }
+  updateD9Clock();
+  setInterval(updateD9Clock, 5000);
+
+  // 2. LOCAL MP3 DECK
+  function loadTrack(file, btnId) {
+    const audio = document.getElementById('studio-audio');
+    document.querySelectorAll('.track-btn').forEach(b => b.classList.remove('playing'));
+    document.getElementById(btnId).classList.add('playing');
+    audio.src = file;
+    audio.play().catch(() => {});
+  }
+
+  // 3. THREE.JS FLOWTOUCH HOLOGRAPHIC PEDESTAL ENGINE
+  const pedestals = [
+    {
+      title: "PEDESTAL 01 // DOLPHIN BODYBOARDS JAPAN",
+      desc: "Yokohama Custom Spec • Tuned flex profile for punchy beach breaks • Left/Center/Right plug telemetry • Drag to orbit 360°.",
+      color: 0x00f0ff,
+      accent: 0xff3b5c,
+      type: "board"
+    },
+    {
+      title: "PEDESTAL 02 // SCIENCE BODYBOARDS (APB PRO)",
+      desc: "Mike Stewart DKS, Tanner Signature Tri-Quad & Armide Launch LTD QV F4 • 1.9lb Kinetic PP core + Quad Vent flow overlay.",
+      color: 0x38bdf8,
+      accent: 0xf5b749,
+      type: "board"
+    },
+    {
+      title: "PEDESTAL 03 // DISTINGUISHED THOUGHTS (DR. AGONINE)",
+      desc: "The Future Fluid Media Framework • Holographic Monolith Edition • Harmonic 3/9 architecture & nonary grid schemas.",
+      color: 0xf5b749,
+      accent: 0x00f0ff,
+      type: "book"
+    },
+    {
+      title: "PEDESTAL 04 // SUPER PUFF // DRAGON 9 AVATAR",
+      desc: "Dragon 9 Sovereign Host • 3D animated series, storyboard assets & 432Hz/528Hz harmonic audio showcase.",
+      color: 0xff3b5c,
+      accent: 0x00f0ff,
+      type: "dragon"
+    }
+  ];
+
+  const wrap = document.getElementById('canvas-wrap');
+  const canvas = document.getElementById('flowtouch-canvas');
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+  camera.position.set(0, 1.5, 4.4);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  // Lighting
+  scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+  const keyLight = new THREE.PointLight(0x00f0ff, 2.2, 18);
+  keyLight.position.set(2.5, 3.2, 3);
+  scene.add(keyLight);
+
+  const rimLight = new THREE.PointLight(0xff3b5c, 1.6, 18);
+  rimLight.position.set(-2.5, 2.0, -2.5);
+  scene.add(rimLight);
+
+  // Beachfront Harmonic Grid Floor
+  const grid = new THREE.GridHelper(12, 24, 0x00f0ff, 0x132642);
+  grid.position.y = -1.25;
+  scene.add(grid);
+
+  // Holographic Pedestal Base
+  const pedGroup = new THREE.Group();
+  scene.add(pedGroup);
+
+  const baseCyl = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.05, 1.25, 0.24, 36),
+    new THREE.MeshStandardMaterial({ color: 0x0c1628, metalness: 0.7, roughness: 0.25 })
+  );
+  baseCyl.position.y = -1.12;
+  pedGroup.add(baseCyl);
+
+  const holoRing = new THREE.Mesh(
+    new THREE.TorusGeometry(1.12, 0.025, 16, 64),
+    new THREE.MeshBasicMaterial({ color: 0x00f0ff })
+  );
+  holoRing.rotation.x = Math.PI / 2;
+  holoRing.position.y = -0.98;
+  pedGroup.add(holoRing);
+
+  // Artifact Container
+  const artifactGroup = new THREE.Group();
+  artifactGroup.position.y = 0.25;
+  scene.add(artifactGroup);
+
+  function buildArtifact(item) {
+    while (artifactGroup.children.length) artifactGroup.remove(artifactGroup.children[0]);
+    holoRing.material.color.setHex(item.color);
+    keyLight.color.setHex(item.color);
+
+    if (item.type === 'board') {
+      // Sculpted Bodyboard Template + Crescent Tail + Channel Rails
+      const shape = new THREE.Shape();
+      shape.moveTo(0, 1.25);
+      shape.bezierCurveTo(0.42, 1.22, 0.66, 0.55, 0.62, -0.35);
+      shape.lineTo(0.50, -1.15);
+      shape.quadraticCurveTo(0, -0.92, -0.50, -1.15);
+      shape.lineTo(-0.62, -0.35);
+      shape.bezierCurveTo(-0.66, 0.55, -0.42, 1.22, 0, 1.25);
+
+      const boardGeo = new THREE.ExtrudeGeometry(shape, {
+        depth: 0.11,
+        bevelEnabled: true,
+        bevelThickness: 0.03,
+        bevelSize: 0.03,
+        bevelSegments: 4
+      });
+      boardGeo.center();
+      const boardMat = new THREE.MeshStandardMaterial({
+        color: item.color,
+        emissive: item.color,
+        emissiveIntensity: 0.22,
+        metalness: 0.35,
+        roughness: 0.25
+      });
+      const boardMesh = new THREE.Mesh(boardGeo, boardMat);
+      artifactGroup.add(boardMesh);
+
+      const wireMesh = new THREE.Mesh(
+        boardGeo,
+        new THREE.MeshBasicMaterial({ color: item.accent, wireframe: true, transparent: true, opacity: 0.22 })
+      );
+      artifactGroup.add(wireMesh);
+    } else if (item.type === 'book') {
+      // Holographic E-Book Monolith
+      const bookGeo = new THREE.BoxGeometry(1.15, 1.62, 0.18);
+      const bookMat = new THREE.MeshStandardMaterial({
+        color: 0x101c33,
+        emissive: item.color,
+        emissiveIntensity: 0.28,
+        metalness: 0.5,
+        roughness: 0.2
+      });
+      const book = new THREE.Mesh(bookGeo, bookMat);
+      const frame = new THREE.LineSegments(
+        new THREE.EdgesGeometry(bookGeo),
+        new THREE.LineBasicMaterial({ color: item.color })
+      );
+      artifactGroup.add(book, frame);
+    } else {
+      // Super Puff Dragon 9 Torus-Knot Core
+      const knotGeo = new THREE.TorusKnotGeometry(0.68, 0.22, 96, 16, 2, 3);
+      const knotMat = new THREE.MeshStandardMaterial({
+        color: item.color,
+        emissive: item.accent,
+        emissiveIntensity: 0.35,
+        metalness: 0.6,
+        roughness: 0.2
+      });
+      artifactGroup.add(new THREE.Mesh(knotGeo, knotMat));
+    }
+  }
+
+  buildArtifact(pedestals[0]);
+
+  function selectPedestal(idx, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const item = pedestals[idx];
+    document.getElementById('pedestal-title').textContent = item.title;
+    document.getElementById('pedestal-desc').textContent = item.desc;
+    buildArtifact(item);
+  }
+
+  // Orbit Drag Controls
+  let isDragging = false, prevX = 0, prevY = 0, rotY = 0.4, rotX = 0.1;
+  wrap.addEventListener('pointerdown', e => { isDragging = true; prevX = e.clientX; prevY = e.clientY; });
+  window.addEventListener('pointerup', () => { isDragging = false; });
+  window.addEventListener('pointermove', e => {
+    if (!isDragging) return;
+    rotY += (e.clientX - prevX) * 0.012;
+    rotX = Math.max(-0.6, Math.min(0.6, rotX + (e.clientY - prevY) * 0.008));
+    prevX = e.clientX;
+    prevY = e.clientY;
+  });
+
+  window.addEventListener('resize', () => {
+    camera.aspect = wrap.clientWidth / wrap.clientHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+  });
+
+  function animate(t) {
+    requestAnimationFrame(animate);
+    if (!isDragging) rotY += 0.008;
+    artifactGroup.rotation.y = rotY;
+    artifactGroup.rotation.x = rotX;
+    artifactGroup.position.y = 0.25 + Math.sin(t * 0.0022) * 0.07;
+    renderer.render(scene, camera);
+  }
+  animate(0);
+
+  // 4. SUPER PUFF BILINGUAL AGENT + PAYPAL CHECKOUT
+  let puffLang = 'en';
+  let currentTier = 54;
+
+  const puffCopy = {
+    en: {
+      placeholder: "Ask Super Puff (board specs, 3D builds, Tokyo drop)...",
+      send: "ASK",
+      thinking: "🐉 Super Puff is sizing it up...",
+      offline: "Local Dragon 9 node is offline—pick a harmonic tier above and lock it in via PayPal (fluidmotion.tv@gmail.com).",
+      9: "Dragon 9 Nonary Clock schematic + 432Hz/528Hz harmonic track single. Instant digital unlock.",
+      27: "Dr. Agonine's Distinguished Thoughts + Dragon 9 clock schematics. Zero filler, instant access.",
+      54: "Full Super Puff 3D media pack + Distinguished Thoughts + 432Hz/528Hz tracks. Best value on the beach.",
+      270: "Embeddable FlowTouch 3D WebGL pedestal license for creators, musicians, or riders.",
+      540: "Your product spinning in full WebGL 3D with EN/JP toggle—built in 72 hours.",
+      810: "Custom bilingual EN/JP 3D retail or surf shop pedestal wired straight to your checkout.",
+      2700: "Turnkey commercial 3D WebGL showroom deployed on dragon9.online with custom catalog & checkout.",
+      5400: "Founding Sovereign License—full multi-zone FlowTouch 3D platform deployment & priority build."
+    },
+    jp: {
+      placeholder: "Super Puffに質問（仕様・3D展示・東京リリース）...",
+      send: "送信",
+      thinking: "🐉 Super Puffが応答中...",
+      offline: "ローカルノード停止中—上のボタンからPayPal (fluidmotion.tv@gmail.com) で直接購入できます。",
+      9: "Dragon 9 ノナリークロック仕様書＋432Hz/528Hz音源シングル。即ダウンロード可能。",
+      27: "Dr. Agonine『Distinguished Thoughts』＋Dragon 9クロック仕様書。即ダウンロード可能。",
+      54: "Super Puff 3Dメディアパック＋電子書籍＋432Hz/528Hz音源フルセット。",
+      270: "クリエイター・ライダー向けFlowTouch 3D WebGL台座埋め込みライセンス。",
+      540: "貴社製品をWebGL 3D台座で展示（日英バイリンガル対応・72時間納品）。",
+      810: "日英バイリンガル対応のカスタム3Dサーフショップ・店舗用展示台座。",
+      2700: "dragon9.online上で稼働する商用3D WebGLショールーム構築パッケージ。",
+      5400: "ファウンディング・ソブリンライセンス：フル機能FlowTouch 3Dプラットフォーム導入。"
+    }
+  };
+
+  function setPuffLang(lang) {
+    puffLang = lang;
+    document.getElementById('puff-speech').textContent = puffCopy[puffLang][currentTier];
+    document.getElementById('puff-input').placeholder = puffCopy[puffLang].placeholder;
+    document.getElementById('puff-send-btn').textContent = puffCopy[puffLang].send;
+  }
+
+  function puffPitch(price, item, btnEl) {
+    currentTier = price;
+    if (btnEl) {
+      document.querySelectorAll('.tier-btn').forEach(b => b.classList.remove('selected'));
+      btnEl.classList.add('selected');
+    }
+    document.getElementById('puff-speech').textContent = puffCopy[puffLang][price];
+    document.getElementById('puff-item').value = item;
+    document.getElementById('puff-amt').value = price.toFixed(2);
+    document.getElementById('puff-cta').textContent = `LOCK IT IN — $${price.toLocaleString()} USD (PAYPAL)`;
+  }
+
+  async function askSuperPuff(e) {
+    e.preventDefault();
+    const input = document.getElementById('puff-input');
+    const speech = document.getElementById('puff-speech');
+    const btn = document.getElementById('puff-send-btn');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    input.value = '';
+    btn.disabled = true;
+    speech.textContent = puffCopy[puffLang].thinking;
+
+    try {
+      const res = await fetch('http://127.0.0.1:5002/api/puff', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: puffLang === 'jp' ? `[Respond in Japanese] ${msg}` : msg,
+          model: 'qwen2.5:1.5b'
+        })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      speech.textContent = data.reply || puffCopy[puffLang].offline;
+    } catch (err) {
+      speech.textContent = puffCopy[puffLang].offline;
+    } finally {
+      btn.disabled = false;
+      input.focus();
+    }
+  }
+</script>
+</body>
+</html>

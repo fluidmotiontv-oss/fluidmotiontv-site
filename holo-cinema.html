@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Fluid Motion TV · 100% Self-Hosted Sovereign 3D Video Cinema</title>
+  <style>
+    :root {
+      --bg: #020612;
+      --glass: rgba(5, 14, 34, 0.78);
+      --border: rgba(0, 240, 255, 0.36);
+      --cyan: #00f0ff;
+      --gold: #fbbf24;
+      --emerald: #34d399;
+      --text: #eef8ff;
+      --muted: #93b4d2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+    .topbar {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      left: 10px;
+      right: 10px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .topbar > * { pointer-events: auto; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .pill:hover, .pill.active { border-color: var(--cyan); color: var(--cyan); }
+    .pill.gold { border-color: rgba(251, 191, 36, 0.78); color: var(--gold); }
+    .show-xs { display: none; }
+    @media (max-width: 520px) {
+      .topbar { left: 8px; right: 8px; gap: 5px; }
+      .pill { padding: 6px 9px; font-size: 11px; }
+      .hide-xs { display: none; }
+      .show-xs { display: inline; }
+    }
+    .dock {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .inspect-chip {
+      pointer-events: auto;
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      width: min(540px, 100%);
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(4, 13, 30, 0.88);
+      border: 1px solid rgba(0, 240, 255, 0.5);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    }
+    .inspect-chip.show { display: flex; }
+    .ic-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .ic-id { font-size: 10.5px; font-family: ui-monospace, monospace; color: var(--gold); letter-spacing: 0.06em; }
+    .ic-title { font-size: 14px; font-weight: 900; color: #fff; margin-top: 2px; }
+    .ic-meta { font-size: 11.5px; color: var(--muted); }
+    .ic-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .pill-row {
+      pointer-events: auto;
+      display: flex;
+      gap: 7px;
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 2px 4px;
+      scrollbar-width: none;
+    }
+    .pill-row::-webkit-scrollbar { display: none; }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(2, 6, 18, 0.88);
+      backdrop-filter: blur(14px);
+      display: none;
+      place-items: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: grid; }
+    .modal-box {
+      width: min(860px, 100%);
+      background: rgba(6, 16, 38, 0.96);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+    }
+    .modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+    }
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .video-wrap iframe, .video-wrap video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #000;
+    }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(360px, 92vw);
+      z-index: 75;
+      background: rgba(3, 10, 24, 0.95);
+      border-left: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      padding: 18px 16px 24px;
+      overflow-y: auto;
+      transform: translateX(105%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer h3 {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin: 16px 0 8px;
+    }
+    .obj-card {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 8px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .obj-card:hover { border-color: var(--cyan); }
+    .obj-card img { width: 76px; height: 44px; object-fit: cover; border-radius: 7px; flex: 0 0 auto; }
+  </style>
+</head>
+<body>
+  <canvas id="stage" aria-label="Fluid Motion TV Holographic Video Smart Objects Cinema"></canvas>
+
+  <header class="topbar">
+    <a class="pill" href="./constellation.html">← <span class="hide-xs">Constellation</span><span class="show-xs">Highway</span></a>
+    <div style="display:flex;gap:5px;align-items:center;">
+      <span class="pill gold" id="sovBadge">🛡️ <span class="hide-xs">Self-Hosted Masters</span><span class="show-xs">Sovereign</span></span>
+      <button type="button" class="pill" id="menuBtn">☰<span class="hide-xs"> 8 Masters</span></button>
+    </div>
+  </header>
+
+  <div class="dock">
+    <div class="inspect-chip" id="inspectChip">
+      <div class="ic-top">
+        <div>
+          <div class="ic-id" id="icId">D9-HOLO-YT-01 · 432Hz</div>
+          <div class="ic-title" id="icTitle">Dragon9 lifts off</div>
+          <div class="ic-meta" id="icMeta"></div>
+        </div>
+        <button type="button" class="pill" id="icCloseBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="ic-actions">
+        <button type="button" class="pill gold" id="icPlayBtn">▶ Play Sovereign Master</button>
+        <a class="pill" id="icWatchBtn" href="#" target="_blank" rel="noopener">⬇ Direct WebM</a>
+        <a class="pill" id="icSupportBtn" href="#" target="_blank" rel="noopener">💳 Collector Tier</a>
+      </div>
+    </div>
+
+    <nav class="pill-row" id="objPills" aria-label="Holographic Video Smart Objects">
+      <button type="button" class="pill active" data-idx="-1">✨ Cinema Ring</button>
+    </nav>
+  </div>
+
+  <div class="modal-bg" id="playerModal" role="dialog" aria-modal="true" aria-label="Holographic Video Player">
+    <div class="modal-box">
+      <div class="modal-bar">
+        <strong id="modalTitle" style="font-size:13px;color:#00f0ff;">Fluid Motion TV Broadcast</strong>
+        <button type="button" class="pill" id="modalCloseBtn">✕ Close</button>
+      </div>
+      <div class="video-wrap">
+        <video id="sovereignVideo" controls playsinline preload="metadata" style="display:none;"></video>
+        <iframe id="playerFrame" title="Fluid Motion TV Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:none;"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <aside class="drawer" id="drawer" aria-label="Smart Objects Catalog">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+      <div>
+        <strong style="color:#00f0ff;letter-spacing:0.08em;font-size:14px;">HOLOGRAPHIC SMART OBJECTS</strong>
+        <div style="font-size:10.5px;color:#fbbf24;margin-top:3px;">Our Guests Are Our Treasures · Hospitality Paramount</div>
+      </div>
+      <button type="button" class="pill" id="closeDrawerBtn">✕</button>
+    </div>
+
+    <h3>🛡️ Self-Hosted Sovereign WebM Masters (Zero YouTube)</h3>
+    <div id="drawerList"></div>
+
+    <h3>Official Channels &amp; World Mall Portals</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+      <a class="pill gold" href="https://www.facebook.com/fluidmotiontv/reels/" target="_blank" rel="noopener noreferrer">📘 Fluid Motion TV Reels</a>
+      <a class="pill" href="./ice-plant-aoi.html">⛩️ Adachi Shrine</a>
+      <a class="pill" href="./constellation.html">✨ Highway</a>
+      <a class="pill" href="./super-puff-stage.html">👑 Super Puff</a>
+      <a class="pill" href="./science-mountain.html">🌋 Science Mtn</a>
+      <a class="pill" href="./webgl.html">🌊 FlowTouch 3D</a>
+      <a class="pill" href="./aetheria.html">📚 Aetheria</a>
+    </div>
+  </aside>
+
+  <script type="module">
+    import * as THREE from './js/three.module.js';
+
+    const FALLBACK = {
+      masters: [
+        { smartObjectId: 'D9-SOV-VID-01', sourceType: 'self-hosted-webm', channel: 'Fluid Motion TV Sovereign Vault', title: 'Dragon 9 · Act 1 Sovereign Highlight', durationLabel: 'Sovereign HD', sizeMB: 7.05, videoUrl: './videos/dragon9-act1-highlight.webm', localTexture: './gallery/sov-dragon9-act1-highlight.jpg', hologramGeometry: 'floating-cinema-monolith', harmonicHz: 432, accentColor: '#00f0ff', orbitPos: [0, 2.0, -7.6], collectorTierUSD: 18, deniro9Reward: 162, sha256: '54925694d09714' },
+        { smartObjectId: 'D9-SOV-VID-02', sourceType: 'self-hosted-webm', channel: 'Fluid Motion TV Sovereign Vault', title: 'Super Puff · Act 03 Jikan Gire (時間切れ)', durationLabel: '0:18', sizeMB: 1.93, videoUrl: './videos/superpuff-act3-jikan-gire.webm', localTexture: './gallery/sov-superpuff-act3-jikan-gire.jpg', hologramGeometry: 'orbital-prism-screen', harmonicHz: 528, accentColor: '#fbbf24', orbitPos: [5.37, 2.65, -5.37], collectorTierUSD: 18, deniro9Reward: 162, sha256: 'c912660e860d77' },
+        { smartObjectId: 'D9-SOV-VID-03', sourceType: 'self-hosted-webm', channel: 'Fluid Motion TV Sovereign Vault', title: 'Synchronise Time · Dragon 9 Clock Master', durationLabel: '0:10', sizeMB: 0.79, videoUrl: './videos/synchronise-time-master.webm', localTexture: './gallery/sov-synchronise-time-master.jpg', hologramGeometry: 'wave-projector-totem', harmonicHz: 432, accentColor: '#34d399', orbitPos: [7.6, 2.0, 0], collectorTierUSD: 9, deniro9Reward: 81, sha256: '8681a5295146f7' },
+        { smartObjectId: 'D9-SOV-VID-05', sourceType: 'self-hosted-webm', channel: 'Fluid Motion TV Sovereign Vault', title: 'HE-08 · Aurora Australis (Geomagenics)', durationLabel: '1:07', sizeMB: 5.92, videoUrl: './videos/he-08-aurora.webm', localTexture: './gallery/sov-he-08-aurora.jpg', hologramGeometry: 'orbital-prism-screen', harmonicHz: 528, accentColor: '#a78bfa', orbitPos: [0, 2.0, 7.6], collectorTierUSD: 27, deniro9Reward: 243, sha256: '6a1cba555e923a' }
+      ]
+    };
+
+    let items = FALLBACK.masters;
+    try {
+      const r = await fetch('./sovereign-masters.json', { cache: 'no-store' });
+      if (r.ok) {
+        const d = await r.json();
+        if (d.masters && d.masters.length) items = d.masters;
+      }
+    } catch (_) {}
+
+    // Drawer & Pills
+    const drawer = document.getElementById('drawer');
+    document.getElementById('menuBtn').onclick = () => drawer.classList.toggle('open');
+    document.getElementById('closeDrawerBtn').onclick = () => drawer.classList.remove('open');
+
+    const pillsWrap = document.getElementById('objPills');
+    const drawerList = document.getElementById('drawerList');
+    items.forEach((it, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pill';
+      b.dataset.idx = String(idx);
+      b.textContent = `🎬 ${it.title}`;
+      b.onclick = () => focusObject(idx);
+      pillsWrap.appendChild(b);
+
+      const card = document.createElement('div');
+      card.className = 'obj-card';
+      card.innerHTML = `<img src="${it.localTexture}" alt="${it.title}" /><div><div style="font-size:10px;color:#fbbf24;font-family:monospace;">${it.smartObjectId} · ${it.harmonicHz}Hz</div><div style="font-size:12.5px;font-weight:800;">${it.title}</div><div style="font-size:11px;color:#93b4d2;">${it.durationLabel || ''} ${it.uploadDate ? '· ' + it.uploadDate : ''}</div></div>`;
+      card.onclick = () => {
+        drawer.classList.remove('open');
+        focusObject(idx);
+      };
+      drawerList.appendChild(card);
+    });
+    pillsWrap.querySelector('[data-idx="-1"]').onclick = () => focusObject(-1);
+
+    // Modal player (100% Native Self-Hosted HTML5 WebM Player — Zero YouTube!)
+    const playerModal = document.getElementById('playerModal');
+    const playerFrame = document.getElementById('playerFrame');
+    const sovereignVideo = document.getElementById('sovereignVideo');
+    function openPlayer(it) {
+      document.getElementById('modalTitle').textContent = `🛡️ ${it.smartObjectId} · ${it.title}`;
+      if (it.videoUrl) {
+        playerFrame.style.display = 'none';
+        playerFrame.src = '';
+        sovereignVideo.style.display = 'block';
+        sovereignVideo.poster = it.localTexture || '';
+        sovereignVideo.src = it.videoUrl;
+        sovereignVideo.load();
+        sovereignVideo.play().catch(() => {});
+      } else if (it.embedUrl) {
+        sovereignVideo.pause();
+        sovereignVideo.style.display = 'none';
+        playerFrame.style.display = 'block';
+        playerFrame.src = it.embedUrl + (it.embedUrl.includes('?') ? '&autoplay=1' : '?autoplay=1');
+      }
+      playerModal.classList.add('open');
+    }
+    function closePlayer() {
+      playerModal.classList.remove('open');
+      sovereignVideo.pause();
+      sovereignVideo.removeAttribute('src');
+      sovereignVideo.load();
+      playerFrame.src = '';
+    }
+    document.getElementById('modalCloseBtn').onclick = closePlayer;
+    playerModal.addEventListener('click', (e) => { if (e.target === playerModal) closePlayer(); });
+
+    // === 3D HOLOGRAPHIC SMART OBJECTS ARENA ===
+    const canvas = document.getElementById('stage');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x020612);
+    scene.fog = new THREE.FogExp2(0x020612, 0.024);
+
+    const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.1, 160);
+    camera.position.set(0, 6.2, 13.8);
+
+    scene.add(new THREE.AmbientLight(0x9bdcff, 0.85));
+    const centerLight = new THREE.PointLight(0x00f0ff, 3.0, 45);
+    centerLight.position.set(0, 3.8, 0);
+    scene.add(centerLight);
+
+    // Holographic floor + center projector ring
+    const grid = new THREE.GridHelper(48, 36, 0x00f0ff, 0x0b1f3a);
+    grid.position.y = -1.2;
+    scene.add(grid);
+
+    const coreRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.0, 0.05, 14, 72),
+      new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.7 })
+    );
+    coreRing.rotation.x = Math.PI / 2;
+    coreRing.position.y = -1.1;
+    scene.add(coreRing);
+
+    const coreCrystal = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.75, 0),
+      new THREE.MeshStandardMaterial({ color: 0x00f0ff, emissive: 0x00f0ff, emissiveIntensity: 0.7, wireframe: true })
+    );
+    coreCrystal.position.set(0, 1.4, 0);
+    scene.add(coreCrystal);
+
+    // Starfield
+    const sPos = new Float32Array(720 * 3);
+    for (let i = 0; i < 720; i++) {
+      sPos[i * 3] = (Math.random() - 0.5) * 90;
+      sPos[i * 3 + 1] = Math.random() * 35 + 1;
+      sPos[i * 3 + 2] = (Math.random() - 0.5) * 90;
+    }
+    const sGeo = new THREE.BufferGeometry();
+    sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+    const stars = new THREE.Points(sGeo, new THREE.PointsMaterial({ color: 0xbae6fd, size: 0.18, transparent: true, opacity: 0.8 }));
+    scene.add(stars);
+
+    const texLoader = new THREE.TextureLoader();
+    const pickables = [];
+    const holoNodes = [];
+
+    items.forEach((it, idx) => {
+      const col = new THREE.Color(it.accentColor || '#00f0ff');
+      const grp = new THREE.Group();
+      grp.position.set(it.orbitPos[0], it.orbitPos[1], it.orbitPos[2]);
+      grp.lookAt(0, it.orbitPos[1], 0);
+      grp.rotateY(Math.PI);
+
+      // 16:9 Holographic Cinema Screen with CORS-free local cached thumbnail
+      const tex = texLoader.load(it.localTexture);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const screen = new THREE.Mesh(
+        new THREE.PlaneGeometry(4.2, 2.36),
+        new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide })
+      );
+      screen.userData = { idx };
+      pickables.push(screen);
+      grp.add(screen);
+
+      // Luminous outer frame
+      const frame = new THREE.Mesh(
+        new THREE.BoxGeometry(4.38, 2.54, 0.08),
+        new THREE.MeshBasicMaterial({ color: col, wireframe: true, transparent: true, opacity: 0.72 })
+      );
+      frame.position.z = -0.05;
+      grp.add(frame);
+
+      // Holographic projector beam cone + emitter base
+      const beam = new THREE.Mesh(
+        new THREE.ConeGeometry(1.5, 2.4, 24, 1, true),
+        new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.14, side: THREE.DoubleSide })
+      );
+      beam.position.y = -2.2;
+      grp.add(beam);
+
+      const baseRing = new THREE.Mesh(
+        new THREE.TorusGeometry(1.45, 0.045, 12, 48),
+        new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.85 })
+      );
+      baseRing.rotation.x = Math.PI / 2;
+      baseRing.position.y = -3.2;
+      grp.add(baseRing);
+
+      // Orbiting Smart Object telemetry jewel above screen
+      const jewel = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(0.28, 0),
+        new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.85 })
+      );
+      jewel.position.y = 1.75;
+      grp.add(jewel);
+
+      scene.add(grp);
+      holoNodes.push({ it, grp, jewel, baseY: it.orbitPos[1], phase: idx * 1.4 });
+    });
+
+    const inspectChip = document.getElementById('inspectChip');
+    let isOverview = true;
+    let selectedIdx = -1;
+    let camTarget = new THREE.Vector3(0, 1.8, 0);
+    let camGoal = new THREE.Vector3(0, 6.2, 13.8);
+    let yaw = 0, pitch = 0.34, dist = 14.5;
+
+    function focusObject(idx) {
+      selectedIdx = idx;
+      document.querySelectorAll('#objPills .pill').forEach((p) => p.classList.toggle('active', Number(p.dataset.idx) === idx));
+      if (idx < 0 || !holoNodes[idx]) {
+        isOverview = true;
+        camTarget.set(0, 1.8, 0);
+        inspectChip.classList.remove('show');
+        return;
+      }
+      isOverview = false;
+      const node = holoNodes[idx];
+      const it = node.it;
+      const pos = node.grp.position.clone();
+      const outward = pos.clone().setY(0).normalize();
+      camTarget.copy(pos);
+      camGoal.copy(pos).addScaledVector(outward, 5.4).add(new THREE.Vector3(0, 0.3, 0));
+
+      document.getElementById('icId').textContent = `🛡️ ${it.smartObjectId} · ${it.harmonicHz}Hz · SHA ${String(it.sha256 || '').slice(0, 12)}`;
+      document.getElementById('icTitle').textContent = it.title;
+      document.getElementById('icMeta').textContent = `Self-Hosted Sovereign Master · ${it.durationLabel || 'HD'}${it.sizeMB ? ' · ' + it.sizeMB + ' MB' : ''} · Zero YouTube`;
+      document.getElementById('icPlayBtn').onclick = () => openPlayer(it);
+      const watchBtn = document.getElementById('icWatchBtn');
+      if (it.videoUrl) {
+        watchBtn.href = it.videoUrl;
+        watchBtn.textContent = '⬇ Direct WebM';
+        watchBtn.setAttribute('download', '');
+      } else {
+        watchBtn.href = it.watchUrl || '#';
+        watchBtn.textContent = '📺 Watch ↗';
+        watchBtn.removeAttribute('download');
+      }
+      const tier = it.collectorTierUSD || 9;
+      const sup = document.getElementById('icSupportBtn');
+      sup.textContent = `💳 Support $${tier} (+${tier * 9} D9)`;
+      sup.href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv%40gmail.com&item_name=${encodeURIComponent(`Fluid Motion TV Holographic Broadcast: ${it.title} ($${tier} USD)`)}&amount=${tier}&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=https%3A%2F%2Ffluidmotiontv.site%2Fthank-you.html&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2Fholo-cinema.html`;
+      inspectChip.classList.add('show');
+    }
+    document.getElementById('icCloseBtn').onclick = () => focusObject(-1);
+
+    let dragging = false, lastX = 0, lastY = 0, dragDist = 0;
+    const raycaster = new THREE.Raycaster();
+    const ptr = new THREE.Vector2();
+
+    canvas.addEventListener('pointerdown', (e) => { dragging = true; dragDist = 0; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      dragDist += Math.hypot(dx, dy);
+      lastX = e.clientX; lastY = e.clientY;
+      if (isOverview) {
+        yaw -= dx * 0.006;
+        pitch = Math.max(0.08, Math.min(1.05, pitch + dy * 0.0045));
+      } else {
+        camGoal.applyAxisAngle(new THREE.Vector3(0, 1, 0), -dx * 0.004);
+      }
+    });
+    window.addEventListener('pointerup', (e) => {
+      if (!dragging) return;
+      dragging = false;
+      if (dragDist < 8) {
+        ptr.x = (e.clientX / window.innerWidth) * 2 - 1;
+        ptr.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        raycaster.setFromCamera(ptr, camera);
+        const hits = raycaster.intersectObjects(pickables, false);
+        if (hits.length) focusObject(hits[0].object.userData.idx);
+      }
+    });
+    canvas.addEventListener('wheel', (e) => { if (isOverview) dist = Math.max(7.5, Math.min(26, dist + e.deltaY * 0.012)); }, { passive: true });
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const curLook = new THREE.Vector3(0, 1.8, 0);
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      if (isOverview) {
+        if (!dragging) yaw += 0.0024;
+        camGoal.set(
+          Math.sin(yaw) * Math.cos(pitch) * dist,
+          1.8 + Math.sin(pitch) * dist,
+          Math.cos(yaw) * Math.cos(pitch) * dist
+        );
+      }
+      camera.position.lerp(camGoal, 0.07);
+      curLook.lerp(camTarget, 0.08);
+      camera.lookAt(curLook);
+
+      coreCrystal.rotation.y = t * 0.65;
+      coreCrystal.rotation.x = t * 0.35;
+      coreRing.rotation.z = -t * 0.25;
+      stars.rotation.y = t * 0.01;
+
+      holoNodes.forEach((n) => {
+        n.grp.position.y = n.baseY + Math.sin(t * 1.2 + n.phase) * 0.16;
+        n.jewel.rotation.y = t * 1.2 + n.phase;
+      });
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+  <script type="module" src="./js/super-puff-companion.js"></script>
+</body>
+</html>

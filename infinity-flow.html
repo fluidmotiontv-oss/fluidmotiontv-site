@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Fluid Motion TV · InfinityFlow 3D Carousel Randomiser</title>
+  <style>
+    :root {
+      --bg: #030512;
+      --glass: rgba(6, 12, 32, 0.76);
+      --border: rgba(0, 240, 255, 0.36);
+      --cyan: #00f0ff;
+      --gold: #fbbf24;
+      --pink: #f472b6;
+      --emerald: #34d399;
+      --text: #eef8ff;
+      --muted: #93b4d2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+    .topbar {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      left: 10px;
+      right: 10px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .topbar > * { pointer-events: auto; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .pill:hover, .pill.active { border-color: var(--cyan); color: var(--cyan); }
+    .pill.gold { border-color: rgba(251, 191, 36, 0.8); color: var(--gold); }
+    .pill.pink { border-color: rgba(244, 114, 182, 0.8); color: var(--pink); }
+    .show-xs { display: none; }
+    @media (max-width: 520px) {
+      .topbar { left: 8px; right: 8px; gap: 5px; }
+      .pill { padding: 6px 9px; font-size: 11px; }
+      .hide-xs { display: none; }
+      .show-xs { display: inline; }
+    }
+    .now-strip {
+      position: fixed;
+      top: max(52px, calc(env(safe-area-inset-top) + 44px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      pointer-events: none;
+      max-width: min(92vw, 520px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(5, 11, 28, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      backdrop-filter: blur(10px);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 11.5px;
+      color: #dbeafe;
+    }
+    .now-strip strong { color: var(--gold); }
+    .dock {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      pointer-events: none;
+    }
+    .card-hud {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      max-width: min(520px, 100%);
+      width: auto;
+      padding: 8px 14px;
+      border-radius: 16px;
+      background: rgba(4, 12, 30, 0.84);
+      border: 1px solid rgba(0, 240, 255, 0.42);
+      backdrop-filter: blur(14px);
+    }
+    .hud-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); font-weight: 800; }
+    .hud-title { font-size: 13px; font-weight: 900; color: #fff; }
+    .pill-row {
+      pointer-events: auto;
+      display: flex;
+      gap: 7px;
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 2px 4px;
+      scrollbar-width: none;
+    }
+    .pill-row::-webkit-scrollbar { display: none; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(350px, 92vw);
+      z-index: 45;
+      background: rgba(4, 9, 24, 0.95);
+      border-left: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      padding: 18px 16px 24px;
+      overflow-y: auto;
+      transform: translateX(105%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer h3 {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin: 16px 0 8px;
+    }
+    .box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      font-size: 12px;
+      line-height: 1.55;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+    .tlist { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
+    .titem {
+      text-align: left;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 23, 42, 0.6);
+      color: #e2e8f0;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .titem:hover, .titem.on { border-color: var(--gold); color: #fde68a; }
+  </style>
+</head>
+<body>
+  <canvas id="stage" aria-label="Fluid Motion TV InfinityFlow 3D Carousel Randomiser"></canvas>
+
+  <header class="topbar">
+    <a class="pill" href="./constellation.html">← <span class="hide-xs">Constellation</span><span class="show-xs">Highway</span></a>
+    <div style="display:flex;gap:5px;align-items:center;">
+      <button type="button" class="pill gold" id="spinTopBtn">🎲 Spin Flow</button>
+      <button type="button" class="pill" id="autoBtn">✨ Auto</button>
+      <button type="button" class="pill" id="menuBtn">☰<span class="hide-xs"> Deck</span></button>
+    </div>
+  </header>
+
+  <div class="now-strip" id="nowStrip">
+    🎵 <strong>InfinityFlow Ready</strong> · Tap ▶ Play or 🎲 Spin for Dawn Rainstar &amp; Stillforms
+  </div>
+
+  <div class="dock">
+    <div class="card-hud" id="cardHud">
+      <div>
+        <div class="hud-tag" id="hudTag">INFINITYFLOW CAROUSEL</div>
+        <div class="hud-title" id="hudTitle">Aetheria Horizon Plate I</div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button type="button" class="pill" id="prevCardBtn" aria-label="Previous">◀</button>
+        <a class="pill gold" id="hudEnterBtn" href="./gallery.html">Open ↗</a>
+        <button type="button" class="pill" id="nextCardBtn" aria-label="Next">▶</button>
+      </div>
+    </div>
+
+    <nav class="pill-row" aria-label="InfinityFlow Audio and Randomiser Controls">
+      <button type="button" class="pill gold" id="playBtn">▶ Play</button>
+      <button type="button" class="pill" id="skipBtn">⏭ Skip</button>
+      <button type="button" class="pill pink active" data-ch="all">🌊 All Mix</button>
+      <button type="button" class="pill" data-ch="dawn">🌸 Dawn Rainstar</button>
+      <button type="button" class="pill" data-ch="stillforms">🔥 Stillforms</button>
+      <button type="button" class="pill" data-ch="raw">⚡ Raw Power</button>
+    </nav>
+  </div>
+
+  <aside class="drawer" id="drawer" aria-label="InfinityFlow Music and Experience Deck">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+      <div>
+        <strong style="color:#00f0ff;letter-spacing:0.08em;font-size:14px;">INFINITYFLOW RANDOMISER</strong>
+        <div style="font-size:10.5px;color:#fbbf24;margin-top:3px;">Our Guests Are Our Treasures · Hospitality Paramount</div>
+      </div>
+      <button type="button" class="pill" id="closeDrawerBtn">✕</button>
+    </div>
+
+    <h3>Audio Tuning &amp; Credits</h3>
+    <div class="box">
+      <div style="margin-bottom:6px;">
+        <strong>Dawn Rainstar Milazzo</strong> · <strong>Stillforms</strong> · <strong>Raw Proof</strong> (<em>Raw Power</em> defaults to 35% volume). Direct local MP3 + live Dragon 9 stream when online — zero Spotify embeds.
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="pill active" id="hz432Toggle">〰️ 432 Hz Tuning: ON</button>
+        <a class="pill" href="./wwdws-radio.html">📻 Full WwDWS Radio</a>
+      </div>
+    </div>
+
+    <h3 id="queueHeader">Loaded Tracks (Dawn Rainstar + Stillforms)</h3>
+    <div class="tlist" id="trackList"></div>
+
+    <h3>World Mall Portals</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+      <a class="pill" href="./constellation.html">✨ Highway</a>
+      <a class="pill" href="./holo-cinema.html">📺 Holo Cinema</a>
+      <a class="pill" href="./super-puff-stage.html">👑 Super Puff</a>
+      <a class="pill" href="./science-mountain.html">🌋 Science Mtn</a>
+      <a class="pill" href="./webgl.html">🌊 FlowTouch 3D</a>
+      <a class="pill" href="./aetheria.html">📚 Aetheria</a>
+    </div>
+  </aside>
+
+  <script type="module">
+    import * as THREE from './js/three.module.js';
+
+    const IS_LOCAL = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    const API_BASE = IS_LOCAL ? '' : 'https://api.fluidmotiontv.tech';
+
+    // === 1. CLOUD-FIRST TRACK LIBRARY (Dawn Rainstar + Raw Proof + Live Stillforms Stream) ===
+    const CLOUD_FALLBACK_TRACKS = [
+      { id: 'dawn-1', channel: 'dawn', title: 'Dawn 1 Music', artist: 'Dawn Rainstar Milazzo', url: './audio/dawn1music.mp3', defaultVol: 0.5 },
+      { id: 'dawn-2', channel: 'dawn', title: 'Dawn Rainstar Resonance', artist: 'Dawn Rainstar Milazzo', url: './audio/dawn-rainstar.mp3', defaultVol: 0.5 },
+      { id: 'raw-1', channel: 'raw', title: 'Raw Power', artist: 'Raw Proof · Zone 11 (Dawn Rainstar Milazzo)', url: './audio/raw-power.mp3', defaultVol: 0.35 }
+    ];
+
+    let allTracks = [...CLOUD_FALLBACK_TRACKS];
+    let activeChannel = 'all';
+    let currentTrack = allTracks[0];
+    let tune432 = true;
+
+    const audio = new Audio();
+    audio.crossOrigin = 'anonymous';
+    audio.preload = 'none';
+
+    let audioCtx = null, analyser = null, srcBound = false;
+    const freqData = new Uint8Array(128);
+
+    function ensureAudioGraph() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (!srcBound) {
+        try {
+          const src = audioCtx.createMediaElementSource(audio);
+          src.connect(analyser);
+          analyser.connect(audioCtx.destination);
+          srcBound = true;
+        } catch (_) {}
+      }
+    }
+
+    function getFilteredTracks() {
+      if (activeChannel === 'all') return allTracks;
+      const list = allTracks.filter((t) => t.channel === activeChannel);
+      return list.length ? list : allTracks;
+    }
+
+    const nowStrip = document.getElementById('nowStrip');
+    const playBtn = document.getElementById('playBtn');
+
+    function renderTrackList() {
+      const list = getFilteredTracks();
+      document.getElementById('queueHeader').textContent = `Loaded Tracks (${list.length} ready)`;
+      const wrap = document.getElementById('trackList');
+      wrap.innerHTML = '';
+      list.slice(0, 36).forEach((t) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'titem' + (currentTrack && currentTrack.id === t.id ? ' on' : '');
+        const tag = t.channel === 'dawn' ? '🌸' : (t.channel === 'stillforms' ? '🔥' : '⚡');
+        b.textContent = `${tag} ${t.title} — ${t.artist}`;
+        b.onclick = () => playTrack(t);
+        wrap.appendChild(b);
+      });
+    }
+
+    function playTrack(trk) {
+      if (!trk) return;
+      currentTrack = trk;
+      ensureAudioGraph();
+      audio.volume = typeof trk.defaultVol === 'number' ? trk.defaultVol : (trk.title.toLowerCase().includes('raw power') ? 0.35 : 0.48);
+      if ('preservesPitch' in audio) audio.preservesPitch = false;
+      audio.playbackRate = tune432 ? (432 / 440) : 1.0;
+      audio.src = trk.url;
+      nowStrip.innerHTML = `🎵 <strong>${trk.title}</strong> · ${trk.artist} (${tune432 ? '432Hz' : '440Hz'})`;
+      audio.play().then(() => {
+        playBtn.textContent = '⏸ Pause';
+        renderTrackList();
+      }).catch(() => {
+        playBtn.textContent = '▶ Play';
+      });
+    }
+
+    function playRandomTrack() {
+      const list = getFilteredTracks();
+      if (!list.length) return;
+      let pick = list[Math.floor(Math.random() * list.length)];
+      if (list.length > 1 && currentTrack && pick.id === currentTrack.id) {
+        pick = list[(list.indexOf(pick) + 1) % list.length];
+      }
+      playTrack(pick);
+    }
+
+    audio.addEventListener('ended', () => playRandomTrack());
+    audio.addEventListener('error', () => {
+      // Graceful fallback to guaranteed cloud MP3 if live stream drops
+      const fb = CLOUD_FALLBACK_TRACKS[Math.floor(Math.random() * CLOUD_FALLBACK_TRACKS.length)];
+      if (currentTrack && currentTrack.url !== fb.url) playTrack(fb);
+    });
+
+    // Hydrate live Dawn Rainstar + Stillforms tracks when Dragon 9 API is online (4s timeout)
+    (async () => {
+      try {
+        const r = await fetch(`${API_BASE}/api/v1/wwdws/tracks`, { signal: AbortSignal.timeout ? AbortSignal.timeout(4000) : undefined });
+        if (!r.ok) return;
+        const d = await r.json();
+        const remote = [];
+        (d.tracks || []).forEach((t, i) => {
+          const chRaw = String(t.channel || '').toLowerCase();
+          let ch = 'stillforms';
+          if (chRaw.includes('dawn')) ch = 'dawn';
+          else if (chRaw.includes('studio') || String(t.title || '').toLowerCase().includes('raw power')) ch = 'raw';
+          else if (!chRaw.includes('stillforms')) return;
+          remote.push({
+            id: `live-${i}`,
+            channel: ch,
+            title: t.title || 'Fluid Motion Track',
+            artist: ch === 'dawn' ? 'Dawn Rainstar Milazzo' : (ch === 'raw' ? 'Raw Proof · Zone 11' : 'Stillforms · Fluid Motion TV'),
+            url: t.streamUrl && t.streamUrl.startsWith('/') ? `${API_BASE}${t.streamUrl}` : t.streamUrl,
+            defaultVol: String(t.title || '').toLowerCase().includes('raw power') ? 0.35 : 0.48
+          });
+        });
+        if (remote.length) {
+          allTracks = [...CLOUD_FALLBACK_TRACKS, ...remote];
+          renderTrackList();
+        }
+      } catch (_) {}
+    })();
+
+    playBtn.onclick = () => {
+      if (!audio.src) {
+        playRandomTrack();
+      } else if (audio.paused) {
+        ensureAudioGraph();
+        audio.play().then(() => { playBtn.textContent = '⏸ Pause'; }).catch(() => {});
+      } else {
+        audio.pause();
+        playBtn.textContent = '▶ Play';
+      }
+    };
+    document.getElementById('skipBtn').onclick = () => playRandomTrack();
+    document.querySelectorAll('[data-ch]').forEach((b) => {
+      b.onclick = () => {
+        activeChannel = b.dataset.ch;
+        document.querySelectorAll('[data-ch]').forEach((x) => x.classList.toggle('active', x === b));
+        renderTrackList();
+        playRandomTrack();
+      };
+    });
+    const hzBtn = document.getElementById('hz432Toggle');
+    hzBtn.onclick = () => {
+      tune432 = !tune432;
+      hzBtn.textContent = `〰️ 432 Hz Tuning: ${tune432 ? 'ON' : 'OFF'}`;
+      hzBtn.classList.toggle('active', tune432);
+      audio.playbackRate = tune432 ? (432 / 440) : 1.0;
+    };
+
+    // Drawer
+    const drawer = document.getElementById('drawer');
+    document.getElementById('menuBtn').onclick = () => drawer.classList.toggle('open');
+    document.getElementById('closeDrawerBtn').onclick = () => drawer.classList.remove('open');
+
+    // === 2. LOAD REAL GALLERY PLATES + HOLO VIDEO OBJECTS INTO INFINITYFLOW CAROUSEL ===
+    const PORTAL_LINKS = [
+      './constellation.html',
+      './webgl.html',
+      './aetheria.html',
+      './science-mountain.html',
+      './super-puff-stage.html',
+      './holo-cinema.html',
+      './deniro9.html',
+      './gallery.html',
+      './wwdws-radio.html',
+      './xmas-packs.html'
+    ];
+
+    let carouselItems = [
+      { title: 'Dragon9 Lifts Off', tag: '@fmtvdragon9 Holo', img: './gallery/yt-NnAnnGkwK2Y.jpg', href: './holo-cinema.html', accent: '#00f0ff' },
+      { title: 'The Process', tag: '@fmtvdragon9 Holo', img: './gallery/yt-gJ6SIrF9-ig.jpg', href: './holo-cinema.html', accent: '#fbbf24' },
+      { title: 'Dragon9 FMTV Create', tag: '@fmtvdragon9 Holo', img: './gallery/yt-kSWk31DQFcs.jpg', href: './holo-cinema.html', accent: '#34d399' }
+    ];
+
+    try {
+      const r = await fetch('./gallery/manifest.json');
+      if (r.ok) {
+        const g = await r.json();
+        (g.items || []).forEach((it, idx) => {
+          carouselItems.push({
+            title: it.title || `Fluid Motion Plate ${idx + 1}`,
+            tag: 'Visual Library · 3D Flow',
+            img: it.plateUrl || it.thumbUrl,
+            href: PORTAL_LINKS[idx % PORTAL_LINKS.length],
+            accent: it.accent || '#00f0ff'
+          });
+        });
+      }
+    } catch (_) {}
+
+    renderTrackList();
+
+    // === 3. 3D INFINITYFLOW CAROUSEL (Vanilla Three.js) ===
+    const canvas = document.getElementById('stage');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x030512);
+    scene.fog = new THREE.FogExp2(0x030512, 0.022);
+
+    const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 160);
+    camera.position.set(0, 2.6, 13.4);
+
+    scene.add(new THREE.AmbientLight(0x9bdcff, 0.9));
+    const coreLight = new THREE.PointLight(0x00f0ff, 3.0, 48);
+    coreLight.position.set(0, 3.5, 4);
+    scene.add(coreLight);
+
+    // Audio-reactive wave floor
+    const fGeo = new THREE.PlaneGeometry(46, 46, 48, 48);
+    fGeo.rotateX(-Math.PI / 2);
+    const fPos = fGeo.attributes.position;
+    const fBaseY = new Float32Array(fPos.count);
+    for (let i = 0; i < fPos.count; i++) fBaseY[i] = fPos.getY(i);
+    const waveFloor = new THREE.Mesh(
+      fGeo,
+      new THREE.MeshBasicMaterial({ color: 0x0ea5e9, wireframe: true, transparent: true, opacity: 0.25 })
+    );
+    waveFloor.position.y = -2.4;
+    scene.add(waveFloor);
+
+    // Central InfinityFlow Torus Knot
+    const knot = new THREE.Mesh(
+      new THREE.TorusKnotGeometry(1.65, 0.28, 128, 18, 2, 3),
+      new THREE.MeshBasicMaterial({ color: 0xfbbf24, wireframe: true, transparent: true, opacity: 0.36 })
+    );
+    knot.position.set(0, 1.3, 0);
+    scene.add(knot);
+
+    // Build Carousel Ring of Real Media Cards
+    const carouselGroup = new THREE.Group();
+    carouselGroup.position.set(0, 1.3, 0);
+    scene.add(carouselGroup);
+
+    const texLoader = new THREE.TextureLoader();
+    const cardCount = carouselItems.length;
+    const ringRadius = Math.max(7.2, cardCount * 0.62);
+    const pickables = [];
+    const cardMeshes = [];
+
+    carouselItems.forEach((item, idx) => {
+      const ang = (idx / cardCount) * Math.PI * 2;
+      const g = new THREE.Group();
+      g.position.set(Math.sin(ang) * ringRadius, Math.sin(ang * 2) * 0.45, Math.cos(ang) * ringRadius);
+      g.rotation.y = ang;
+
+      const tex = texLoader.load(item.img);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const plane = new THREE.Mesh(
+        new THREE.PlaneGeometry(3.2, 2.2),
+        new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide })
+      );
+      plane.userData = { idx };
+      pickables.push(plane);
+
+      const frame = new THREE.Mesh(
+        new THREE.BoxGeometry(3.34, 2.34, 0.08),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(item.accent || '#00f0ff'), wireframe: true, transparent: true, opacity: 0.72 })
+      );
+      frame.position.z = -0.05;
+      g.add(plane, frame);
+      carouselGroup.add(g);
+      cardMeshes.push({ item, g, ang, baseY: g.position.y });
+    });
+
+    // Starfield
+    const sPos = new Float32Array(720 * 3);
+    for (let i = 0; i < 720; i++) {
+      sPos[i * 3] = (Math.random() - 0.5) * 90;
+      sPos[i * 3 + 1] = Math.random() * 34 - 4;
+      sPos[i * 3 + 2] = (Math.random() - 0.5) * 90;
+    }
+    const sGeo = new THREE.BufferGeometry();
+    sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+    const stars = new THREE.Points(sGeo, new THREE.PointsMaterial({ color: 0xbae6fd, size: 0.18, transparent: true, opacity: 0.8 }));
+    scene.add(stars);
+
+    // Carousel rotation & Randomiser engine
+    let activeIdx = 0;
+    let targetRotY = 0;
+    let currentRotY = 0;
+    let spinBoost = 0;
+    let autoFlow = false;
+    let autoTimer = null;
+
+    function selectCard(idx, extraSpins = 0) {
+      activeIdx = ((idx % cardCount) + cardCount) % cardCount;
+      const desired = -(activeIdx / cardCount) * Math.PI * 2;
+      // Shortest angular path + optional dramatic randomiser full spin!
+      let delta = ((desired - targetRotY + Math.PI) % (Math.PI * 2)) - Math.PI;
+      if (delta < -Math.PI) delta += Math.PI * 2;
+      targetRotY += delta + extraSpins * Math.PI * 2;
+
+      const it = carouselItems[activeIdx];
+      document.getElementById('hudTag').textContent = `${it.tag} · ${activeIdx + 1}/${cardCount}`;
+      document.getElementById('hudTitle').textContent = it.title;
+      document.getElementById('hudEnterBtn').href = it.href;
+      waveFloor.material.color.set(it.accent || '#00f0ff');
+    }
+
+    function spinRandomExperience() {
+      const next = Math.floor(Math.random() * cardCount);
+      selectCard(next, 1);
+      spinBoost = 1.0;
+      playRandomTrack();
+    }
+
+    document.getElementById('spinTopBtn').onclick = spinRandomExperience;
+    document.getElementById('prevCardBtn').onclick = () => selectCard(activeIdx - 1);
+    document.getElementById('nextCardBtn').onclick = () => selectCard(activeIdx + 1);
+
+    const autoBtn = document.getElementById('autoBtn');
+    autoBtn.onclick = () => {
+      autoFlow = !autoFlow;
+      autoBtn.classList.toggle('active', autoFlow);
+      autoBtn.textContent = autoFlow ? '✨ Auto: ON' : '✨ Auto';
+      clearInterval(autoTimer);
+      if (autoFlow) {
+        selectCard(activeIdx + 1);
+        autoTimer = setInterval(() => selectCard(Math.floor(Math.random() * cardCount)), 8000);
+      }
+    };
+
+    // Drag / Swipe Carousel + Tap Card
+    let dragging = false, lastX = 0, dragDist = 0;
+    const raycaster = new THREE.Raycaster();
+    const ptr = new THREE.Vector2();
+    canvas.addEventListener('pointerdown', (e) => { dragging = true; dragDist = 0; lastX = e.clientX; });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      dragDist += Math.abs(dx);
+      lastX = e.clientX;
+      targetRotY += dx * 0.007;
+    });
+    window.addEventListener('pointerup', (e) => {
+      if (!dragging) return;
+      dragging = false;
+      if (dragDist < 8) {
+        ptr.x = (e.clientX / window.innerWidth) * 2 - 1;
+        ptr.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        raycaster.setFromCamera(ptr, camera);
+        const hits = raycaster.intersectObjects(pickables, false);
+        if (hits.length) selectCard(hits[0].object.userData.idx);
+      }
+    });
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    selectCard(0);
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.getElapsedTime();
+
+      let energy = spinBoost;
+      spinBoost = Math.max(0, spinBoost - dt * 1.4);
+      if (analyser && !audio.paused) {
+        analyser.getByteFrequencyData(freqData);
+        let sum = 0;
+        for (let i = 0; i < 16; i++) sum += freqData[i];
+        energy = Math.max(energy, (sum / (16 * 255)) * 1.35);
+      }
+
+      currentRotY += (targetRotY - currentRotY) * 0.075;
+      carouselGroup.rotation.y = currentRotY;
+
+      cardMeshes.forEach((c, i) => {
+        const isFront = i === activeIdx;
+        const targetScale = isFront ? (1.14 + energy * 0.1) : 0.92;
+        c.g.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.1);
+        c.g.position.y = c.baseY + Math.sin(t * 1.5 + i * 0.7) * (0.14 + energy * 0.2);
+      });
+
+      knot.rotation.y = t * (0.4 + energy * 1.2);
+      knot.rotation.x = t * 0.25;
+      knot.scale.setScalar(1 + energy * 0.25);
+
+      for (let i = 0; i < fPos.count; i++) {
+        const x = fPos.getX(i);
+        const z = fPos.getZ(i);
+        fPos.setY(i, fBaseY[i] + Math.sin(x * 0.28 + t * 1.4) * (0.35 + energy * 0.65) + Math.cos(z * 0.28 - t) * 0.25);
+      }
+      fPos.needsUpdate = true;
+      stars.rotation.y = t * 0.014;
+
+      camera.position.z = ringRadius + 5.8 - energy * 0.6;
+      camera.lookAt(0, 1.3, 0);
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+  <script type="module" src="./js/super-puff-companion.js"></script>
+</body>
+</html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fluid Motion TV | Christmas 3-Way Giveaway &amp; Peace to the World Mixer</title>
+  <style>
+    :root {
+      --bg: #060a12;
+      --card: #0f172a;
+      --card2: #131f38;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --emerald: #34d399;
+      --rose: #fb7185;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1e293b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #080d18;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    .lang-btn { background: #1e293b; color: var(--text); border: 1px solid #475569; padding: 7px 12px; border-radius: 9px; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .lang-btn.active { background: var(--accent); color: #04101d; border-color: var(--accent); }
+    .badge {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .badge-gold {
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--gold);
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 20px; }
+    .hero {
+      background: linear-gradient(135deg, #0f172a, #172554);
+      border: 1px solid #1d4ed8;
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 22px;
+    }
+    .split-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .tab-btn {
+      background: var(--card2);
+      color: var(--text);
+      border: 1px solid #334155;
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 800;
+      text-align: left;
+    }
+    .tab-btn.active {
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--gold);
+    }
+    .box {
+      background: #080e1b;
+      border: 1px solid #24324a;
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 12px;
+    }
+    .btn {
+      background: var(--accent);
+      color: #04101d;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-block;
+      margin-top: 8px;
+    }
+    .btn-gold { background: var(--gold); color: #1c1300; }
+    .btn-emerald { background: var(--emerald); color: #022c22; }
+    .btn-rose { background: var(--rose); color: #2a040e; }
+    .btn-ghost {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid #334155;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: #060a12;
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 8px;
+      font-family: inherit;
+    }
+    .decks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .deck {
+      background: #080e1b;
+      border: 1px solid #24324a;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .deck-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    label.slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    input[type="range"] { padding: 0; margin-top: 4px; cursor: pointer; }
+    canvas {
+      width: 100%;
+      height: 110px;
+      background: #04070e;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      display: block;
+      margin-top: 14px;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .pill {
+      background: #1e293b;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .joke-item {
+      background: #0d1526;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <strong>FLUID MOTION TV</strong> &middot;
+      <span id="rmxRegion" style="color:var(--muted)">West Coast, New Zealand &middot; Tauranganui</span>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <a class="nav-link" href="index.html" id="navStore">Aetheria.aeth Storefront</a>
+      <a class="nav-link" href="coastal_mesh.html" id="navCoastal">Coastal Mesh &amp; Riders</a>
+      <a class="nav-link" href="erbin_radio_369.html" id="navErbin">Erbin Radio 369 &middot; Synchronise Time</a>
+      <span class="badge badge-gold" id="rmxHeaderBadge">Christmas 3-Way Drop + Remix Deck</span>
+      <div>
+        <button class="lang-btn active" id="btn-en" onclick="setRemixLang('en')">EN</button>
+        <button class="lang-btn" id="btn-jp" onclick="setRemixLang('jp')">日本語 (青井・東京)</button>
+      </div>
+    </div>
+      <nav style="margin-top:8px"><a class="nav-link" href="bodyboard_room.html">Bodyboard Room</a></nav>
+  </header>
+
+  <div class="wrap">
+    <div class="hero">
+      <span class="badge badge-gold">HOLIDAY GIVEAWAY + LIVE REMIX LAB</span>
+      <h1 id="rmxH1" style="margin:10px 0 6px">3-Way Holiday Giveaway &amp; <em>Peace to the World</em> Loop Mixer</h1>
+      <p style="color:var(--muted);margin:0">
+        Play the three-way Christmas split—<strong>Pick a Path</strong>, <strong>Tell a Joke</strong>, or <strong>Make Me Laugh</strong>—unlock a holiday bonus drop, and mix local audio loops in <em>Peace to the World</em>.
+      </p>
+    </div>
+
+    <!-- SECTION 1: 3-WAY SPLIT GIVEAWAY -->
+    <section class="panel" style="margin-top:0">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+        <span class="badge badge-gold">3-WAY HOLIDAY GIVEAWAY</span>
+        <span style="font-size:12px;color:var(--muted)">Pairs with Buy 1, Get 2 &amp; 5 / 3 / 1 Deniro 9</span>
+      </div>
+      <h2 id="splitH2" style="margin:10px 0 4px">Choose Your Holiday Split</h2>
+
+      <div class="split-tabs">
+        <button class="tab-btn active" id="tab-path" onclick="switchSplit('path')">
+          1. Pick a Path<br><span style="font-size:12px;font-weight:500;color:var(--muted)">Choose your festive route &amp; prize</span>
+        </button>
+        <button class="tab-btn" id="tab-joke" onclick="switchSplit('joke')">
+          2. Tell a Joke<br><span style="font-size:12px;font-weight:500;color:var(--muted)">Drop a one-liner or holiday riff</span>
+        </button>
+        <button class="tab-btn" id="tab-laugh" onclick="switchSplit('laugh')">
+          3. Make Me Laugh<br><span style="font-size:12px;font-weight:500;color:var(--muted)">Hit the laugh meter &amp; claim drop</span>
+        </button>
+      </div>
+
+      <!-- Path 1: Pick a Path -->
+      <div id="pane-path" class="box">
+        <h3 style="margin-top:0">Pick a Path — Where Does Your Christmas Run Lead?</h3>
+        <p style="color:var(--muted)">Select a path to unlock that holiday drop code and Deniro 9 perk:</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <button class="btn" onclick="pickPath('Aetheria Hologram Trail', 'Unlocks Aetheria 01.aeth Holiday Note + 3 Deniro 9 30-day spend hint')">Path A: Hologram Trail</button>
+          <button class="btn btn-gold" onclick="pickPath('Tauranganui Summer Swell', 'Unlocks Coastal Summer Audio Pack + Co-Author Branch invite')">Path B: Summer Swell</button>
+          <button class="btn btn-emerald" onclick="pickPath('Dragon 9 Vault Key', 'Unlocks 5-3-1 Deniro 9 Guide + VIP Soldier share kit')">Path C: Dragon 9 Vault</button>
+        </div>
+        <div id="pathResult" class="pill-row"></div>
+      </div>
+
+      <!-- Path 2: Tell a Joke -->
+      <div id="pane-joke" class="box" style="display:none">
+        <h3 style="margin-top:0">Tell a Joke — Earn Your Festive Drop</h3>
+        <p style="color:var(--muted)">Drop a clean or cheeky Christmas/creator joke below. Saved locally on your device for the crew board.</p>
+        <input id="jokeAuthor" placeholder="Your name or handle (e.g., Tauranganui Crew)" />
+        <textarea id="jokeText" rows="2" placeholder="Hit us with your best joke or punchline..."></textarea>
+        <button class="btn btn-gold" onclick="submitJoke()">Post Joke &amp; Unlock Holiday Tag</button>
+        <p id="jokeStatus" style="color:var(--emerald);font-weight:700"></p>
+        <div id="jokeList"></div>
+      </div>
+
+      <!-- Path 3: Make Me Laugh -->
+      <div id="pane-laugh" class="box" style="display:none">
+        <h3 style="margin-top:0">Make Me Laugh — Cycle the Holiday Gags</h3>
+        <p id="laughLine" style="font-size:17px;color:var(--gold);font-weight:700;margin:12px 0"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+          <button class="btn btn-rose" onclick="nextLaugh()">Next Joke / Crack Me Up</button>
+          <button class="btn btn-emerald" onclick="voteLaugh()">That Got a Real Laugh (+1)</button>
+          <span id="laughCount" class="pill">Laughs scored: 0</span>
+        </div>
+        <p id="laughReward" style="color:var(--accent);margin-top:12px;font-weight:700"></p>
+      </div>
+
+      <!-- Shared Giveaway Claim Banner -->
+      <div class="box" style="margin-top:16px;border-color:#334155">
+        <strong>Christmas Giveaway Claim Pass:</strong>
+        <span id="giveawayPass" style="color:var(--gold);margin-left:6px">Complete any of the 3 split paths above to generate your holiday claim token.</span>
+        <div style="margin-top:10px">
+          <button class="btn btn-ghost" onclick="copyGiveaway()">Copy Giveaway Invite &amp; Link</button>
+          <span id="giveawayCopied" style="margin-left:10px;color:var(--emerald);font-size:13px"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PEACE TO THE WORLD AUDIO LOOP MIXER -->
+    <section class="panel" style="border-color:#0284c7">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+        <span class="badge">PEACE TO THE WORLD &middot; INTERACTIVE LOOP MIXER</span>
+        <span style="font-size:12px;color:var(--muted)">Local Repo Audio Only (No Spotify / No Synthetic Drones)</span>
+      </div>
+      <h2 id="mixerH2" style="margin:10px 0 4px">Mix <em>Peace to the World</em> &amp; Crew Tracks</h2>
+      <p style="color:var(--muted);margin:0">
+        Place your local MP3s in <code>~/studio_project/public/audio/</code> (<code>peace-to-the-world.mp3</code>, <code>raw-power.mp3</code>, <code>dawn1music.mp3</code>) or pick a local file per deck to loop, balance volume, and adjust playback tempo.
+      </p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
+        <button class="btn btn-emerald" onclick="playAllDecks()">Play Active Decks</button>
+        <button class="btn btn-ghost" onclick="stopAllDecks()">Pause All Decks</button>
+        <button class="btn btn-gold" onclick="saveMixSnapshot()">Save Mix Snapshot</button>
+        <span id="mixStatus" style="align-self:center;font-size:13px;color:var(--accent)"></span>
+      </div>
+
+      <div class="decks" id="decksContainer"></div>
+      <canvas id="mixerViz" width="900" height="110"></canvas>
+    </section>
+    <!-- HOLOGRAPHIC DRAGON CROSS-ROOM PING -->
+    <section class="panel" id="remixDragonPing" style="border-color:#a78bfa;margin-top:16px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+        <span class="badge badge-gold">HOLOGRAPHIC DRAGON &middot; REMIX DECK PING</span>
+        <span style="font-size:12px;color:var(--muted)">fluidmotiontv.site &harr; fluidmotiontv.tech &harr; dragon9.online</span>
+      </div>
+      <h3 style="margin:10px 0 6px">Ping Holographic Dragon Across Open Rooms</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px">
+        <input id="remixDragonInput" type="text" value="Peace to the World loop deck live — Dragon 9 ping routed across rooms."
+          style="flex:1;min-width:240px;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#080e1b;color:var(--text);font-size:13px" />
+        <button class="btn btn-gold" id="btnRemixDragonPing" type="button" onclick="sendRemixDragonPing()">Ping Holographic Dragon</button>
+      </div>
+      <div id="remixDragonStatus" style="font-size:12px;color:var(--emerald);margin-top:8px">Ready to broadcast via FMTVBridge.pingDragon().</div>
+    </section>
+
+  </div>
+
+  <script>
+    /* ---------------- 3-WAY HOLIDAY GIVEAWAY ---------------- */
+    const LAUGH_BANK = [
+      "Why did the 3D holographic dragon bring a surfboard to Christmas? Because the West Coast swell never checks the calendar.",
+      "Our co-author rule is simple: 90% built, 10% brilliant crew—and zero people trying to rewrite gravity with a spreadsheet.",
+      "How many Deniro 9 tokens does it take to start a community mesh node? Five in the pocket, three moving this month, two saving up, three feeding the crew, and one keeping the lights on.",
+      "Christmas tip from Tauranganui: if your Santa sleigh hits a reef break, paddle inside and pass the next set."
+    ];
+    let laughIdx = 0;
+    let laughVotes = Number(localStorage.getItem('xmas_laugh_votes') || '0');
+    let activeClaim = '';
+
+    function switchSplit(mode) {
+      ['path', 'joke', 'laugh'].forEach(m => {
+        document.getElementById('tab-' + m).classList.toggle('active', m === mode);
+        document.getElementById('pane-' + m).style.display = (m === mode) ? 'block' : 'none';
+      });
+    }
+
+    function setClaim(code, label) {
+      activeClaim = `${code} (${label})`;
+      document.getElementById('giveawayPass').textContent = `ACTIVE PASS: ${activeClaim} — Pair with any $3–$54 Buy 1, Get 2 pack via fluidmotion.tv@gmail.com`;
+    }
+
+    function pickPath(name, perk) {
+      document.getElementById('pathResult').innerHTML =
+        `<div class="pill"><strong>Selected:</strong> ${name}</div><div class="pill" style="color:var(--gold)"><strong>Perk:</strong> ${perk}</div>`;
+      setClaim('XMAS-PATH-2026', name);
+    }
+
+    function renderJokes() {
+      const jokes = JSON.parse(localStorage.getItem('xmas_crew_jokes') || '[]');
+      const wrap = document.getElementById('jokeList');
+      wrap.innerHTML = jokes.slice(-5).reverse().map(j =>
+        `<div class="joke-item"><strong>${j.who || 'Crew Member'}:</strong> ${j.line}</div>`
+      ).join('');
+    }
+
+    function submitJoke() {
+      const who = document.getElementById('jokeAuthor').value.trim();
+      const line = document.getElementById('jokeText').value.trim();
+      if (!line) {
+        document.getElementById('jokeStatus').textContent = 'Type a joke or punchline first!';
+        return;
+      }
+      const jokes = JSON.parse(localStorage.getItem('xmas_crew_jokes') || '[]');
+      jokes.push({ who, line, ts: Date.now() });
+      localStorage.setItem('xmas_crew_jokes', JSON.stringify(jokes));
+      document.getElementById('jokeText').value = '';
+      document.getElementById('jokeStatus').textContent = 'Joke logged on the crew board! Holiday pass unlocked.';
+      setClaim('XMAS-JOKE-2026', 'Crew Joke Entry');
+      renderJokes();
+    }
+
+    function nextLaugh() {
+      laughIdx = (laughIdx + 1) % LAUGH_BANK.length;
+      document.getElementById('laughLine').textContent = LAUGH_BANK[laughIdx];
+    }
+
+    function voteLaugh() {
+      laughVotes += 1;
+      localStorage.setItem('xmas_laugh_votes', String(laughVotes));
+      document.getElementById('laughCount').textContent = `Laughs scored: ${laughVotes}`;
+      document.getElementById('laughReward').textContent = 'Bonus unlocked: Festive Laugh Drop added to your Christmas pass!';
+      setClaim('XMAS-LAUGH-2026', `Laugh Score ${laughVotes}`);
+    }
+
+    /* ---------------- PEACE TO THE WORLD LOOP MIXER ---------------- */
+    const DECK_CONFIG = [
+      { id: 'd1', title: 'Deck 1 — Peace to the World (Lead Loop)', src: 'audio/peace-to-the-world.mp3', vol: 0.85 },
+      { id: 'd2', title: 'Deck 2 — Raw Power Groove', src: 'audio/raw-power.mp3', vol: 0.65 },
+      { id: 'd3', title: 'Deck 3 — Dawn 1 Atmosphere', src: 'audio/dawn1music.mp3', vol: 0.65 }
+    ];
+
+    const deckState = {};
+    let audioCtx = null, analyser = null, vizStarted = false;
+
+    function ensureAudioGraph() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 128;
+        analyser.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      if (!vizStarted) {
+        vizStarted = true;
+        drawMixerViz();
+      }
+    }
+
+    function buildDecks() {
+      const container = document.getElementById('decksContainer');
+      DECK_CONFIG.forEach(cfg => {
+        const audio = new Audio();
+        audio.src = cfg.src;
+        audio.loop = true;
+        audio.volume = cfg.vol;
+        audio.crossOrigin = 'anonymous';
+
+        const card = document.createElement('div');
+        card.className = 'deck';
+        card.innerHTML = `
+          <div class="deck-top">
+            <strong>${cfg.title}</strong>
+            <span class="badge" id="status-${cfg.id}">READY</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">Source: <code>${cfg.src}</code></div>
+          <label style="font-size:12px;color:var(--muted);display:block;margin-top:8px">
+            Or load local file from device:
+            <input type="file" accept="audio/*" id="file-${cfg.id}" style="font-size:12px;padding:6px" />
+          </label>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn" id="btn-${cfg.id}">Play / Loop</button>
+            <button class="btn btn-ghost" id="pause-${cfg.id}">Pause</button>
+          </div>
+          <label class="slider-label"><span>Volume</span><span id="volVal-${cfg.id}">${Math.round(cfg.vol * 100)}%</span></label>
+          <input type="range" min="0" max="1" step="0.01" value="${cfg.vol}" id="vol-${cfg.id}" />
+          <label class="slider-label"><span>Tempo / Rate</span><span id="rateVal-${cfg.id}">1.00x</span></label>
+          <input type="range" min="0.75" max="1.25" step="0.01" value="1.00" id="rate-${cfg.id}" />
+        `;
+        container.appendChild(card);
+
+        deckState[cfg.id] = { audio, connected: false, title: cfg.title };
+
+        document.getElementById('btn-' + cfg.id).onclick = () => startSingleDeck(cfg.id);
+        document.getElementById('pause-' + cfg.id).onclick = () => pauseSingleDeck(cfg.id);
+
+        document.getElementById('vol-' + cfg.id).oninput = (e) => {
+          const v = Number(e.target.value);
+          audio.volume = v;
+          document.getElementById('volVal-' + cfg.id).textContent = Math.round(v * 100) + '%';
+        };
+
+        document.getElementById('rate-' + cfg.id).oninput = (e) => {
+          const r = Number(e.target.value);
+          audio.playbackRate = r;
+          document.getElementById('rateVal-' + cfg.id).textContent = r.toFixed(2) + 'x';
+        };
+
+        document.getElementById('file-' + cfg.id).onchange = (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (f) {
+            audio.src = URL.createObjectURL(f);
+            document.getElementById('status-' + cfg.id).textContent = f.name.slice(0, 16);
+          }
+        };
+      });
+    }
+
+    function connectDeckToAnalyser(id) {
+      const st = deckState[id];
+      if (!st.connected && audioCtx && analyser) {
+        const srcNode = audioCtx.createMediaElementSource(st.audio);
+        srcNode.connect(analyser);
+        st.connected = true;
+      }
+    }
+
+    function startSingleDeck(id) {
+      ensureAudioGraph();
+      connectDeckToAnalyser(id);
+      const st = deckState[id];
+      const badge = document.getElementById('status-' + id);
+      st.audio.play().then(() => {
+        badge.textContent = 'LOOPING';
+        document.getElementById('mixStatus').textContent = 'Playing ' + st.title;
+      }).catch(() => {
+        badge.textContent = 'NO MP3 YET';
+        document.getElementById('mixStatus').textContent = 'Add MP3 to public/audio/ or pick a local file on the deck.';
+      });
+    }
+
+    function pauseSingleDeck(id) {
+      deckState[id].audio.pause();
+      document.getElementById('status-' + id).textContent = 'PAUSED';
+    }
+
+    function playAllDecks() {
+      Object.keys(deckState).forEach(id => startSingleDeck(id));
+    }
+
+    function stopAllDecks() {
+      Object.keys(deckState).forEach(id => pauseSingleDeck(id));
+      document.getElementById('mixStatus').textContent = 'All decks paused.';
+    }
+
+    function saveMixSnapshot() {
+      const snap = {};
+      Object.keys(deckState).forEach(id => {
+        snap[id] = {
+          volume: deckState[id].audio.volume,
+          rate: deckState[id].audio.playbackRate
+        };
+      });
+      localStorage.setItem('peace_to_world_mix', JSON.stringify(snap));
+      document.getElementById('mixStatus').textContent = 'Saved Peace to the World mix levels locally!';
+    }
+
+    function drawMixerViz() {
+      const canvas = document.getElementById('mixerViz');
+      const ctx = canvas.getContext('2d');
+      const bins = new Uint8Array(analyser.frequencyBinCount);
+      function loop() {
+        requestAnimationFrame(loop);
+        analyser.getByteFrequencyData(bins);
+        ctx.fillStyle = '#04070e';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        const w = canvas.width / bins.length;
+        for (let i = 0; i < bins.length; i++) {
+          const val = bins[i] / 255;
+          const h = val * (canvas.height - 12);
+          ctx.fillStyle = i % 3 === 0 ? '#38bdf8' : (i % 3 === 1 ? '#fbbf24' : '#34d399');
+          ctx.fillRect(i * w, canvas.height - h, Math.max(2, w - 2), h);
+        }
+      }
+      loop();
+    }
+
+    function copyGiveaway() {
+      const txt = `Christmas Holiday Giveaway + Peace to the World Remix Lab — Buy 1, Get 2 + 5 Deniro 9 tokens & open co-author branches: ${activeClaim || 'Join at fluidmotiontv.site'}`;
+      navigator.clipboard?.writeText(txt);
+      document.getElementById('giveawayCopied').textContent = 'Copied share text!';
+    }
+
+    document.getElementById('laughLine').textContent = LAUGH_BANK[0];
+    document.getElementById('laughCount').textContent = `Laughs scored: ${laughVotes}`;
+    renderJokes();
+
+    function sendRemixDragonPing() {
+      const inp = document.getElementById("remixDragonInput");
+      const status = document.getElementById("remixDragonStatus");
+      const msg = (inp && inp.value.trim()) || "Peace to the World remix ping from fluidmotiontv.tech.";
+      if (window.FMTVBridge && typeof window.FMTVBridge.pingDragon === "function") {
+        window.FMTVBridge.pingDragon(msg, "fluidmotiontv.tech");
+      } else if (typeof showHolographicDragon === "function") {
+        showHolographicDragon(msg, "fluidmotiontv.tech");
+      }
+      if (status) {
+        status.textContent = "Sent Dragon 9 ping at " + new Date().toLocaleTimeString();
+      }
+    }
+
+    buildDecks();
+  </script>
+<script src="ecosystem_bridge.js"></script>
+<script>
+  if (window.FMTVBridge && typeof window.FMTVBridge.announceRoom === "function") {
+    window.FMTVBridge.announceRoom("remix_studio", { page: "christmas_remix.html" });
+  }
+</script>
+</body>
+</html>

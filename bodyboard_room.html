@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bodyboard Pavilion &amp; Video Showcase | West Coast, New Zealand</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: #0c1220;
+      --border: #1e293b;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --gold: #fbbf24;
+      --violet: #a78bfa;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 18px 16px 48px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 12px; padding-bottom: 14px;
+      border-bottom: 1px solid var(--border); margin-bottom: 18px;
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    a.nav-link, button.btn {
+      display: inline-block; padding: 8px 13px; border-radius: 10px;
+      border: 1px solid #334155; background: #0f172a; color: var(--text);
+      text-decoration: none; font-size: 13px; cursor: pointer;
+    }
+    button.btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #09090b; border: none; font-weight: 700;
+    }
+    button.btn-cyan {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #050505; border: none; font-weight: 700;
+    }
+    .panel {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.04em; padding: 3px 9px; border-radius: 999px;
+      background: rgba(56,189,248,0.16); color: var(--cyan);
+    }
+    .badge-emerald { background: rgba(52,211,153,0.16); color: var(--emerald); }
+    .badge-gold { background: rgba(251,191,36,0.16); color: var(--gold); }
+    .video-shell {
+      position: relative; width: 100%; border-radius: 12px; overflow: hidden;
+      background: #020617; border: 1px solid #334155; margin-top: 10px;
+    }
+    video { width: 100%; max-height: 460px; display: block; background: #000; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin-top: 12px;
+    }
+    .card {
+      background: #080d18; border: 1px solid #1e293b; border-radius: 12px; padding: 12px;
+    }
+    .card h4 { margin: 0 0 6px; color: var(--cyan); font-size: 14px; }
+    .card p { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .form-row {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-top: 10px;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 140px; }
+    label { font-size: 12px; color: var(--muted); }
+    input, select {
+      padding: 9px 11px; border-radius: 10px; border: 1px solid #334155;
+      background: #080e1b; color: var(--text); font-size: 13px;
+    }
+    #matchResult {
+      margin-top: 12px; padding: 12px; border-radius: 10px;
+      background: #06131f; border: 1px solid #0284c7; font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="badge" id="hdrLoc">West Coast, New Zealand &middot; Tauranganui</div>
+        <h1 style="margin:6px 0 0;font-size:22px" id="hdrTitle">Bodyboard Pavilion &amp; Video Showcase</h1>
+      </div>
+      <nav>
+        <a class="nav-link" href="index.html">Mall</a>
+        <a class="nav-link" href="coastal_mesh.html">Coastal Mesh</a>
+        <a class="nav-link" href="christmas_remix.html">Remix Deck</a>
+        <a class="nav-link" href="erbin_radio_369.html">Erbin Radio 369</a>
+        <button class="btn" id="langToggle" type="button" onclick="toggleLang()">EN / 日本語 (青井・東京)</button>
+      </nav>
+    </header>
+
+    <!-- 1. FEATURED BODYBOARD VIDEO SHOWCASE -->
+    <section class="panel" style="border-color:#0284c7">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+        <span class="badge">FEATURED ARCHIVAL REMASTER &middot; 18 MIN</span>
+        <span style="font-size:12px;color:var(--emerald)">Music: Em Mathers</span>
+      </div>
+      <h2 style="margin:10px 0 4px;font-size:18px" id="vidTitle">Bodyboarder FMTV Souljah — Remastered Session</h2>
+      <p style="margin:0;font-size:13px;color:var(--muted)" id="vidDesc">
+        Digitized archival footage served locally from <code>video/bodyboarder_fmtv_souljah_em_mathers.mp4</code>. You can also load any local MP4 file directly in the browser below.
+      </p>
+
+      <div class="video-shell">
+        <video id="bbVideo" controls playsinline preload="metadata" poster="">
+          <source src="video/bodyboarder_fmtv_souljah_em_mathers.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video playback.
+        </video>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px">
+        <label class="btn" style="cursor:pointer">
+          Load Local MP4
+          <input type="file" accept="video/mp4,video/*" style="display:none" onchange="loadLocalVideo(this)" />
+        </label>
+        <button class="btn btn-cyan" type="button" onclick="togglePlay()">Play / Pause</button>
+        <span id="vidStatus" style="font-size:12px;color:var(--muted)">Ready: video/bodyboarder_fmtv_souljah_em_mathers.mp4</span>
+      </div>
+    </section>
+
+    <!-- 2. APB & HONOLULU SURF SHOP PAVILION -->
+    <section class="panel">
+      <span class="badge badge-emerald">HONOLULU SURF SHOP &middot; APB SUPPORT</span>
+      <h3 style="margin:10px 0 4px" id="pavTitle">Pro Bodyboard Shapers &amp; Pavilion</h3>
+      <div class="grid">
+        <div class="card">
+          <h4>Science Bodyboards</h4>
+          <p>Mike Stewart legacy templates built for speed, pocket hold, and heavy West Coast reef/beach break control.</p>
+        </div>
+        <div class="card">
+          <h4>Hubboards</h4>
+          <p>Jeff Hubbard performance aerial and prone/drop-knee shapes tuned for responsive release.</p>
+        </div>
+        <div class="card">
+          <h4>NMD</h4>
+          <p>Nick Mueseritz precision shaping with balanced flex and high-grade core options.</p>
+        </div>
+        <div class="card">
+          <h4>Dolphin Bodyboards (Japan)</h4>
+          <p>Japanese coastal craft &amp; design bridge linking Tauranganui with Aoi, Tokyo.</p>
+        </div>
+        <div class="card">
+          <h4>Jacob Romero &amp; Honolulu Shop</h4>
+          <p>Featured Honolulu surf shop hub connecting pro riders, custom boards, and APB community updates.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BIOMETRIC RIDER-TO-SHAPER MATCHER (Credited to Jesa) -->
+    <section class="panel" style="border-color:#34d399">
+      <span class="badge badge-gold">BIOMETRIC BOARD MATCHER &middot; IDEA BY JESA</span>
+      <h3 style="margin:10px 0 4px" id="matchTitle">Match Your Biometrics to the Right Board</h3>
+      <p style="margin:0;font-size:12.5px;color:var(--muted)">
+        Credit to Stan's cousin Jesa for the rider-to-shaper matching concept. Enter your stats for a quick template recommendation.
+      </p>
+      <div class="form-row">
+        <div class="field">
+          <label for="riderHeight">Height (cm)</label>
+          <input id="riderHeight" type="number" value="178" min="120" max="220" />
+        </div>
+        <div class="field">
+          <label for="riderWeight">Weight (kg)</label>
+          <input id="riderWeight" type="number" value="78" min="30" max="150" />
+        </div>
+        <div class="field">
+          <label for="riderSkill">Skill Level</label>
+          <select id="riderSkill">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate" selected>Intermediate</option>
+            <option value="advanced">Advanced / Drop-Knee</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="waterTemp">Water Temp</label>
+          <select id="waterTemp">
+            <option value="cool" selected>Cool (NZ West Coast)</option>
+            <option value="warm">Warm (Hawaii / Summer JP)</option>
+          </select>
+        </div>
+        <button class="btn btn-gold" type="button" onclick="calculateBoardMatch()">Recommend Board</button>
+      </div>
+      <div id="matchResult">Enter your height, weight, skill level, and water temp to get a matched board spec.</div>
+    </section>
+
+    <!-- 4. HOLOGRAPHIC DRAGON CROSS-ROOM PING -->
+    <section class="panel" id="bbDragonPing" style="border-color:#a78bfa">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+        <span class="badge" style="background:rgba(167,139,250,0.16);color:#c4b5fd">HOLOGRAPHIC DRAGON &middot; BODYBOARD ROOM PING</span>
+        <span style="font-size:12px;color:var(--muted)">fluidmotiontv.site &harr; fluidmotiontv.tech &harr; dragon9.online</span>
+      </div>
+      <h3 style="margin:10px 0 6px">Ping Holographic Dragon Across Open Rooms</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px">
+        <input id="bbDragonInput" type="text" value="Bodyboard Pavilion &amp; video showcase live — check the biometric matcher!"
+          style="flex:1;min-width:240px" />
+        <button class="btn btn-gold" id="btnBbDragonPing" type="button" onclick="sendBbDragonPing()">Ping Holographic Dragon</button>
+      </div>
+      <div id="bbDragonStatus" style="font-size:12px;color:var(--emerald);margin-top:8px">Ready to broadcast via FMTVBridge.pingDragon().</div>
+    </section>
+  </div>
+
+  <script src="ecosystem_bridge.js"></script>
+  <script>
+    if (window.FMTVBridge && typeof window.FMTVBridge.announceRoom === "function") {
+      window.FMTVBridge.announceRoom("bodyboard_room", { page: "bodyboard_room.html" });
+    }
+
+    let isJP = false;
+    function toggleLang() {
+      isJP = !isJP;
+      document.getElementById("hdrLoc").textContent = isJP
+        ? "ニュージーランド西海岸・タウランガヌイ / 青井・東京"
+        : "West Coast, New Zealand · Tauranganui";
+      document.getElementById("hdrTitle").textContent = isJP
+        ? "ボディボード・パビリオン＆映像ショーケース"
+        : "Bodyboard Pavilion & Video Showcase";
+      document.getElementById("vidTitle").textContent = isJP
+        ? "Bodyboarder FMTV Souljah — リマスター映像"
+        : "Bodyboarder FMTV Souljah — Remastered Session";
+      document.getElementById("pavTitle").textContent = isJP
+        ? "プロ・ボディボードシェイパー＆パビリオン"
+        : "Pro Bodyboard Shapers & Pavilion";
+      document.getElementById("matchTitle").textContent = isJP
+        ? "体格データから最適なボードを診断"
+        : "Match Your Biometrics to the Right Board";
+    }
+
+    function loadLocalVideo(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const vid = document.getElementById("bbVideo");
+      const url = URL.createObjectURL(file);
+      vid.src = url;
+      vid.load();
+      vid.play().catch(() => {});
+      document.getElementById("vidStatus").textContent = "Playing local file: " + file.name;
+    }
+
+    function togglePlay() {
+      const vid = document.getElementById("bbVideo");
+      if (vid.paused) vid.play().catch(() => {});
+      else vid.pause();
+    }
+
+    function calculateBoardMatch() {
+      const h = parseFloat(document.getElementById("riderHeight").value) || 175;
+      const w = parseFloat(document.getElementById("riderWeight").value) || 75;
+      const skill = document.getElementById("riderSkill").value;
+      const temp = document.getElementById("waterTemp").value;
+
+      let size = "41\"";
+      if (h < 160 || w < 58) size = "39\" - 40\"";
+      else if (h < 172 || w < 68) size = "40\" - 40.5\"";
+      else if (h < 182 || w < 82) size = "41\" - 41.5\"";
+      else if (h < 190 || w < 94) size = "42\" - 42.5\"";
+      else size = "43\"+";
+
+      const core = temp === "cool" ? "NRG / Lower-Density PP (better flex in cool NZ water)" : "PP / High-Density Polypro (stiff recoil in warm water)";
+      let shape = "Science / NMD all-round template with crescent tail";
+      if (skill === "beginner") shape = "Wider PE/NRG template (Hubboards / Dolphin) for easy wave entry";
+      if (skill === "advanced") shape = "High-performance Bat/Crescent tail (Science, Hubboards, or NMD) with stringer";
+
+      document.getElementById("matchResult").innerHTML =
+        `<strong>Recommended Spec:</strong> ${size} board<br>` +
+        `<strong>Core:</strong> ${core}<br>` +
+        `<strong>Shaper / Template:</strong> ${shape}`;
+    }
+
+    function sendBbDragonPing() {
+      const inp = document.getElementById("bbDragonInput");
+      const status = document.getElementById("bbDragonStatus");
+      const msg = (inp && inp.value.trim()) || "Bodyboard Pavilion ping from fluidmotiontv.site.";
+      if (window.FMTVBridge && typeof window.FMTVBridge.pingDragon === "function") {
+        window.FMTVBridge.pingDragon(msg, "fluidmotiontv.site");
+      } else if (typeof showHolographicDragon === "function") {
+        showHolographicDragon(msg, "fluidmotiontv.site");
+      }
+      if (status) {
+        status.textContent = "Sent Dragon 9 ping at " + new Date().toLocaleTimeString();
+      }
+    }
+
+    const vidEl = document.getElementById("bbVideo");
+    vidEl.addEventListener("error", () => {
+      document.getElementById("vidStatus").textContent =
+        "No video found at public/video/bodyboarder_fmtv_souljah_em_mathers.mp4 yet — copy it there or click Load Local MP4.";
+    });
+  </script>
+
+<nav id="fmtv-portal-bar" style="position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:8px 14px;border-radius:999px;background:rgba(10,14,22,0.88);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.16);font-family:system-ui,sans-serif;font-size:13px;">
+  <a href="index.html" style="color:#fff;text-decoration:none;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,0.08);">Foyer</a>
+  <a href="aetheria.html" style="color:#7ef9ff;text-decoration:none;padding:4px 10px;border-radius:999px;background:rgba(126,249,255,0.12);">Aetheria</a>
+  <a href="bodyboard_room.html" style="color:#ffd166;text-decoration:none;padding:4px 10px;border-radius:999px;background:rgba(255,209,102,0.12);">Bodyboard</a>
+  <a href="wheeler-dealer.html" style="color:#06d6a0;text-decoration:none;padding:4px 10px;border-radius:999px;background:rgba(6,214,160,0.12);">Wheeler Dealer</a>
+</nav>
+
+</body>
+</html>
