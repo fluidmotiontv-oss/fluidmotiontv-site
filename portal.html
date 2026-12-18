@@ -679,6 +679,13 @@
     btn.disabled = true;
     speech.textContent = puffCopy[puffLang].thinking;
 
+    const IS_LOCAL = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    if (!IS_LOCAL) {
+      speech.textContent = puffCopy[puffLang].offline;
+      btn.disabled = false;
+      input.focus();
+      return;
+    }
     try {
       const res = await fetch('http://127.0.0.1:5002/api/puff', {
         method: 'POST',
