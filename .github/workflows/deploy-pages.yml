@@ -30,7 +30,7 @@ jobs:
             [ -f "$f" ] && cp -f "$f" _site/
           done
           touch _site/.nojekyll
-          for d in assets books modules js audio gallery hub videos video; do
+          for d in assets books modules js audio gallery hub videos video data; do
             [ -d "$d" ] && cp -r "$d" _site/
           done
           du -sh _site
