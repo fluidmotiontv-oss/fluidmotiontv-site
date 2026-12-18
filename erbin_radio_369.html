@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Erbin Radio 369 | Synchronise Time &amp; Dragon 9 Music</title>
+  <style>
+    :root {
+      --bg: #050912;
+      --card: #0e1628;
+      --card2: #14203a;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --emerald: #34d399;
+      --violet: #a78bfa;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1e293b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #070c17;
+    }
+    .nav-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .nav-link {
+      color: var(--text);
+      text-decoration: none;
+      background: var(--card2);
+      border: 1px solid #334155;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .nav-link.gold { border-color: var(--gold); color: var(--gold); }
+    .lang-btn {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid #475569;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); color: #04101d; border-color: var(--accent); }
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .badge-gold { background: rgba(251, 191, 36, 0.16); color: var(--gold); }
+    .badge-emerald { background: rgba(52, 211, 153, 0.16); color: var(--emerald); }
+    .badge-violet { background: rgba(167, 139, 250, 0.16); color: var(--violet); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 20px; }
+    .hero {
+      background: linear-gradient(135deg, #0b1429, #1e1b4b);
+      border: 1px solid #4f46e5;
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 22px;
+    }
+    .clock-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .stat-box {
+      background: #080e1b;
+      border: 1px solid #24324a;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+    .track-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .track-card {
+      background: #080e1b;
+      border: 1px solid #24324a;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .btn {
+      background: var(--accent);
+      color: #04101d;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-block;
+      margin-top: 8px;
+      text-decoration: none;
+    }
+    .btn-gold { background: var(--gold); color: #1c1300; }
+    .btn-emerald { background: var(--emerald); color: #022c22; }
+    .btn-ghost { background: #1e293b; color: var(--text); border: 1px solid #334155; }
+    canvas {
+      width: 100%;
+      height: 110px;
+      background: #030712;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      display: block;
+      margin-top: 14px;
+    }
+    input[type="range"] { width: 100%; margin-top: 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <strong>ERBIN RADIO 369 &middot; DRAGON 9</strong> &middot;
+      <span id="erbinRegion" style="color:var(--muted)">West Coast, New Zealand &middot; Tauranganui</span>
+      <span class="badge badge-violet" style="margin-left:6px">fluidmotiontv.site &harr; .tech &harr; dragon9.online</span>
+    </div>
+    <div class="nav-row">
+      <a class="nav-link" href="index.html" id="navHome">Aetheria.aeth &amp; Storefront</a>
+      <a class="nav-link gold" href="christmas_remix.html" id="navXmas">Christmas Giveaway &amp; Remix</a>
+      <a class="nav-link" href="coastal_mesh.html" id="navCoastal">Coastal Mesh &amp; Riders</a>
+      <div>
+        <button class="lang-btn active" id="btn-en" onclick="setErbinLang('en')">EN</button>
+        <button class="lang-btn" id="btn-jp" onclick="setErbinLang('jp')">日本語 (青井・東京)</button>
+      </div>
+    </div>
+      <nav style="margin-top:8px"><a class="nav-link" href="bodyboard_room.html">Bodyboard Room</a></nav>
+  </header>
+
+  <div class="wrap">
+    <div class="hero">
+      <span class="badge badge-gold">ERBIN RADIO 369 &middot; SYNCHRONISE TIME &middot; DRAGON 9 MUSIC</span>
+      <h1 id="erbinH1" style="margin:10px 0 6px">Erbin Radio 369 &mdash; Synchronise Time &amp; Dragon 9 Music Stream</h1>
+      <p id="erbinSub" style="color:var(--muted);margin:0">
+        Anchored to 36 running clocks centered at 12: twenty-six 54-minute hours starting at 00:09, separated by two 18-minute Apex windows, paired directly with local Dragon 9 &amp; Fluid Motion TV music tracks.
+      </p>
+    </div>
+
+    <!-- 1. SYNCHRONISE TIME (DRAGON 9 CELESTIAL CLOCK) -->
+    <section class="panel" style="margin-top:0;border-color:#fbbf24">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+        <span class="badge badge-gold">SYNCHRONISE TIME &middot; 36 CLOCKS CENTERED AT 12</span>
+        <span style="font-size:12px;color:var(--muted)">1,440 min = 26 &times; 54-min Hours + 2 &times; 18-min Apex Periods</span>
+      </div>
+      <h2 id="syncH2" style="margin:10px 0 4px">Live Dragon 9 Celestial Time Anchor</h2>
+
+      <div class="clock-grid">
+        <div class="stat-box">
+          <div style="font-size:12px;color:var(--muted)">STANDARD LOCAL TIME</div>
+          <div class="stat-val" id="stdClock">--:--:--</div>
+        </div>
+        <div class="stat-box">
+          <div style="font-size:12px;color:var(--muted)">DRAGON 9 CYCLE STATE</div>
+          <div class="stat-val" id="d9State" style="color:var(--accent)">Loading...</div>
+        </div>
+        <div class="stat-box">
+          <div style="font-size:12px;color:var(--muted)">54-MINUTE HOUR &amp; MINUTE</div>
+          <div class="stat-val" id="d9HourMin" style="color:var(--emerald)">H-- : --m</div>
+        </div>
+        <div class="stat-box">
+          <div style="font-size:12px;color:var(--muted)">369 HARMONIC PHASE</div>
+          <div class="stat-val" id="d9Phase" style="color:var(--violet)">3 &middot; 6 &middot; 9</div>
+        </div>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin:12px 0 0">
+        First Dragon hour begins at <strong>00:09</strong> after midnight. Apex windows: <strong>11:51&ndash;12:09</strong> (Midday Center 12) and <strong>23:51&ndash;00:09</strong> (Midnight Reset).
+      </p>
+    </section>
+
+    <!-- 2. ERBIN RADIO 369 & DRAGON 9 MUSIC PLAYER -->
+    <section class="panel" style="border-color:#0284c7">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+        <span class="badge">ERBIN RADIO 369 &middot; DRAGON 9 MUSIC DECK</span>
+        <span style="font-size:12px;color:var(--muted)">Direct Local Repo MP3s Only (No Spotify / No Synthetic Drones)</span>
+      </div>
+      <h2 id="radioH2" style="margin:10px 0 4px">Dragon 9 Music Broadcast &amp; Local Rotation</h2>
+      <p style="color:var(--muted);margin:0">
+        Stream your local repo tracks continuously in sequence or pick any track below. Add more MP3s into <code>~/studio_project/public/audio/</code> or load a file from your device.
+      </p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px">
+        <button class="btn btn-gold" onclick="startRadioRotation()">Start Erbin Radio 369 Rotation</button>
+        <button class="btn btn-ghost" onclick="nextTrack()">Next Track &raquo;</button>
+        <button class="btn btn-ghost" onclick="pauseRadio()">Pause</button>
+        <label style="font-size:12px;color:var(--muted)">
+          Load local MP3:
+          <input type="file" accept="audio/*" id="localRadioFile" style="font-size:12px" />
+        </label>
+      </div>
+
+      <p id="nowPlaying" style="color:var(--emerald);font-weight:700;margin:12px 0 4px">
+        Standby &mdash; Select a Dragon 9 track or hit Start Erbin Radio 369 Rotation.
+      </p>
+
+      <div style="max-width:340px">
+        <label style="font-size:12px;color:var(--muted)">Master Volume: <span id="volLabel">85%</span></label>
+        <input type="range" min="0" max="1" step="0.01" value="0.85" id="radioVol" />
+      </div>
+
+      <canvas id="radioViz" width="900" height="110"></canvas>
+
+      <div class="track-list" id="trackCards"></div>
+    </section>
+
+    <!-- HOLOGRAPHIC DRAGON CROSS-ROOM PING -->
+    <section class="panel" id="dragonPingSection" style="border-color:#a78bfa">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+        <span class="badge badge-violet">HOLOGRAPHIC DRAGON &middot; CROSS-ROOM PING</span>
+        <span style="font-size:12px;color:var(--muted)">fluidmotiontv.site &harr; fluidmotiontv.tech &harr; dragon9.online</span>
+      </div>
+      <h3 style="margin:10px 0 6px">Broadcast Holographic Dragon Across Open Rooms</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px">
+        <input id="dragonPingInput" type="text" value="Erbin Radio 369 live broadcast — check Synchronise Time &amp; Deniro 9."
+          style="flex:1;min-width:240px;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#080e1b;color:var(--text);font-size:13px" />
+        <button class="btn btn-gold" id="btnPingDragon" type="button" onclick="sendErbinDragonPing()">Ping Holographic Dragon</button>
+      </div>
+      <div id="dragonPingStatus" style="font-size:12px;color:var(--emerald);margin-top:8px">Ready to route ping via FMTVBridge.pingDragon().</div>
+    </section>
+
+    <!-- 3. LINKED AETHERIA.AETH & ECOSYSTEM ROUTES -->
+    <section class="panel" style="border-color:#10b981">
+      <h3 style="margin-top:0">Connected Dragon 9 &amp; Fluid Motion TV Nodes</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="btn" href="index.html#readerSection">Open Aetheria.aeth 01&ndash;05 Worlds</a>
+        <a class="btn btn-gold" href="index.html#storeSection">3-and-9 Storefront &amp; Deniro 9 (5/3/1)</a>
+        <a class="btn btn-emerald" href="christmas_remix.html">Peace to the World Loop Mixer</a>
+        <a class="btn btn-ghost" href="coastal_mesh.html">Tauranganui Beach &amp; Sovereign ISP Mesh</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* ---------------- SYNCHRONISE TIME (DRAGON 9 CLOCK) ---------------- */
+    function updateDragon9Clock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('stdClock').textContent = `${hh}:${mm}:${ss}`;
+
+      const totalMin = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+
+      // Apex windows: 23:51–00:09 (1431..1440 or 0..9) and 11:51–12:09 (711..729)
+      let stateText = '';
+      let hourMinText = '';
+      let phaseNum = 9;
+
+      if (totalMin >= 1431 || totalMin < 9) {
+        const apexElapsed = totalMin >= 1431 ? (totalMin - 1431) : (totalMin + 9);
+        stateText = 'MIDNIGHT APEX (18m)';
+        hourMinText = `Apex A · ${Math.floor(apexElapsed)}m / 18m`;
+        phaseNum = 9;
+      } else if (totalMin >= 711 && totalMin < 729) {
+        const apexElapsed = totalMin - 711;
+        stateText = 'MIDDAY CENTER 12 APEX';
+        hourMinText = `Apex B · ${Math.floor(apexElapsed)}m / 18m`;
+        phaseNum = 6;
+      } else if (totalMin >= 9 && totalMin < 711) {
+        // Morning block: 702 mins = 13 x 54-minute hours (Hours 1..13)
+        const elapsed = totalMin - 9;
+        const dHour = Math.floor(elapsed / 54) + 1;
+        const dMin = Math.floor(elapsed % 54);
+        stateText = 'ACTIVE CYCLE (AM)';
+        hourMinText = `Hour ${dHour} / 26 · ${String(dMin).padStart(2, '0')}m`;
+        phaseNum = [3, 6, 9][dHour % 3];
+      } else {
+        // Afternoon/Evening block: 729..1431 = 702 mins = 13 x 54-minute hours (Hours 14..26)
+        const elapsed = totalMin - 729;
+        const dHour = Math.floor(elapsed / 54) + 14;
+        const dMin = Math.floor(elapsed % 54);
+        stateText = 'ACTIVE CYCLE (PM)';
+        hourMinText = `Hour ${dHour} / 26 · ${String(dMin).padStart(2, '0')}m`;
+        phaseNum = [3, 6, 9][dHour % 3];
+      }
+
+      document.getElementById('d9State').textContent = stateText;
+      document.getElementById('d9HourMin').textContent = hourMinText;
+      document.getElementById('d9Phase').textContent = `3-6-9 Node · ${phaseNum}`;
+    }
+
+    setInterval(updateDragon9Clock, 1000);
+    updateDragon9Clock();
+
+    /* ---------------- ERBIN RADIO 369 & DRAGON 9 MUSIC ---------------- */
+    const PLAYLIST = [
+      { title: 'Raw Power', artist: 'Fluid Motion TV / Dragon 9', src: 'audio/raw-power.mp3', tag: 'Core Repo Track' },
+      { title: 'Dawn 1 Music', artist: 'Dawn Rainstar Milazzo', src: 'audio/dawn1music.mp3', tag: 'Featured Collaborator' },
+      { title: 'Peace to the World', artist: 'Fluid Motion TV & Valemma Wright', src: 'audio/peace-to-the-world.mp3', tag: 'Anthem & Remix' },
+      { title: 'Summer Beach Session', artist: 'Tauranganui West Coast', src: 'audio/summer-beach.mp3', tag: 'Coastal Rotation' }
+    ];
+
+    let currentIdx = 0;
+    const radioAudio = new Audio();
+    radioAudio.crossOrigin = 'anonymous';
+    radioAudio.volume = 0.85;
+    let rCtx = null, rAnalyser = null, rSource = null, rVizRunning = false;
+
+    function initRadioAudio() {
+      if (!rCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        rCtx = new AC();
+        rAnalyser = rCtx.createAnalyser();
+        rAnalyser.fftSize = 128;
+        rSource = rCtx.createMediaElementSource(radioAudio);
+        rSource.connect(rAnalyser);
+        rAnalyser.connect(rCtx.destination);
+      }
+      if (rCtx.state === 'suspended') rCtx.resume();
+      if (!rVizRunning) {
+        rVizRunning = true;
+        drawRadioViz();
+      }
+    }
+
+    function playIndex(idx) {
+      currentIdx = (idx + PLAYLIST.length) % PLAYLIST.length;
+      const item = PLAYLIST[currentIdx];
+      radioAudio.src = item.src;
+      initRadioAudio();
+      radioAudio.play().then(() => {
+        document.getElementById('nowPlaying').textContent = `ON AIR [Erbin Radio 369]: ${item.title} — ${item.artist}`;
+      }).catch(() => {
+        document.getElementById('nowPlaying').textContent = `Track queued (${item.src}) — copy MP3 into ~/studio_project/public/audio/ or pick a local file above.`;
+      });
+    }
+
+    function startRadioRotation() {
+      playIndex(currentIdx);
+    }
+
+    function nextTrack() {
+      playIndex(currentIdx + 1);
+    }
+
+    function pauseRadio() {
+      radioAudio.pause();
+      document.getElementById('nowPlaying').textContent = 'Erbin Radio 369 paused.';
+    }
+
+    radioAudio.addEventListener('ended', () => {
+      playIndex(currentIdx + 1);
+    });
+
+    document.getElementById('localRadioFile').onchange = (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (f) {
+        radioAudio.src = URL.createObjectURL(f);
+        initRadioAudio();
+        radioAudio.play().catch(() => {});
+        document.getElementById('nowPlaying').textContent = `ON AIR [Local Deck]: ${f.name}`;
+      }
+    };
+
+    document.getElementById('radioVol').oninput = (e) => {
+      const v = Number(e.target.value);
+      radioAudio.volume = v;
+      document.getElementById('volLabel').textContent = Math.round(v * 100) + '%';
+    };
+
+    function renderTrackCards() {
+      const wrap = document.getElementById('trackCards');
+      wrap.innerHTML = PLAYLIST.map((t, idx) => `
+        <div class="track-card">
+          <div>
+            <span class="badge badge-violet">${t.tag}</span>
+            <h3 style="margin:8px 0 4px">${t.title}</h3>
+            <p style="color:var(--muted);margin:0;font-size:13px">${t.artist}</p>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px"><code>${t.src}</code></div>
+          </div>
+          <button class="btn" onclick="playIndex(${idx})">Play on Erbin 369</button>
+        </div>
+      `).join('');
+    }
+
+    function drawRadioViz() {
+      const canvas = document.getElementById('radioViz');
+      const ctx = canvas.getContext('2d');
+      const bins = new Uint8Array(rAnalyser.frequencyBinCount);
+      function frame() {
+        requestAnimationFrame(frame);
+        rAnalyser.getByteFrequencyData(bins);
+        ctx.fillStyle = '#030712';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        const w = canvas.width / bins.length;
+        for (let i = 0; i < bins.length; i++) {
+          const h = (bins[i] / 255) * (canvas.height - 10);
+          ctx.fillStyle = i % 3 === 0 ? '#fbbf24' : (i % 3 === 1 ? '#38bdf8' : '#a78bfa');
+          ctx.fillRect(i * w, canvas.height - h, Math.max(2, w - 2), h);
+        }
+      }
+      frame();
+    }
+
+    /* ---------------- EN / JP LANGUAGE TOGGLE ---------------- */
+    const ERBIN_I18N = {
+      en: {
+        region: 'West Coast, New Zealand · Tauranganui',
+        navHome: 'Aetheria.aeth & Storefront',
+        navXmas: 'Christmas Giveaway & Remix',
+        navCoastal: 'Coastal Mesh & Riders',
+        h1: 'Erbin Radio 369 — Synchronise Time & Dragon 9 Music Stream',
+        sub: 'Anchored to 36 running clocks centered at 12: twenty-six 54-minute hours starting at 00:09, separated by two 18-minute Apex windows, paired directly with local Dragon 9 & Fluid Motion TV music tracks.',
+        syncH2: 'Live Dragon 9 Celestial Time Anchor',
+        radioH2: 'Dragon 9 Music Broadcast & Local Rotation'
+      },
+      jp: {
+        region: 'ニュージーランド西海岸 · タウランガヌイ（東京・青井からのご訪問も歓迎）',
+        navHome: 'Aetheria.aeth ＆ ストア',
+        navXmas: 'クリスマス企画 ＆ ミキサー',
+        navCoastal: 'ビーチ＆メッシュ＆ライダーズ',
+        h1: 'Erbin Radio 369 — Synchronise Time ＆ Dragon 9 ミュージック',
+        sub: '12を中心に配置された36の時計に連動：00:09開始の54分×26時間サイクルと2つの18分Apex期間をリアルタイム表示し、Dragon 9＆Fluid Motion TVのローカル音源を配信します。',
+        syncH2: 'ライブ Dragon 9 セレスティアル・タイムアンカー',
+        radioH2: 'Dragon 9 ミュージック放送 ＆ ローカルローテーション'
+      }
+    };
+
+    let erbinLang = localStorage.getItem('fmtv_lang') || 'en';
+
+    function applyErbinLang() {
+      const t = ERBIN_I18N[erbinLang] || ERBIN_I18N.en;
+      document.getElementById('btn-en').classList.toggle('active', erbinLang === 'en');
+      document.getElementById('btn-jp').classList.toggle('active', erbinLang === 'jp');
+      document.getElementById('erbinRegion').textContent = t.region;
+      document.getElementById('navHome').textContent = t.navHome;
+      document.getElementById('navXmas').textContent = t.navXmas;
+      document.getElementById('navCoastal').textContent = t.navCoastal;
+      document.getElementById('erbinH1').textContent = t.h1;
+      document.getElementById('erbinSub').textContent = t.sub;
+      document.getElementById('syncH2').textContent = t.syncH2;
+      document.getElementById('radioH2').textContent = t.radioH2;
+    }
+
+    function setErbinLang(lang) {
+      erbinLang = lang;
+      localStorage.setItem('fmtv_lang', lang);
+      applyErbinLang();
+    }
+
+    async function loadManifestTracks() {
+      try {
+        const res = await fetch("audio_manifest.json?ts=" + Date.now());
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data.tracks) && data.tracks.length > 0) {
+          PLAYLIST.length = 0;
+          data.tracks.forEach(t => PLAYLIST.push(t));
+          currentIdx = 0;
+      
+    function sendErbinDragonPing() {
+      const inp = document.getElementById("dragonPingInput");
+      const status = document.getElementById("dragonPingStatus");
+      const msg = (inp && inp.value.trim()) || "Dragon 9 ping from Erbin Radio 369.";
+      if (window.FMTVBridge && typeof window.FMTVBridge.pingDragon === "function") {
+        window.FMTVBridge.pingDragon(msg, "dragon9.online");
+      } else if (typeof showHolographicDragon === "function") {
+        showHolographicDragon(msg, "dragon9.online");
+      }
+      if (status) {
+        status.textContent = "Dispatched Dragon 9 ping at " + new Date().toLocaleTimeString();
+      }
+    }
+
+    renderTrackCards();
+        }
+      } catch (_) {}
+    }
+
+    renderTrackCards();
+    applyErbinLang();
+    loadManifestTracks();
+  </script>
+<script src="ecosystem_bridge.js"></script>
+<script>
+  if (window.FMTVBridge && typeof window.FMTVBridge.announceRoom === "function") {
+    window.FMTVBridge.announceRoom("erbin_radio_369", { page: "erbin_radio_369.html" });
+  }
+</script>
+</body>
+</html>

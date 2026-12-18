@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fluid Motion TV | Tauranganui Summer Beach, Sovereign ISP Mesh &amp; Board Riders Club</title>
+  <style>
+    :root {
+      --bg: #050a12;
+      --card: #0d1627;
+      --card2: #122038;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --emerald: #34d399;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1e293b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #070c17;
+    }
+    .nav-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .nav-link {
+      color: var(--text);
+      text-decoration: none;
+      background: var(--card2);
+      border: 1px solid #334155;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .nav-link.gold { border-color: var(--gold); color: var(--gold); }
+    .lang-btn { background: #1e293b; color: var(--text); border: 1px solid #475569; padding: 7px 12px; border-radius: 9px; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .lang-btn.active { background: var(--accent); color: #04101d; border-color: var(--accent); }
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .badge-gold { background: rgba(251, 191, 36, 0.16); color: var(--gold); }
+    .badge-emerald { background: rgba(52, 211, 153, 0.16); color: var(--emerald); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 20px; }
+    .hero {
+      background: linear-gradient(135deg, #0b192e, #123254);
+      border: 1px solid #0284c7;
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 22px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .box {
+      background: #080e1a;
+      border: 1px solid #23324b;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .btn {
+      background: var(--accent);
+      color: #04101d;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-block;
+      margin-top: 8px;
+      text-decoration: none;
+    }
+    .btn-gold { background: var(--gold); color: #1c1300; }
+    .btn-emerald { background: var(--emerald); color: #022c22; }
+    .btn-ghost { background: #1e293b; color: var(--text); border: 1px solid #334155; }
+    input, select, textarea {
+      width: 100%;
+      background: #050a12;
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 8px;
+      font-family: inherit;
+    }
+    label.slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    input[type="range"] { padding: 0; margin-top: 4px; cursor: pointer; }
+    canvas {
+      width: 100%;
+      height: 100px;
+      background: #04070e;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      display: block;
+      margin-top: 12px;
+    }
+    .entry-card {
+      background: #0b1323;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <strong>FLUID MOTION TV</strong> &middot;
+      <span id="coastalRegion" style="color:var(--muted)">West Coast, New Zealand &middot; Tauranganui</span>
+      <span class="badge" style="margin-left:6px">fluidmotiontv.site &harr; .tech &harr; dragon9.online</span>
+    </div>
+    <div class="nav-row">
+      <a class="nav-link" href="index.html" id="navHome">Aetheria.aeth &amp; Storefront</a>
+      <a class="nav-link gold" href="christmas_remix.html" id="navXmas">Christmas Giveaway &amp; Remix Mixer</a>
+      <a class="nav-link" href="erbin_radio_369.html">Erbin Radio 369 &middot; Synchronise Time</a>
+      <a class="nav-link" href="#meshSection" id="navMesh">Sovereign ISP Mesh</a>
+      <a class="nav-link" href="#ridersSection" id="navRiders">Board Riders Club</a>
+      <div>
+        <button class="lang-btn active" id="btn-en" onclick="setCoastalLang('en')">EN</button>
+        <button class="lang-btn" id="btn-jp" onclick="setCoastalLang('jp')">日本語 (青井・東京)</button>
+      </div>
+    </div>
+      <nav style="margin-top:8px"><a class="nav-link" href="bodyboard_room.html">Bodyboard Room</a></nav>
+  </header>
+
+  <div class="wrap">
+    <div class="hero">
+      <span class="badge badge-emerald">NZ SUMMER BEACH &middot; SOVEREIGN ISP MESH &middot; BOARD RIDERS CLUB</span>
+      <h1 id="coastalH1" style="margin:10px 0 6px">Tauranganui Summer Coast &amp; Community Mesh Hub</h1>
+      <p style="color:var(--muted);margin:0">
+        <span id="coastalSub">Sun-warmed West Coast summer soundtracks, community-run Sovereign ISP mesh nodes, and the Board Riders Club session &amp; rider-fit log—built to keep the crew connected and riding.</span>
+      </p>
+    </div>
+
+    <!-- 1. NEW ZEALAND SUMMER BEACH AUDIO -->
+    <section class="panel" style="margin-top:0;border-color:#0284c7">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+        <span class="badge">NZ SUMMER BEACH AUDIO</span>
+        <span style="font-size:12px;color:var(--muted)">Local Repo Audio Only (No Spotify / No Synthetic Drones)</span>
+      </div>
+      <h2 id="beachH2" style="margin:10px 0 4px">Summer Beach Session Deck</h2>
+      <p style="color:var(--muted);margin:0">
+        Load local MP3s from <code>~/studio_project/public/audio/</code> (<code>summer-beach.mp3</code>, <code>raw-power.mp3</code>, <code>dawn1music.mp3</code>) or pick a track straight from your device.
+      </p>
+
+      <div class="box" style="margin-top:14px">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+          <button class="btn btn-emerald" onclick="playBeach('audio/summer-beach.mp3')">Play summer-beach.mp3</button>
+          <button class="btn" onclick="playBeach('audio/raw-power.mp3')">Play raw-power.mp3</button>
+          <button class="btn" onclick="playBeach('audio/dawn1music.mp3')">Play dawn1music.mp3</button>
+          <button class="btn btn-ghost" onclick="pauseBeach()">Pause</button>
+        </div>
+
+        <label style="font-size:12px;color:var(--muted);display:block;margin-top:12px">
+          Or pick a local beach MP3 from your device:
+          <input type="file" accept="audio/*" id="beachFileInput" style="font-size:12px;padding:6px" />
+        </label>
+
+        <label class="slider-label"><span>Volume</span><span id="beachVolVal">80%</span></label>
+        <input type="range" min="0" max="1" step="0.01" value="0.80" id="beachVol" />
+
+        <label class="slider-label"><span>Playback Rate</span><span id="beachRateVal">1.00x</span></label>
+        <input type="range" min="0.80" max="1.20" step="0.01" value="1.00" id="beachRate" />
+
+        <p id="beachStatus" style="font-size:13px;color:var(--accent);margin-top:10px">
+          Ready. Add MP3 files to ~/studio_project/public/audio/ or choose a local file above.
+        </p>
+        <canvas id="beachViz" width="900" height="100"></canvas>
+      </div>
+    </section>
+
+    <!-- 2. SOVEREIGN ISP COMMUNITY MESH NODES -->
+    <section class="panel" id="meshSection" style="border-color:#10b981">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+        <span class="badge badge-emerald">SOVEREIGN ISP &middot; COMMUNITY MESH NODES</span>
+        <span style="font-size:12px;color:var(--muted)">Community-Owned Local Relay &amp; Content Hubs</span>
+      </div>
+      <h2 id="meshH2" style="margin:10px 0 4px">Community Internet Service Mesh Nodes</h2>
+      <p style="color:var(--muted);margin:0">
+        Connect local neighborhood and coastal mesh nodes so beach audio, <code>Aetheria.aeth</code> packs, and crew tools stay reachable across community links.
+      </p>
+
+      <div class="grid-2" id="meshNodesGrid"></div>
+
+      <div class="box" style="margin-top:16px">
+        <h3 style="margin-top:0">Register or Update a Community Mesh Node</h3>
+        <input id="nodeName" placeholder="Node Name (e.g., Tauranganui South Ridge Relay)" />
+        <input id="nodeRole" placeholder="Link / Relay Role (e.g., Beach Hub, Local Cache, Co-Author Relay)" />
+        <button class="btn btn-emerald" onclick="addMeshNode()">Add Node to Mesh Board</button>
+        <span id="meshMsg" style="margin-left:10px;color:var(--emerald);font-size:13px"></span>
+      </div>
+    </section>
+
+    <!-- 3. BOARD RIDERS CLUB -->
+    <section class="panel" id="ridersSection" style="border-color:#f59e0b">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+        <span class="badge badge-gold">BOARD RIDERS CLUB</span>
+        <span style="font-size:12px;color:var(--muted)">Session Logs &amp; Rider Biometric Fit Notes</span>
+      </div>
+      <h2 id="ridersH2" style="margin:10px 0 4px">Board Riders Club — Lineup Log &amp; Rider Fit</h2>
+      <p style="color:var(--muted);margin:0">
+        Log coastal sessions and match rider biometrics (height, weight, skill level) to board/craft setups for the crew.
+      </p>
+
+      <div class="grid-2">
+        <div class="box">
+          <h3 style="margin-top:0">Log a Session / Rider Fit</h3>
+          <input id="riderName" placeholder="Rider Name or Handle" />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <input id="riderHeight" placeholder="Height (e.g., 178 cm / 5'10\")" />
+            <input id="riderWeight" placeholder="Weight (e.g., 78 kg)" />
+          </div>
+          <select id="riderSkill">
+            <option value="Cruising / Beginner">Cruising / Beginner</option>
+            <option value="Intermediate All-Round" selected>Intermediate All-Round</option>
+            <option value="Charged / Experienced">Charged / Experienced</option>
+          </select>
+          <input id="riderBoard" placeholder="Board / Craft Setup (e.g., 41.5\" kinetic bodyboard or coastal twin)" />
+          <textarea id="riderNotes" rows="2" placeholder="Swell, wind, tide, or fit notes..."></textarea>
+          <button class="btn btn-gold" onclick="saveRiderLog()">Save Rider Log</button>
+          <p id="riderStatus" style="color:var(--gold);font-size:13px"></p>
+        </div>
+
+        <div class="box">
+          <h3 style="margin-top:0">Recent Crew Logs</h3>
+          <div id="riderLogsList"></div>
+        </div>
+      </div>
+    </section>
+    <!-- HOLOGRAPHIC DRAGON CROSS-ROOM PING -->
+    <section class="panel" id="coastalDragonPing" style="border-color:#a78bfa">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+        <span class="badge" style="background:rgba(167,139,250,0.16);color:#c4b5fd">HOLOGRAPHIC DRAGON &middot; COASTAL MESH PING</span>
+        <span style="font-size:12px;color:var(--muted)">fluidmotiontv.site &harr; fluidmotiontv.tech &harr; dragon9.online</span>
+      </div>
+      <h3 style="margin:10px 0 6px">Ping Holographic Dragon Across Open Rooms</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px">
+        <input id="coastalDragonInput" type="text" value="Tauranganui surf &amp; Sovereign ISP mesh update — ping routed via Dragon 9."
+          style="flex:1;min-width:240px;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#080e1b;color:var(--text);font-size:13px" />
+        <button class="btn btn-gold" id="btnCoastalDragonPing" type="button" onclick="sendCoastalDragonPing()">Ping Holographic Dragon</button>
+      </div>
+      <div id="coastalDragonStatus" style="font-size:12px;color:var(--emerald);margin-top:8px">Ready to broadcast via FMTVBridge.pingDragon().</div>
+    </section>
+
+  </div>
+
+  <script>
+    /* ---------------- BEACH AUDIO ---------------- */
+    const beachAudio = new Audio();
+    beachAudio.loop = true;
+    beachAudio.volume = 0.80;
+    beachAudio.crossOrigin = 'anonymous';
+    let bCtx = null, bAnalyser = null, bSource = null, bVizStarted = false;
+
+    function setupBeachViz() {
+      if (!bCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        bCtx = new AC();
+        bAnalyser = bCtx.createAnalyser();
+        bAnalyser.fftSize = 128;
+        bSource = bCtx.createMediaElementSource(beachAudio);
+        bSource.connect(bAnalyser);
+        bAnalyser.connect(bCtx.destination);
+      }
+      if (bCtx.state === 'suspended') bCtx.resume();
+      if (!bVizStarted) {
+        bVizStarted = true;
+        drawBeachViz();
+      }
+    }
+
+    function playBeach(src) {
+      beachAudio.src = src;
+      setupBeachViz();
+      beachAudio.play().then(() => {
+        document.getElementById('beachStatus').textContent = 'Playing beach loop: ' + src;
+      }).catch(() => {
+        document.getElementById('beachStatus').textContent = 'Could not load ' + src + ' yet — place MP3 in public/audio/ or select a file above.';
+      });
+    }
+
+    function pauseBeach() {
+      beachAudio.pause();
+      document.getElementById('beachStatus').textContent = 'Beach audio paused.';
+    }
+
+    document.getElementById('beachFileInput').onchange = (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (f) {
+        beachAudio.src = URL.createObjectURL(f);
+        setupBeachViz();
+        beachAudio.play().catch(() => {});
+        document.getElementById('beachStatus').textContent = 'Playing local file: ' + f.name;
+      }
+    };
+
+    document.getElementById('beachVol').oninput = (e) => {
+      const v = Number(e.target.value);
+      beachAudio.volume = v;
+      document.getElementById('beachVolVal').textContent = Math.round(v * 100) + '%';
+    };
+
+    document.getElementById('beachRate').oninput = (e) => {
+      const r = Number(e.target.value);
+      beachAudio.playbackRate = r;
+      document.getElementById('beachRateVal').textContent = r.toFixed(2) + 'x';
+    };
+
+    function drawBeachViz() {
+      const canvas = document.getElementById('beachViz');
+      const ctx = canvas.getContext('2d');
+      const bins = new Uint8Array(bAnalyser.frequencyBinCount);
+      function frame() {
+        requestAnimationFrame(frame);
+        bAnalyser.getByteFrequencyData(bins);
+        ctx.fillStyle = '#04070e';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        const w = canvas.width / bins.length;
+        for (let i = 0; i < bins.length; i++) {
+          const h = (bins[i] / 255) * (canvas.height - 10);
+          ctx.fillStyle = i % 2 === 0 ? '#34d399' : '#38bdf8';
+          ctx.fillRect(i * w, canvas.height - h, Math.max(2, w - 2), h);
+        }
+      }
+      frame();
+    }
+
+    /* ---------------- SOVEREIGN ISP MESH NODES ---------------- */
+    const DEFAULT_NODES = [
+      { name: 'Tauranganui Coastline Relay', role: 'Beachfront Mesh & Local Audio Cache', status: 'ACTIVE NODE' },
+      { name: 'Sovereign Community Backbone', role: 'Peer-to-Peer Crew & Co-Author Relay', status: 'MESH READY' }
+    ];
+
+    function getNodes() {
+      const saved = JSON.parse(localStorage.getItem('sovereign_mesh_nodes') || 'null');
+      return Array.isArray(saved) && saved.length ? saved : DEFAULT_NODES;
+    }
+
+    function renderNodes() {
+      const grid = document.getElementById('meshNodesGrid');
+      const nodes = getNodes();
+      grid.innerHTML = nodes.map(n => `
+        <div class="box">
+          <span class="badge badge-emerald">${n.status || 'MESH NODE'}</span>
+          <h3 style="margin:8px 0 4px">${n.name}</h3>
+          <p style="color:var(--muted);margin:0">${n.role}</p>
+        </div>
+      `).join('');
+    }
+
+    function addMeshNode() {
+      const name = document.getElementById('nodeName').value.trim();
+      const role = document.getElementById('nodeRole').value.trim() || 'Community Mesh Relay';
+      if (!name) {
+        document.getElementById('meshMsg').textContent = 'Enter a node name first.';
+        return;
+      }
+      const nodes = getNodes();
+      nodes.push({ name, role, status: 'CREW NODE' });
+      localStorage.setItem('sovereign_mesh_nodes', JSON.stringify(nodes));
+      document.getElementById('nodeName').value = '';
+      document.getElementById('nodeRole').value = '';
+      document.getElementById('meshMsg').textContent = 'Added mesh node locally!';
+      renderNodes();
+    }
+
+    /* ---------------- BOARD RIDERS CLUB ---------------- */
+    function renderRiderLogs() {
+      const logs = JSON.parse(localStorage.getItem('board_riders_logs') || '[]');
+      const wrap = document.getElementById('riderLogsList');
+      if (!logs.length) {
+        wrap.innerHTML = '<p style="color:var(--muted)">No rider logs saved yet. Add your first session or biometric board note on the left.</p>';
+        return;
+      }
+      wrap.innerHTML = logs.slice(-6).reverse().map(l => `
+        <div class="entry-card">
+          <strong>${l.rider || 'Crew Rider'}</strong> &middot; <span class="badge badge-gold">${l.skill}</span>
+          <div style="color:var(--muted);font-size:12px;margin-top:4px">
+            ${l.height || '—'} / ${l.weight || '—'} &middot; Setup: <strong>${l.board || 'Custom'}</strong>
+          </div>
+          ${l.notes ? `<div style="margin-top:6px">${l.notes}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function saveRiderLog() {
+      const entry = {
+        rider: document.getElementById('riderName').value.trim(),
+        height: document.getElementById('riderHeight').value.trim(),
+        weight: document.getElementById('riderWeight').value.trim(),
+        skill: document.getElementById('riderSkill').value,
+        board: document.getElementById('riderBoard').value.trim(),
+        notes: document.getElementById('riderNotes').value.trim(),
+        ts: new Date().toISOString()
+      };
+      const logs = JSON.parse(localStorage.getItem('board_riders_logs') || '[]');
+      logs.push(entry);
+      localStorage.setItem('board_riders_logs', JSON.stringify(logs));
+      document.getElementById('riderStatus').textContent = 'Saved to Board Riders Club log!';
+      renderRiderLogs();
+    }
+
+
+    function sendCoastalDragonPing() {
+      const inp = document.getElementById("coastalDragonInput");
+      const status = document.getElementById("coastalDragonStatus");
+      const msg = (inp && inp.value.trim()) || "Tauranganui coastal mesh ping from fluidmotiontv.site.";
+      if (window.FMTVBridge && typeof window.FMTVBridge.pingDragon === "function") {
+        window.FMTVBridge.pingDragon(msg, "fluidmotiontv.site");
+      } else if (typeof showHolographicDragon === "function") {
+        showHolographicDragon(msg, "fluidmotiontv.site");
+      }
+      if (status) {
+        status.textContent = "Sent Dragon 9 ping at " + new Date().toLocaleTimeString();
+      }
+    }
+
+    renderNodes();
+    renderRiderLogs();
+  </script>
+<script src="ecosystem_bridge.js"></script>
+<script>
+  if (window.FMTVBridge && typeof window.FMTVBridge.announceRoom === "function") {
+    window.FMTVBridge.announceRoom("coastal_mesh", { page: "coastal_mesh.html" });
+  }
+</script>
+</body>
+</html>
