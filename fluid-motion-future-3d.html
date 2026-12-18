@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>The Fluid Motion of the Future · 3D Immersive Book · Fluid Motion TV</title>
+  <meta name="description" content="Step inside The Fluid Motion of the Future by Dr. Agonine & Fluid Motion TV — an interactive 6-chapter 3D educational book world on the 54-minute Dragon 9 hour, 432Hz/528Hz resonance, and sovereign creation." />
+  <style>
+    :root {
+      --bg: #020612;
+      --glass: rgba(5, 13, 30, 0.84);
+      --border: rgba(0, 240, 255, 0.38);
+      --cyan: #00f0ff;
+      --gold: #fbbf24;
+      --emerald: #34d399;
+      --rose: #f472b6;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Georgia, serif;
+    }
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+    .topbar {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      left: 10px;
+      right: 10px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .topbar > * { pointer-events: auto; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .pill:hover, .pill.active { border-color: var(--cyan); color: var(--cyan); }
+    .pill.gold {
+      background: linear-gradient(135deg, #d97706, #fbbf24);
+      color: #070d19;
+      border-color: #fbbf24;
+    }
+    .show-xs { display: none; }
+    @media (max-width: 520px) {
+      .topbar { left: 8px; right: 8px; gap: 5px; }
+      .pill { padding: 6px 9px; font-size: 11px; }
+      .hide-xs { display: none; }
+      .show-xs { display: inline; }
+    }
+    .dock {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .chapter-card {
+      pointer-events: auto;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      width: min(620px, 100%);
+      max-height: min(62vh, 460px);
+      overflow-y: auto;
+      padding: 15px 16px;
+      border-radius: 18px;
+      background: rgba(4, 11, 26, 0.92);
+      border: 1px solid rgba(0, 240, 255, 0.48);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.68);
+    }
+    .chapter-card.show { display: flex; }
+    .ch-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .ch-num { font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-weight: 800; }
+    .ch-title { font-size: 16.5px; font-weight: 900; color: #fff; margin-top: 2px; }
+    .ch-verse {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 13px;
+      line-height: 1.62;
+      color: #e0f2fe;
+      padding: 9px 12px;
+      border-left: 3px solid var(--cyan);
+      background: rgba(0, 240, 255, 0.08);
+      border-radius: 0 10px 10px 0;
+    }
+    .ch-body { font-size: 12.6px; line-height: 1.62; color: #e2e8f0; white-space: pre-line; }
+    .ch-check {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      font-size: 12px;
+    }
+    .q-opts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .q-btn {
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.75);
+      color: #e2e8f0;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .q-btn.ok { border-color: #34d399; background: rgba(52, 211, 153, 0.22); color: #a7f3d0; }
+    .q-btn.no { border-color: #f43f5e; background: rgba(244, 63, 94, 0.16); color: #fecdd3; }
+    .q-fb { margin-top: 6px; font-size: 11.5px; font-weight: 700; }
+    .ch-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill-row {
+      pointer-events: auto;
+      display: flex;
+      gap: 7px;
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 2px 4px;
+      scrollbar-width: none;
+    }
+    .pill-row::-webkit-scrollbar { display: none; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(390px, 94vw);
+      z-index: 45;
+      background: rgba(4, 9, 24, 0.96);
+      border-left: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      padding: 18px 16px 26px;
+      overflow-y: auto;
+      transform: translateX(105%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer h3 {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin: 16px 0 8px;
+    }
+    .box {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.76);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      font-size: 12px;
+      line-height: 1.55;
+      color: #dbeafe;
+      margin-bottom: 9px;
+    }
+    .buy-btn {
+      display: block;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #d97706, #fbbf24);
+      color: #070d19;
+      font-size: 12.5px;
+      font-weight: 900;
+      text-decoration: none;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage" aria-label="The Fluid Motion of the Future 3D Immersive Book"></canvas>
+
+  <header class="topbar">
+    <a class="pill" href="./index.html">← <span class="hide-xs">Fluid Motion TV</span><span class="show-xs">Home</span></a>
+    <div style="display:flex;gap:5px;align-items:center;">
+      <span class="pill" id="progPill" style="border-color:rgba(52,211,153,0.65);color:#34d399;">📖 0/6 Chapters</span>
+      <button type="button" class="pill gold" id="menuBtn">📚 <span class="hide-xs">Own Edition ($9+)</span><span class="show-xs">Own $9+</span></button>
+    </div>
+  </header>
+
+  <div class="dock">
+    <section class="chapter-card" id="chapterCard" aria-label="Interactive Chapter Reader">
+      <div class="ch-head">
+        <div>
+          <div class="ch-num" id="chNum">CHAPTER I · THE FLUID MOTION OF THE FUTURE</div>
+          <div class="ch-title" id="chTitle">The Vision &amp; Resonance Chamber</div>
+        </div>
+        <button type="button" class="pill" id="chCloseBtn" aria-label="Close">✕</button>
+      </div>
+      <blockquote class="ch-verse" id="chVerse"></blockquote>
+      <div class="ch-body" id="chBody"></div>
+      <div class="ch-check">
+        <strong id="qPrompt">Reflection:</strong>
+        <div class="q-opts" id="qOpts"></div>
+        <div class="q-fb" id="qFb"></div>
+      </div>
+      <div class="ch-actions">
+        <button type="button" class="pill gold" id="speakBtn">🔊 Read Chapter Aloud</button>
+        <button type="button" class="pill" id="chordBtn">🎵 432/528 Hz Tone</button>
+        <button type="button" class="pill" id="nextChBtn">Next Chapter →</button>
+      </div>
+    </section>
+
+    <nav class="pill-row" id="chPills" aria-label="Chapters of The Fluid Motion of the Future">
+      <button type="button" class="pill active" data-id="overview">🌌 Book World</button>
+      <button type="button" class="pill" data-id="vision">🌅 I. The Vision</button>
+      <button type="button" class="pill" data-id="hour54">⏱️ II. 54m Flow</button>
+      <button type="button" class="pill" data-id="apex">⚡ III. 18m Apex</button>
+      <button type="button" class="pill" data-id="coast">🌊 IV. Coast &amp; 432Hz</button>
+      <button type="button" class="pill" data-id="lotus">🌸 V. Lotus Nexus</button>
+      <button type="button" class="pill" data-id="transmission">🔥 VI. Transmission</button>
+    </nav>
+  </div>
+
+  <aside class="drawer" id="drawer" aria-label="Own The Fluid Motion of the Future">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+      <div>
+        <strong style="color:#00f0ff;letter-spacing:0.07em;font-size:14px;">THE FLUID MOTION OF THE FUTURE</strong>
+        <div style="font-size:10.5px;color:#fbbf24;margin-top:3px;">Our Guests Are Our Treasures · Hospitality Paramount</div>
+      </div>
+      <button type="button" class="pill" id="closeDrawerBtn">✕</button>
+    </div>
+
+    <h3>Collect the Official Digital Editions</h3>
+    <div class="box">
+      <strong>The Fluid Motion of the Future (Starter eBook) — $9 USD</strong><br />
+      Official DRM-free PDF &amp; EPUB + 26×54m Dragon 9 Clock Guide + <strong>+81 Deniro 9 (D9)</strong> reward.
+      <a class="buy-btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv%40gmail.com&item_name=The+Fluid+Motion+of+the+Future+%28Official+Digital+eBook+%249+USD%29&amount=9&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=https%3A%2F%2Ffluidmotiontv.site%2Fthank-you.html&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2Ffluid-motion-future-3d.html">
+        💳 Own Digital Edition ($9 USD · PayPal / Card)
+      </a>
+    </div>
+
+    <div class="box" style="border-color:rgba(251,191,36,0.75);">
+      <strong style="color:#fbbf24;">Complete Master Omnibus (5 Books + 13 4K Plates) — $54 USD</strong><br />
+      <em>The Fluid Motion of the Future</em> + <em>Distinguished Thoughts</em> by Dr. Agonine + <em>Angles &amp; Daemons</em> + <em>Dragon 9 Clock Handbook</em> + <em>The Augmentum</em> + <strong>+486 D9</strong>.
+      <a class="buy-btn" target="_blank" rel="noopener" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=fluidmotion.tv%40gmail.com&item_name=The+Fluid+Motion+of+the+Future+%2B+Complete+5-Book+Sovereign+Omnibus+%28%2454+USD%29&amount=54&currency_code=USD&no_shipping=1&notify_url=https%3A%2F%2Fapi.fluidmotiontv.tech%2Fpaypal-ipn&return=https%3A%2F%2Ffluidmotiontv.site%2Fthank-you.html&cancel_return=https%3A%2F%2Ffluidmotiontv.site%2Ffluid-motion-future-3d.html">
+        ★ Collect Complete Omnibus ($54 USD · PayPal / Card)
+      </a>
+    </div>
+
+    <div class="box" style="border-color:rgba(52,211,153,0.36);color:#a7f3d0;">
+      ✓ Accepts PayPal or Guest Visa / Mastercard (no PayPal account needed)<br />
+      ✓ Verified recipient: <strong>fluidmotion.tv@gmail.com</strong> · Zero tracking.
+    </div>
+
+    <h3>Continue Exploring</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+      <a class="pill" href="./living-library-3d.html">🏛️ Classics Academy</a>
+      <a class="pill" href="./aetheria.html">📚 Aetheria Books</a>
+      <a class="pill" href="./ice-plant-aoi.html">🌸 Ice Plant Aoi</a>
+      <a class="pill" href="./sovereign-vault.html">🏦 Swiss Vault</a>
+      <a class="pill" href="./constellation.html">✨ Highway</a>
+    </div>
+  </aside>
+
+  <script type="module">
+    import * as THREE from './js/three.module.js';
+
+    const CHAPTERS = [
+      {
+        id: 'vision',
+        hz: 432,
+        color: '#00f0ff',
+        pos: [0, 2.0, -8.8],
+        num: 'CHAPTER I · THE FLUID MOTION OF THE FUTURE',
+        title: 'The Vision — A Resonance Chamber, Not Just a Clock',
+        verse: '“There is a day longer than the day they gave us. A 26.66-hour cycle where time moves with the body, not against it. This is not a clock. This is a resonance chamber — a way of aligning human rhythm with something older than Greenwich.”',
+        body: 'The Fluid Motion of the Future is not about doing more. It is about doing true — in harmony notes, in sovereign splits, in the space between seconds where creation actually happens.\n\nInstead of forcing human creativity into rigid 60-minute industrial blocks, the Dragon 9 solar day respects real biological rhythm across 1,440 solar minutes.',
+        q: 'What is the core philosophy of The Fluid Motion of the Future?',
+        opts: [
+          { t: 'Doing true — aligning creativity with natural biological & harmonic rhythm', ok: true, fb: 'Exactly! Doing true beats frantic busywork every single time.' },
+          { t: 'Squeezing more corporate meetings into 60-minute quarters', ok: false, fb: 'The opposite — it frees human rhythm from rigid 60-minute urgency!' }
+        ]
+      },
+      {
+        id: 'hour54',
+        hz: 432,
+        color: '#fbbf24',
+        pos: [7.6, 2.2, -4.4],
+        num: 'CHAPTER II · DRAGON 9 CHRONOBIOLOGY',
+        title: 'The 54-Minute Hour & 9×6m Micro-Flow Architecture',
+        verse: '“The number 54 is not an arbitrary aesthetic whim; it is a profound harmonic intersection of human neurobiology and sacred geometry.”',
+        body: 'In biological terms, the human prefrontal cortex sustains peak attentional vigilance for roughly 48 to 54 minutes before fatigue sets in. Each 54-minute Dragon 9 Hour unfolds in four clear waves:\n1. Minute 00–06: Vector Ignition (zero-friction entry)\n2. Minute 06–30: Deep Core Synthesis (uninterrupted creation)\n3. Minute 30–48: Kinetic Expansion (high-velocity iteration)\n4. Minute 48–54: Convergence & Seal (tying loose threads cleanly).',
+        q: 'Why does a Dragon 9 operational hour last 54 minutes instead of 60?',
+        opts: [
+          { t: 'It matches peak prefrontal cortex focus (~48–54 min) before attentional drift', ok: true, fb: 'Spot on! 54 minutes aligns human focus cycles with 26 clean operational hours.' },
+          { t: 'Because a solar day only has 1,000 minutes', ok: false, fb: 'A solar day has 1,440 minutes: (26 × 54) + (2 × 18) = 1,440!' }
+        ]
+      },
+      {
+        id: 'apex',
+        hz: 528,
+        color: '#34d399',
+        pos: [7.6, 2.4, 4.4],
+        num: 'CHAPTER III · TWIN APEX BUFFERS',
+        title: 'The 18-Minute Midday & Midnight Apex Recalibration',
+        verse: '“Where the apex comes twice, and in those eighteen minutes at the peak, the signal is clearest.”',
+        body: 'Thirteen 54-minute morning hours run from 00:09 to 11:51, followed by the 18-minute Midday Apex (11:51–12:09). Thirteen 54-minute afternoon hours run from 12:09 to 23:51, sealed by the 18-minute Midnight Apex (23:51–00:09).\n\nThose two built-in 18-minute Apex windows act as biological recalibration chambers — breathing space to step back, restore clarity, and reset before the next wave.',
+        q: 'When do the two 18-minute 528Hz Apex windows occur each day?',
+        opts: [
+          { t: 'Midday (11:51–12:09) and Midnight (23:51–00:09)', ok: true, fb: 'Exact! Both center cleanly on solar noon and solar midnight.' },
+          { t: 'Every 10 minutes all day long', ok: false, fb: 'They anchor the exact midday (11:51–12:09) and midnight (23:51–00:09) peaks!' }
+        ]
+      },
+      {
+        id: 'coast',
+        hz: 432,
+        color: '#38bdf8',
+        pos: [0, 1.9, 8.8],
+        num: 'CHAPTER IV · DISTINGUISHED THOUGHTS (DR. AGONINE)',
+        title: 'Sovereign Rhythm, Tauranganui & 432 Hz Pythagorean Tuning',
+        verse: '“Stand at Tauranganui before dawn breaks over the Tasman swell and listen closely: the ocean does not measure itself in sixty-minute quarters of corporate urgency. It moves in long-period sets, harmonic troughs, and brief, electric moments of convergence.”',
+        body: 'When sound and geometry share rational Pythagorean proportions — 432 Hz (1:1), 486 Hz (9:8), 576 Hz (4:3), 648 Hz (3:2), 864 Hz (2:1) — friction disappears.\n\nIn the Fluid Motion TV studio on the West Coast of New Zealand, visual oscillations and audio are tuned to calm the nervous system so guests rest inside the frame rather than flee from it.',
+        q: 'In Pythagorean ratios anchored to 432 Hz, what frequency is the pure 3:2 fifth?',
+        opts: [
+          { t: '648 Hz (432 × 3 ÷ 2)', ok: true, fb: 'Pure mathematical harmony! 432 × 1.5 = 648 Hz.' },
+          { t: '500 Hz', ok: false, fb: 'Check the ratio: 432 × (3 / 2) = 648 Hz!' }
+        ]
+      },
+      {
+        id: 'lotus',
+        hz: 528,
+        color: '#f472b6',
+        pos: [-7.6, 2.3, 4.4],
+        num: 'CHAPTER V · THE BUILD & SOVEREIGN TRANSMISSION',
+        title: 'The Lotus Nexus & Owning Your Own Digital Territory',
+        verse: '“A 3D musical lotus where every petal is a note, every spin is a chord, and the harmonic dawn is always one touch away. Each node is a module. Each module is a world.”',
+        body: 'Why rent your audience from platforms that throttle reach on a whim? A sovereign publication needs three enduring primitives:\n1. A zero-tracker, cloud-hosted 3D storefront you own.\n2. DRM-free digital deliverables (books, visual plates, local MP3 audio) that work offline forever.\n3. Direct settlement with transparent SHA-256 provenance.',
+        q: 'What makes a sovereign digital publication resilient even during holidays or platform outages?',
+        opts: [
+          { t: 'Static cloud hosting + offline PWA + DRM-free files + direct PayPal settlement', ok: true, fb: 'Exactly — that is the exact Fluid Motion TV cloud architecture running right now!' },
+          { t: 'Locking everything inside a single proprietary social algorithm', ok: false, fb: 'Owning your static cloud site & DRM-free editions keeps your creative work free forever.' }
+        ]
+      },
+      {
+        id: 'transmission',
+        hz: 528,
+        color: '#a78bfa',
+        pos: [-7.6, 2.2, -4.4],
+        num: 'CHAPTER VI · THE TRANSMISSION',
+        title: 'Creation Over Compliance — A Living Codex',
+        verse: '“The old system asked for compliance. The new system asks for creation. We chose the latter. The letters are not the story. They are the kindling. The story is what grew from the ash.”',
+        body: 'This codex is not finished — it is a living document written in real time, in 54-minute hours, by hands that chose to build instead of beg.\n\nOur Guests Are Our Treasures · Hospitality Paramount. Welcome to the Fluid Motion of the Future.',
+        q: 'How does The Fluid Motion of the Future close its living codex?',
+        opts: [
+          { t: 'Choosing creation, hospitality, and living sovereign builds over passive compliance', ok: true, fb: 'Yes! Creation over compliance — written in real time, every day.' },
+          { t: 'Closing the book forever and never evolving again', ok: false, fb: 'It is a living document — growing with every new build, song, and guest!' }
+        ]
+      }
+    ];
+
+    let activeIdx = -1;
+    const readSet = new Set();
+
+    const drawer = document.getElementById('drawer');
+    document.getElementById('menuBtn').onclick = () => drawer.classList.toggle('open');
+    document.getElementById('closeDrawerBtn').onclick = () => drawer.classList.remove('open');
+
+    function playHarmonic(hz) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AC();
+        const now = ctx.currentTime;
+        const notes = hz === 528 ? [528, 792, 1056] : [432, 648, 864];
+        notes.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + i * 0.08);
+          g.gain.setValueAtTime(0.001, now + i * 0.08);
+          g.gain.exponentialRampToValueAtTime(0.11 / (i + 1), now + i * 0.08 + 0.04);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 1.8);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 1.85);
+        });
+      } catch (_) {}
+    }
+
+    function stopSpeech() {
+      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
+    }
+    document.getElementById('speakBtn').onclick = () => {
+      if (activeIdx < 0) return;
+      const c = CHAPTERS[activeIdx];
+      try {
+        if (!window.speechSynthesis) return;
+        if (window.speechSynthesis.speaking) {
+          stopSpeech();
+          document.getElementById('speakBtn').textContent = '🔊 Read Chapter Aloud';
+          return;
+        }
+        const u = new SpeechSynthesisUtterance(`${c.title}. ${c.verse} ${c.body}`);
+        u.rate = 0.96;
+        u.onend = () => { document.getElementById('speakBtn').textContent = '🔊 Read Chapter Aloud'; };
+        document.getElementById('speakBtn').textContent = '⏹ Stop Audio';
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    };
+    document.getElementById('chordBtn').onclick = () => {
+      const hz = activeIdx >= 0 ? CHAPTERS[activeIdx].hz : 432;
+      playHarmonic(hz);
+    };
+
+    // === 3D BOOK WORLD (Vanilla Three.js) ===
+    const canvas = document.getElementById('stage');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x020612);
+    scene.fog = new THREE.FogExp2(0x020612, 0.02);
+
+    const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.1, 180);
+    camera.position.set(0, 10.6, 21.2);
+
+    scene.add(new THREE.AmbientLight(0xdbeafe, 0.78));
+    const coreLight = new THREE.PointLight(0x00f0ff, 3.2, 55);
+    coreLight.position.set(0, 5, 0);
+    scene.add(coreLight);
+
+    // Living Tasman Harmonic Wave Floor
+    const fGeo = new THREE.PlaneGeometry(54, 54, 48, 48);
+    fGeo.rotateX(-Math.PI / 2);
+    const fPos = fGeo.attributes.position;
+    const fBaseY = new Float32Array(fPos.count);
+    for (let i = 0; i < fPos.count; i++) fBaseY[i] = fPos.getY(i);
+    const floor = new THREE.Mesh(fGeo, new THREE.MeshBasicMaterial({ color: 0x0ea5e9, wireframe: true, transparent: true, opacity: 0.2 }));
+    floor.position.y = -2.2;
+    scene.add(floor);
+
+    // Central 26-Petal Dragon 9 Solar Resonance Chamber Core
+    const sunGroup = new THREE.Group();
+    sunGroup.position.set(0, 2.2, 0);
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.65, metalness: 0.8, roughness: 0.2 });
+    const cyanMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.72 });
+    const sunCore = new THREE.Mesh(new THREE.IcosahedronGeometry(1.05, 1), goldMat);
+    const rA = new THREE.Mesh(new THREE.TorusGeometry(2.2, 0.045, 12, 72), cyanMat);
+    const rB = new THREE.Mesh(new THREE.TorusGeometry(2.8, 0.035, 12, 72), new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.55 }));
+    rB.rotation.x = Math.PI / 2.4;
+    sunGroup.add(sunCore, rA, rB);
+    scene.add(sunGroup);
+
+    // 6 Chapter 3D Sculptures Connected by Luminous Golden Highways
+    const pickables = [];
+    const nodes = [];
+    CHAPTERS.forEach((ch, idx) => {
+      const col = new THREE.Color(ch.color);
+      const grp = new THREE.Group();
+      grp.position.set(ch.pos[0], ch.pos[1], ch.pos[2]);
+
+      let sculpt;
+      if (ch.id === 'vision') {
+        sculpt = new THREE.Mesh(new THREE.TorusKnotGeometry(0.95, 0.2, 96, 14, 2, 3), new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.65 }));
+      } else if (ch.id === 'hour54') {
+        sculpt = new THREE.Group();
+        for (let r = 0; r < 3; r++) {
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(0.65 + r * 0.32, 0.05, 10, 48), new THREE.MeshBasicMaterial({ color: col }));
+          ring.rotation.x = r * 0.7;
+          ring.rotation.y = r * 0.5;
+          sculpt.add(ring);
+        }
+      } else if (ch.id === 'apex') {
+        sculpt = new THREE.Group();
+        const c1 = new THREE.Mesh(new THREE.ConeGeometry(0.7, 1.15, 6), new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.7 }));
+        c1.position.y = 0.6;
+        c1.rotation.x = Math.PI;
+        const c2 = new THREE.Mesh(new THREE.ConeGeometry(0.7, 1.15, 6), new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.7 }));
+        c2.position.y = -0.6;
+        sculpt.add(c1, c2);
+      } else if (ch.id === 'coast') {
+        sculpt = new THREE.Mesh(new THREE.IcosahedronGeometry(1.0, 1), new THREE.MeshBasicMaterial({ color: col, wireframe: true }));
+      } else if (ch.id === 'lotus') {
+        sculpt = new THREE.Group();
+        for (let p = 0; p < 9; p++) {
+          const ang = (p / 9) * Math.PI * 2;
+          const pet = new THREE.Mesh(new THREE.OctahedronGeometry(0.45, 0), new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.7 }));
+          pet.scale.set(0.55, 1.4, 0.25);
+          pet.position.set(Math.cos(ang) * 0.85, 0, Math.sin(ang) * 0.85);
+          pet.rotation.y = -ang;
+          pet.rotation.x = 0.65;
+          sculpt.add(pet);
+        }
+      } else {
+        sculpt = new THREE.Mesh(new THREE.OctahedronGeometry(1.05, 0), new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.8 }));
+      }
+
+      const halo = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.04, 10, 56), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.68 }));
+      halo.rotation.x = Math.PI / 2;
+      halo.position.y = -1.4;
+
+      const hit = new THREE.Mesh(new THREE.SphereGeometry(1.6, 10, 10), new THREE.MeshBasicMaterial({ visible: false }));
+      hit.userData = { idx };
+      pickables.push(hit);
+
+      grp.add(sculpt, halo, hit);
+      scene.add(grp);
+      nodes.push({ ch, grp, sculpt, baseY: ch.pos[1], phase: idx * 1.05 });
+
+      // Light highway line from core to chapter
+      const mid = sunGroup.position.clone().add(grp.position).multiplyScalar(0.5);
+      mid.y += 1.4;
+      const curve = new THREE.CatmullRomCurve3([sunGroup.position.clone(), mid, grp.position.clone()]);
+      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(32)), new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.42 }));
+      scene.add(line);
+    });
+
+    const chapterCard = document.getElementById('chapterCard');
+    let isOverview = true;
+    let camTarget = new THREE.Vector3(0, 2.0, 0);
+    let camGoal = new THREE.Vector3(0, 10.6, 21.2);
+    let yaw = 0, pitch = 0.42, dist = 21.5;
+
+    function selectChapter(idx) {
+      stopSpeech();
+      document.getElementById('speakBtn').textContent = '🔊 Read Chapter Aloud';
+      activeIdx = idx;
+      const id = idx < 0 ? 'overview' : CHAPTERS[idx].id;
+      document.querySelectorAll('#chPills .pill').forEach((p) => p.classList.toggle('active', p.dataset.id === id));
+
+      if (idx < 0 || !nodes[idx]) {
+        isOverview = true;
+        camTarget.set(0, 2.0, 0);
+        chapterCard.classList.remove('show');
+        return;
+      }
+
+      const n = nodes[idx];
+      const c = n.ch;
+      readSet.add(c.id);
+      document.getElementById('progPill').textContent = `📖 ${readSet.size}/${CHAPTERS.length} Chapters`;
+
+      isOverview = false;
+      const pos = n.grp.position.clone();
+      const out = pos.clone().setY(0).normalize();
+      camTarget.copy(pos);
+      camGoal.copy(pos).addScaledVector(out, 6.2).add(new THREE.Vector3(0, 1.3, 0));
+
+      document.getElementById('chNum').textContent = c.num;
+      document.getElementById('chTitle').textContent = c.title;
+      document.getElementById('chVerse').textContent = c.verse;
+      document.getElementById('chBody').textContent = c.body;
+      document.getElementById('qPrompt').textContent = 'Reflection: ' + c.q;
+      const qOpts = document.getElementById('qOpts');
+      const qFb = document.getElementById('qFb');
+      qOpts.innerHTML = '';
+      qFb.textContent = '';
+      c.opts.forEach((o) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'q-btn';
+        b.textContent = o.t;
+        b.onclick = () => {
+          qOpts.querySelectorAll('.q-btn').forEach((x) => x.classList.remove('ok', 'no'));
+          b.classList.add(o.ok ? 'ok' : 'no');
+          qFb.style.color = o.ok ? '#34d399' : '#fbbf24';
+          qFb.textContent = o.fb;
+        };
+        qOpts.appendChild(b);
+      });
+      chapterCard.classList.add('show');
+      playHarmonic(c.hz);
+    }
+
+    document.querySelectorAll('#chPills .pill').forEach((b) => {
+      b.onclick = () => {
+        const id = b.dataset.id;
+        selectChapter(id === 'overview' ? -1 : CHAPTERS.findIndex((x) => x.id === id));
+      };
+    });
+    document.getElementById('chCloseBtn').onclick = () => selectChapter(-1);
+    document.getElementById('nextChBtn').onclick = () => selectChapter((activeIdx + 1) % CHAPTERS.length);
+
+    let dragging = false, lastX = 0, lastY = 0, dragDist = 0;
+    const raycaster = new THREE.Raycaster();
+    const ptr = new THREE.Vector2();
+    canvas.addEventListener('pointerdown', (e) => { dragging = true; dragDist = 0; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      dragDist += Math.hypot(dx, dy);
+      lastX = e.clientX; lastY = e.clientY;
+      if (isOverview) {
+        yaw -= dx * 0.0055;
+        pitch = Math.max(0.1, Math.min(1.12, pitch + dy * 0.004));
+      } else {
+        camGoal.applyAxisAngle(new THREE.Vector3(0, 1, 0), -dx * 0.004);
+      }
+    });
+    window.addEventListener('pointerup', (e) => {
+      if (!dragging) return;
+      dragging = false;
+      if (dragDist < 8) {
+        ptr.x = (e.clientX / window.innerWidth) * 2 - 1;
+        ptr.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        raycaster.setFromCamera(ptr, camera);
+        const hits = raycaster.intersectObjects(pickables, false);
+        if (hits.length) selectChapter(hits[0].object.userData.idx);
+      }
+    });
+    canvas.addEventListener('wheel', (e) => { if (isOverview) dist = Math.max(10, Math.min(34, dist + e.deltaY * 0.015)); }, { passive: true });
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const curLook = new THREE.Vector3(0, 2.0, 0);
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      if (isOverview) {
+        if (!dragging) yaw += 0.0018;
+        camGoal.set(
+          Math.sin(yaw) * Math.cos(pitch) * dist,
+          2.0 + Math.sin(pitch) * dist,
+          Math.cos(yaw) * Math.cos(pitch) * dist
+        );
+      }
+      camera.position.lerp(camGoal, 0.07);
+      curLook.lerp(camTarget, 0.08);
+      camera.lookAt(curLook);
+
+      sunCore.rotation.y = t * 0.5;
+      rA.rotation.z = t * 0.35;
+      rB.rotation.y = -t * 0.3;
+
+      for (let i = 0; i < fPos.count; i++) {
+        const x = fPos.getX(i), z = fPos.getZ(i);
+        fPos.setY(i, fBaseY[i] + Math.sin(x * 0.22 + t * 1.1) * 0.3 + Math.cos(z * 0.22 - t * 0.9) * 0.25);
+      }
+      fPos.needsUpdate = true;
+
+      nodes.forEach((n) => {
+        n.grp.position.y = n.baseY + Math.sin(t * 1.2 + n.phase) * 0.2;
+        n.sculpt.rotation.y = t * 0.6 + n.phase;
+      });
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+  <script type="module" src="./js/super-puff-companion.js"></script>
+</body>
+</html>
