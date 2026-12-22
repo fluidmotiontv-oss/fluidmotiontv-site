@@ -1,0 +1,37 @@
+{
+  "station": "Urban Radio / Erbin 369",
+  "tuning_hz": 432,
+  "tracks": [
+    {
+      "file": "20260724 - Gypsy Children of smoke Vol. 2 (Cypress Hill Inspired) Stoner hip hop mix [bI8T0YQSqgY].mp3",
+      "url": "/audio/20260724 - Gypsy Children of smoke Vol. 2 (Cypress Hill Inspired) Stoner hip hop mix [bI8T0YQSqgY].mp3",
+      "sha256": "a2d515fef0918f5133c2f9f1800607b28bc2fa6bef28022f5c91447a51b336a5",
+      "bytes": 53118669
+    },
+    {
+      "file": "cycle_nine.mp3",
+      "url": "/audio/cycle_nine.mp3",
+      "sha256": "6b85a3c1fc4916e27c3dda35a30eb3f9e7fdfc56f905beaed5da6ced2321b8b7",
+      "bytes": 4055523
+    },
+    {
+      "file": "dawn1music.mp3",
+      "url": "/audio/dawn1music.mp3",
+      "sha256": "bdda98e76399eca192ff5019a14c658e10f314cfbfb7276673a2b611697efad0",
+      "bytes": 21381437
+    },
+    {
+      "file": "raw-power.mp3",
+      "url": "/audio/raw-power.mp3",
+      "sha256": "ea4fa0cc84a3d67becdb57ab7a19252c03706842159971e842262288435312ca",
+      "bytes": 4008937
+    },
+    {
+      "file": "we_own_the_clock.mp3",
+      "url": "/audio/we_own_the_clock.mp3",
+      "sha256": "26c075d51e352bc3374670f24ed3c24307fcaca8fc9ddd3a5c159fc09ccdb734",
+      "bytes": 4364948
+    }
+  ],
+  "standalone": []
+}
