@@ -93,7 +93,7 @@
     <div class="panel" style="border-color:rgba(251,191,36,0.65);background:linear-gradient(135deg,rgba(120,53,15,0.28),rgba(8,47,73,0.45));margin-bottom:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
       <div>
         <div style="font-size:15px;font-weight:900;color:#fbbf24;">🎉 DENIRO 9 (D9) FIRST PUBLIC RELEASE — VIVA LA RESOLUTION!</div>
-        <div style="font-size:12px;color:#e2e8f0;margin-top:3px;">Launching live at Port Waikato Wharf Manu Bomb Day! Best Manu (+486 D9), Best Montage (+486 D9), Best Smile &amp; Aroha (+243 D9), Freestyle &amp; Tamariki Splash — all minted live from the 2,700 D9 Community Rewards Pool.</div>
+        <div style="font-size:12px;color:#e2e8f0;margin-top:3px;">Launching live at Tauranganui Wharf Manu Bomb Day! Best Manu (+486 D9), Best Montage (+486 D9), Best Smile &amp; Aroha (+243 D9), Freestyle &amp; Tamariki Splash — all minted live from the 2,700 D9 Community Rewards Pool.</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a href="./d9-claim.html" style="padding:8px 13px;border-radius:9px;background:rgba(251,191,36,0.3);border:1px solid #fbbf24;color:#fff;font-weight:800;font-size:12px;text-decoration:none;">✍️ Sign 9,054 D9 Covenant</a>
@@ -111,7 +111,7 @@
 
     <div class="grid2">
       <div class="panel">
-        <h2><span>⚡ 11 Harmonic USD Tiers (9× D9 Reward Multiplier)</span><span style="font-size:11px;color:#94a3b8;">Direct PayPal · fluidmotion.tv@gmail.com</span></h2>
+        <h2><span>⚡ 12 Harmonic USD Tiers (9× D9 Reward Multiplier)</span><span style="font-size:11px;color:#94a3b8;">Direct PayPal · fluidmotion.tv@gmail.com</span></h2>
         <div class="tiers" id="tierGrid"></div>
       </div>
 
@@ -139,7 +139,7 @@
   <script>
     const IS_LOCAL = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
     const API_BASE = IS_LOCAL ? '' : 'https://api.fluidmotiontv.tech';
-    const TIERS = [3, 9, 18, 27, 54, 270, 540, 810, 1800, 2700, 5400];
+    const TIERS = [3, 9, 18, 27, 54, 108, 270, 540, 810, 1800, 2700, 5400];
     const PAYPAL = 'fluidmotion.tv@gmail.com';
 
     function esc(s) { const d = document.createElement('div'); d.textContent = String(s ?? ''); return d.innerHTML; }
@@ -203,11 +203,11 @@
         const d = await r.json();
         out.textContent = (d.reply || d.error || 'Standby.') + (d.tokens_per_second ? '\n\n⚡ ' + agent + ' · Dragon 9 Live GPU (' + d.tokens_per_second + ' tok/s)' : '');
       } catch (e) {
-        out.textContent = 'Dragon 9 live GPU node is currently in standby. All 11 USD harmonic PayPal tiers above remain directly active.';
+        out.textContent = 'Dragon 9 live GPU node is currently in standby. All 12 USD harmonic PayPal tiers above remain directly active.';
       }
     }
 
-    document.getElementById('papaAuditBtn').onclick = () => askAgent('Papa', 'Give a crisp public overview of Fluid Motion TV Deniro 9 governance, the 11 USD 3/9 harmonic tiers, and PayPal routing to fluidmotion.tv@gmail.com.');
+    document.getElementById('papaAuditBtn').onclick = () => askAgent('Papa', 'Give a crisp public overview of Fluid Motion TV Deniro 9 governance, the 12 USD 3/9 harmonic tiers, and PayPal routing to fluidmotion.tv@gmail.com.');
     document.getElementById('miloAuditBtn').onclick = () => askAgent('Milo', 'Explain how the Deniro 9 9x reward multiplier and 2,700 D9 Community Rewards pool benefit Fluid Motion TV digital ebook collectors.');
     loadLedger();
   </script>
