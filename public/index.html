@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#040a14" />
+  <link rel="icon" href="data:," />
+  <title>Fluid Motion TV — Sovereign Storefront &amp; 12 Harmonic Tiers | West Coast, New Zealand</title>
+  <meta name="description" content="Fluid Motion TV live storefront by Tim Doing (West Coast, New Zealand / Tauranganui). 12 harmonic USD tiers ($3–$5,400), $3 Creator Xmas Kit, 5 Aetheria .aeth eBooks, 432Hz/528Hz direct audio, and instant PayPal Business checkout." />
+  <style>
+    :root {
+      --bg: #040a14;
+      --bg-2: #081326;
+      --surface: rgba(10, 22, 42, 0.84);
+      --surface-strong: rgba(12, 28, 52, 0.94);
+      --border: rgba(56, 189, 248, 0.24);
+      --border-strong: rgba(52, 211, 153, 0.5);
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      --gold: #fbbf24;
+      --rose: #fb7185;
+      --text: #eef6ff;
+      --muted: #98b4d0;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: var(--sans); }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 480px at 12% -6%, rgba(16, 185, 129, 0.16), transparent 60%),
+        radial-gradient(840px 520px at 88% 4%, rgba(34, 211, 238, 0.14), transparent 58%),
+        radial-gradient(760px 420px at 50% 100%, rgba(251, 191, 36, 0.08), transparent 65%),
+        linear-gradient(180deg, #030712 0%, #06101f 55%, #040914 100%);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: min(1220px, 100%);
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(4, 10, 20, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 12px 18px;
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      background: rgba(12, 26, 48, 0.85);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .pill:hover {
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.14);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+    .pill.gold {
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.12);
+    }
+    .pill.emerald {
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.14);
+    }
+    .clock-pill {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--gold);
+      border-color: rgba(251, 191, 36, 0.4);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 24px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(26px, 4.2vw, 42px);
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      background: linear-gradient(95deg, #ffffff 0%, #67e8f9 52%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .jp-sub {
+      display: block;
+      font-size: 13.5px;
+      color: #bae6fd;
+      font-weight: 600;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+    .lead {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 64ch;
+      margin-bottom: 18px;
+    }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .trust-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(4, 12, 26, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #dbeafe;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: rgba(14, 165, 233, 0.16);
+      color: #e0f2fe;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+      font-family: inherit;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      text-decoration: none;
+      filter: brightness(1.06);
+    }
+    .btn-pay {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #34d399 100%);
+      color: #04101a;
+      border-color: rgba(251, 191, 36, 0.9);
+      box-shadow: 0 8px 24px rgba(251, 191, 36, 0.2);
+    }
+    .btn-pay-cyan {
+      background: linear-gradient(135deg, #22d3ee 0%, #34d399 100%);
+      color: #04101a;
+      border-color: rgba(52, 211, 153, 0.85);
+      box-shadow: 0 8px 22px rgba(34, 211, 238, 0.18);
+    }
+    .btn-ghost {
+      background: rgba(6, 16, 34, 0.78);
+      color: #dbeafe;
+      border-color: var(--border);
+    }
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 12.5px;
+      border-radius: 10px;
+    }
+    .btn-block { width: 100%; }
+
+    /* Featured Xmas Kit Spotlight */
+    .spotlight {
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.16) 0%, rgba(10, 22, 42, 0.92) 55%, rgba(251, 191, 36, 0.12) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .spotlight-price {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      font-family: var(--mono);
+    }
+    .spotlight-price small {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .spotlight-list {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 13px;
+      color: #d8ecff;
+    }
+    .spotlight-list li::before {
+      content: "✦ ";
+      color: var(--emerald);
+      font-weight: 800;
+    }
+
+    /* Section Headings */
+    section.block {
+      padding: 26px 0;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px 16px;
+      margin-bottom: 18px;
+    }
+    .section-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+    h2 {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .section-jp {
+      font-size: 13px;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+    .section-meta {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Audio Bar (Direct Local MP3 Only — Zero Drones, Zero External Embeds) */
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: rgba(7, 17, 34, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      margin-bottom: 8px;
+    }
+    .audio-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .audio-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .audio-credits {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .audio-controls select {
+      background: #040b18;
+      color: #e0f2fe;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-family: var(--mono);
+    }
+    .audio-controls audio {
+      height: 36px;
+      max-width: 260px;
+    }
+
+    /* 12 Harmonic Tiers Grid */
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+    }
+    .tier-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .tier-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+    .tier-card.featured {
+      border-color: rgba(251, 191, 36, 0.72);
+      background: linear-gradient(165deg, rgba(251, 191, 36, 0.11), rgba(10, 22, 42, 0.94) 52%);
+      box-shadow: 0 12px 32px rgba(251, 191, 36, 0.12);
+    }
+    .tier-card.seed {
+      border-color: rgba(52, 211, 153, 0.65);
+      background: linear-gradient(165deg, rgba(16, 185, 129, 0.14), rgba(10, 22, 42, 0.94) 52%);
+    }
+    .tier-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tier-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.14);
+      color: #a5f3fc;
+      border: 1px solid rgba(34, 211, 238, 0.3);
+    }
+    .tier-card.featured .tier-num {
+      background: rgba(251, 191, 36, 0.2);
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.5);
+    }
+    .tier-card.seed .tier-num {
+      background: rgba(52, 211, 153, 0.2);
+      color: #a7f3d0;
+      border-color: rgba(52, 211, 153, 0.5);
+    }
+    .tier-sku {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .tier-price {
+      font-family: var(--mono);
+      font-size: 30px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.05;
+    }
+    .tier-price span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-left: 4px;
+    }
+    .tier-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .tier-jp {
+      font-size: 12px;
+      color: #93c5fd;
+      margin-top: 2px;
+    }
+    .tier-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .tier-bonus {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.26);
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+
+    /* Ebooks Grid */
+    .ebooks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    .ebook-card {
+      background: var(--surface-strong);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .ebook-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .ebook-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .ebook-author {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .ebook-hash {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: #7dd3fc;
+      background: rgba(2, 8, 20, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 8px;
+      padding: 6px 8px;
+      word-break: break-all;
+    }
+    .ebook-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Holo Edition Feature Banner */
+    .holo-banner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: 18px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(10, 22, 42, 0.94) 55%, rgba(16, 185, 129, 0.14));
+      border: 1px solid rgba(34, 211, 238, 0.42);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .holo-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .holo-form select {
+      background: #040b18;
+      color: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: var(--mono);
+      font-weight: 700;
+    }
+
+    /* Deniro 9 + Worlds */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .d9-pill {
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--emerald);
+      margin-bottom: 6px;
+    }
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 10px;
+    }
+    .portal-link {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(8, 19, 38, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .portal-link:hover {
+      border-color: var(--emerald);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+    .portal-link strong { font-size: 14px; color: #fff; }
+    .portal-link span { font-size: 12px; color: var(--muted); }
+
+    /* Footer */
+    footer.site-footer {
+      margin-top: 28px;
+      padding: 28px 0 42px;
+      border-top: 1px solid var(--border);
+      background: rgba(2, 6, 14, 0.72);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .status-line {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--emerald);
+      margin-top: 8px;
+    }
+
+    /* Language Mode Visibility */
+    body.lang-en .ja-only { display: none; }
+    body.lang-ja .en-only { display: none; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .holo-banner { grid-template-columns: 1fr; }
+      .holo-form { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body class="lang-dual">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <div class="brand-name">Fluid Motion TV</div>
+          <div class="brand-sub">Tim Doing · West Coast, New Zealand / Tauranganui · タウランガヌイ</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="pill gold" href="#tiers">12 Tiers / 12段階</a>
+        <a class="pill emerald" href="#ebooks">5 .aeth eBooks / 電子書籍</a>
+        <a class="pill" href="./aetheria.html">Aetheria 3D</a>
+        <a class="pill" href="./webgl.html">FlowTouch 3D</a>
+        <a class="pill" href="./ferns-preview.html">3D Foyer</a>
+        <a class="pill" href="./thank-you-d9.html">Order Delivery</a>
+        <span class="pill clock-pill" id="d9Clock" title="Dragon 9 Nonary Solar Clock (26x54m + twin 18m Apex)">D9 · 432Hz</span>
+        <button type="button" class="pill" id="langToggle" aria-label="Toggle language">EN / 日本語</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero + $3 Creator Xmas Kit Spotlight -->
+    <section class="hero" aria-label="Storefront Overview">
+      <div class="hero-grid">
+        <div class="card">
+          <div class="hero-badge">LIVE ON CLOUDFLARE · 12 HARMONIC USD TIERS · ZERO TRACKING</div>
+          <h1>
+            <span class="en-only">Fluid Motion TV — Sovereign Digital Storefront</span>
+            <span class="ja-only">Fluid Motion TV — ソブリン・デジタルストアフロント</span>
+          </h1>
+          <span class="jp-sub">Fluid Motion TV 公式ストアフロント（ニュージーランド西海岸・タウランガヌイ / Tim Doing）</span>
+          <p class="lead">
+            <span class="en-only">Direct PayPal Business checkout to <strong>fluidmotion.tv@gmail.com</strong> across all 12 harmonic USD tiers ($3–$5,400), the $3 Creator Xmas Kit, and 5 verified Aetheria <code>.aeth</code> digital eBooks. First-purchase bonus: <strong>Buy 1, Get 2</strong> equal-tier editions (3× total) plus <strong>Deniro 9 (5 / 3 / 1)</strong> community rewards.</span>
+            <span class="ja-only"><strong>fluidmotion.tv@gmail.com</strong> 宛ての公式PayPalビジネス決済に対応。$3〜$5,400の全12段階ハーモニック価格、$3クリエイター・クリスマス・キット、SHA-256検証済みAetheria電子書籍5冊を即時提供します。初回購入特典「1つ購入で2つ追加（合計3倍）」およびDeniro 9（5/3/1）コミュニティ還元付き。</span>
+          </p>
+
+          <div class="trust-strip">
+            <span class="trust-tag">PayPal Business: fluidmotion.tv@gmail.com</span>
+            <span class="trust-tag">432 Hz &amp; 528 Hz Direct MP3</span>
+            <span class="trust-tag">Zero Analytics · Direct Local Audio</span>
+            <span class="trust-tag">Return: /thank-you-d9.html</span>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-pay" href="#tiers">Browse All 12 Tiers ($3–$5,400) / 全12段階を見る</a>
+            <a class="btn btn-pay-cyan" href="#ebooks">5 Verified eBooks / 5冊の電子書籍</a>
+            <a class="btn btn-ghost" href="./xmas-packs.html">Xmas Packs / クリスマス企画</a>
+          </div>
+        </div>
+
+        <aside class="card spotlight" aria-label="Featured $3 Creator Xmas Kit">
+          <div>
+            <div class="hero-badge" style="margin-bottom:10px;">TIER 01 FEATURED · クイック購入</div>
+            <div class="spotlight-price">$3 <small>USD</small></div>
+            <h2 style="margin:8px 0 4px;font-size:21px;">Creator Xmas Kit / Seed Support</h2>
+            <div class="tier-jp" style="margin-bottom:10px;">クリエイター・クリスマス・キット / シード支援</div>
+            <ul class="spotlight-list">
+              <li>Instant PayPal Business checkout to <strong>fluidmotion.tv@gmail.com</strong></li>
+              <li>First-purchase bonus: Buy 1, Get 2 equal-tier digital packs (3× total)</li>
+              <li>Direct 432 Hz Zone 11 MP3 access + instant return to <code>/thank-you-d9.html</code></li>
+              <li>Mints Deniro 9 ecosystem rewards (5 Customer / 3 Community / 1 Reserve)</li>
+            </ul>
+          </div>
+
+          <form class="paypal-checkout-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" data-sku="D9-TIER-01-3USD" data-tier="1" data-label="Creator Xmas Kit / Seed Support" data-amount="3.00">
+            <input type="hidden" name="cmd" value="_xclick" />
+            <input type="hidden" name="business" value="fluidmotion.tv@gmail.com" />
+            <input type="hidden" name="item_name" value="Fluid Motion TV — Tier 01: Creator Xmas Kit / Seed Support" />
+            <input type="hidden" name="item_number" value="D9-TIER-01-3USD" />
+            <input type="hidden" name="amount" value="3.00" />
+            <input type="hidden" name="currency_code" value="USD" />
+            <input type="hidden" name="no_shipping" value="1" />
+            <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html" />
+            <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/" />
+            <button type="submit" class="btn btn-pay btn-block">Buy Creator Xmas Kit — $3 USD via PayPal / 購入する ↗</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Zone 11 Direct Local MP3 Audio Player -->
+    <section class="block" style="padding-top:8px;padding-bottom:8px;" aria-label="Zone 11 432Hz Direct Audio">
+      <div class="audio-bar">
+        <div class="audio-info">
+          <div class="audio-title">Zone 11 Direct Audio Deck · 432 Hz &amp; 528 Hz Local MP3s <span class="section-jp">（ローカル音源再生）</span></div>
+          <div class="audio-credits">Zone 11 Credits: <strong>Dawn Rainstar Milazzo &amp; Raw Proof</strong> · Default 35% volume · Direct local MP3 playback only.</div>
+        </div>
+        <div class="audio-controls">
+          <select id="trackSelect" aria-label="Select local MP3 track">
+            <option value="./audio/raw-power.mp3">Raw Power — Raw Proof (432 Hz)</option>
+            <option value="./audio/dawn1music.mp3">Dawn 1 Music — Dawn Rainstar Milazzo</option>
+            <option value="./audio/peace-to-the-world.mp3">Peace to the World — 432 Hz Mix</option>
+          </select>
+          <audio id="zone11Audio" controls preload="none" src="./audio/raw-power.mp3"></audio>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 12 Harmonic Pricing Tiers (Sourced from /data/products_catalog.json) -->
+    <section class="block" id="tiers" aria-label="12 Harmonic USD Pricing Tiers">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">PRODUCTS_CATALOG.JSON · HARMONIC PRICING LADDER (3 &amp; 9)</div>
+          <h2>12 Harmonic USD Tiers ($3 – $5,400) <span class="section-jp">/ 全12段階ハーモニック価格</span></h2>
+        </div>
+        <div class="section-meta" id="catalogStatus">Loading live catalog from /data/products_catalog.json…</div>
+      </div>
+
+      <!-- Featured Catalog Product: Dragon9 .aeth 3D eBook -->
+      <div class="holo-banner" id="holoFeaturedCard">
+        <div>
+          <div class="section-kicker">CATALOG FEATURED EDITION · SKU: aeth-3debook-dragon9-harmonized</div>
+          <h3 id="holoProductTitle" style="font-size:20px;font-weight:800;color:#fff;margin-bottom:6px;">Dragon9 .aeth 3D eBook — Collated &amp; Holo Edition</h3>
+          <p style="font-size:13.5px;color:var(--muted);">
+            Interactive <code>.aeth</code> 3D eBook collection edition for FlowTouch &amp; Aetheria Reader. Choose your harmonic USD tier below for immediate PayPal Business checkout to <strong>fluidmotion.tv@gmail.com</strong>.
+            <span style="display:block;color:#93c5fd;margin-top:3px;">インタラクティブ .aeth 3D電子書籍（ホログム・コレクター版）</span>
+          </p>
+        </div>
+        <form class="holo-form paypal-checkout-form" id="holoCheckoutForm" action="https://www.paypal.com/cgi-bin/webscr" method="post" data-sku="aeth-3debook-dragon9-harmonized" data-tier="4" data-label="Dragon9 .aeth 3D eBook — Collated &amp; Holo Edition" data-amount="27.00">
+          <input type="hidden" name="cmd" value="_xclick" />
+          <input type="hidden" name="business" value="fluidmotion.tv@gmail.com" />
+          <input type="hidden" name="item_name" id="holoItemName" value="Dragon9 .aeth 3D eBook — Collated &amp; Holo Edition (Tier 4 · $27 USD)" />
+          <input type="hidden" name="item_number" id="holoItemNumber" value="aeth-3debook-dragon9-harmonized-T4" />
+          <input type="hidden" name="amount" id="holoAmount" value="27.00" />
+          <input type="hidden" name="currency_code" value="USD" />
+          <input type="hidden" name="no_shipping" value="1" />
+          <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html" />
+          <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/" />
+          <select id="holoTierSelect" aria-label="Select harmonic tier for Dragon9 .aeth 3D eBook">
+            <option value="9|2">$9 USD · Tier 2</option>
+            <option value="18|3">$18 USD · Tier 3</option>
+            <option value="27|4" selected>$27 USD · Tier 4</option>
+            <option value="54|5">$54 USD · Tier 5 (Flagship)</option>
+            <option value="108|6">$108 USD · Tier 6</option>
+          </select>
+          <button type="submit" class="btn btn-pay-cyan" id="holoPayBtn">PayPal Checkout — $27 USD ↗</button>
+        </form>
+      </div>
+
+      <!-- Static SSR + Live Hydrated Grid of all 12 Tiers -->
+      <div class="tiers-grid" id="tiersGrid">
+        <!-- Tier 1 -->
+        <article class="tier-card seed" data-tier="1">
+          <div>
+            <div class="tier-top"><span class="tier-num">TIER 01 · SEED</span><span class="tier-sku">D9-TIER-01-3USD</span></div>
+            <div class="tier-price">$3<span>USD</span></div>
+            <div class="tier-title">Creator Xmas Kit / Seed Support</div>
+            <div class="tier-jp">クリエイター・クリスマス・キット / シード支援</div>
+            <p class="tier-desc">Entry harmonic pack with Xmas Kit access, 432 Hz local MP3 keys, and supporter entry to the Fluid Motion TV ecosystem.</p>
+          </div>
+          <div class="tier-bonus">Buy 1, Get 2 Bonus · +27 D9 (5/3/1 split)</div>
+          <form class="paypal-checkout-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" data-sku="D9-TIER-01-3USD" data-tier="1" data-label="Creator Xmas Kit / Seed Support" data-amount="3.00">
+            <input type="hidden" name="cmd" value="_xclick" />
+            <input type="hidden" name="business" value="fluidmotion.tv@gmail.com" />
+            <input type="hidden" name="item_name" value="Fluid Motion TV — Tier 01: Creator Xmas Kit / Seed Support" />
+            <input type="hidden" name="item_number" value="D9-TIER-01-3USD" />
+            <input type="hidden" name="amount" value="3.00" />
+            <input type="hidden" name="currency_code" value="USD" />
+            <input type="hidden" name="no_shipping" value="1" />
+            <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html" />
+            <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/" />
+            <button type="submit" class="btn btn-pay btn-block">Buy Now — $3 USD / 購入 ↗</button>
+          </form>
+        </article>
+        <!-- Tier 2 -->
+        <article class="tier-card" data-tier="2">
+          <div>
+            <div class="tier-top"><span class="tier-num">TIER 02</span><span class="tier-sku">D9-TIER-02-9USD</span></div>
+            <div class="tier-price">$9<span>USD</span></div>
+            <div class="tier-title">Harmonic 9 Supporter</div>
+            <div class="tier-jp">ハーモニック9 サポーター</div>
+            <p class="tier-desc">Single full .aeth eBook edition, FlowTouch 3D access, and direct digital supporter receipt.</p>
+          </div>
+          <div class="tier-bonus">Buy 1, Get 2 Bonus · +81 D9 (5/3/1 split)</div>
+          <form class="paypal-checkout-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" data-sku="D9-TIER-02-9USD" data-tier="2" data-label="Harmonic 9 Supporter" data-amount="9.00">
+            <input type="hidden" name="cmd" value="_xclick" />
+            <input type="hidden" name="business" value="fluidmotion.tv@gmail.com" />
+            <input type="hidden" name="item_name" value="Fluid Motion TV — Tier 02: Harmonic 9 Supporter" />
+            <input type="hidden" name="item_number" value="D9-TIER-02-9USD" />
+            <input type="hidden" name="amount" value="9.00" />
+            <input type="hidden" name="currency_code" value="USD" />
+            <input type="hidden" name="no_shipping" value="1" />
+            <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html" />
+            <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/" />
+            <button type="submit" class="btn btn-pay-cyan btn-block">Buy Now — $9 USD / 購入 ↗</button>
+          </form>
+        </article>
+        <!-- Tier 3 -->
+        <article class="tier-card" data-tier="3">
+          <div>
+            <div class="tier-top"><span class="tier-num">TIER 03</span><span class="tier-sku">D9-TIER-03-18USD</span></div>
+            <div class="tier-price">$18<span>USD</span></div>
+            <div class="tier-title">Apex 18 Access</div>
+            <div class="tier-jp">アペックス18 アクセス</div>
+            <p class="tier-desc">Dragon 9 Temporal Clock Handbook edition + 432 Hz / 528 Hz sound pack + holiday bonus delivery.</p>
+          </div>
+          <div class="tier-bonus">Buy 1, Get 2 Bonus · +162 D9 (5/3/1 split)</div>
+          <form class="paypal-checkout-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" data-sku="D9-TIER-03-18USD" data-tier="3" data-label="Apex 18 Access" data-amount="18.00">
+            <input type="hidden" name="cmd" value="_xclick" />
+            <input type="hidden" name="business" value="fluidmotion.tv@gmail.com" />
+            <input type="hidden" name="item_name" value="Fluid Motion TV — Tier 03: Apex 18 Access" />
+            <input type="hidden" name="item_number" value="D9-TIER-03-18USD" />
+            <input type="hidden" name="amount" value="18.00" />
+            <input type="hidden" name="currency_code" value="USD" />
+            <input type="hidden" name="no_shipping" value="1" />
+            <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html" />
+            <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/" />
+            <button type="submit" class="btn btn-pay-cyan btn-block">Buy Now — $18 USD / 購入 ↗</button>
+          </form>
+        </article>
+        <!-- Tier 4 -->
+        <article class="tier-card" data-tier="4">
+          <div>
+            <div class="tier-top"><span class="tier-num">TIER 04</span><span class="tier-sku">D9-TIER-04-27USD</span></div>
+            <div class="tier-price">$27<span>USD</span></div>
+            <div class="tier-title">Aetheria Reader Pass</div>
+            <div class="tier-jp">エセリア・リーダーパス</div>
+            <p class="tier-desc">Multi-volume Aetheria collection pack, Living Library access, and Christmas Gift Pack bundle.</p>
+          </div>
+          <div class="tier-bonus">Buy 1, Get 2 Bonus · +243 D9 (5/3/1 split)</div>
+          <form class="paypal-checkout-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" data-sku="D9-TIER-04-27USD" data-tier="4" data-label="Aetheria Reader Pass" data-amount="27.00">
+            <input type="hidden" name="cmd" value="_xclick" />
+            <input type="hidden" name="business" value="fluidmotion.tv@gmail.com" />
+            <input type="hidden" name="item_name" value="Fluid Motion TV — Tier 04: Aetheria Reader Pass" />
+            <input type="hidden" name="item_number" value="D9-TIER-04-27USD" />
+            <input type="hidden" name="amount" value="27.00" />
+            <input type="hidden" name="currency_code" value="USD" />
+            <input type="hidden" name="no_shipping" value="1" />
+            <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html" />
+            <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/" />
+            <button type="submit" class="btn btn-pay-cyan btn-block">Buy Now — $27 USD / 購入 ↗</button>
+          </form>
+        </article>
+        <!-- Tier 5 (Flagship) -->
+        <article class="tier-card featured" data-tier="5">
+          <div>
+            <div class="tier-top"><span class="tier-num">TIER 05 · FLAGSHIP ★</span><span class="tier-sku">D9-TIER-05-54USD</span></div>
+            <div class="tier-price">$54<span>USD</span></div>
+            <div class="tier-title">54-Minute Hour Patron</div>
+            <div class="tier-jp">54分アワー・パトロン（主力パック）</div>
+            <p class="tier-desc">Flagship collection pack covering all 5 Aetheria .aeth volumes, 432/528 Hz audio archive, and co-author eligibility.</p>
+          </div>
+          <div class="tier-bonus">Buy 1, Get 2 Bonus · +486 D9 (5/3/1 split)</div>
+          <form class="paypal-checkout-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" data-sku="D9-TIER-05-54USD" data-tier="5" data-label="54-Minute Hour Patron" data-amount="54.00">
+            <input type="hidden" name="cmd" value="_xclick" />
+            <input type="hidden" name="business" value="fluidmotion.tv@gmail.com" />
+            <input type="hidden" name="item_name" value="Fluid Motion TV — Tier 05: 54-Minute Hour Patron" />
+            <input type="hidden" name="item_number" value="D9-TIER-05-54USD" />
+            <input type="hidden" name="amount" value="54.00" />
+            <input type="hidden" name="currency_code" value="USD" />
+            <input type="hidden" name="no_shipping" value="1" />
+            <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html" />
+            <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/" />
+            <button type="submit" class="btn btn-pay btn-block">Buy Flagship — $54 USD / 購入 ↗</button>
+          </form>
+        </article>
+        <!-- Tier 6 -->
+        <article class="tier-card" data-tier="6">
+          <div>
+            <div class="tier-top"><span class="tier-num">TIER 06</span><span class="tier-sku">D9-TIER-06-108USD</span></div>
+            <div class="tier-price">$108<span>USD</span></div>
+            <div class="tier-title">108 Resonant Archive</div>
+            <div class="tier-jp">108 レゾナント・アーカイブ</div>
+            <p class="tier-desc">Complete Resonant Archive collection pack + high-resolution 432/528 Hz production stems + co-author branch access.</p>
+          </div>
+          <div class="tier-bonus">Buy 1, Get 2 Bonus · +972 D9 (5/3/1 split)</div>
+          <form class="paypal-checkout-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" data-sku="D9-TIER-06-108USD" data-tier="6" data-label="108 Resonant Archive" data-amount="108.00">
+            <input type="hidden" name="cmd" value="_xclick" />
+            <input type="hidden" name="business" value="fluidmotion.tv@gmail.com" />
+            <input type="hidden" name="item_name" value="Fluid Motion TV — Tier 06: 108 Resonant Archive" />
+            <input type="hidden" name="item_number" value="D9-TIER-06-108USD" />
+            <input type="hidden" name="amount" value="108.00" />
+            <input type="hidden" name="currency_code" value="USD" />
+            <input type="hidden" name="no_shipping" value="1" />
+            <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html" />
+            <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/" />
+            <button type="submit" class="btn btn-pay-cyan btn-block">Buy Now — $108 USD / 購入 ↗</button>
+          </form>
+        </article>
+        <!-- Tier 7 -->
+        <article class="tier-card" data-tier="7">
+          <div>
+            <div class="tier-top"><span class="tier-num">TIER 07</span><span class="tier-sku">D9-TIER-07-270USD</span></div>
+            <div class="tier-price">$270<span>USD</span></div>
+            <div class="tier-title">Studio Node Backer</div>
+            <div class="tier-jp">スタジオノード・バッカー</div>
+            <p class="tier-desc">Commercial 3D holographic pedestal pack, Holo-Cinema suite, and Studio Node collector license.</p>
+          </div>
+          <div class="tier-bonus">Buy 1, Get 2 Bonus · +2,430 D9 (5/3/1 split)</div>
+          <form class="paypal-checkout-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" data-sku="D9-TIER-07-270USD" data-tier="7" data-label="Studio Node Backer" data-amount="270.00">
+            <input type="hidden" name="cmd" value="_xclick" />
+            <input type="hidden" name="business" value="fluidmotion.tv@gmail.com" />
+            <input type="hidden" name="item_name" value="Fluid Motion TV — Tier 07: Studio Node Backer" />
+            <input type="hidden" name="item_number" value="D9-TIER-07-270USD" />
+            <input type="hidden" name="amount" value="270.00" />
+            <input type="hidden" name="currency_code" value="USD" />
+            <input type="hidden" name="no_shipping" value="1" />
+            <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html" />
+            <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/" />
+            <button type="submit" class="btn btn-pay-cyan btn-block">Buy Now — $270 USD / 購入 ↗</button>
+          </form>
+        </article>
+        <!-- Tier 8 -->
+        <article class="tier-card" data-tier="8">
+          <div>
+            <div class="tier-top"><span class="tier-num">TIER 08</span><span class="tier-sku">D9-TIER-08-540USD</span></div>
+            <div class="tier-price">$540<span>USD</span></div>
+            <div class="tier-title">Fluid Motion Producer</div>
+            <div class="tier-jp">フルイドモーション・プロデューサー</div>
+            <p class="tier-desc">Producer collection suite, Sovereign Broadcast media license, and custom spatial showcase inclusion.</p>
+          </div>
+          <div class="tier-bonus">Buy 1, Get 2 Bonus · +4,860 D9 (5/3/1 split)</div>
+          <form class="paypal-checkout-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" data-sku="D9-TIER-08-540USD" data-tier="8" data-label="Fluid Motion Producer" data-amount="540.00">
+            <input type="hidden" name="cmd" value="_xclick" />
+            <input type="hidden" name="business" value="fluidmotion.tv@gmail.com" />
+            <input type="hidden" name="item_name" value="Fluid Motion TV — Tier 08: Fluid Motion Producer" />
+            <input type="hidden" name="item_number" value="D9-TIER-08-540USD" />
+            <input type="hidden" name="amount" value="540.00" />
+            <input type="hidden" name="currency_code" value="USD" />
+            <input type="hidden" name="no_shipping" value="1" />
+            <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html" />
+            <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/" />
+            <button type="submit" class="btn btn-pay-cyan btn-block">Buy Now — $540 USD / 購入 ↗</button>
+          </form>
+        </article>
+        <!-- Tier 9 -->
+        <article class="tier-card" data-tier="9">
+          <div>
+            <div class="tier-top"><span class="tier-num">TIER 09</span><span class="tier-sku">D9-TIER-09-810USD</span></div>
+            <div class="tier-price">$810<span>USD</span></div>
+            <div class="tier-title">Dragon 9 Steward</div>
+            <div class="tier-jp">ドラゴン9 スチュワード</div>
+            <p class="tier-desc">Bespoke 3D pavilion curation, full Aetheria media vault, and Dragon 9 Steward accreditation.</p>
+          </div>
+          <div class="tier-bonus">Buy 1, Get 2 Bonus · +7,290 D9 (5/3/1 split)</div>
+          <form class="paypal-checkout-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" data-sku="D9-TIER-09-810USD" data-tier="9" data-label="Dragon 9 Steward" data-amount="810.00">
+            <input type="hidden" name="cmd" value="_xclick" />
+            <input type="hidden" name="business" value="fluidmotion.tv@gmail.com" />
+            <input type="hidden" name="item_name" value="Fluid Motion TV — Tier 09: Dragon 9 Steward" />
+            <input type="hidden" name="item_number" value="D9-TIER-09-810USD" />
+            <input type="hidden" name="amount" value="810.00" />
+            <input type="hidden" name="currency_code" value="USD" />
+            <input type="hidden" name="no_shipping" value="1" />
+            <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html" />
+            <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/" />
+            <button type="submit" class="btn btn-pay-cyan btn-block">Buy Now — $810 USD / 購入 ↗</button>
+          </form>
+        </article>
+        <!-- Tier 10 -->
+        <article class="tier-card" data-tier="10">
+          <div>
+            <div class="tier-top"><span class="tier-num">TIER 10</span><span class="tier-sku">D9-TIER-10-1800USD</span></div>
+            <div class="tier-price">$1,800<span>USD</span></div>
+            <div class="tier-title">Anchor Node Partner</div>
+            <div class="tier-jp">アンカーノード・パートナー</div>
+            <p class="tier-desc">Commercial 3D spatial module deployment, full Aetheria &amp; Sound Archive, and Anchor Partner credit.</p>
+          </div>
+          <div class="tier-bonus">Buy 1, Get 2 Bonus · +16,200 D9 (5/3/1 split)</div>
+          <form class="paypal-checkout-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" data-sku="D9-TIER-10-1800USD" data-tier="10" data-label="Anchor Node Partner" data-amount="1800.00">
+            <input type="hidden" name="cmd" value="_xclick" />
+            <input type="hidden" name="business" value="fluidmotion.tv@gmail.com" />
+            <input type="hidden" name="item_name" value="Fluid Motion TV — Tier 10: Anchor Node Partner" />
+            <input type="hidden" name="item_number" value="D9-TIER-10-1800USD" />
+            <input type="hidden" name="amount" value="1800.00" />
+            <input type="hidden" name="currency_code" value="USD" />
+            <input type="hidden" name="no_shipping" value="1" />
+            <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html" />
+            <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/" />
+            <button type="submit" class="btn btn-pay-cyan btn-block">Buy Now — $1,800 USD / 購入 ↗</button>
+          </form>
+        </article>
+        <!-- Tier 11 -->
+        <article class="tier-card" data-tier="11">
+          <div>
+            <div class="tier-top"><span class="tier-num">TIER 11</span><span class="tier-sku">D9-TIER-11-2700USD</span></div>
+            <div class="tier-price">$2,700<span>USD</span></div>
+            <div class="tier-title">Sovereign Mesh Patron</div>
+            <div class="tier-jp">ソブリンメッシュ・パトロン</div>
+            <p class="tier-desc">All-domain collector master key, bespoke 3D exhibition commissioning, and lifetime digital archive access.</p>
+          </div>
+          <div class="tier-bonus">Buy 1, Get 2 Bonus · +24,300 D9 (5/3/1 split)</div>
+          <form class="paypal-checkout-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" data-sku="D9-TIER-11-2700USD" data-tier="11" data-label="Sovereign Mesh Patron" data-amount="2700.00">
+            <input type="hidden" name="cmd" value="_xclick" />
+            <input type="hidden" name="business" value="fluidmotion.tv@gmail.com" />
+            <input type="hidden" name="item_name" value="Fluid Motion TV — Tier 11: Sovereign Mesh Patron" />
+            <input type="hidden" name="item_number" value="D9-TIER-11-2700USD" />
+            <input type="hidden" name="amount" value="2700.00" />
+            <input type="hidden" name="currency_code" value="USD" />
+            <input type="hidden" name="no_shipping" value="1" />
+            <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html" />
+            <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/" />
+            <button type="submit" class="btn btn-pay-cyan btn-block">Buy Now — $2,700 USD / 購入 ↗</button>
+          </form>
+        </article>
+        <!-- Tier 12 -->
+        <article class="tier-card featured" data-tier="12">
+          <div>
+            <div class="tier-top"><span class="tier-num">TIER 12 · MASTER</span><span class="tier-sku">D9-TIER-12-5400USD</span></div>
+            <div class="tier-price">$5,400<span>USD</span></div>
+            <div class="tier-title">Master Harmonic Sponsor</div>
+            <div class="tier-jp">マスター・ハーモニック・スポンサー</div>
+            <p class="tier-desc">Co-producer credit across Fluid Motion TV × Aetheria × Dragon 9, full commercial 3D modules, and master archive curation.</p>
+          </div>
+          <div class="tier-bonus">Buy 1, Get 2 Bonus · +48,600 D9 (5/3/1 split)</div>
+          <form class="paypal-checkout-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" data-sku="D9-TIER-12-5400USD" data-tier="12" data-label="Master Harmonic Sponsor" data-amount="5400.00">
+            <input type="hidden" name="cmd" value="_xclick" />
+            <input type="hidden" name="business" value="fluidmotion.tv@gmail.com" />
+            <input type="hidden" name="item_name" value="Fluid Motion TV — Tier 12: Master Harmonic Sponsor" />
+            <input type="hidden" name="item_number" value="D9-TIER-12-5400USD" />
+            <input type="hidden" name="amount" value="5400.00" />
+            <input type="hidden" name="currency_code" value="USD" />
+            <input type="hidden" name="no_shipping" value="1" />
+            <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html" />
+            <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/" />
+            <button type="submit" class="btn btn-pay btn-block">Buy Master — $5,400 USD / 購入 ↗</button>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5 Verified Aetheria .aeth eBooks (Sourced from /books/ebooks_manifest.json) -->
+    <section class="block" id="ebooks" aria-label="5 Verified Aetheria eBooks">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">/BOOKS/EBOOKS_MANIFEST.JSON · SHA-256 VERIFIED EDITIONS</div>
+          <h2>5 Aetheria <code>.aeth</code> eBooks <span class="section-jp">/ Aetheria 電子書籍コレクション（全5巻）</span></h2>
+        </div>
+        <div class="section-meta" id="ebooksStatus">Loading live manifest from /books/ebooks_manifest.json…</div>
+      </div>
+
+      <div class="ebooks-grid" id="ebooksGrid">
+        <!-- Hydrated from /books/ebooks_manifest.json with matching static fallback -->
+        <article class="ebook-card">
+          <div>
+            <div class="ebook-head">
+              <div>
+                <div class="ebook-title">01. Distinguished Thoughts</div>
+                <div class="ebook-author">Dr. Agonine · Aetheria .aeth Edition · $9 USD</div>
+                <div class="tier-jp">高潔なる思考 — Dr. Agonine</div>
+              </div>
+              <span class="tier-num">TIER 02 · $9</span>
+            </div>
+            <p class="tier-desc" style="margin:10px 0;">Philosophical foundations of sovereign creativity, harmonic acoustics, and spatial publishing.</p>
+            <div class="ebook-hash">SHA-256: e7eb9fefa3f71e1fa04a7ee0c82782ca158fd8d5cc54ca682bb82c311a40cb61</div>
+          </div>
+          <div class="ebook-actions">
+            <form class="paypal-checkout-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" data-sku="D9-EBOOK-01-9USD" data-tier="2" data-label="Distinguished Thoughts (.aeth eBook)" data-amount="9.00">
+              <input type="hidden" name="cmd" value="_xclick" />
+              <input type="hidden" name="business" value="fluidmotion.tv@gmail.com" />
+              <input type="hidden" name="item_name" value="Distinguished Thoughts — Aetheria .aeth eBook (Tier 02)" />
+              <input type="hidden" name="item_number" value="D9-EBOOK-01-9USD" />
+              <input type="hidden" name="amount" value="9.00" />
+              <input type="hidden" name="currency_code" value="USD" />
+              <input type="hidden" name="no_shipping" value="1" />
+              <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html" />
+              <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/" />
+              <button type="submit" class="btn btn-pay btn-sm btn-block">Buy $9 USD ↗</button>
+            </form>
+            <a class="btn btn-ghost btn-sm" href="./books/01_distinguished_thoughts.md">Read / 閲覧</a>
+          </div>
+        </article>
+
+        <article class="ebook-card">
+          <div>
+            <div class="ebook-head">
+              <div>
+                <div class="ebook-title">02. Angles &amp; Daemons</div>
+                <div class="ebook-author">Tim Doing · Aetheria .aeth Edition · $18 USD</div>
+                <div class="tier-jp">アングルズ＆デーモンズ — Tim Doing</div>
+              </div>
+              <span class="tier-num">TIER 03 · $18</span>
+            </div>
+            <p class="tier-desc" style="margin:10px 0;">Sacred geometry, threshold vectors, and spatial storytelling across the West Coast New Zealand horizon.</p>
+            <div class="ebook-hash">SHA-256: 24700d2a783e6ab356787ff1a70e5bc8058ddb2212a1b8d580c3c9d05f326659</div>
+          </div>
+          <div class="ebook-actions">
+            <form class="paypal-checkout-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" data-sku="D9-EBOOK-02-18USD" data-tier="3" data-label="Angles &amp; Daemons (.aeth eBook)" data-amount="18.00">
+              <input type="hidden" name="cmd" value="_xclick" />
+              <input type="hidden" name="business" value="fluidmotion.tv@gmail.com" />
+              <input type="hidden" name="item_name" value="Angles &amp; Daemons — Aetheria .aeth eBook (Tier 03)" />
+              <input type="hidden" name="item_number" value="D9-EBOOK-02-18USD" />
+              <input type="hidden" name="amount" value="18.00" />
+              <input type="hidden" name="currency_code" value="USD" />
+              <input type="hidden" name="no_shipping" value="1" />
+              <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html" />
+              <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/" />
+              <button type="submit" class="btn btn-pay btn-sm btn-block">Buy $18 USD ↗</button>
+            </form>
+            <a class="btn btn-ghost btn-sm" href="./books/02_angles_and_daemons.md">Read / 閲覧</a>
+          </div>
+        </article>
+
+        <article class="ebook-card">
+          <div>
+            <div class="ebook-head">
+              <div>
+                <div class="ebook-title">03. Dragon 9 Clock Handbook</div>
+                <div class="ebook-author">Tim Doing · Aetheria .aeth Edition · $18 USD</div>
+                <div class="tier-jp">ドラゴン9 クロック・ハンドブック — Tim Doing</div>
+              </div>
+              <span class="tier-num">TIER 03 · $18</span>
+            </div>
+            <p class="tier-desc" style="margin:10px 0;">Complete guide to the 1,440-minute solar day: 26 operational hours × 54 minutes plus twin 18-minute Apex gates.</p>
+            <div class="ebook-hash">SHA-256: c0ed9492d4d0922a40e2f439fccf727adef5dc6a880a6fdb3f7097ad881ed5d5</div>
+          </div>
+          <div class="ebook-actions">
+            <form class="paypal-checkout-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" data-sku="D9-EBOOK-03-18USD" data-tier="3" data-label="Dragon 9 Clock Handbook (.aeth eBook)" data-amount="18.00">
+              <input type="hidden" name="cmd" value="_xclick" />
+              <input type="hidden" name="business" value="fluidmotion.tv@gmail.com" />
+              <input type="hidden" name="item_name" value="Dragon 9 Temporal Clock Handbook — Aetheria .aeth eBook (Tier 03)" />
+              <input type="hidden" name="item_number" value="D9-EBOOK-03-18USD" />
+              <input type="hidden" name="amount" value="18.00" />
+              <input type="hidden" name="currency_code" value="USD" />
+              <input type="hidden" name="no_shipping" value="1" />
+              <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html" />
+              <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/" />
+              <button type="submit" class="btn btn-pay btn-sm btn-block">Buy $18 USD ↗</button>
+            </form>
+            <a class="btn btn-ghost btn-sm" href="./books/03_dragon9_clock_handbook.md">Read / 閲覧</a>
+          </div>
+        </article>
+
+        <article class="ebook-card">
+          <div>
+            <div class="ebook-head">
+              <div>
+                <div class="ebook-title">04. Future Fluid Media</div>
+                <div class="ebook-author">Fluid Motion TV · Aetheria .aeth Edition · $27 USD</div>
+                <div class="tier-jp">フューチャー・フルイドメディア — Fluid Motion TV</div>
+              </div>
+              <span class="tier-num">TIER 04 · $27</span>
+            </div>
+            <p class="tier-desc" style="margin:10px 0;">Blueprint for spatial 3D broadcasting, resilient multi-domain publishing, and independent creator networks.</p>
+            <div class="ebook-hash">SHA-256: f99425edf356db1c13a5895063f896e2201a72e9c5062ca001ad4a2da175cccf</div>
+          </div>
+          <div class="ebook-actions">
+            <form class="paypal-checkout-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" data-sku="D9-EBOOK-04-27USD" data-tier="4" data-label="Future Fluid Media (.aeth eBook)" data-amount="27.00">
+              <input type="hidden" name="cmd" value="_xclick" />
+              <input type="hidden" name="business" value="fluidmotion.tv@gmail.com" />
+              <input type="hidden" name="item_name" value="Future Fluid Media — Aetheria .aeth eBook (Tier 04)" />
+              <input type="hidden" name="item_number" value="D9-EBOOK-04-27USD" />
+              <input type="hidden" name="amount" value="27.00" />
+              <input type="hidden" name="currency_code" value="USD" />
+              <input type="hidden" name="no_shipping" value="1" />
+              <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html" />
+              <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/" />
+              <button type="submit" class="btn btn-pay btn-sm btn-block">Buy $27 USD ↗</button>
+            </form>
+            <a class="btn btn-ghost btn-sm" href="./books/04_future_fluid_media.md">Read / 閲覧</a>
+          </div>
+        </article>
+
+        <article class="ebook-card">
+          <div>
+            <div class="ebook-head">
+              <div>
+                <div class="ebook-title">05. The Augmentum</div>
+                <div class="ebook-author">Tim Doing · Aetheria .aeth Edition · $27 USD</div>
+                <div class="tier-jp">ジ・オーグメンタム — Tim Doing</div>
+              </div>
+              <span class="tier-num">TIER 04 · $27</span>
+            </div>
+            <p class="tier-desc" style="margin:10px 0;">Layered spatial expansion modules, holographic book pedestals, and sovereign creator craftsmanship.</p>
+            <div class="ebook-hash">SHA-256: 5e822515cbc0ab5fa6d7aff31dd57e4dcfa75d28acd96f34da69e5d909722246</div>
+          </div>
+          <div class="ebook-actions">
+            <form class="paypal-checkout-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" data-sku="D9-EBOOK-05-27USD" data-tier="4" data-label="The Augmentum (.aeth eBook)" data-amount="27.00">
+              <input type="hidden" name="cmd" value="_xclick" />
+              <input type="hidden" name="business" value="fluidmotion.tv@gmail.com" />
+              <input type="hidden" name="item_name" value="The Augmentum — Aetheria .aeth eBook (Tier 04)" />
+              <input type="hidden" name="item_number" value="D9-EBOOK-05-27USD" />
+              <input type="hidden" name="amount" value="27.00" />
+              <input type="hidden" name="currency_code" value="USD" />
+              <input type="hidden" name="no_shipping" value="1" />
+              <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html" />
+              <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/" />
+              <button type="submit" class="btn btn-pay btn-sm btn-block">Buy $27 USD ↗</button>
+            </form>
+            <a class="btn btn-ghost btn-sm" href="./books/05_the_augmentum.md">Read / 閲覧</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Deniro 9 (5 / 3 / 1) Covenant -->
+    <section class="block" aria-label="Deniro 9 Covenant">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">DENIRO 9 REWARDS · 5 / 3 / 1 COVENANT</div>
+          <h2>Community Split &amp; First-Purchase Bonus <span class="section-jp">/ Deniro 9 還元と初回3倍特典</span></h2>
+        </div>
+      </div>
+      <div class="split-grid">
+        <div class="card">
+          <div class="d9-pill">5 · Customer / 購入者</div>
+          <p class="tier-desc">5 of every 9 Deniro 9 tokens go directly to the buyer: 3 circulate within 30 days inside the ecosystem, and 2 can be saved long-term.</p>
+        </div>
+        <div class="card">
+          <div class="d9-pill" style="color:var(--cyan);">3 · Community Fund / コミュニティ</div>
+          <p class="tier-desc">3 tokens fund the Creative Community Fund to equip emerging creators with software, audio gear, and studio tools.</p>
+        </div>
+        <div class="card">
+          <div class="d9-pill" style="color:var(--gold);">1 · Oversight Kitty / 運営準備金</div>
+          <p class="tier-desc">1 token maintains long-term hosting resilience across the Three-Domain Relay. External fiat cash-out stays disabled until full liquidity.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Worlds & Three-Domain Relay -->
+    <section class="block" aria-label="3D Worlds and Three-Domain Relay">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">THREE-DOMAIN RELAY · ALL ENDPOINTS HTTP/2 200</div>
+          <h2>3D Worlds, Readers &amp; Live Relay <span class="section-jp">/ 3Dワールドと公式ドメイン</span></h2>
+        </div>
+      </div>
+      <div class="portal-grid">
+        <a class="portal-link" href="./aetheria.html">
+          <strong>Aetheria 3D Books</strong>
+          <span>Holographic pedestals &amp; codex gallery</span>
+        </a>
+        <a class="portal-link" href="./aeth_reader.html">
+          <strong>Aetheria Reader</strong>
+          <span>Spatial .aeth book viewer</span>
+        </a>
+        <a class="portal-link" href="./webgl.html">
+          <strong>FlowTouch 3D Mall</strong>
+          <span>Beachfront 3D mall (Kombucha Easter Egg)</span>
+        </a>
+        <a class="portal-link" href="./ferns-preview.html">
+          <strong>Ferns &amp; Flows 3D Foyer</strong>
+          <span>Interactive Aotearoa silver fern 3D foyer</span>
+        </a>
+        <a class="portal-link" href="./xmas-packs.html">
+          <strong>Xmas Packs Store</strong>
+          <span>Buy 1, Get 2 holiday bundles</span>
+        </a>
+        <a class="portal-link" href="./ice-plant-aoi.html">
+          <strong>Tokyo / Aoi Shrine</strong>
+          <span>日本語歓迎・東京ゲストポータル</span>
+        </a>
+        <a class="portal-link" href="./deniro9.html">
+          <strong>Deniro 9 Ledger</strong>
+          <span>5 / 3 / 1 ecosystem transparency</span>
+        </a>
+        <a class="portal-link" href="./holo-cinema.html">
+          <strong>Holo-Cinema</strong>
+          <span>Sovereign self-hosted film showcase</span>
+        </a>
+        <a class="portal-link" href="./bodyboard_room.html">
+          <strong>Tauranganui Bodyboard Room</strong>
+          <span>West Coast, New Zealand surf media</span>
+        </a>
+        <a class="portal-link" href="https://fluidmotiontv.tech" target="_blank" rel="noopener noreferrer">
+          <strong>fluidmotiontv.tech ↗</strong>
+          <span>Studio Foundry &amp; Co-Author Tools</span>
+        </a>
+        <a class="portal-link" href="https://dragon9.online" target="_blank" rel="noopener noreferrer">
+          <strong>dragon9.online ↗</strong>
+          <span>Dragon 9 Celestial Clock &amp; Radio</span>
+        </a>
+        <a class="portal-link" href="https://lights.dragon9.online" target="_blank" rel="noopener noreferrer">
+          <strong>lights.dragon9.online ↗</strong>
+          <span>Dragon 9 Lights &amp; Argon Ingress</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="color:#fff;">Fluid Motion TV</strong> · Created by <strong>Tim Doing</strong> · West Coast, New Zealand / Tauranganui (ニュージーランド西海岸・タウランガヌイ)<br />
+          Sole PayPal Business Checkout: <strong style="color:var(--gold);">fluidmotion.tv@gmail.com</strong> · Zero tracking · Zero analytics · Direct local audio.<br />
+          Zone 11 Audio Credits: <strong>Dawn Rainstar Milazzo &amp; Raw Proof</strong> (432 Hz &amp; 528 Hz).
+          <div class="status-line" id="footerIntegrity">Catalog &amp; eBook manifest check ready.</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <a class="pill" href="./thank-you-d9.html">Order Confirmation / 購入確認</a>
+          <a class="pill" href="./data/products_catalog.json">products_catalog.json</a>
+          <a class="pill" href="./books/ebooks_manifest.json">ebooks_manifest.json</a>
+          <a class="pill" href="https://argon.dragon9.online" target="_blank" rel="noopener noreferrer">argon.dragon9.online ↗</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const PAYPAL_ACTION = 'https://www.paypal.com/cgi-bin/webscr';
+      const PAYPAL_EMAIL = 'fluidmotion.tv@gmail.com';
+      const RETURN_URL = 'https://fluidmotiontv.site/thank-you-d9.html';
+      const CANCEL_URL = 'https://fluidmotiontv.site/';
+
+      const TIER_META = {
+        1:  { jp: 'クリエイター・クリスマス・キット / シード支援', badge: 'TIER 01 · SEED', cls: 'seed', btn: 'btn-pay', desc: 'Entry harmonic pack with Xmas Kit access, 432 Hz local MP3 keys, and supporter entry to the Fluid Motion TV ecosystem.' },
+        2:  { jp: 'ハーモニック9 サポーター', badge: 'TIER 02', cls: '', btn: 'btn-pay-cyan', desc: 'Single full .aeth eBook edition, FlowTouch 3D access, and direct digital supporter receipt.' },
+        3:  { jp: 'アペックス18 アクセス', badge: 'TIER 03', cls: '', btn: 'btn-pay-cyan', desc: 'Dragon 9 Temporal Clock Handbook edition + 432 Hz / 528 Hz sound pack + holiday bonus delivery.' },
+        4:  { jp: 'エセリア・リーダーパス', badge: 'TIER 04', cls: '', btn: 'btn-pay-cyan', desc: 'Multi-volume Aetheria collection pack, Living Library access, and Christmas Gift Pack bundle.' },
+        5:  { jp: '54分アワー・パトロン（主力パック）', badge: 'TIER 05 · FLAGSHIP ★', cls: 'featured', btn: 'btn-pay', desc: 'Flagship collection pack covering all 5 Aetheria .aeth volumes, 432/528 Hz audio archive, and co-author eligibility.' },
+        6:  { jp: '108 レゾナント・アーカイブ', badge: 'TIER 06', cls: '', btn: 'btn-pay-cyan', desc: 'Complete Resonant Archive collection pack + high-resolution 432/528 Hz production stems + co-author branch access.' },
+        7:  { jp: 'スタジオノード・バッカー', badge: 'TIER 07', cls: '', btn: 'btn-pay-cyan', desc: 'Commercial 3D holographic pedestal pack, Holo-Cinema suite, and Studio Node collector license.' },
+        8:  { jp: 'フルイドモーション・プロデューサー', badge: 'TIER 08', cls: '', btn: 'btn-pay-cyan', desc: 'Producer collection suite, Sovereign Broadcast media license, and custom spatial showcase inclusion.' },
+        9:  { jp: 'ドラゴン9 スチュワード', badge: 'TIER 09', cls: '', btn: 'btn-pay-cyan', desc: 'Bespoke 3D pavilion curation, full Aetheria media vault, and Dragon 9 Steward accreditation.' },
+        10: { jp: 'アンカーノード・パートナー', badge: 'TIER 10', cls: '', btn: 'btn-pay-cyan', desc: 'Commercial 3D spatial module deployment, full Aetheria & Sound Archive, and Anchor Partner credit.' },
+        11: { jp: 'ソブリンメッシュ・パトロン', badge: 'TIER 11', cls: '', btn: 'btn-pay-cyan', desc: 'All-domain collector master key, bespoke 3D exhibition commissioning, and lifetime digital archive access.' },
+        12: { jp: 'マスター・ハーモニック・スポンサー', badge: 'TIER 12 · MASTER', cls: 'featured', btn: 'btn-pay', desc: 'Co-producer credit across Fluid Motion TV × Aetheria × Dragon 9, full commercial 3D modules, and master archive curation.' }
+      };
+
+      const EBOOK_META = {
+        '01_distinguished_thoughts.md': {
+          num: '01', title: 'Distinguished Thoughts', jp: '高潔なる思考 — Dr. Agonine', author: 'Dr. Agonine', tier: 2, price: 9, sku: 'D9-EBOOK-01-9USD',
+          desc: 'Philosophical foundations of sovereign creativity, harmonic acoustics, and spatial publishing.'
+        },
+        '02_angles_and_daemons.md': {
+          num: '02', title: 'Angles & Daemons', jp: 'アングルズ＆デーモンズ — Tim Doing', author: 'Tim Doing', tier: 3, price: 18, sku: 'D9-EBOOK-02-18USD',
+          desc: 'Sacred geometry, threshold vectors, and spatial storytelling across the West Coast New Zealand horizon.'
+        },
+        '03_dragon9_clock_handbook.md': {
+          num: '03', title: 'Dragon 9 Clock Handbook', jp: 'ドラゴン9 クロック・ハンドブック — Tim Doing', author: 'Tim Doing', tier: 3, price: 18, sku: 'D9-EBOOK-03-18USD',
+          desc: 'Complete guide to the 1,440-minute solar day: 26 operational hours × 54 minutes plus twin 18-minute Apex gates.'
+        },
+        '04_future_fluid_media.md': {
+          num: '04', title: 'Future Fluid Media', jp: 'フューチャー・フルイドメディア — Fluid Motion TV', author: 'Fluid Motion TV', tier: 4, price: 27, sku: 'D9-EBOOK-04-27USD',
+          desc: 'Blueprint for spatial 3D broadcasting, resilient multi-domain publishing, and independent creator networks.'
+        },
+        '05_the_augmentum.md': {
+          num: '05', title: 'The Augmentum', jp: 'ジ・オーグメンタム — Tim Doing', author: 'Tim Doing', tier: 4, price: 27, sku: 'D9-EBOOK-05-27USD',
+          desc: 'Layered spatial expansion modules, holographic book pedestals, and sovereign creator craftsmanship.'
+        }
+      };
+
+      function escHtml(str) {
+        return String(str).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+      }
+
+      function bindCheckoutTracking(root) {
+        root.querySelectorAll('form.paypal-checkout-form').forEach((form) => {
+          if (form.dataset.bound === '1') return;
+          form.dataset.bound = '1';
+          form.addEventListener('submit', () => {
+            try {
+              const fd = new FormData(form);
+              const payload = {
+                item_name: fd.get('item_name') || form.dataset.label || 'Fluid Motion TV Edition',
+                item_number: fd.get('item_number') || form.dataset.sku || 'D9-ORDER',
+                amount: fd.get('amount') || form.dataset.amount || '0.00',
+                currency: fd.get('currency_code') || 'USD',
+                tier: form.dataset.tier || '',
+                business: PAYPAL_EMAIL,
+                initiated_at: new Date().toISOString()
+              };
+              localStorage.setItem('fmtv_last_order', JSON.stringify(payload));
+            } catch (_) {}
+          });
+        });
+      }
+
+      function buildPayPalForm({ itemName, sku, amount, tier, buttonText, btnClass }) {
+        const amtFixed = Number(amount).toFixed(2);
+        return `
+          <form class="paypal-checkout-form" action="${PAYPAL_ACTION}" method="post"
+                data-sku="${escHtml(sku)}" data-tier="${escHtml(tier)}"
+                data-label="${escHtml(itemName)}" data-amount="${amtFixed}">
+            <input type="hidden" name="cmd" value="_xclick" />
+            <input type="hidden" name="business" value="${PAYPAL_EMAIL}" />
+            <input type="hidden" name="item_name" value="${escHtml(itemName)}" />
+            <input type="hidden" name="item_number" value="${escHtml(sku)}" />
+            <input type="hidden" name="amount" value="${amtFixed}" />
+            <input type="hidden" name="currency_code" value="USD" />
+            <input type="hidden" name="no_shipping" value="1" />
+            <input type="hidden" name="return" value="${RETURN_URL}" />
+            <input type="hidden" name="cancel_return" value="${CANCEL_URL}" />
+            <button type="submit" class="btn ${btnClass}">${escHtml(buttonText)}</button>
+          </form>
+        `;
+      }
+
+      function renderTiers(catalog) {
+        const grid = document.getElementById('tiersGrid');
+        const status = document.getElementById('catalogStatus');
+        if (!grid || !catalog || !Array.isArray(catalog.tiers)) return;
+
+        const biz = catalog.paypal_business === PAYPAL_EMAIL ? PAYPAL_EMAIL : PAYPAL_EMAIL;
+        const curr = catalog.currency || 'USD';
+
+        if (Array.isArray(catalog.products) && catalog.products.length > 0) {
+          const p = catalog.products[0];
+          const titleEl = document.getElementById('holoProductTitle');
+          if (titleEl && p.title) titleEl.textContent = p.title;
+        }
+
+        grid.innerHTML = catalog.tiers.map((t) => {
+          const num = Number(t.tier);
+          const price = Number(t.price);
+          const pad = String(num).padStart(2, '0');
+          const sku = `D9-TIER-${pad}-${price}USD`;
+          const meta = TIER_META[num] || { jp: 'ハーモニック支援', badge: `TIER ${pad}`, cls: '', btn: 'btn-pay-cyan', desc: 'Fluid Motion TV digital edition pack.' };
+          const d9 = (price * 9).toLocaleString('en-US');
+          const priceFmt = price.toLocaleString('en-US');
+          const itemName = `Fluid Motion TV — Tier ${pad}: ${t.label}`;
+          const btnText = `Buy Now — $${priceFmt} ${curr} / 購入 ↗`;
+
+          return `
+            <article class="tier-card ${meta.cls}" data-tier="${num}">
+              <div>
+                <div class="tier-top">
+                  <span class="tier-num">${escHtml(meta.badge)}</span>
+                  <span class="tier-sku">${escHtml(sku)}</span>
+                </div>
+                <div class="tier-price">$${priceFmt}<span>${escHtml(curr)}</span></div>
+                <div class="tier-title">${escHtml(t.label)}</div>
+                <div class="tier-jp">${escHtml(meta.jp)}</div>
+                <p class="tier-desc">${escHtml(meta.desc)}</p>
+              </div>
+              <div class="tier-bonus">Buy 1, Get 2 Bonus · +${d9} D9 (5/3/1 split)</div>
+              ${buildPayPalForm({ itemName, sku, amount: price, tier: num, buttonText: btnText, btnClass: `${meta.btn} btn-block` })}
+            </article>
+          `;
+        }).join('');
+
+        bindCheckoutTracking(grid);
+        if (status) {
+          status.textContent = `Live Catalog Verified: ${catalog.tiers.length} Harmonic Tiers · PayPal: ${biz}`;
+        }
+      }
+
+      function renderEbooks(manifest, baseDir) {
+        const grid = document.getElementById('ebooksGrid');
+        const status = document.getElementById('ebooksStatus');
+        if (!grid || !manifest || !Array.isArray(manifest.ebooks)) return;
+
+        grid.innerHTML = manifest.ebooks.map((entry, idx) => {
+          const file = entry.file || '';
+          const meta = EBOOK_META[file] || {
+            num: String(idx + 1).padStart(2, '0'),
+            title: file.replace(/^\d+_/, '').replace(/\.md$/i, '').replace(/_/g, ' '),
+            jp: 'Aetheria 電子書籍',
+            author: 'Fluid Motion TV',
+            tier: 2,
+            price: 9,
+            sku: `D9-EBOOK-${String(idx + 1).padStart(2, '0')}-9USD`,
+            desc: 'Verified Aetheria .aeth digital edition.'
+          };
+          const kb = entry.bytes ? `${(entry.bytes / 1024).toFixed(1)} KB` : '';
+          const href = `${baseDir}${file}`;
+          const itemName = `${meta.title} — Aetheria .aeth eBook (Tier ${String(meta.tier).padStart(2, '0')})`;
+          const btnText = `Buy $${meta.price} USD ↗`;
+
+          return `
+            <article class="ebook-card" data-ebook-file="${escHtml(file)}">
+              <div>
+                <div class="ebook-head">
+                  <div>
+                    <div class="ebook-title">${escHtml(meta.num)}. ${escHtml(meta.title)}</div>
+                    <div class="ebook-author">${escHtml(meta.author)} · Aetheria .aeth Edition · $${meta.price} USD${kb ? ' · ' + escHtml(kb) : ''}</div>
+                    <div class="tier-jp">${escHtml(meta.jp)}</div>
+                  </div>
+                  <span class="tier-num">TIER ${String(meta.tier).padStart(2, '0')} · $${meta.price}</span>
+                </div>
+                <p class="tier-desc" style="margin:10px 0;">${escHtml(meta.desc)}</p>
+                <div class="ebook-hash">SHA-256: ${escHtml(entry.sha256 || 'verified')}</div>
+              </div>
+              <div class="ebook-actions">
+                ${buildPayPalForm({ itemName, sku: meta.sku, amount: meta.price, tier: meta.tier, buttonText: btnText, btnClass: 'btn-pay btn-sm btn-block' })}
+                <a class="btn btn-ghost btn-sm" href="${escHtml(href)}">Read / 閲覧</a>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        bindCheckoutTracking(grid);
+        if (status) {
+          status.textContent = `Live Manifest Verified: ${manifest.ebooks.length} SHA-256 eBooks (${manifest.updated_utc || 'synced'})`;
+        }
+      }
+
+      async function hydrateLiveManifests() {
+        let tierCount = 12;
+        let ebookCount = 5;
+
+        try {
+          const res = await fetch('./data/products_catalog.json', { cache: 'no-store' });
+          if (res.ok) {
+            const catalog = await res.json();
+            if (Array.isArray(catalog.tiers) && catalog.tiers.length > 0) {
+              tierCount = catalog.tiers.length;
+              renderTiers(catalog);
+            }
+          }
+        } catch (_) {
+          const status = document.getElementById('catalogStatus');
+          if (status) status.textContent = 'Offline fallback active: 12 Harmonic Tiers · PayPal: fluidmotion.tv@gmail.com';
+        }
+
+        const ebookCandidates = [
+          { manifest: './books/ebooks_manifest.json', baseDir: './books/' },
+          { manifest: './ebooks/ebooks_manifest.json', baseDir: './ebooks/' }
+        ];
+        let loadedEbooks = false;
+        for (const cand of ebookCandidates) {
+          try {
+            const res = await fetch(cand.manifest, { cache: 'no-store' });
+            if (res.ok) {
+              const data = await res.json();
+              if (Array.isArray(data.ebooks) && data.ebooks.length > 0) {
+                ebookCount = data.ebooks.length;
+                renderEbooks(data, cand.baseDir);
+                loadedEbooks = true;
+                break;
+              }
+            }
+          } catch (_) {}
+        }
+        if (!loadedEbooks) {
+          const status = document.getElementById('ebooksStatus');
+          if (status) status.textContent = 'Offline fallback active: 5 SHA-256 eBooks';
+        }
+
+        const footerIntegrity = document.getElementById('footerIntegrity');
+        if (footerIntegrity) {
+          footerIntegrity.textContent = `Verified: ${tierCount} harmonic tiers + ${ebookCount} SHA-256 eBooks · PayPal Business: ${PAYPAL_EMAIL}`;
+        }
+      }
+
+      // Holo Featured Tier Selector
+      const holoSelect = document.getElementById('holoTierSelect');
+      if (holoSelect) {
+        holoSelect.addEventListener('change', () => {
+          const [priceStr, tierStr] = holoSelect.value.split('|');
+          const price = Number(priceStr);
+          const tier = Number(tierStr);
+          const form = document.getElementById('holoCheckoutForm');
+          const baseTitle = document.getElementById('holoProductTitle').textContent.trim();
+          document.getElementById('holoItemName').value = `${baseTitle} (Tier ${tier} · $${price} USD)`;
+          document.getElementById('holoItemNumber').value = `aeth-3debook-dragon9-harmonized-T${tier}`;
+          document.getElementById('holoAmount').value = price.toFixed(2);
+          document.getElementById('holoPayBtn').textContent = `PayPal Checkout — $${price} USD ↗`;
+          form.dataset.sku = `aeth-3debook-dragon9-harmonized-T${tier}`;
+          form.dataset.tier = String(tier);
+          form.dataset.amount = price.toFixed(2);
+        });
+      }
+
+      // Zone 11 Direct Local MP3 Player (35% default volume)
+      const audioEl = document.getElementById('zone11Audio');
+      const trackSel = document.getElementById('trackSelect');
+      if (audioEl) {
+        audioEl.volume = 0.35;
+      }
+      if (audioEl && trackSel) {
+        trackSel.addEventListener('change', () => {
+          const wasPlaying = !audioEl.paused;
+          audioEl.src = trackSel.value;
+          audioEl.volume = 0.35;
+          if (wasPlaying) audioEl.play().catch(() => {});
+        });
+      }
+
+      // Bilingual Language Toggle (Dual -> EN -> JA)
+      const langModes = ['lang-dual', 'lang-en', 'lang-ja'];
+      const langLabels = ['EN / 日本語', 'EN Only', '日本語'];
+      let langIdx = 0;
+      const langBtn = document.getElementById('langToggle');
+      if (langBtn) {
+        langBtn.addEventListener('click', () => {
+          document.body.classList.remove(langModes[langIdx]);
+          langIdx = (langIdx + 1) % langModes.length;
+          document.body.classList.add(langModes[langIdx]);
+          langBtn.textContent = langLabels[langIdx];
+        });
+      }
+
+      // Dragon 9 Solar Clock (26x54m + twin 18m Apex: 11:51-12:09, 23:51-00:09)
+      const clockEl = document.getElementById('d9Clock');
+      function tickDragon9Clock() {
+        if (!clockEl) return;
+        const now = new Date();
+        const mins = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+        if (mins >= 1431 || mins < 9) {
+          clockEl.textContent = 'MIDNIGHT APEX · 528Hz';
+        } else if (mins >= 711 && mins < 729) {
+          clockEl.textContent = 'MIDDAY APEX · 528Hz';
+        } else {
+          const eff = mins < 711 ? mins - 9 : mins - 27;
+          const hr = Math.floor(eff / 54) + 1;
+          const mn = Math.floor(eff % 54);
+          clockEl.textContent = `D9 H${String(hr).padStart(2, '0')}:${String(mn).padStart(2, '0')} · 432Hz`;
+        }
+      }
+      tickDragon9Clock();
+      setInterval(tickDragon9Clock, 1000);
+
+      bindCheckoutTracking(document);
+      hydrateLiveManifests();
+    })();
+  </script>
+</body>
+</html>

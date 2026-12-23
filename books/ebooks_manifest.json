@@ -3,7 +3,7 @@
   "ebooks": [
     {
       "file": "01_distinguished_thoughts.md",
-      "url": "/ebooks/01_distinguished_thoughts.md",
+      "url": "/books/01_distinguished_thoughts.md",
       "bytes": 23502,
       "sha256": "e7eb9fefa3f71e1fa04a7ee0c82782ca158fd8d5cc54ca682bb82c311a40cb61",
       "source": "/data/data/com.termux/files/home/studio_project/dist/ebooks_expanded/done/01_distinguished_thoughts.md",
@@ -11,7 +11,7 @@
     },
     {
       "file": "02_angles_and_daemons.md",
-      "url": "/ebooks/02_angles_and_daemons.md",
+      "url": "/books/02_angles_and_daemons.md",
       "bytes": 23478,
       "sha256": "24700d2a783e6ab356787ff1a70e5bc8058ddb2212a1b8d580c3c9d05f326659",
       "source": "/data/data/com.termux/files/home/studio_project/dist/ebooks_expanded/done/02_angles_and_daemons.md",
@@ -19,7 +19,7 @@
     },
     {
       "file": "03_dragon9_clock_handbook.md",
-      "url": "/ebooks/03_dragon9_clock_handbook.md",
+      "url": "/books/03_dragon9_clock_handbook.md",
       "bytes": 23506,
       "sha256": "c0ed9492d4d0922a40e2f439fccf727adef5dc6a880a6fdb3f7097ad881ed5d5",
       "source": "/data/data/com.termux/files/home/studio_project/dist/ebooks_expanded/done/03_dragon9_clock_handbook.md",
@@ -27,7 +27,7 @@
     },
     {
       "file": "04_future_fluid_media.md",
-      "url": "/ebooks/04_future_fluid_media.md",
+      "url": "/books/04_future_fluid_media.md",
       "bytes": 23478,
       "sha256": "f99425edf356db1c13a5895063f896e2201a72e9c5062ca001ad4a2da175cccf",
       "source": "/data/data/com.termux/files/home/studio_project/dist/ebooks_expanded/done/04_future_fluid_media.md",
@@ -35,7 +35,7 @@
     },
     {
       "file": "05_the_augmentum.md",
-      "url": "/ebooks/05_the_augmentum.md",
+      "url": "/books/05_the_augmentum.md",
       "bytes": 23448,
       "sha256": "5e822515cbc0ab5fa6d7aff31dd57e4dcfa75d28acd96f34da69e5d909722246",
       "source": "/data/data/com.termux/files/home/studio_project/dist/ebooks_expanded/done/05_the_augmentum.md",
