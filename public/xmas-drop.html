@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="background-color:#05070b;color:#f4f7fb;">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -734,7 +734,7 @@
     }
   </style>
 </head>
-<body>
+<body style="background-color:#05070b;color:#f4f7fb;margin:0;">
   <canvas id="harmonic-canvas" aria-label="Interactive 432 Hz harmonic WebGL2 visual field"></canvas>
   <div class="viewport-scrim" aria-hidden="true"></div>
 
@@ -1620,6 +1620,12 @@
 
       function init2DFallback() {
         ctx2d = canvas.getContext("2d");
+        if (!ctx2d && canvas.parentNode) {
+          var fresh = canvas.cloneNode(false);
+          canvas.parentNode.replaceChild(fresh, canvas);
+          canvas = fresh;
+          ctx2d = canvas.getContext("2d");
+        }
         fallbackParticles = [];
         for (var i = 0; i < 84; i++) {
           fallbackParticles.push({
@@ -1781,6 +1787,28 @@
       }
 
       requestAnimationFrame(frame);
+
+      document.querySelectorAll('form[action="https://www.paypal.com/cgi-bin/webscr"]').forEach(function (form) {
+        form.addEventListener("submit", function () {
+          try {
+            var fd = new FormData(form);
+            localStorage.setItem("fmtv_last_order", JSON.stringify({
+              item_name: fd.get("item_name") || "Creator Xmas Kit",
+              item_number: fd.get("item_number") || "D9-TIER-01-3USD",
+              amount: fd.get("amount") || "3.00",
+              currency: fd.get("currency_code") || "USD",
+              business: "fluidmotion.tv@gmail.com",
+              initiated_at: new Date().toISOString()
+            }));
+          } catch (_) {}
+        });
+      });
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          regs.forEach(function (r) { r.update(); });
+        }).catch(function () {});
+      }
     })();
   </script>
 </body>
