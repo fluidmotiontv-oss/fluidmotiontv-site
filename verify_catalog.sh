@@ -101,7 +101,7 @@ for page_path, check_root in [
 ]:
     text = page_path.read_text(encoding="utf-8")
     low = text.lower()
-    for bad in ("fluidmotion.com", "dwen", "port waikato", "spotify", "googletagmanager", "google-analytics", "cdn.tailwindcss", "fonts.googleapis"):
+    for bad in ("fluidmotion.com", "dwen", "tim doing", "timothy", "port waikato", "spotify", "googletagmanager", "google-analytics", "cdn.tailwindcss", "fonts.googleapis"):
         if bad in low:
             errors.append(f"{page_path}: forbidden string found: {bad!r}")
 
