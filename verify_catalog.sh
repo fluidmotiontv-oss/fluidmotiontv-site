@@ -19,8 +19,8 @@ EXPECTED_EMAIL = "fluidmotion.tv@gmail.com"
 EXPECTED_RETURN = "https://fluidmotiontv.site/thank-you-d9.html"
 EXPECTED_CANCEL = "https://fluidmotiontv.site/"
 
-# 1. Verify products_catalog.json (root data/ and public/data/)
-for cat_path in [root / "data/products_catalog.json", root / "public/data/products_catalog.json"]:
+# 1. Verify products_catalog.json (root, data/, public/, public/data/)
+for cat_path in [root / "products_catalog.json", root / "public/products_catalog.json", root / "data/products_catalog.json", root / "public/data/products_catalog.json"]:
     if not cat_path.exists():
         errors.append(f"Missing catalog: {cat_path}")
         continue
