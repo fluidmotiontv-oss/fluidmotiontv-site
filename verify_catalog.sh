@@ -119,7 +119,7 @@ for page_path, check_root in [
             continue
         rel = clean[1:] if clean.startswith("/") else clean[2:] if clean.startswith("./") else clean
         target = check_root / rel
-        if not target.exists():
+        if not target.exists() and not (check_root / f"{rel}.html").exists():
             missing_refs.append(val)
     if missing_refs:
         errors.append(f"{page_path}: broken local refs: {sorted(set(missing_refs))}")
