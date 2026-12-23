@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Fluid Motion TV / Dragon 9 — Creator Xmas Kit ($3 USD)</title>
+  <meta name="description" content="Interactive 432 Hz WebGL2 digital creator drop from Fluid Motion TV / Dragon 9, West Coast, New Zealand / Tauranganui. Instant Download Creator Xmas Kit ($3 USD) and 12 Harmonic Tiers.">
+  <meta property="og:title" content="Fluid Motion TV / Dragon 9 — Creator Xmas Kit ($3 USD)">
+  <meta property="og:description" content="Interactive 432 Hz WebGL2 storefront. Instant access + 3 MP3 downloads + 5 .aeth/.md ebooks bundle preview.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#05080f">
+  <style>
+    :root {
+      --bg-obsidian: #05080f;
+      --surface-glass: rgba(8, 12, 21, 0.76);
+      --surface-row: rgba(15, 22, 36, 0.62);
+      --surface-row-hover: rgba(24, 34, 54, 0.78);
+      --border-hairline: rgba(255, 255, 255, 0.13);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #f4f7fb;
+      --text-secondary: #b7c4d8;
+      --text-muted: #7f91ad;
+      --accent-cyan: #22e6f5;
+      --accent-gold: #f6c760;
+      --accent-coral: #ff5d5d;
+      --font-sans: "Avenir Next", "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
+      --radius-card: 20px;
+      --radius-inner: 12px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Full-viewport reactive WebGL2 / 2D fallback canvas */
+    #harmonic-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      display: block;
+      z-index: 0;
+      touch-action: none;
+      cursor: grab;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(34, 230, 245, 0.14), transparent 46%),
+        radial-gradient(circle at 38% 30%, rgba(246, 199, 96, 0.10), transparent 42%),
+        radial-gradient(circle at 64% 36%, rgba(255, 93, 93, 0.11), transparent 44%),
+        #05080f;
+    }
+
+    #harmonic-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Subtle bottom readability scrim so card text stays crisp without obscuring the visual hook */
+    .viewport-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 8, 15, 0.42) 0%,
+        rgba(5, 8, 15, 0.0) 18%,
+        rgba(5, 8, 15, 0.0) 48%,
+        rgba(5, 8, 15, 0.56) 76%,
+        rgba(5, 8, 15, 0.88) 100%
+      );
+    }
+
+    /* Foreground semantic overlay shell */
+    .stage {
+      position: relative;
+      z-index: 2;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: max(14px, env(safe-area-inset-top)) clamp(14px, 3vw, 28px) max(14px, env(safe-area-inset-bottom));
+      pointer-events: none;
+    }
+
+    /* Top bar: single clean row, zero pills */
+    .topbar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      pointer-events: auto;
+    }
+
+    .brand-mark {
+      font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark span {
+      color: var(--accent-gold);
+      font-weight: 500;
+    }
+
+    .topbar-meta {
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: right;
+    }
+
+    /* Open canvas focal zone with interactive Pulse $3 Drop orb */
+    .visual-hook {
+      flex: 1 1 auto;
+      min-height: clamp(190px, 34dvh, 360px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 18px 0 12px;
+      pointer-events: none;
+    }
+
+    .pulse-orb {
+      pointer-events: auto;
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: clamp(118px, 16vw, 142px);
+      height: clamp(118px, 16vw, 142px);
+      border-radius: 999px;
+      border: 1px solid rgba(246, 199, 96, 0.48);
+      background:
+        radial-gradient(circle at 35% 28%, rgba(34, 230, 245, 0.24), transparent 58%),
+        radial-gradient(circle at 68% 72%, rgba(255, 93, 93, 0.24), transparent 56%),
+        rgba(8, 13, 24, 0.52);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: center;
+      padding: 12px;
+      box-shadow:
+        0 0 0 1px rgba(34, 230, 245, 0.16) inset,
+        0 0 36px rgba(34, 230, 245, 0.22),
+        0 0 64px rgba(246, 199, 96, 0.14);
+      transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 220ms var(--ease-out);
+      animation: orbBreath 3.6s ease-in-out infinite;
+    }
+
+    .pulse-orb::before {
+      content: "";
+      position: absolute;
+      inset: -10px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 230, 245, 0.26);
+      opacity: 0.7;
+      pointer-events: none;
+      animation: orbHalo 3.6s ease-in-out infinite;
+    }
+
+    .pulse-orb:hover {
+      transform: scale(1.05);
+      border-color: rgba(246, 199, 96, 0.85);
+      box-shadow:
+        0 0 0 1px rgba(246, 199, 96, 0.35) inset,
+        0 0 42px rgba(34, 230, 245, 0.34),
+        0 0 72px rgba(255, 93, 93, 0.22);
+    }
+
+    .pulse-orb:active {
+      transform: scale(0.95);
+    }
+
+    .pulse-orb:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 3px;
+    }
+
+    .orb-glyph {
+      width: 24px;
+      height: 24px;
+      margin-bottom: 5px;
+      color: var(--accent-gold);
+      flex-shrink: 0;
+    }
+
+    .orb-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .orb-sub {
+      margin-top: 2px;
+      font-size: 0.68rem;
+      color: var(--accent-cyan);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .interaction-hint {
+      font-size: 0.76rem;
+      color: rgba(226, 236, 248, 0.76);
+      letter-spacing: 0.02em;
+      text-align: center;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+      user-select: none;
+    }
+
+    /* Lower-center floating obsidian glass checkout card */
+    .checkout-wrap {
+      width: 100%;
+      max-width: 580px;
+      margin: 0 auto;
+      pointer-events: auto;
+    }
+
+    .checkout-card {
+      position: relative;
+      background: var(--surface-glass);
+      backdrop-filter: blur(22px) saturate(135%);
+      -webkit-backdrop-filter: blur(22px) saturate(135%);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: clamp(16px, 2.6vw, 24px);
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.56),
+        0 1px 0 rgba(255, 255, 255, 0.08) inset;
+      transition: border-color 280ms var(--ease-out), box-shadow 280ms var(--ease-out), transform 220ms var(--ease-out);
+    }
+
+    .checkout-card.is-highlighted {
+      border-color: rgba(246, 199, 96, 0.85);
+      box-shadow:
+        0 0 0 1px rgba(34, 230, 245, 0.35),
+        0 0 42px rgba(246, 199, 96, 0.28),
+        0 20px 60px rgba(0, 0, 0, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .offer-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--accent-cyan);
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+
+    .offer-kicker .sep {
+      color: var(--text-muted);
+    }
+
+    .offer-kicker .jp {
+      color: var(--text-secondary);
+    }
+
+    .offer-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .offer-title-group {
+      min-width: 0;
+    }
+
+    .offer-title {
+      font-size: clamp(1.32rem, 2.8vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.18;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+
+    .offer-jp {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .offer-price-box {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .offer-price {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(1.4rem, 3vw, 1.75rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--accent-gold);
+      white-space: nowrap;
+    }
+
+    .offer-sku {
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .offer-includes {
+      font-size: 0.88rem;
+      color: #dbe4f2;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .offer-includes small {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Primary PayPal Checkout CTA with controlled holiday harmonic pulse */
+    .hero-paypal-form {
+      width: 100%;
+    }
+
+    .btn-primary-cta {
+      position: relative;
+      width: 100%;
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border: 1px solid rgba(255, 224, 150, 0.65);
+      border-radius: var(--radius-inner);
+      background: linear-gradient(110deg, #f6c760 0%, #ff8566 52%, #ff5d5d 100%);
+      color: #0b0e16;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow:
+        0 8px 28px rgba(255, 93, 93, 0.30),
+        0 0 0 0 rgba(246, 199, 96, 0.45);
+      transition: transform 160ms var(--ease-out), filter 160ms var(--ease-out), box-shadow 200ms var(--ease-out);
+      animation: ctaPulse 2.8s ease-in-out infinite;
+    }
+
+    .btn-primary-cta:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow:
+        0 12px 34px rgba(255, 93, 93, 0.40),
+        0 0 22px rgba(246, 199, 96, 0.36);
+    }
+
+    .btn-primary-cta:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .cta-jp {
+      font-weight: 600;
+      opacity: 0.86;
+    }
+
+    /* Secondary actions row: 12 Tiers Drawer toggle + Web Share */
+    .secondary-bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: var(--radius-inner);
+      border: 1px solid var(--border-hairline);
+      background: rgba(15, 22, 36, 0.65);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(25, 36, 56, 0.86);
+      border-color: rgba(34, 230, 245, 0.42);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-share {
+      justify-content: center;
+      padding: 10px 16px;
+      color: var(--accent-cyan);
+    }
+
+    .chevron {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      transition: transform 220ms var(--ease-out);
+    }
+
+    .btn-secondary[aria-expanded="true"] .chevron {
+      transform: rotate(180deg);
+    }
+
+    .share-feedback {
+      min-height: 18px;
+      margin-top: 6px;
+      font-size: 0.74rem;
+      color: var(--accent-cyan);
+      text-align: right;
+      opacity: 0;
+      transition: opacity 180ms var(--ease-out);
+    }
+
+    .share-feedback.is-visible {
+      opacity: 1;
+    }
+
+    /* Collapsible 12 Harmonic Tiers Drawer */
+    .tiers-drawer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .tiers-drawer[hidden] {
+      display: none;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .tiers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: min(42dvh, 340px);
+      overflow-y: auto;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+    }
+
+    .tiers-list::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .tiers-list::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 99px;
+    }
+
+    .tier-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: var(--radius-inner);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-row);
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .tier-row:hover {
+      background: var(--surface-row-hover);
+      border-color: rgba(34, 230, 245, 0.34);
+    }
+
+    .tier-row.is-flagship {
+      border-color: rgba(246, 199, 96, 0.45);
+      background: rgba(34, 28, 22, 0.62);
+    }
+
+    .tier-info {
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .tier-topline {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tier-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .tier-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .tier-flagship-note {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+    }
+
+    .tier-desc {
+      margin-top: 2px;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      line-height: 1.38;
+    }
+
+    .tier-action {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .tier-price {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      text-align: right;
+      min-width: 72px;
+    }
+
+    .btn-tier-buy {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(34, 230, 245, 0.42);
+      background: rgba(34, 230, 245, 0.14);
+      color: #e8fcff;
+      font-family: var(--font-sans);
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+    }
+
+    .btn-tier-buy:hover {
+      background: rgba(34, 230, 245, 0.26);
+      border-color: var(--accent-cyan);
+      transform: translateY(-1px);
+    }
+
+    .tier-row.is-flagship .btn-tier-buy {
+      border-color: rgba(246, 199, 96, 0.65);
+      background: rgba(246, 199, 96, 0.20);
+      color: #fff5d6;
+    }
+
+    .tier-row.is-flagship .btn-tier-buy:hover {
+      background: rgba(246, 199, 96, 0.34);
+    }
+
+    /* Footer: quiet, unboxed links */
+    .site-footer {
+      max-width: 1200px;
+      width: 100%;
+      margin: 14px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 18px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      pointer-events: auto;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 150ms var(--ease-out);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-cyan);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-sep {
+      color: rgba(255, 255, 255, 0.22);
+      user-select: none;
+    }
+
+    @keyframes orbBreath {
+      0%, 100% {
+        box-shadow:
+          0 0 0 1px rgba(34, 230, 245, 0.16) inset,
+          0 0 32px rgba(34, 230, 245, 0.22),
+          0 0 58px rgba(246, 199, 96, 0.14);
+      }
+      50% {
+        box-shadow:
+          0 0 0 1px rgba(246, 199, 96, 0.36) inset,
+          0 0 46px rgba(34, 230, 245, 0.34),
+          0 0 76px rgba(255, 93, 93, 0.22);
+      }
+    }
+
+    @keyframes orbHalo {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.55;
+      }
+      50% {
+        transform: scale(1.07);
+        opacity: 0.2;
+      }
+    }
+
+    @keyframes ctaPulse {
+      0%, 100% {
+        box-shadow:
+          0 8px 26px rgba(255, 93, 93, 0.28),
+          0 0 0 0 rgba(246, 199, 96, 0.42);
+      }
+      50% {
+        box-shadow:
+          0 10px 32px rgba(255, 93, 93, 0.42),
+          0 0 0 8px rgba(246, 199, 96, 0.0);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar-meta {
+        font-size: 0.72rem;
+      }
+      .secondary-bar {
+        grid-template-columns: 1fr;
+      }
+      .tier-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .tier-action {
+        justify-content: space-between;
+      }
+      .tier-price {
+        text-align: left;
+      }
+      .site-footer {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-orb,
+      .pulse-orb::before,
+      .btn-primary-cta {
+        animation: none;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="harmonic-canvas" aria-label="Interactive 432 Hz harmonic WebGL2 visual field"></canvas>
+  <div class="viewport-scrim" aria-hidden="true"></div>
+
+  <div class="stage">
+    <header class="topbar">
+      <a href="https://fluidmotiontv.site/" class="brand-mark" rel="noopener">
+        Fluid Motion TV <span>/ Dragon 9</span>
+      </a>
+      <span class="topbar-meta">West Coast, New Zealand · Tauranganui</span>
+    </header>
+
+    <section class="visual-hook" aria-label="Interactive harmonic trigger">
+      <button type="button" id="pulse-orb" class="pulse-orb" aria-label="Pulse $3 Drop and highlight the Creator Xmas Kit">
+        <svg class="orb-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" opacity="0.45"></circle>
+          <circle cx="12" cy="12" r="5.5" opacity="0.8"></circle>
+          <circle cx="12" cy="12" r="2" fill="currentColor"></circle>
+        </svg>
+        <span class="orb-title">Pulse $3 Drop</span>
+        <span class="orb-sub">$3ドロップ起動</span>
+      </button>
+      <p class="interaction-hint">Drag to warp 432 Hz harmonics · ドラッグで波形を変調</p>
+    </section>
+
+    <main class="checkout-wrap">
+      <section id="hero-checkout-card" class="checkout-card" aria-labelledby="hero-offer-title">
+        <div class="offer-kicker">
+          <span>Instant Download</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span class="jp">即時ダウンロード</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span>432 Hz Digital Drop</span>
+        </div>
+
+        <div class="offer-head">
+          <div class="offer-title-group">
+            <h1 id="hero-offer-title" class="offer-title">Creator Xmas Kit</h1>
+            <p class="offer-jp">クリエイター・クリスマス・キット</p>
+          </div>
+          <div class="offer-price-box">
+            <div class="offer-price">$3.00 USD</div>
+            <div class="offer-sku">D9-TIER-01-3USD</div>
+          </div>
+        </div>
+
+        <p class="offer-includes">
+          Instant access + 3 MP3 downloads + 5 .aeth/.md ebooks bundle preview.
+          <small>即時アクセス + MP3ダウンロード3曲 + .aeth/.md電子書籍5冊プレビュー収録</small>
+        </p>
+
+        <form class="hero-paypal-form" method="post" action="https://www.paypal.com/cgi-bin/webscr">
+          <input type="hidden" name="cmd" value="_xclick">
+          <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+          <input type="hidden" name="item_name" value="Creator Xmas Kit">
+          <input type="hidden" name="item_number" value="D9-TIER-01-3USD">
+          <input type="hidden" name="amount" value="3.00">
+          <input type="hidden" name="currency_code" value="USD">
+          <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html">
+          <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/">
+          <button type="submit" class="btn-primary-cta">
+            <span>Shop Now — $3.00 USD</span>
+            <span class="cta-jp">/ 今すぐ購入</span>
+          </button>
+        </form>
+
+        <div class="secondary-bar">
+          <button
+            type="button"
+            id="tiers-toggle"
+            class="btn-secondary"
+            aria-expanded="false"
+            aria-controls="tiers-drawer"
+          >
+            <span>All 12 Harmonic Tiers / 全12ティア</span>
+            <svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </button>
+
+          <button type="button" id="share-btn" class="btn-secondary btn-share">
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M10 3v9m0-9L6.5 6.5M10 3l3.5 3.5M4 11.5v4A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-4" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span>Share / 共有</span>
+          </button>
+        </div>
+
+        <div id="share-feedback" class="share-feedback" role="status" aria-live="polite"></div>
+
+        <div id="tiers-drawer" class="tiers-drawer" hidden>
+          <div class="drawer-header">
+            <span>Select any tier · PayPal Checkout</span>
+            <span>USD · 即時決済</span>
+          </div>
+
+          <div class="tiers-list">
+            <!-- Tier 01: $3 -->
+            <div class="tier-row" data-tier="1">
+              <div class="tier-info" data-harmonic="1">
+                <div class="tier-topline">
+                  <span class="tier-num">01</span>
+                  <span class="tier-name">Creator Xmas Kit</span>
+                </div>
+                <p class="tier-desc">Instant access + 3 MP3 downloads + 5 .aeth/.md ebooks bundle preview</p>
+              </div>
+              <div class="tier-action">
+                <span class="tier-price">$3.00</span>
+                <form method="post" action="https://www.paypal.com/cgi-bin/webscr">
+                  <input type="hidden" name="cmd" value="_xclick">
+                  <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                  <input type="hidden" name="item_name" value="Creator Xmas Kit">
+                  <input type="hidden" name="item_number" value="D9-TIER-01-3USD">
+                  <input type="hidden" name="amount" value="3.00">
+                  <input type="hidden" name="currency_code" value="USD">
+                  <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html">
+                  <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/">
+                  <button type="submit" class="btn-tier-buy">Buy / 購入</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Tier 02: $9 -->
+            <div class="tier-row" data-tier="2">
+              <div class="tier-info" data-harmonic="2">
+                <div class="tier-topline">
+                  <span class="tier-num">02</span>
+                  <span class="tier-name">Harmonic Spark Pack</span>
+                </div>
+                <p class="tier-desc">Extended 432 Hz audio stems + full .aeth/.md creator zine edition</p>
+              </div>
+              <div class="tier-action">
+                <span class="tier-price">$9.00</span>
+                <form method="post" action="https://www.paypal.com/cgi-bin/webscr">
+                  <input type="hidden" name="cmd" value="_xclick">
+                  <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                  <input type="hidden" name="item_name" value="Harmonic Spark Pack">
+                  <input type="hidden" name="item_number" value="D9-TIER-02-9USD">
+                  <input type="hidden" name="amount" value="9.00">
+                  <input type="hidden" name="currency_code" value="USD">
+                  <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html">
+                  <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/">
+                  <button type="submit" class="btn-tier-buy">Buy / 購入</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Tier 03: $18 -->
+            <div class="tier-row" data-tier="3">
+              <div class="tier-info" data-harmonic="3">
+                <div class="tier-topline">
+                  <span class="tier-num">03</span>
+                  <span class="tier-name">Obsidian Loop Vault</span>
+                </div>
+                <p class="tier-desc">12 seamless harmonic shader loops + lossless audio download pack</p>
+              </div>
+              <div class="tier-action">
+                <span class="tier-price">$18.00</span>
+                <form method="post" action="https://www.paypal.com/cgi-bin/webscr">
+                  <input type="hidden" name="cmd" value="_xclick">
+                  <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                  <input type="hidden" name="item_name" value="Obsidian Loop Vault">
+                  <input type="hidden" name="item_number" value="D9-TIER-03-18USD">
+                  <input type="hidden" name="amount" value="18.00">
+                  <input type="hidden" name="currency_code" value="USD">
+                  <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html">
+                  <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/">
+                  <button type="submit" class="btn-tier-buy">Buy / 購入</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Tier 04: $27 -->
+            <div class="tier-row" data-tier="4">
+              <div class="tier-info" data-harmonic="4">
+                <div class="tier-topline">
+                  <span class="tier-num">04</span>
+                  <span class="tier-name">Tauranganui Field Kit</span>
+                </div>
+                <p class="tier-desc">West Coast NZ coastal soundscapes + interactive creator templates</p>
+              </div>
+              <div class="tier-action">
+                <span class="tier-price">$27.00</span>
+                <form method="post" action="https://www.paypal.com/cgi-bin/webscr">
+                  <input type="hidden" name="cmd" value="_xclick">
+                  <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                  <input type="hidden" name="item_name" value="Tauranganui Field Kit">
+                  <input type="hidden" name="item_number" value="D9-TIER-04-27USD">
+                  <input type="hidden" name="amount" value="27.00">
+                  <input type="hidden" name="currency_code" value="USD">
+                  <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html">
+                  <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/">
+                  <button type="submit" class="btn-tier-buy">Buy / 購入</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Tier 05: $54 (Flagship) -->
+            <div class="tier-row is-flagship" data-tier="5">
+              <div class="tier-info" data-harmonic="5">
+                <div class="tier-topline">
+                  <span class="tier-num">05</span>
+                  <span class="tier-name">Dragon 9 Flagship Suite</span>
+                  <span class="tier-flagship-note">· Flagship / フラッグシップ</span>
+                </div>
+                <p class="tier-desc">Complete flagship creator kit: WAV masters, WebGL2 presets & full .aeth/.md archive</p>
+              </div>
+              <div class="tier-action">
+                <span class="tier-price">$54.00</span>
+                <form method="post" action="https://www.paypal.com/cgi-bin/webscr">
+                  <input type="hidden" name="cmd" value="_xclick">
+                  <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                  <input type="hidden" name="item_name" value="Dragon 9 Flagship Suite">
+                  <input type="hidden" name="item_number" value="D9-TIER-05-54USD">
+                  <input type="hidden" name="amount" value="54.00">
+                  <input type="hidden" name="currency_code" value="USD">
+                  <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html">
+                  <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/">
+                  <button type="submit" class="btn-tier-buy">Buy / 購入</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Tier 06: $108 -->
+            <div class="tier-row" data-tier="6">
+              <div class="tier-info" data-harmonic="6">
+                <div class="tier-topline">
+                  <span class="tier-num">06</span>
+                  <span class="tier-name">Resonance Studio Edition</span>
+                </div>
+                <p class="tier-desc">Commercial creator license + multi-track 432 Hz stems & visual source packs</p>
+              </div>
+              <div class="tier-action">
+                <span class="tier-price">$108.00</span>
+                <form method="post" action="https://www.paypal.com/cgi-bin/webscr">
+                  <input type="hidden" name="cmd" value="_xclick">
+                  <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                  <input type="hidden" name="item_name" value="Resonance Studio Edition">
+                  <input type="hidden" name="item_number" value="D9-TIER-06-108USD">
+                  <input type="hidden" name="amount" value="108.00">
+                  <input type="hidden" name="currency_code" value="USD">
+                  <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html">
+                  <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/">
+                  <button type="submit" class="btn-tier-buy">Buy / 購入</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Tier 07: $270 -->
+            <div class="tier-row" data-tier="7">
+              <div class="tier-info" data-harmonic="7">
+                <div class="tier-topline">
+                  <span class="tier-num">07</span>
+                  <span class="tier-name">Bioluminescent Producer Pass</span>
+                </div>
+                <p class="tier-desc">Full seasonal release library + color LUTs, shaders & extended audio masters</p>
+              </div>
+              <div class="tier-action">
+                <span class="tier-price">$270.00</span>
+                <form method="post" action="https://www.paypal.com/cgi-bin/webscr">
+                  <input type="hidden" name="cmd" value="_xclick">
+                  <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                  <input type="hidden" name="item_name" value="Bioluminescent Producer Pass">
+                  <input type="hidden" name="item_number" value="D9-TIER-07-270USD">
+                  <input type="hidden" name="amount" value="270.00">
+                  <input type="hidden" name="currency_code" value="USD">
+                  <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html">
+                  <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/">
+                  <button type="submit" class="btn-tier-buy">Buy / 購入</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Tier 08: $540 -->
+            <div class="tier-row" data-tier="8">
+              <div class="tier-info" data-harmonic="8">
+                <div class="tier-topline">
+                  <span class="tier-num">08</span>
+                  <span class="tier-name">Harmonic Architecture Bundle</span>
+                </div>
+                <p class="tier-desc">Complete studio archive + commercial sync pack & interactive HTML templates</p>
+              </div>
+              <div class="tier-action">
+                <span class="tier-price">$540.00</span>
+                <form method="post" action="https://www.paypal.com/cgi-bin/webscr">
+                  <input type="hidden" name="cmd" value="_xclick">
+                  <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                  <input type="hidden" name="item_name" value="Harmonic Architecture Bundle">
+                  <input type="hidden" name="item_number" value="D9-TIER-08-540USD">
+                  <input type="hidden" name="amount" value="540.00">
+                  <input type="hidden" name="currency_code" value="USD">
+                  <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html">
+                  <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/">
+                  <button type="submit" class="btn-tier-buy">Buy / 購入</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Tier 09: $810 -->
+            <div class="tier-row" data-tier="9">
+              <div class="tier-info" data-harmonic="9">
+                <div class="tier-topline">
+                  <span class="tier-num">09</span>
+                  <span class="tier-name">Dragon 9 Collector Vault</span>
+                </div>
+                <p class="tier-desc">Master archival catalog + priority seasonal drops & complete ebook anthology</p>
+              </div>
+              <div class="tier-action">
+                <span class="tier-price">$810.00</span>
+                <form method="post" action="https://www.paypal.com/cgi-bin/webscr">
+                  <input type="hidden" name="cmd" value="_xclick">
+                  <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                  <input type="hidden" name="item_name" value="Dragon 9 Collector Vault">
+                  <input type="hidden" name="item_number" value="D9-TIER-09-810USD">
+                  <input type="hidden" name="amount" value="810.00">
+                  <input type="hidden" name="currency_code" value="USD">
+                  <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html">
+                  <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/">
+                  <button type="submit" class="btn-tier-buy">Buy / 購入</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Tier 10: $1800 -->
+            <div class="tier-row" data-tier="10">
+              <div class="tier-info" data-harmonic="10">
+                <div class="tier-topline">
+                  <span class="tier-num">10</span>
+                  <span class="tier-name">Studio Commercial License</span>
+                </div>
+                <p class="tier-desc">Multi-seat production rights + full uncompressed audio & WebGL2 asset vault</p>
+              </div>
+              <div class="tier-action">
+                <span class="tier-price">$1,800.00</span>
+                <form method="post" action="https://www.paypal.com/cgi-bin/webscr">
+                  <input type="hidden" name="cmd" value="_xclick">
+                  <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                  <input type="hidden" name="item_name" value="Studio Commercial License">
+                  <input type="hidden" name="item_number" value="D9-TIER-10-1800USD">
+                  <input type="hidden" name="amount" value="1800.00">
+                  <input type="hidden" name="currency_code" value="USD">
+                  <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html">
+                  <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/">
+                  <button type="submit" class="btn-tier-buy">Buy / 購入</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Tier 11: $2700 -->
+            <div class="tier-row" data-tier="11">
+              <div class="tier-info" data-harmonic="11">
+                <div class="tier-topline">
+                  <span class="tier-num">11</span>
+                  <span class="tier-name">Broadcast & Stage Master</span>
+                </div>
+                <p class="tier-desc">Live stage visual engine + broadcast-cleared 432 Hz sonic catalog</p>
+              </div>
+              <div class="tier-action">
+                <span class="tier-price">$2,700.00</span>
+                <form method="post" action="https://www.paypal.com/cgi-bin/webscr">
+                  <input type="hidden" name="cmd" value="_xclick">
+                  <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                  <input type="hidden" name="item_name" value="Broadcast &amp; Stage Master">
+                  <input type="hidden" name="item_number" value="D9-TIER-11-2700USD">
+                  <input type="hidden" name="amount" value="2700.00">
+                  <input type="hidden" name="currency_code" value="USD">
+                  <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html">
+                  <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/">
+                  <button type="submit" class="btn-tier-buy">Buy / 購入</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Tier 12: $5400 -->
+            <div class="tier-row" data-tier="12">
+              <div class="tier-info" data-harmonic="12">
+                <div class="tier-topline">
+                  <span class="tier-num">12</span>
+                  <span class="tier-name">Dragon 9 Sovereign Patron</span>
+                </div>
+                <p class="tier-desc">Complete lifetime Dragon 9 archive + bespoke patronage release edition</p>
+              </div>
+              <div class="tier-action">
+                <span class="tier-price">$5,400.00</span>
+                <form method="post" action="https://www.paypal.com/cgi-bin/webscr">
+                  <input type="hidden" name="cmd" value="_xclick">
+                  <input type="hidden" name="business" value="fluidmotion.tv@gmail.com">
+                  <input type="hidden" name="item_name" value="Dragon 9 Sovereign Patron">
+                  <input type="hidden" name="item_number" value="D9-TIER-12-5400USD">
+                  <input type="hidden" name="amount" value="5400.00">
+                  <input type="hidden" name="currency_code" value="USD">
+                  <input type="hidden" name="return" value="https://fluidmotiontv.site/thank-you-d9.html">
+                  <input type="hidden" name="cancel_return" value="https://fluidmotiontv.site/">
+                  <button type="submit" class="btn-tier-buy">Buy / 購入</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <nav class="footer-links" aria-label="Brand sites">
+        <a href="https://fluidmotiontv.site/" target="_blank" rel="noopener noreferrer">fluidmotiontv.site</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="https://dragon9.online/" target="_blank" rel="noopener noreferrer">dragon9.online</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="https://fluidmotiontv.tech/" target="_blank" rel="noopener noreferrer">fluidmotiontv.tech</a>
+      </nav>
+      <span>Fluid Motion TV / Dragon 9 · West Coast, New Zealand / Tauranganui</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var canvas = document.getElementById("harmonic-canvas");
+      var pulseOrb = document.getElementById("pulse-orb");
+      var heroCard = document.getElementById("hero-checkout-card");
+      var tiersToggle = document.getElementById("tiers-toggle");
+      var tiersDrawer = document.getElementById("tiers-drawer");
+      var shareBtn = document.getElementById("share-btn");
+      var shareFeedback = document.getElementById("share-feedback");
+
+      var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var reducedMotion = motionQuery.matches;
+
+      var state = {
+        width: 1,
+        height: 1,
+        dpr: 1,
+        time: 0,
+        lastFrame: performance.now(),
+        warpX: 0,
+        warpY: 0,
+        targetWarpX: 0,
+        targetWarpY: 0,
+        velX: 0,
+        velY: 0,
+        pitch: 0,
+        targetPitch: 0,
+        tierHarmonic: 1.0,
+        targetTierHarmonic: 1.0,
+        burstTime: -10.0,
+        burstX: 0.0,
+        burstY: 0.2,
+        dragging: false,
+        lastPointerX: 0,
+        lastPointerY: 0,
+        lastRippleStamp: 0,
+        rippleIdx: 0,
+        ripples: new Float32Array(8 * 4)
+      };
+
+      for (var i = 0; i < 8; i++) {
+        state.ripples[i * 4 + 2] = -20.0;
+      }
+
+      function toShaderCoords(clientX, clientY) {
+        var aspect = state.width / Math.max(1, state.height);
+        var nx = (clientX / Math.max(1, state.width)) * 2.0 - 1.0;
+        var ny = 1.0 - (clientY / Math.max(1, state.height)) * 2.0;
+        return [nx * aspect, ny];
+      }
+
+      function addRipple(clientX, clientY, strength) {
+        var coords = toShaderCoords(clientX, clientY);
+        var idx = state.rippleIdx * 4;
+        state.ripples[idx] = coords[0];
+        state.ripples[idx + 1] = coords[1];
+        state.ripples[idx + 2] = state.time;
+        state.ripples[idx + 3] = strength || 1.0;
+        state.rippleIdx = (state.rippleIdx + 1) % 8;
+      }
+
+      function triggerKineticBurst(clientX, clientY) {
+        var coords = toShaderCoords(clientX, clientY);
+        state.burstX = coords[0];
+        state.burstY = coords[1];
+        state.burstTime = state.time;
+        addRipple(clientX, clientY, 1.45);
+      }
+
+      /* Pointer interaction: drag to warp harmonic field & shift pitch visuals */
+      canvas.addEventListener("pointerdown", function (e) {
+        state.dragging = true;
+        state.lastPointerX = e.clientX;
+        state.lastPointerY = e.clientY;
+        addRipple(e.clientX, e.clientY, 1.05);
+        if (canvas.setPointerCapture) {
+          try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+      });
+
+      canvas.addEventListener("pointermove", function (e) {
+        var nx = (e.clientX / Math.max(1, state.width)) * 2.0 - 1.0;
+        var ny = 1.0 - (e.clientY / Math.max(1, state.height)) * 2.0;
+
+        if (state.dragging) {
+          var dx = (e.clientX - state.lastPointerX) / Math.max(1, state.width);
+          var dy = (e.clientY - state.lastPointerY) / Math.max(1, state.height);
+          state.lastPointerX = e.clientX;
+          state.lastPointerY = e.clientY;
+
+          state.targetWarpX = Math.max(-0.9, Math.min(0.9, state.targetWarpX + dx * 2.4));
+          state.targetWarpY = Math.max(-0.9, Math.min(0.9, state.targetWarpY - dy * 2.4));
+          state.targetPitch = Math.max(-1.0, Math.min(1.0, state.targetPitch - dy * 2.6 + dx * 0.9));
+          state.velX = Math.max(-2.5, Math.min(2.5, state.velX + dx * 18.0));
+          state.velY = Math.max(-2.5, Math.min(2.5, state.velY - dy * 18.0));
+
+          var now = performance.now();
+          if (now - state.lastRippleStamp > 110) {
+            state.lastRippleStamp = now;
+            addRipple(e.clientX, e.clientY, 0.72);
+          }
+        } else {
+          state.targetWarpX = nx * 0.24;
+          state.targetWarpY = ny * 0.22;
+        }
+      });
+
+      function endDrag() {
+        state.dragging = false;
+      }
+      canvas.addEventListener("pointerup", endDrag);
+      canvas.addEventListener("pointercancel", endDrag);
+
+      /* Pulse $3 Drop Orb */
+      var highlightTimer = null;
+      pulseOrb.addEventListener("click", function () {
+        var rect = pulseOrb.getBoundingClientRect();
+        triggerKineticBurst(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5);
+        state.targetTierHarmonic = 1.0;
+        state.targetPitch = 0.28;
+
+        heroCard.classList.remove("is-highlighted");
+        void heroCard.offsetWidth;
+        heroCard.classList.add("is-highlighted");
+
+        if (highlightTimer) clearTimeout(highlightTimer);
+        highlightTimer = setTimeout(function () {
+          heroCard.classList.remove("is-highlighted");
+        }, 1800);
+      });
+
+      /* Collapsible 12 Harmonic Tiers Drawer */
+      tiersToggle.addEventListener("click", function () {
+        var isOpen = tiersToggle.getAttribute("aria-expanded") === "true";
+        var nextOpen = !isOpen;
+        tiersToggle.setAttribute("aria-expanded", String(nextOpen));
+        tiersDrawer.hidden = !nextOpen;
+      });
+
+      /* Clicking tier info tunes harmonic visual resonance without interfering with PayPal forms */
+      var tierInfos = document.querySelectorAll(".tier-info[data-harmonic]");
+      for (var t = 0; t < tierInfos.length; t++) {
+        tierInfos[t].addEventListener("click", function (ev) {
+          var level = Number(this.getAttribute("data-harmonic")) || 1;
+          state.targetTierHarmonic = 0.85 + (level - 1) * 0.14;
+          state.targetPitch = ((level - 1) / 11.0) * 0.85 - 0.35;
+          addRipple(ev.clientX || state.width * 0.5, ev.clientY || state.height * 0.35, 0.9);
+        });
+      }
+
+      /* Native Web Share API with copy-link fallback */
+      var feedbackTimer = null;
+      function showShareMessage(msg) {
+        shareFeedback.textContent = msg;
+        shareFeedback.classList.add("is-visible");
+        if (feedbackTimer) clearTimeout(feedbackTimer);
+        feedbackTimer = setTimeout(function () {
+          shareFeedback.classList.remove("is-visible");
+        }, 2800);
+      }
+
+      function copyFallback(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showShareMessage("Link copied / リンクをコピーしました");
+        } catch (_) {
+          showShareMessage("Copy URL from address bar / アドレスバーからコピー");
+        }
+        document.body.removeChild(ta);
+      }
+
+      shareBtn.addEventListener("click", function () {
+        var shareUrl = window.location.href && window.location.href.indexOf("http") === 0
+          ? window.location.href
+          : "https://fluidmotiontv.site/";
+        var shareData = {
+          title: "Fluid Motion TV / Dragon 9 — Creator Xmas Kit ($3 USD)",
+          text: "432 Hz interactive harmonic drop — Creator Xmas Kit ($3 USD) · Instant Download / 即時ダウンロード",
+          url: shareUrl
+        };
+
+        if (navigator.share) {
+          navigator.share(shareData).then(function () {
+            showShareMessage("Shared / 共有しました");
+          }).catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(shareUrl).then(function () {
+                showShareMessage("Link copied / リンクをコピーしました");
+              }).catch(function () {
+                copyFallback(shareUrl);
+              });
+            } else {
+              copyFallback(shareUrl);
+            }
+          });
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(function () {
+            showShareMessage("Link copied / リンクをコピーしました");
+          }).catch(function () {
+            copyFallback(shareUrl);
+          });
+        } else {
+          copyFallback(shareUrl);
+        }
+      });
+
+      if (motionQuery.addEventListener) {
+        motionQuery.addEventListener("change", function (ev) {
+          reducedMotion = ev.matches;
+        });
+      }
+
+      /* ---------------- WebGL2 432 Hz Harmonic Shader ---------------- */
+      var VERT_SRC = [
+        "#version 300 es",
+        "const vec2 POS[3] = vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0));",
+        "out vec2 vUv;",
+        "void main() {",
+        "  vec2 p = POS[gl_VertexID];",
+        "  vUv = p * 0.5 + 0.5;",
+        "  gl_Position = vec4(p, 0.0, 1.0);",
+        "}"
+      ].join("\n");
+
+      var FRAG_SRC = [
+        "#version 300 es",
+        "precision highp float;",
+        "in vec2 vUv;",
+        "out vec4 fragColor;",
+        "uniform vec2 uRes;",
+        "uniform float uTime;",
+        "uniform vec2 uWarp;",
+        "uniform vec2 uVel;",
+        "uniform float uPitch;",
+        "uniform float uHarmonic;",
+        "uniform float uBurstAge;",
+        "uniform vec2 uBurstOrigin;",
+        "uniform float uReduced;",
+        "uniform vec4 uRipples[8];",
+        "",
+        "float hash21(vec2 p) {",
+        "  p = fract(p * vec2(234.34, 435.345));",
+        "  p += dot(p, p + 34.23);",
+        "  return fract(p.x * p.y);",
+        "}",
+        "",
+        "mat2 rot2(float a) {",
+        "  float s = sin(a), c = cos(a);",
+        "  return mat2(c, -s, s, c);",
+        "}",
+        "",
+        "/* Procedural drifting snow & bioluminescent holiday sparks */",
+        "vec3 particleLayer(vec2 uv, float scale, float speed, float seed, vec2 wind) {",
+        "  vec2 q = uv * scale;",
+        "  q.y += uTime * speed;",
+        "  q.x += sin(uTime * 0.45 + seed * 6.2831 + q.y * 0.45) * 0.35 - wind.x * 0.25;",
+        "  vec2 id = floor(q);",
+        "  vec2 gv = fract(q) - 0.5;",
+        "  float n = hash21(id + seed * 31.7);",
+        "  if (n < 0.62) return vec3(0.0);",
+        "  float n2 = hash21(id * 1.37 + 19.1);",
+        "  vec2 offset = vec2(n - 0.5, n2 - 0.5) * 0.58;",
+        "  float d = length(gv - offset);",
+        "  float size = mix(0.025, 0.068, fract(n * 17.3));",
+        "  float twinkle = 0.55 + 0.45 * sin(uTime * (2.2 + n * 4.5) + n2 * 6.2831);",
+        "  float spark = smoothstep(size, 0.0, d) * twinkle;",
+        "  float halo = exp(-d * 18.0) * 0.22 * twinkle;",
+        "  vec3 cyan = vec3(0.15, 0.92, 0.98);",
+        "  vec3 gold = vec3(0.98, 0.80, 0.38);",
+        "  vec3 coral = vec3(1.0, 0.38, 0.38);",
+        "  vec3 tint = n > 0.88 ? coral : (n > 0.74 ? gold : cyan);",
+        "  return tint * (spark * 0.95 + halo);",
+        "}",
+        "",
+        "void main() {",
+        "  float aspect = uRes.x / max(uRes.y, 1.0);",
+        "  vec2 uv = (vUv * 2.0 - 1.0);",
+        "  uv.x *= aspect;",
+        "",
+        "  float t = uTime * mix(1.0, 0.14, uReduced);",
+        "",
+        "  /* Ripple displacement & luminous wave crests */",
+        "  vec2 rippleDisp = vec2(0.0);",
+        "  vec3 rippleGlow = vec3(0.0);",
+        "  for (int i = 0; i < 8; i++) {",
+        "    vec4 rp = uRipples[i];",
+        "    float age = uTime - rp.z;",
+        "    if (age > 0.0 && age < 2.6) {",
+        "      vec2 dv = uv - rp.xy;",
+        "      float dist = length(dv);",
+        "      float radius = age * 0.92;",
+        "      float band = dist - radius;",
+        "      float env = exp(-band * band * 26.0) * exp(-age * 1.15) * rp.w;",
+        "      float crest = sin(band * 28.0 - age * 8.0);",
+        "      rippleDisp += normalize(dv + 1e-4) * crest * env * 0.055;",
+        "      vec3 rCol = mix(vec3(0.12, 0.90, 0.96), vec3(0.98, 0.78, 0.36), 0.5 + 0.5 * crest);",
+        "      rCol = mix(rCol, vec3(1.0, 0.37, 0.37), smoothstep(0.4, 1.6, age) * 0.55);",
+        "      rippleGlow += rCol * env * (0.48 + 0.35 * abs(crest));",
+        "    }",
+        "  }",
+        "",
+        "  /* Kinetic Burst shockwave triggered by Pulse $3 Drop */",
+        "  vec3 burstGlow = vec3(0.0);",
+        "  float burstEnergy = 0.0;",
+        "  if (uBurstAge >= 0.0 && uBurstAge < 2.8) {",
+        "    vec2 bv = uv - uBurstOrigin;",
+        "    float bd = length(bv);",
+        "    float bRad = uBurstAge * 1.45;",
+        "    float ring1 = exp(-pow((bd - bRad) * 9.5, 2.0));",
+        "    float ring2 = exp(-pow((bd - bRad * 0.78) * 12.0, 2.0));",
+        "    float ring3 = exp(-pow((bd - bRad * 1.18) * 7.5, 2.0));",
+        "    float decay = exp(-uBurstAge * 1.15);",
+        "    burstEnergy = decay * exp(-bd * 1.2);",
+        "    rippleDisp += normalize(bv + 1e-4) * ring1 * decay * 0.09;",
+        "    burstGlow += vec3(0.98, 0.80, 0.38) * ring2 * decay * 0.95;",
+        "    burstGlow += vec3(0.14, 0.92, 0.98) * ring1 * decay * 1.05;",
+        "    burstGlow += vec3(1.0, 0.36, 0.36) * ring3 * decay * 0.72;",
+        "  }",
+        "",
+        "  /* Focus center raised into upper-mid showcase window above checkout card */",
+        "  vec2 focus = vec2(0.0, 0.22) + uWarp * 0.42;",
+        "  vec2 p = uv - focus + rippleDisp;",
+        "",
+        "  /* Flowing liquid-obsidian backdrop field */",
+        "  vec2 fp = p;",
+        "  fp *= rot2(t * 0.06 + uPitch * 0.35);",
+        "  float flowA = sin(fp.x * 2.6 + t * 0.55 + sin(fp.y * 2.2 - t * 0.42));",
+        "  float flowB = cos(fp.y * 3.1 - t * 0.48 + cos(fp.x * 2.4 + t * 0.38));",
+        "  float liquid = 0.5 + 0.5 * sin((flowA + flowB) * 1.65 + length(p) * 1.8);",
+        "",
+        "  vec3 obsidian = mix(vec3(0.015, 0.022, 0.042), vec3(0.042, 0.064, 0.108), pow(liquid, 2.2));",
+        "  obsidian += vec3(0.016, 0.048, 0.072) * smoothstep(0.65, 1.0, liquid);",
+        "",
+        "  /* 432 Hz standing-wave harmonic interference rings */",
+        "  float r = length(p);",
+        "  float ang = atan(p.y, p.x);",
+        "  float freqBase = (13.6 + uPitch * 5.2) * (0.85 + 0.25 * uHarmonic);",
+        "",
+        "  /* Conjugate emitters orbiting in golden-ratio phase */",
+        "  vec2 e1 = vec2(cos(t * 0.432), sin(t * 0.432 * 1.618)) * 0.24;",
+        "  vec2 e2 = vec2(cos(-t * 0.318 + 2.1), sin(-t * 0.52 + 0.9)) * 0.28;",
+        "  float d1 = length(p - e1);",
+        "  float d2 = length(p - e2);",
+        "",
+        "  /* Primary cymatic wave + overtone interference */",
+        "  float wCyan = sin(r * freqBase - t * 2.16 + sin(ang * 3.0 + t * 0.45) * (0.45 + abs(uPitch) * 0.55));",
+        "  float wGold = sin((d1 + d2) * (freqBase * 0.62) - t * 1.72 + cos(ang * 6.0 - t * 0.36) * 0.35);",
+        "  float wCoral = sin((d1 - d2) * (freqBase * 0.78) + r * 5.4 - t * 1.35 + flowA * 0.65);",
+        "",
+        "  float ringCyan = exp(-abs(wCyan) * 11.5) * exp(-r * 0.78);",
+        "  float ringGold = exp(-abs(wGold) * 12.5) * exp(-r * 0.88);",
+        "  float ringCoral = exp(-abs(wCoral) * 10.5) * exp(-r * 0.92);",
+        "",
+        "  /* Fine interference harmonic mesh */",
+        "  float nodal = exp(-abs(wCyan * wGold) * 14.0) * exp(-r * 1.15);",
+        "",
+        "  vec3 colCyan = vec3(0.11, 0.91, 0.96);",
+        "  vec3 colGold = vec3(0.96, 0.77, 0.33);",
+        "  vec3 colCoral = vec3(1.0, 0.36, 0.37);",
+        "",
+        "  vec3 harmonicCol = vec3(0.0);",
+        "  harmonicCol += colCyan * ringCyan * (0.62 + burstEnergy * 0.5);",
+        "  harmonicCol += colGold * ringGold * (0.58 + nodal * 0.45);",
+        "  harmonicCol += colCoral * ringCoral * 0.48;",
+        "  harmonicCol += mix(colCyan, colGold, 0.5) * nodal * 0.34;",
+        "",
+        "  /* Central 432 Hz resonant core aura */",
+        "  float coreGlow = exp(-r * 3.6) * (0.36 + 0.12 * sin(t * 2.16) + burstEnergy * 0.55);",
+        "  harmonicCol += mix(colCyan, colGold, 0.42 + 0.25 * sin(t * 0.7)) * coreGlow;",
+        "",
+        "  /* 3 parallax layers of floating snow & holiday sparks */",
+        "  vec2 wind = uVel * 0.65 + uWarp * 0.35;",
+        "  vec3 sparks = vec3(0.0);",
+        "  sparks += particleLayer(uv, 5.5, 0.14 * mix(1.0, 0.12, uReduced), 1.0, wind) * 0.75;",
+        "  sparks += particleLayer(uv + vec2(0.37, -0.21), 9.5, 0.22 * mix(1.0, 0.12, uReduced), 2.3, wind * 1.4) * 0.62;",
+        "  sparks += particleLayer(uv + vec2(-0.52, 0.44), 15.0, 0.30 * mix(1.0, 0.12, uReduced), 4.7, wind * 1.9) * 0.45;",
+        "",
+        "  vec3 col = obsidian + harmonicCol + rippleGlow + burstGlow + sparks;",
+        "",
+        "  /* Gentle radial vignette and soft filmic shoulder */",
+        "  float vig = smoothstep(1.95, 0.22, length(uv * vec2(0.76, 0.92)));",
+        "  col *= mix(0.46, 1.08, vig);",
+        "  col = col / (1.0 + col * 0.42);",
+        "  col = pow(max(col, 0.0), vec3(0.95));",
+        "",
+        "  fragColor = vec4(col, 1.0);",
+        "}"
+      ].join("\n");
+
+      var gl = null;
+      var program = null;
+      var uniforms = null;
+      var ctx2d = null;
+      var fallbackParticles = [];
+      var contextLost = false;
+
+      function compileShader(context, type, source) {
+        var shader = context.createShader(type);
+        context.shaderSource(shader, source);
+        context.compileShader(shader);
+        if (!context.getShaderParameter(shader, context.COMPILE_STATUS)) {
+          context.deleteShader(shader);
+          return null;
+        }
+        return shader;
+      }
+
+      function initWebGL2() {
+        try {
+          gl = canvas.getContext("webgl2", {
+            alpha: false,
+            antialias: false,
+            depth: false,
+            stencil: false,
+            powerPreference: "high-performance"
+          });
+        } catch (_) {
+          gl = null;
+        }
+        if (!gl) return false;
+
+        var vs = compileShader(gl, gl.VERTEX_SHADER, VERT_SRC);
+        var fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAG_SRC);
+        if (!vs || !fs) {
+          gl = null;
+          return false;
+        }
+
+        program = gl.createProgram();
+        gl.attachShader(program, vs);
+        gl.attachShader(program, fs);
+        gl.linkProgram(program);
+        gl.deleteShader(vs);
+        gl.deleteShader(fs);
+
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+          gl.deleteProgram(program);
+          program = null;
+          gl = null;
+          return false;
+        }
+
+        gl.useProgram(program);
+        var vao = gl.createVertexArray();
+        gl.bindVertexArray(vao);
+        uniforms = {
+          uRes: gl.getUniformLocation(program, "uRes"),
+          uTime: gl.getUniformLocation(program, "uTime"),
+          uWarp: gl.getUniformLocation(program, "uWarp"),
+          uVel: gl.getUniformLocation(program, "uVel"),
+          uPitch: gl.getUniformLocation(program, "uPitch"),
+          uHarmonic: gl.getUniformLocation(program, "uHarmonic"),
+          uBurstAge: gl.getUniformLocation(program, "uBurstAge"),
+          uBurstOrigin: gl.getUniformLocation(program, "uBurstOrigin"),
+          uReduced: gl.getUniformLocation(program, "uReduced"),
+          uRipples: gl.getUniformLocation(program, "uRipples")
+        };
+        return true;
+      }
+
+      function init2DFallback() {
+        ctx2d = canvas.getContext("2d");
+        fallbackParticles = [];
+        for (var i = 0; i < 84; i++) {
+          fallbackParticles.push({
+            x: Math.random(),
+            y: Math.random(),
+            r: 0.9 + Math.random() * 2.1,
+            vy: 0.015 + Math.random() * 0.04,
+            phase: Math.random() * Math.PI * 2,
+            color: i % 5 === 0 ? "#ff5d5d" : (i % 3 === 0 ? "#f6c760" : "#22e6f5")
+          });
+        }
+      }
+
+      function resize() {
+        state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+        state.width = window.innerWidth;
+        state.height = window.innerHeight;
+        canvas.width = Math.max(1, Math.floor(state.width * state.dpr));
+        canvas.height = Math.max(1, Math.floor(state.height * state.dpr));
+        if (gl && !contextLost) {
+          gl.viewport(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      canvas.addEventListener("webglcontextlost", function (e) {
+        e.preventDefault();
+        contextLost = true;
+      });
+
+      canvas.addEventListener("webglcontextrestored", function () {
+        contextLost = false;
+        if (initWebGL2()) {
+          resize();
+        }
+      });
+
+      var usingWebGL2 = initWebGL2();
+      if (!usingWebGL2) {
+        init2DFallback();
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      function render2D(dt) {
+        if (!ctx2d) return;
+        var w = canvas.width;
+        var h = canvas.height;
+        var cx = w * (0.5 + state.warpX * 0.16);
+        var cy = h * (0.39 - state.warpY * 0.14);
+        var minDim = Math.min(w, h);
+
+        var bg = ctx2d.createRadialGradient(cx, cy, minDim * 0.03, cx, cy, minDim * 0.95);
+        bg.addColorStop(0, "#0b1829");
+        bg.addColorStop(0.45, "#060b16");
+        bg.addColorStop(1, "#04060c");
+        ctx2d.fillStyle = bg;
+        ctx2d.fillRect(0, 0, w, h);
+
+        var t = state.time * (reducedMotion ? 0.15 : 1.0);
+        var ringCount = 12;
+        ctx2d.save();
+        ctx2d.globalCompositeOperation = "lighter";
+
+        for (var i = 0; i < ringCount; i++) {
+          var prog = ((i / ringCount) + (t * 0.08)) % 1.0;
+          var rad = (0.06 + prog * 0.68) * minDim * (0.9 + 0.18 * state.pitch);
+          var alpha = Math.sin(prog * Math.PI) * 0.24;
+          ctx2d.beginPath();
+          ctx2d.arc(cx, cy, Math.max(2, rad), 0, Math.PI * 2);
+          ctx2d.lineWidth = (1.2 + (1 - prog) * 1.6) * state.dpr;
+          if (i % 3 === 0) ctx2d.strokeStyle = "rgba(34, 230, 245, " + alpha.toFixed(3) + ")";
+          else if (i % 3 === 1) ctx2d.strokeStyle = "rgba(246, 199, 96, " + alpha.toFixed(3) + ")";
+          else ctx2d.strokeStyle = "rgba(255, 93, 93, " + (alpha * 0.85).toFixed(3) + ")";
+          ctx2d.stroke();
+        }
+
+        /* Ripples & burst in 2D fallback */
+        var aspect = state.width / Math.max(1, state.height);
+        for (var r = 0; r < 8; r++) {
+          var age = state.time - state.ripples[r * 4 + 2];
+          if (age > 0 && age < 2.2) {
+            var rx = ((state.ripples[r * 4] / aspect) * 0.5 + 0.5) * w;
+            var ry = (0.5 - state.ripples[r * 4 + 1] * 0.5) * h;
+            var rr = age * minDim * 0.42;
+            var ra = Math.max(0, (1 - age / 2.2) * 0.45);
+            ctx2d.beginPath();
+            ctx2d.arc(rx, ry, rr, 0, Math.PI * 2);
+            ctx2d.lineWidth = 2.0 * state.dpr;
+            ctx2d.strokeStyle = "rgba(34, 230, 245, " + ra.toFixed(3) + ")";
+            ctx2d.stroke();
+          }
+        }
+
+        var bAge = state.time - state.burstTime;
+        if (bAge >= 0 && bAge < 2.2) {
+          var bx = ((state.burstX / aspect) * 0.5 + 0.5) * w;
+          var by = (0.5 - state.burstY * 0.5) * h;
+          var br = bAge * minDim * 0.65;
+          var ba = Math.max(0, (1 - bAge / 2.2) * 0.68);
+          ctx2d.beginPath();
+          ctx2d.arc(bx, by, br, 0, Math.PI * 2);
+          ctx2d.lineWidth = 3.2 * state.dpr;
+          ctx2d.strokeStyle = "rgba(246, 199, 96, " + ba.toFixed(3) + ")";
+          ctx2d.stroke();
+        }
+
+        /* Snow / sparks */
+        for (var p = 0; p < fallbackParticles.length; p++) {
+          var pt = fallbackParticles[p];
+          if (!reducedMotion) {
+            pt.y = (pt.y + pt.vy * dt) % 1.0;
+            pt.x = (pt.x + Math.sin(t + pt.phase) * 0.00025 + state.velX * 0.002 + 1.0) % 1.0;
+          }
+          var twinkle = 0.45 + 0.45 * Math.sin(t * 2.4 + pt.phase);
+          ctx2d.globalAlpha = twinkle;
+          ctx2d.fillStyle = pt.color;
+          ctx2d.beginPath();
+          ctx2d.arc(pt.x * w, pt.y * h, pt.r * state.dpr, 0, Math.PI * 2);
+          ctx2d.fill();
+        }
+        ctx2d.restore();
+      }
+
+      function frame(now) {
+        var dt = Math.min(0.05, Math.max(0.001, (now - state.lastFrame) * 0.001));
+        state.lastFrame = now;
+        state.time += dt;
+
+        var damp = 1.0 - Math.exp(-dt * 5.2);
+        state.warpX += (state.targetWarpX - state.warpX) * damp;
+        state.warpY += (state.targetWarpY - state.warpY) * damp;
+        state.pitch += (state.targetPitch - state.pitch) * damp;
+        state.tierHarmonic += (state.targetTierHarmonic - state.tierHarmonic) * damp;
+
+        var decay = Math.exp(-dt * 2.8);
+        state.velX *= decay;
+        state.velY *= decay;
+        if (!state.dragging) {
+          state.targetPitch *= Math.exp(-dt * 0.32);
+        }
+
+        if (gl && program && uniforms && !contextLost) {
+          gl.uniform2f(uniforms.uRes, canvas.width, canvas.height);
+          gl.uniform1f(uniforms.uTime, state.time);
+          gl.uniform2f(uniforms.uWarp, state.warpX, state.warpY);
+          gl.uniform2f(uniforms.uVel, state.velX, state.velY);
+          gl.uniform1f(uniforms.uPitch, state.pitch);
+          gl.uniform1f(uniforms.uHarmonic, state.tierHarmonic);
+          gl.uniform1f(uniforms.uBurstAge, state.time - state.burstTime);
+          gl.uniform2f(uniforms.uBurstOrigin, state.burstX, state.burstY);
+          gl.uniform1f(uniforms.uReduced, reducedMotion ? 1.0 : 0.0);
+          gl.uniform4fv(uniforms.uRipples, state.ripples);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        } else {
+          render2D(dt);
+        }
+
+        requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
