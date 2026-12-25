@@ -2,22 +2,22 @@ import { SKU_MAP } from './paypal-ipn-worker.mjs';
 
 const TIER_3_PRODUCT = SKU_MAP['prod-xmas-kit-3'];
 
-function makeTierProduct(fulfillmentSku, title, amountUsd) {
+function makeTierProduct(fulfillmentSku, title, amountUsd, deliveryPath = '/delivery-xmas-kit-3.html') {
   return {
     fulfillmentSku,
     title,
     amountCents: amountUsd * 100,
     currency: 'USD',
-    deliveryPath: '/delivery-xmas-kit-3.html',
+    deliveryPath,
     cleanZipPath: '/packs/FluidMotionTV_Creator_Xmas_Kit_3_Clean.zip',
     assets: TIER_3_PRODUCT.assets,
   };
 }
 
-const TIER_9_PRODUCT = makeTierProduct('prod-aetheria-reader-9', 'Fluid Motion TV — Harmonic 9 & Aetheria Omnibus ($9 USD)', 9);
-const TIER_18_PRODUCT = makeTierProduct('prod-tauranganui-surf-18', 'Fluid Motion TV — Apex 18 & Tauranganui Swell Guide ($18 USD)', 18);
-const TIER_27_PRODUCT = makeTierProduct('prod-chronos-dial-27', 'Fluid Motion TV — Aetheria Reader Pass & 26x54m Chronos Dial ($27 USD)', 27);
-const TIER_54_PRODUCT = makeTierProduct('prod-harmonic-432-54', 'Fluid Motion TV — Flagship 54 Harmonic Pack ($54 USD)', 54);
+const TIER_9_PRODUCT = makeTierProduct('prod-aetheria-reader-9', 'Fluid Motion TV — Harmonic 9 & Aetheria Omnibus ($9 USD)', 9, '/delivery-tier-9.html');
+const TIER_18_PRODUCT = makeTierProduct('prod-tauranganui-surf-18', 'Fluid Motion TV — Apex 18 & Tauranganui Swell Guide ($18 USD)', 18, '/delivery-tier-18.html');
+const TIER_27_PRODUCT = makeTierProduct('prod-chronos-dial-27', 'Fluid Motion TV — Aetheria Reader Pass & 26x54m Chronos Dial ($27 USD)', 27, '/delivery-tier-27.html');
+const TIER_54_PRODUCT = makeTierProduct('prod-harmonic-432-54', 'Fluid Motion TV — Flagship 54 Harmonic Pack ($54 USD)', 54, '/delivery-tier-54.html');
 const TIER_108_PRODUCT = makeTierProduct('prod-resonant-archive-108', 'Fluid Motion TV — 108 Resonant Archive & 432/528 Hz Pack ($108 USD)', 108);
 const TIER_270_PRODUCT = makeTierProduct('prod-flowtouch-pedestal-270', 'Fluid Motion TV — FlowTouch 3D Pedestal Module Edition ($270 USD)', 270);
 const TIER_540_PRODUCT = makeTierProduct('prod-sovereign-broadcast-540', 'Fluid Motion TV — Dragon 9 Sovereign Broadcast Edition ($540 USD)', 540);

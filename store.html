@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" style="background-color:#030712;color:#f8fafc;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#030712">
+  <link rel="icon" href="data:,">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>Fluid Motion TV — Storefront &amp; Portal Hub | West Coast, New Zealand</title>
+  <style>
+    :root { --bg:#030712; --panel:rgba(10,19,34,0.88); --border:rgba(6,182,212,0.32); --em:#10b981; --cy:#22d3ee; --gold:#fbbf24; --text:#f1f5f9; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { min-height:100vh; background:radial-gradient(circle at 18% 0%, #08202c 0%, #030712 60%); color:var(--text); font-family:system-ui,-apple-system,sans-serif; line-height:1.5; }
+    .wrap { max-width:1080px; margin:0 auto; padding:22px 16px 56px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid rgba(255,255,255,0.08); }
+    .kicker { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--cy); font-family:ui-monospace,monospace; }
+    h1 { font-size:clamp(1.3rem,3vw,1.9rem); color:#fff; }
+    .nav { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .pill, button.pill { padding:7px 12px; border-radius:999px; font-size:12px; font-weight:600; text-decoration:none; color:#e2e8f0; background:rgba(15,23,42,0.86); border:1px solid rgba(148,163,184,0.32); cursor:pointer; }
+    .pill:hover { border-color:var(--cy); color:#fff; }
+    .pill.gold { border-color:rgba(251,191,36,0.6); color:#fde68a; background:rgba(245,158,11,0.14); }
+    h2 { font-size:1.05rem; text-transform:uppercase; letter-spacing:.08em; color:var(--em); margin:22px 0 10px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:10px; justify-content:space-between; }
+    .card.flagship { border-color:rgba(251,191,36,0.55); }
+    .sku { font-family:ui-monospace,monospace; font-size:11px; color:var(--gold); }
+    .price { font-family:ui-monospace,monospace; font-size:14px; font-weight:700; color:#6ee7b7; }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+    .btn { padding:8px 13px; border-radius:10px; font-size:12px; font-weight:700; border:1px solid var(--em); background:rgba(16,185,129,0.22); color:#ecfdf5; cursor:pointer; text-decoration:none; }
+    .btn:hover { background:rgba(16,185,129,0.42); }
+    .muted { font-size:13px; color:var(--muted); }
+    footer { margin-top:28px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.08); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-size:12px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="kicker" id="kickerText">West Coast, New Zealand (Tauranganui) · Tokyo Anchor Ready</div>
+        <h1 id="hubTitle">Fluid Motion TV — Storefront &amp; Portal Hub</h1>
+      </div>
+      <nav class="nav">
+        <a href="./ferns-preview.html" class="pill">3D Foyer</a>
+        <a href="./aeth_player.html" class="pill">3D .AETH Reader</a>
+        <button type="button" class="pill gold" id="langToggle">日本語 / EN</button>
+      </nav>
+    </header>
+
+    <p class="muted" id="promoBanner">
+      Deniro 9 Split (5 Customer / 3 Community Fund / 1 Oversight) · Buy 1, Get 2 Bonus (3× equal-tier value) · Sole PayPal: fluidmotion.tv@gmail.com
+    </p>
+
+    <h2 id="tiersHeading">Live PayPal Orders v2 Tiers ($3 – $54 USD)</h2>
+    <div class="grid" id="tiersGrid"></div>
+
+    <h2 id="portalsHeading">Creative Portals &amp; Interactive Rooms</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="sku">3D READER · AETH-2.1</div>
+          <h3>Aetheria Self-Playing 3D Reader</h3>
+          <p class="muted">Zero-CDN WebGL + 2D fallback holographic book player with chapter deep links.</p>
+        </div>
+        <div class="actions"><a href="./aeth_player.html" class="btn">Launch .AETH Reader ↗</a></div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="sku">3D ARCHIVE · EBOOKS</div>
+          <h3>Aetheria 3D Library</h3>
+          <p class="muted">Interactive Aetheria showcase and digital editions portal.</p>
+        </div>
+        <div class="actions"><a href="./aetheria.html" class="btn">Open Aetheria ↗</a></div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="sku">APB · TAURANGANUI</div>
+          <h3>Bodyboard Progression Room</h3>
+          <p class="muted">West Coast NZ session clock, APB trick matrix, and 432 Hz local MP3 deck.</p>
+        </div>
+        <div class="actions"><a href="./bodyboard_room.html" class="btn">Open Bodyboard Room ↗</a></div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="sku">BOBBYTYREMAX · 3D</div>
+          <h3>BobbyTyremax / Wheeler Dealer 3D</h3>
+          <p class="muted">Interactive 3D wheel &amp; tyre showcase configurator.</p>
+        </div>
+        <div class="actions"><a href="./wheeler-dealer.html" class="btn">Open 3D Configurator ↗</a></div>
+      </div>
+    </div>
+
+    <footer>
+      <span>Fluid Motion TV · West Coast, New Zealand (Tauranganui) · Sole PayPal: fluidmotion.tv@gmail.com</span>
+      <span id="statusFooter">PayPal Orders v2 Live · Zero Tracking</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const TIERS = [
+        { price: 3, sku: 'D9-TIER-01-3USD', href: './delivery-xmas-kit-3.html', titleEn: 'Creator Xmas Kit ($3 Drop)', titleJa: 'クリエイター・クリスマスキット', descEn: '8 verified downloads + clean starter ZIP + .aeth book.', descJa: '8つの確認済みアセット＋クリーンZIP＋.aethブック。' },
+        { price: 9, sku: 'D9-TIER-02-9USD', href: './delivery-tier-9.html', titleEn: 'Aetheria 5-Book Omnibus', titleJa: 'Aetheria 5冊オムニバス', descEn: 'All 5 Aetheria editions + bilingual EN/JA notes (81 D9).', descJa: 'Aetheria全5冊＋日英バイリンガル解説（81 D9）。' },
+        { price: 18, sku: 'D9-TIER-03-18USD', href: './delivery-tier-18.html', titleEn: 'Apex 18 & Tauranganui Swell Guide', titleJa: 'アペックス18 & スウェルガイド', descEn: 'West Coast NZ swell & grid field guide (162 D9).', descJa: 'NZ西海岸スウェル＆グリッドガイド（162 D9）。' },
+        { price: 27, sku: 'D9-TIER-04-27USD', href: './delivery-tier-27.html', titleEn: '26×54m Chronos Dial & Reader Pass', titleJa: '26×54分クロノス・ダイヤル', descEn: 'Dragon 9 26×54m + twin 18m Apex dial pack (243 D9).', descJa: 'Dragon 9 26×54分＋18分Apexダイヤル（243 D9）。' },
+        { price: 54, sku: 'D9-TIER-05-54USD', href: './delivery-tier-54.html', titleEn: 'Flagship 54 Harmonic Pack (TBD eBook)', titleJa: 'フラッグシップ54（電子書籍選定中）', descEn: '432/528 Hz audio pack + 486 D9 ($54 eBook: TBD by Creator).', descJa: '432/528 Hzパック＋486 D9（電子書籍タイトル選定中）。', flagship: true }
+      ];
+
+      let lang = 'en';
+      const grid = document.getElementById('tiersGrid');
+
+      function renderTiers() {
+        grid.innerHTML = TIERS.map(t => `
+          <div class="card${t.flagship ? ' flagship' : ''}">
+            <div>
+              <div class="row"><span class="sku">${t.sku}</span><span class="price">$${t.price} USD</span></div>
+              <h3 style="margin:6px 0 4px;">${lang === 'ja' ? t.titleJa : t.titleEn}</h3>
+              <p class="muted">${lang === 'ja' ? t.descJa : t.descEn}</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn pp-buy" data-sku="${t.sku}">${lang === 'ja' ? 'PayPal決済' : 'PayPal Checkout'}</button>
+              <a href="${t.href}" class="pill">${lang === 'ja' ? '詳細・配信ページ' : 'Delivery Page ↗'}</a>
+            </div>
+          </div>
+        `).join('');
+
+        grid.querySelectorAll('.pp-buy').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            btn.disabled = true;
+            const orig = btn.textContent;
+            btn.textContent = '...';
+            try {
+              const res = await fetch('/api/paypal/create-order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ sku: btn.dataset.sku })
+              });
+              const data = await res.json();
+              if (res.ok && data.approve_url) {
+                window.location.href = data.approve_url;
+                return;
+              }
+              document.getElementById('statusFooter').textContent = 'Error: ' + (data.error || res.status);
+            } catch {
+              document.getElementById('statusFooter').textContent = 'Network error';
+            } finally {
+              btn.disabled = false;
+              btn.textContent = orig;
+            }
+          });
+        });
+      }
+
+      document.getElementById('langToggle').addEventListener('click', () => {
+        lang = lang === 'en' ? 'ja' : 'en';
+        document.documentElement.lang = lang;
+        document.getElementById('kickerText').textContent = lang === 'ja'
+          ? 'ニュージーランド西海岸（タウランガヌイ）· 東京アンカーノード対応'
+          : 'West Coast, New Zealand (Tauranganui) · Tokyo Anchor Ready';
+        document.getElementById('hubTitle').textContent = lang === 'ja'
+          ? 'Fluid Motion TV — ストアフロント＆ポータルハブ'
+          : 'Fluid Motion TV — Storefront & Portal Hub';
+        document.getElementById('tiersHeading').textContent = lang === 'ja'
+          ? 'ライブ PayPal Orders v2 ティア ($3 – $54 USD)'
+          : 'Live PayPal Orders v2 Tiers ($3 – $54 USD)';
+        document.getElementById('portalsHeading').textContent = lang === 'ja'
+          ? 'クリエイティブ・ポータル＆インタラクティブルーム'
+          : 'Creative Portals & Interactive Rooms';
+        renderTiers();
+      });
+
+      renderTiers();
+    })();
+  </script>
+</body>
+</html>
