@@ -132,9 +132,10 @@ function renderTierHtml(t) {
           <a href="./books/aetheria_ferns_collection.aeth" download class="pill">⬇ Download .AETH</a>
         </div>
         <div class="dl-box">
-          <strong>432 Hz Audio Stems (Direct MP3)</strong>
-          <span style="font-size:12px;color:var(--muted);">raw-power.mp3 · dawn1music.mp3</span>
+          <strong>432 Hz Audio Stems (Direct &amp; R2)</strong>
+          <span style="font-size:12px;color:var(--muted);">raw-power.mp3 · dawn1music.mp3 · 05_still_form_.mp3 (R2)</span>
           <a href="./delivery-xmas-kit-3.html" class="pill">Open Full 8-Asset Hub ↗</a>
+          <a id="r2AudioLink" href="./delivery-xmas-kit-3.html" target="_blank" rel="noopener" class="pill">Stream 05_still_form_.mp3 (R2) ↗</a>
         </div>
       </div>
     </section>
@@ -206,6 +207,13 @@ function renderTierHtml(t) {
           buyBtn.disabled = false;
         }
       });
+
+      const r2Link = document.getElementById('r2AudioLink');
+      if (r2Link) {
+        fetch('/api/media/catalog').then(r => r.ok ? r.json() : null).then(d => {
+          if (d && d.ok && d.still_form_05_url) r2Link.href = d.still_form_05_url;
+        }).catch(() => {});
+      }
 
       const token = new URLSearchParams(window.location.search).get('token');
       if (token) {

@@ -261,6 +261,7 @@
     </div>
   </aside>
 
+  <script src="./js/loadWebGLVideoTexture.js"></script>
   <script type="module">
     import * as THREE from './js/three.module.js';
 
@@ -319,7 +320,20 @@
         playerFrame.style.display = 'none';
         playerFrame.src = '';
         sovereignVideo.style.display = 'block';
+        sovereignVideo.crossOrigin = 'anonymous';
         sovereignVideo.poster = it.localTexture || '';
+        sovereignVideo.onerror = async () => {
+          if (sovereignVideo.dataset.r2Tried === it.videoUrl) return;
+          sovereignVideo.dataset.r2Tried = it.videoUrl;
+          if (typeof window.resolveR2ClipUrl === 'function') {
+            const name = it.videoUrl.split('/').pop();
+            const r2Url = await window.resolveR2ClipUrl(name);
+            if (r2Url) {
+              sovereignVideo.src = r2Url;
+              sovereignVideo.load();
+            }
+          }
+        };
         sovereignVideo.src = it.videoUrl;
         sovereignVideo.load();
         sovereignVideo.play().catch(() => {});
