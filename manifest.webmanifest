@@ -1,0 +1,17 @@
+{
+  "name": "Fluid Motion TV — Ferns & Flows 3D Foyer & .AETH Reader",
+  "short_name": "Aetheria .AETH",
+  "description": "Offline-capable 3D Ferns & Flows Foyer, Self-Playing .AETH eBook Reader, and Creator Xmas Kit Delivery Hub.",
+  "start_url": "./aeth_player.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#030712",
+  "theme_color": "#030712",
+  "icons": [
+    {
+      "src": "./assets/aetheria-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

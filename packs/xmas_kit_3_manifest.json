@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "storefront_sku": "D9-TIER-01-3USD",
+  "fulfillment_sku": "prod-xmas-kit-3",
+  "title": "Creator Xmas Kit ($3 USD)",
+  "price_usd": 3,
+  "currency": "USD",
+  "support_email": "fluidmotion.tv@gmail.com",
+  "automated_verification_status": "PENDING_SERVER_SIDE_SETUP",
+  "manual_delivery_active": true,
+  "clean_starter_pack": {
+    "path": "packs/FluidMotionTV_Creator_Xmas_Kit_3_Clean.zip",
+    "bytes": 10759313,
+    "sha256": "92b41cf2246cf5f850456406cc3aa258c0065ee74a741cafecd10b3201e0dbdd"
+  },
+  "aeth_collection_pack": {
+    "path": "books/aetheria_ferns_collection.aeth",
+    "bytes": 7782,
+    "sha256": "b3891e6269f74fe849631ce5e476193e3afe7771973add3ab8d18a9a1376233c",
+    "chapters": 6,
+    "scenes": 18
+  },
+  "verified_assets": [
+    {
+      "id": "audio-raw-power",
+      "kind": "audio",
+      "title": "Raw Power (432 Hz Audio Stem)",
+      "path": "audio/raw-power.mp3",
+      "bytes": 4008937,
+      "sha256": "ea4fa0cc84a3d67becdb57ab7a19252c03706842159971e842262288435312ca"
+    },
+    {
+      "id": "audio-dawn1music",
+      "kind": "audio",
+      "title": "Dawn 1 Music (Full Audio Stem)",
+      "path": "audio/dawn1music.mp3",
+      "bytes": 21381437,
+      "sha256": "bdda98e76399eca192ff5019a14c658e10f314cfbfb7276673a2b611697efad0"
+    },
+    {
+      "id": "audio-peace",
+      "kind": "audio",
+      "title": "Peace to the World (Audio Stem)",
+      "path": "audio/peace-to-the-world.mp3",
+      "bytes": 6735874,
+      "sha256": "1b319dd207b70524f79955b150d6816cd816ef477a0f2011ee81ff612a573f40"
+    },
+    {
+      "id": "book-01",
+      "kind": "book",
+      "title": "01 — Distinguished Thoughts (Archive Markdown)",
+      "path": "books/01_distinguished_thoughts.md",
+      "bytes": 23502,
+      "sha256": "e7eb9fefa3f71e1fa04a7ee0c82782ca158fd8d5cc54ca682bb82c311a40cb61"
+    },
+    {
+      "id": "book-02",
+      "kind": "book",
+      "title": "02 — Angles and Daemons (Archive Markdown)",
+      "path": "books/02_angles_and_daemons.md",
+      "bytes": 23478,
+      "sha256": "24700d2a783e6ab356787ff1a70e5bc8058ddb2212a1b8d580c3c9d05f326659"
+    },
+    {
+      "id": "book-03",
+      "kind": "book",
+      "title": "03 — Dragon 9 Clock Handbook (Archive Markdown)",
+      "path": "books/03_dragon9_clock_handbook.md",
+      "bytes": 23506,
+      "sha256": "c0ed9492d4d0922a40e2f439fccf727adef5dc6a880a6fdb3f7097ad881ed5d5"
+    },
+    {
+      "id": "book-04",
+      "kind": "book",
+      "title": "04 — Future Fluid Media (Archive Markdown)",
+      "path": "books/04_future_fluid_media.md",
+      "bytes": 23478,
+      "sha256": "f99425edf356db1c13a5895063f896e2201a72e9c5062ca001ad4a2da175cccf"
+    },
+    {
+      "id": "book-05",
+      "kind": "book",
+      "title": "05 — The Augmentum (Archive Markdown)",
+      "path": "books/05_the_augmentum.md",
+      "bytes": 23448,
+      "sha256": "5e822515cbc0ab5fa6d7aff31dd57e4dcfa75d28acd96f34da69e5d909722246"
+    }
+  ]
+}
