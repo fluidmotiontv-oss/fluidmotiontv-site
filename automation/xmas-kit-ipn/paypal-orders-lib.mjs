@@ -2,45 +2,29 @@ import { SKU_MAP } from './paypal-ipn-worker.mjs';
 
 const TIER_3_PRODUCT = SKU_MAP['prod-xmas-kit-3'];
 
-const TIER_9_PRODUCT = {
-  fulfillmentSku: 'prod-aetheria-reader-9',
-  title: 'Fluid Motion TV — Harmonic 9 & Aetheria Omnibus ($9 USD)',
-  amountCents: 900,
-  currency: 'USD',
-  deliveryPath: '/delivery-xmas-kit-3.html',
-  cleanZipPath: '/packs/FluidMotionTV_Creator_Xmas_Kit_3_Clean.zip',
-  assets: TIER_3_PRODUCT.assets,
-};
+function makeTierProduct(fulfillmentSku, title, amountUsd) {
+  return {
+    fulfillmentSku,
+    title,
+    amountCents: amountUsd * 100,
+    currency: 'USD',
+    deliveryPath: '/delivery-xmas-kit-3.html',
+    cleanZipPath: '/packs/FluidMotionTV_Creator_Xmas_Kit_3_Clean.zip',
+    assets: TIER_3_PRODUCT.assets,
+  };
+}
 
-const TIER_18_PRODUCT = {
-  fulfillmentSku: 'prod-tauranganui-surf-18',
-  title: 'Fluid Motion TV — Apex 18 & Tauranganui Swell Guide ($18 USD)',
-  amountCents: 1800,
-  currency: 'USD',
-  deliveryPath: '/delivery-xmas-kit-3.html',
-  cleanZipPath: '/packs/FluidMotionTV_Creator_Xmas_Kit_3_Clean.zip',
-  assets: TIER_3_PRODUCT.assets,
-};
-
-const TIER_27_PRODUCT = {
-  fulfillmentSku: 'prod-chronos-dial-27',
-  title: 'Fluid Motion TV — Aetheria Reader Pass & 26x54m Chronos Dial ($27 USD)',
-  amountCents: 2700,
-  currency: 'USD',
-  deliveryPath: '/delivery-xmas-kit-3.html',
-  cleanZipPath: '/packs/FluidMotionTV_Creator_Xmas_Kit_3_Clean.zip',
-  assets: TIER_3_PRODUCT.assets,
-};
-
-const TIER_54_PRODUCT = {
-  fulfillmentSku: 'prod-harmonic-432-54',
-  title: 'Fluid Motion TV — Flagship 54 Harmonic Pack ($54 USD)',
-  amountCents: 5400,
-  currency: 'USD',
-  deliveryPath: '/delivery-xmas-kit-3.html',
-  cleanZipPath: '/packs/FluidMotionTV_Creator_Xmas_Kit_3_Clean.zip',
-  assets: TIER_3_PRODUCT.assets,
-};
+const TIER_9_PRODUCT = makeTierProduct('prod-aetheria-reader-9', 'Fluid Motion TV — Harmonic 9 & Aetheria Omnibus ($9 USD)', 9);
+const TIER_18_PRODUCT = makeTierProduct('prod-tauranganui-surf-18', 'Fluid Motion TV — Apex 18 & Tauranganui Swell Guide ($18 USD)', 18);
+const TIER_27_PRODUCT = makeTierProduct('prod-chronos-dial-27', 'Fluid Motion TV — Aetheria Reader Pass & 26x54m Chronos Dial ($27 USD)', 27);
+const TIER_54_PRODUCT = makeTierProduct('prod-harmonic-432-54', 'Fluid Motion TV — Flagship 54 Harmonic Pack ($54 USD)', 54);
+const TIER_108_PRODUCT = makeTierProduct('prod-resonant-archive-108', 'Fluid Motion TV — 108 Resonant Archive & 432/528 Hz Pack ($108 USD)', 108);
+const TIER_270_PRODUCT = makeTierProduct('prod-flowtouch-pedestal-270', 'Fluid Motion TV — FlowTouch 3D Pedestal Module Edition ($270 USD)', 270);
+const TIER_540_PRODUCT = makeTierProduct('prod-sovereign-broadcast-540', 'Fluid Motion TV — Dragon 9 Sovereign Broadcast Edition ($540 USD)', 540);
+const TIER_810_PRODUCT = makeTierProduct('prod-showroom-anthology-810', 'Fluid Motion TV — Showroom 810 Spatial Anthology ($810 USD)', 810);
+const TIER_1800_PRODUCT = makeTierProduct('prod-sovereign-patron-1800', 'Fluid Motion TV — Sovereign Studio Patronage Suite ($1800 USD)', 1800);
+const TIER_2700_PRODUCT = makeTierProduct('prod-commercial-showroom-2700', 'Fluid Motion TV — Commercial 3D Showroom License Pass ($2700 USD)', 2700);
+const TIER_5400_PRODUCT = makeTierProduct('prod-master-compendium-5400', 'Fluid Motion TV — Sovereign Master Compendium Patron ($5400 USD)', 5400);
 
 const EXTENDED_SKU_MAP = {
   ...SKU_MAP,
@@ -61,6 +45,23 @@ const EXTENDED_SKU_MAP = {
   'D9-TIER-05-54USD': TIER_54_PRODUCT,
   'prod-harmonic-432-54': TIER_54_PRODUCT,
   'xmas-flagship-54': TIER_54_PRODUCT,
+  'D9-TIER-06-108USD': TIER_108_PRODUCT,
+  'prod-resonant-archive-108': TIER_108_PRODUCT,
+  'D9-TIER-07-270USD': TIER_270_PRODUCT,
+  'prod-flowtouch-pedestal-270': TIER_270_PRODUCT,
+  'xmas-augmentum-270': TIER_270_PRODUCT,
+  'D9-TIER-08-540USD': TIER_540_PRODUCT,
+  'prod-sovereign-broadcast-540': TIER_540_PRODUCT,
+  'xmas-sovereign-540': TIER_540_PRODUCT,
+  'D9-TIER-09-810USD': TIER_810_PRODUCT,
+  'prod-showroom-anthology-810': TIER_810_PRODUCT,
+  'xmas-showroom-810': TIER_810_PRODUCT,
+  'D9-TIER-10-1800USD': TIER_1800_PRODUCT,
+  'prod-sovereign-patron-1800': TIER_1800_PRODUCT,
+  'D9-TIER-11-2700USD': TIER_2700_PRODUCT,
+  'prod-commercial-showroom-2700': TIER_2700_PRODUCT,
+  'D9-TIER-12-5400USD': TIER_5400_PRODUCT,
+  'prod-master-compendium-5400': TIER_5400_PRODUCT,
 };
 
 export function jsonResponse(status, body) {

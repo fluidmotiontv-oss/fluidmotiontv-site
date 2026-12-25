@@ -398,7 +398,8 @@
           .then(r => r.json().then(d => ({ ok: r.ok, data: d })))
           .then(({ ok, data }) => {
             if (ok && data.ok) {
-              statusTag.textContent = 'Verified Order: ' + data.order_id;
+              const usd = data.amount_cents ? ' · $' + (data.amount_cents / 100).toFixed(2) + ' USD' : '';
+              statusTag.textContent = 'Verified Order: ' + data.order_id + (data.sku ? ' (' + data.sku + usd + ')' : '');
               document.getElementById('honestTitle').textContent = 'Order Verified & Downloads Unlocked (' + data.order_id + ')';
               captureBanner.textContent = data.delivered
                 ? 'Capture complete — download email sent.'

@@ -1890,7 +1890,7 @@
                     const amount = Number(form.dataset.amount || 0);
                     const sku = form.dataset.sku || '';
                     recordLastOrder(sku, form.dataset.title, form.dataset.amount);
-                    if (amount >= 3 && amount <= 54 && sku) {
+                    if (amount >= 3 && amount <= 5400 && sku) {
                         e.preventDefault();
                         const btn = form.querySelector('button[type="submit"]');
                         if (btn) btn.disabled = true;
@@ -2036,15 +2036,30 @@
                 });
             }
 
-            // Non-blocking order continuity capture on book checkout form
+            // Non-blocking order continuity capture on book checkout form + Orders v2 redirect
             const bookForm = document.getElementById('book-paypal-form');
             if (bookForm) {
-                bookForm.addEventListener('submit', () => {
-                    recordLastOrder(
-                        document.getElementById('pp-book-item-number')?.value || 'D9-BOOK',
-                        document.getElementById('pp-book-item-name')?.value || 'Fluid Motion TV Edition',
-                        document.getElementById('pp-book-amount')?.value || '9'
-                    );
+                bookForm.addEventListener('submit', async (e) => {
+                    const sku = document.getElementById('pp-book-item-number')?.value || 'D9-TIER-02-9USD';
+                    const name = document.getElementById('pp-book-item-name')?.value || 'Fluid Motion TV Edition';
+                    const amount = document.getElementById('pp-book-amount')?.value || '9';
+                    recordLastOrder(sku, name, amount);
+                    e.preventDefault();
+                    try {
+                        const res = await fetch('/api/paypal/create-order', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ sku })
+                        });
+                        const data = await res.json();
+                        if (res.ok && data.approve_url) {
+                            window.location.href = data.approve_url;
+                            return;
+                        }
+                    } catch {
+                        // Fall back to standard PayPal form submit
+                    }
+                    bookForm.submit();
                 });
             }
 
