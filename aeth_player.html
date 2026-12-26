@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en" style="background-color:#030712;color:#f8fafc;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#030712">
+  <link rel="icon" href="data:,">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>Aetheria .AETH — Self-Playing 3D eBook Reader | Fluid Motion TV</title>
+  <meta name="description" content="Zero-dependency self-playing 3D .aeth eBook reader integrated with the Ferns & Flows coastal sanctuary — West Coast, New Zealand (Tauranganui).">
+  <!-- Local Three.js (zero external CDNs) -->
+  <script src="./js/three.min.js"></script>
+  <style>
+    :root {
+      --bg: #030712;
+      --panel: rgba(7, 15, 29, 0.88);
+      --panel-solid: #071020;
+      --border: rgba(16, 185, 129, 0.36);
+      --accent: #10b981;
+      --cyan: #06b6d4;
+      --gold: #fbbf24;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at 50% 20%, #071e26 0%, #030712 68%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+    body.mode-2d { overflow-y: auto; overflow-x: hidden; }
+
+    /* 3D Stage Canvas */
+    #stage3d {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      display: block; z-index: 1; touch-action: pan-y;
+    }
+    body.mode-2d #stage3d { display: none; }
+
+    /* Legacy Iframe Stage (for AETH-2.0-SELF-CONTAINED JSON / Raw HTML bundles) */
+    #legacyStage {
+      position: fixed; inset: 58px 0 0 0; width: 100%; height: calc(100% - 58px);
+      border: 0; z-index: 45; display: none; background: #030712;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 10px 14px;
+      background: linear-gradient(180deg, rgba(3, 7, 18, 0.94) 0%, rgba(3, 7, 18, 0.72) 100%);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.24);
+      backdrop-filter: blur(10px);
+    }
+    .brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-title { font-size: 14px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 44vw; }
+    .brand-sub { font-size: 11px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+    .btn, label.btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 6px 10px; border-radius: 9px; font-size: 12px; font-weight: 600;
+      color: #e2e8f0; text-decoration: none; cursor: pointer;
+      background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.32);
+      transition: background .15s ease, border-color .15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover, label.btn:hover { background: rgba(16, 185, 129, 0.2); border-color: var(--accent); color: #fff; }
+    .btn.active { background: rgba(16, 185, 129, 0.28); border-color: var(--accent); color: #ecfdf5; }
+    .btn.gold { border-color: rgba(251, 191, 36, 0.55); color: #fde68a; background: rgba(245, 158, 11, 0.14); }
+    .btn.primary { background: linear-gradient(135deg, rgba(16, 185, 129, 0.36), rgba(6, 182, 212, 0.32)); border-color: var(--accent); color: #fff; font-weight: 700; }
+    select.btn { appearance: auto; padding-right: 6px; }
+    input[type="file"] { display: none; }
+
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 10.5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      padding: 3px 8px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+    .status-pill.fallback { background: rgba(245, 158, 11, 0.18); border-color: rgba(251, 191, 36, 0.5); color: #fde68a; }
+
+    /* Chapter Drawer */
+    #chapterDrawer {
+      position: fixed; top: 62px; left: 12px; bottom: 132px; z-index: 35;
+      width: min(320px, calc(100vw - 24px));
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; overflow-y: auto;
+      backdrop-filter: blur(12px);
+      display: none; flex-direction: column; gap: 8px;
+    }
+    #chapterDrawer.open { display: flex; }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 6px; border-bottom: 1px solid rgba(148, 163, 184, 0.2); }
+    .ch-item {
+      text-align: left; width: 100%; padding: 9px 10px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #e2e8f0; cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+    }
+    .ch-item:hover { border-color: var(--cyan); }
+    .ch-item.active { border-color: var(--accent); background: rgba(16, 185, 129, 0.2); color: #fff; }
+    .ch-item small { font-size: 11px; color: var(--muted); }
+
+    /* Reading Overlay Card (3D mode bottom-left/center, 2D mode full readable spread) */
+    #readerCard {
+      position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 25;
+      max-width: 920px; margin: 0 auto;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px 16px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+    }
+    body.mode-2d #readerCard {
+      position: relative; left: auto; right: auto; bottom: auto;
+      margin: 78px auto 32px; max-width: 780px; width: calc(100% - 24px);
+      padding: 22px 20px; background: var(--panel-solid);
+    }
+
+    .scene-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+    .scene-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .scene-pos { font-size: 11px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    #sceneTitle { font-size: clamp(1rem, 2.5vw, 1.35rem); color: #fff; margin-bottom: 6px; }
+    #sceneText {
+      font-size: clamp(0.92rem, 1.8vw, 1.04rem); line-height: 1.62; color: #dbeafe;
+      max-height: 24vh; overflow-y: auto; padding-right: 4px;
+    }
+    body.mode-2d #sceneText { max-height: none; font-size: 1.06rem; line-height: 1.75; }
+
+    /* 2D Artwork Banner (shown cleanly in 2D / No-WebGL fallback) */
+    #fallbackArt {
+      display: none; margin-bottom: 14px; padding: 16px; border-radius: 12px;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.32), rgba(15, 23, 42, 0.92));
+    }
+    body.mode-2d #fallbackArt { display: block; }
+
+    /* Branch Choices */
+    #branchRow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+    /* Progress Bar */
+    .progress-wrap { margin-top: 10px; }
+    .progress-track {
+      width: 100%; height: 6px; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22); overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--cyan), var(--gold));
+      transition: width .12s linear;
+    }
+    .progress-meta {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px;
+      margin-top: 4px; font-size: 11px; color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Playback Control Bar */
+    .controls-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-top: 10px; padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .ctrl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+    /* Toast */
+    #toast {
+      position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 50;
+      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(7, 15, 29, 0.94); border: 1px solid var(--gold); color: #fde68a;
+      display: none; pointer-events: none; max-width: calc(100vw - 24px); text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 8px 10px; }
+      .brand-sub { display: none; }
+      #readerCard { left: 8px; right: 8px; bottom: 8px; padding: 11px 12px; }
+      .btn, label.btn { padding: 5px 8px; font-size: 11.5px; }
+      #sceneText { max-height: 20vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage3d" aria-label="3D Aetheria Holographic Book Pedestal"></canvas>
+  <iframe id="legacyStage" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-modals allow-popups" allow="webgl; xr-spatial-tracking; autoplay"></iframe>
+
+  <header class="topbar">
+    <div class="brand-group">
+      <div>
+        <div class="brand-title" id="bookTitle">Aetheria: Ferns &amp; Flows Collection</div>
+        <div class="brand-sub" id="bookMeta">AETH-2.1 Self-Playing · West Coast, NZ (Tauranganui)</div>
+      </div>
+      <span id="renderBadge" class="status-pill">3D WebGL</span>
+    </div>
+    <nav class="top-actions" aria-label="Reader utilities">
+      <a href="./ferns-preview.html" class="btn">🌿 Foyer</a>
+      <a href="./delivery-xmas-kit-3.html" class="btn gold">$3 Kit Delivery</a>
+      <button type="button" class="btn" id="chaptersBtn" aria-expanded="false" aria-controls="chapterDrawer">☰ Chapters</button>
+      <label class="btn" for="openAethInput">📂 Open .aeth</label>
+      <input id="openAethInput" type="file" accept=".aeth,.zip,.json,.html">
+      <button type="button" class="btn" id="modeBtn" title="Switch between 3D WebGL and 2D Reading Mode">2D Mode</button>
+      <button type="button" class="btn" id="offlineBtn" title="Cache reader and .aeth book for offline use">Offline Save</button>
+      <button type="button" class="btn" id="fsBtn" title="Toggle fullscreen (F)">⛶ Fullscreen</button>
+      <button type="button" class="btn gold" id="closeLegacyBtn" style="display:none;">✕ Close Bundle</button>
+    </nav>
+  </header>
+
+  <aside id="chapterDrawer" aria-label="Chapter navigation">
+    <div class="drawer-head">
+      <strong style="font-size:13px;color:#6ee7b7;">Chapters &amp; Deep Links</strong>
+      <button type="button" class="btn" id="closeDrawerBtn">✕</button>
+    </div>
+    <div id="chapterList" style="display:flex;flex-direction:column;gap:6px;"></div>
+    <div style="margin-top:auto;padding-top:8px;border-top:1px solid rgba(148,163,184,.2);font-size:11px;color:var(--muted);">
+      Shortcuts: Space Play/Pause · ←/→ Prev/Next · F Fullscreen · M Music · N Narration · 2 2D/3D · K Kombucha
+    </div>
+  </aside>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <main id="readerCard" aria-live="polite">
+    <div id="fallbackArt">
+      <div style="font-size:11px;font-family:ui-monospace,monospace;color:#6ee7b7;letter-spacing:.1em;">2D ACCESSIBLE READING VIEW // FERNS &amp; FLOWS SANCTUARY</div>
+      <div id="fallbackBookHead" style="font-size:1.1rem;font-weight:800;color:#fff;margin-top:4px;"></div>
+      <div id="fallbackChapterSub" style="font-size:12.5px;color:#cbd5e1;margin-top:2px;"></div>
+    </div>
+
+    <div class="scene-header">
+      <span class="scene-kicker" id="chapterKicker">CHAPTER 1</span>
+      <span class="scene-pos" id="scenePosition">Scene 1 / 18 · 0%</span>
+    </div>
+    <h1 id="sceneTitle">Loading Aetheria .AETH Collection…</h1>
+    <p id="sceneText">Preparing self-playing 3D holographic pedestal and local chapter assets…</p>
+
+    <div id="branchRow"></div>
+
+    <div class="progress-wrap">
+      <div class="progress-track" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-meta">
+        <span id="timerMeta">Paused · 00:10 scene timer</span>
+        <span id="savedMeta">Position saved locally</span>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="ctrl-group">
+        <button type="button" class="btn" id="prevBtn" aria-label="Previous scene">⏮ Prev</button>
+        <button type="button" class="btn primary" id="playPauseBtn" aria-label="Play or pause">▶ Play</button>
+        <button type="button" class="btn" id="nextBtn" aria-label="Next scene">Next ⏭</button>
+        <select id="speedSelect" class="btn" aria-label="Playback speed">
+          <option value="0.5">0.5× Speed</option>
+          <option value="0.75">0.75× Speed</option>
+          <option value="1" selected>1× Speed</option>
+          <option value="1.5">1.5× Speed</option>
+          <option value="2">2× Speed</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <button type="button" class="btn" id="musicBtn" aria-pressed="false" title="Play local MP3 stem (user gesture required)">♪ Music: Off</button>
+        <button type="button" class="btn" id="narrateBtn" aria-pressed="false" title="Optional Web Speech narration (user gesture required)">🗣 Narrate: Off</button>
+        <button type="button" class="btn" id="motionBtn" aria-pressed="false" title="Toggle Reduced Motion">Motion: Full</button>
+        <button type="button" class="btn" id="copyLinkBtn" title="Copy deep link to current chapter">🔗 Link</button>
+      </div>
+    </div>
+  </main>
+
+  <audio id="bgmAudio" preload="none" loop></audio>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ── DOM References ──────────────────────────────────────────────────────
+      const canvas3d = document.getElementById('stage3d');
+      const legacyStage = document.getElementById('legacyStage');
+      const closeLegacyBtn = document.getElementById('closeLegacyBtn');
+      const bookTitleEl = document.getElementById('bookTitle');
+      const bookMetaEl = document.getElementById('bookMeta');
+      const renderBadgeEl = document.getElementById('renderBadge');
+      const chaptersBtn = document.getElementById('chaptersBtn');
+      const chapterDrawer = document.getElementById('chapterDrawer');
+      const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+      const chapterListEl = document.getElementById('chapterList');
+      const openAethInput = document.getElementById('openAethInput');
+      const modeBtn = document.getElementById('modeBtn');
+      const offlineBtn = document.getElementById('offlineBtn');
+      const fsBtn = document.getElementById('fsBtn');
+      const toastEl = document.getElementById('toast');
+      const chapterKickerEl = document.getElementById('chapterKicker');
+      const scenePosEl = document.getElementById('scenePosition');
+      const sceneTitleEl = document.getElementById('sceneTitle');
+      const sceneTextEl = document.getElementById('sceneText');
+      const fallbackBookHead = document.getElementById('fallbackBookHead');
+      const fallbackChapterSub = document.getElementById('fallbackChapterSub');
+      const branchRowEl = document.getElementById('branchRow');
+      const progressBarEl = document.getElementById('progressBar');
+      const progressFillEl = document.getElementById('progressFill');
+      const timerMetaEl = document.getElementById('timerMeta');
+      const savedMetaEl = document.getElementById('savedMeta');
+      const prevBtn = document.getElementById('prevBtn');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const speedSelect = document.getElementById('speedSelect');
+      const musicBtn = document.getElementById('musicBtn');
+      const narrateBtn = document.getElementById('narrateBtn');
+      const motionBtn = document.getElementById('motionBtn');
+      const copyLinkBtn = document.getElementById('copyLinkBtn');
+      const bgmAudio = document.getElementById('bgmAudio');
+      bgmAudio.volume = 0.35;
+
+      // ── State ───────────────────────────────────────────────────────────────
+      const qp = new URLSearchParams(window.location.search);
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const state = {
+        bookId: 'aetheria-ferns-collection-v1',
+        manifest: null,
+        chapters: [],
+        flatScenes: [], // [{ chapterIdx, pageIdx, chapter, page }]
+        flatIndex: 0,
+        playing: false,
+        speed: 1,
+        sceneElapsedSec: 0,
+        musicEnabled: false,
+        narrationEnabled: false,
+        reducedMotion: prefersReduced,
+        mode2d: qp.get('fallback') === '2d',
+        webglAvailable: false,
+        lastTickMs: 0,
+        kombuchaClicks: 0,
+        resumedFromStorage: false
+      };
+
+      let toastTimer = null;
+      function showToast(msg, ms) {
+        toastEl.textContent = msg;
+        toastEl.style.display = 'block';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toastEl.style.display = 'none'; }, ms || 2600);
+      }
+
+      // ── Zero-Dependency ZIP Reader (Central Directory + DecompressionStream) ─
+      async function inflateRaw(raw) {
+        if (!('DecompressionStream' in window)) {
+          throw new Error('Browser lacks DecompressionStream for DEFLATE ZIP');
+        }
+        const ds = new DecompressionStream('deflate-raw');
+        const writer = ds.writable.getWriter();
+        writer.write(raw);
+        writer.close();
+        return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+      }
+
+      async function readZip(buf) {
+        const v = new DataView(buf);
+        const dec = new TextDecoder('utf-8');
+        const out = {};
+        let eocd = -1;
+        const minPos = Math.max(0, buf.byteLength - 65557);
+        for (let p = buf.byteLength - 22; p >= minPos; p--) {
+          if (v.getUint32(p, true) === 0x06054b50) { eocd = p; break; }
+        }
+        if (eocd >= 0) {
+          const cdSize = v.getUint32(eocd + 12, true);
+          const cdOff = v.getUint32(eocd + 16, true);
+          let o = cdOff;
+          while (o + 46 <= cdOff + cdSize && v.getUint32(o, true) === 0x02014b50) {
+            const m = v.getUint16(o + 10, true);
+            const cs = v.getUint32(o + 20, true);
+            const nl = v.getUint16(o + 28, true);
+            const el = v.getUint16(o + 30, true);
+            const cl = v.getUint16(o + 32, true);
+            const lhOff = v.getUint32(o + 42, true);
+            const name = dec.decode(new Uint8Array(buf, o + 46, nl));
+            o += 46 + nl + el + cl;
+            if (name.endsWith('/')) continue;
+            const lnl = v.getUint16(lhOff + 26, true);
+            const lel = v.getUint16(lhOff + 28, true);
+            const raw = new Uint8Array(buf, lhOff + 30 + lnl + lel, cs);
+            if (m === 0) out[name] = raw;
+            else if (m === 8) out[name] = await inflateRaw(raw);
+          }
+          return out;
+        }
+        throw new Error('Invalid ZIP .aeth archive (missing EOCD)');
+      }
+
+      async function decodeAethJsonPayload(payload) {
+        const bin = atob(payload.data);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        if (payload.encoding === 'gzip+base64') {
+          const ds = new DecompressionStream('gzip');
+          const w = ds.writable.getWriter();
+          w.write(bytes);
+          w.close();
+          return new TextDecoder('utf-8').decode(await new Response(ds.readable).arrayBuffer());
+        }
+        return new TextDecoder('utf-8').decode(bytes);
+      }
+
+      // ── Storage Persistence & Deep Links ────────────────────────────────────
+      function storageKey() {
+        return 'fmtv_aeth_pos_' + state.bookId;
+      }
+
+      function saveReadingPosition() {
+        try {
+          const cur = state.flatScenes[state.flatIndex];
+          if (!cur) return;
+          const payload = {
+            chapterId: cur.chapter.id,
+            pageIdx: cur.pageIdx,
+            flatIndex: state.flatIndex,
+            speed: state.speed,
+            mode2d: state.mode2d,
+            updatedAt: Date.now()
+          };
+          localStorage.setItem(storageKey(), JSON.stringify(payload));
+          savedMetaEl.textContent = 'Saved: Ch ' + (cur.chapterIdx + 1) + ' · Pg ' + (cur.pageIdx + 1);
+        } catch (_) {}
+      }
+
+      function loadReadingPosition() {
+        try {
+          const raw = localStorage.getItem(storageKey());
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function parseDeepLink() {
+        const hashParams = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+        const ch = qp.get('chapter') || hashParams.get('chapter') || '';
+        const pgRaw = qp.get('page') || hashParams.get('page');
+        const pg = pgRaw !== null ? Math.max(0, Number(pgRaw) - 1) : 0;
+        return ch ? { chapterId: ch, pageIdx: Number.isFinite(pg) ? pg : 0 } : null;
+      }
+
+      function updateUrlDeepLink(cur) {
+        if (!cur) return;
+        const hash = '#chapter=' + encodeURIComponent(cur.chapter.id) + '&page=' + (cur.pageIdx + 1);
+        try {
+          if (window.location.hash !== hash) {
+            history.replaceState(null, '', window.location.pathname + window.location.search + hash);
+          }
+        } catch (_) {}
+      }
+
+      // ── Optional Audio & Narration (Strictly User Gesture Gated) ────────────
+      let audioCtx = null;
+      function playChime(freq) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          audioCtx = audioCtx || new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq || 528, now);
+          osc.frequency.exponentialRampToValueAtTime(432, now + 0.45);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.68);
+        } catch (_) {}
+      }
+
+      function syncChapterMusic(chapter) {
+        if (!state.musicEnabled) {
+          bgmAudio.pause();
+          return;
+        }
+        const track = (chapter && chapter.audio_track) || './audio/raw-power.mp3';
+        const resolved = new URL(track, window.location.href).href;
+        if (bgmAudio.src !== resolved) {
+          bgmAudio.src = track;
+        }
+        bgmAudio.volume = 0.35;
+        bgmAudio.play().catch(() => {});
+      }
+
+      function stopNarration() {
+        try {
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        } catch (_) {}
+      }
+
+      function speakCurrentScene() {
+        if (!state.narrationEnabled || !('speechSynthesis' in window)) return;
+        const cur = state.flatScenes[state.flatIndex];
+        if (!cur) return;
+        stopNarration();
+        try {
+          const text = cur.page.narration || (cur.page.title + '. ' + cur.page.text);
+          const u = new SpeechSynthesisUtterance(text);
+          u.rate = Math.min(2, Math.max(0.65, state.speed));
+          window.speechSynthesis.speak(u);
+        } catch (_) {}
+      }
+
+      function triggerKombuchaEasterEgg() {
+        state.kombuchaClicks++;
+        playChime(528);
+        showToast('✨ FlowTouch Kombucha Resonance Unlocked — 528 Hz Coastal Shimmer!', 3200);
+        if (threeState.kombuchaMat) {
+          threeState.kombuchaPulse = 1.0;
+        }
+      }
+
+      // ── 3D Ferns & Flows Book Pedestal Engine (Low-VRAM WebGL + 2D Fallback) ─
+      const threeState = {
+        ready: false,
+        scene: null,
+        camera: null,
+        renderer: null,
+        bookGroup: null,
+        ringMesh: null,
+        orbMesh: null,
+        kombuchaMesh: null,
+        kombuchaMat: null,
+        kombuchaPulse: 0,
+        fernGroup: null,
+        stars: null,
+        coverCanvas: null,
+        coverCtx: null,
+        coverTex: null,
+        accentColor: 0x10b981,
+        yaw: 0.24,
+        pitch: 0.1,
+        dragging: false,
+        dragX: 0,
+        dragY: 0,
+        turnFlip: 0
+      };
+
+      function drawBookCoverCanvas(cur) {
+        if (!threeState.coverCtx || !cur) return;
+        const ctx = threeState.coverCtx;
+        const w = 512, h = 680;
+        const accent = (cur.chapter.scene && cur.chapter.scene.accent_hex) || '#10b981';
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, '#04121d');
+        g.addColorStop(0.55, '#081829');
+        g.addColorStop(1, '#020612');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 8;
+        ctx.strokeRect(20, 20, w - 40, h - 40);
+
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(w / 2, 230, 128, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Stylized silver fern spine motif
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(w / 2, 330);
+        ctx.quadraticCurveTo(w / 2 - 12, 220, w / 2 + 16, 130);
+        ctx.stroke();
+        for (let i = 0; i < 9; i++) {
+          const fy = 310 - i * 20;
+          const span = 52 - i * 4;
+          ctx.beginPath();
+          ctx.moveTo(w / 2, fy);
+          ctx.lineTo(w / 2 - span, fy - 12);
+          ctx.moveTo(w / 2, fy);
+          ctx.lineTo(w / 2 + span, fy - 10);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = 'bold 18px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('AETH-2.1 // SELF-PLAYING 3D', w / 2, 74);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 28px system-ui, sans-serif';
+        wrapCanvasText(ctx, cur.chapter.heading || cur.chapter.id, w / 2, 412, 420, 34);
+
+        ctx.fillStyle = accent;
+        ctx.font = '600 20px system-ui, sans-serif';
+        wrapCanvasText(ctx, cur.page.title || '', w / 2, 512, 420, 26);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 16px ui-monospace, monospace';
+        ctx.fillText('SCENE ' + (state.flatIndex + 1) + ' OF ' + state.flatScenes.length + ' · TAURANGANUI NZ', w / 2, 624);
+
+        if (threeState.coverTex) threeState.coverTex.needsUpdate = true;
+      }
+
+      function wrapCanvasText(ctx, text, cx, y, maxW, lh) {
+        const words = String(text || '').split(/\s+/);
+        let line = '';
+        for (const w of words) {
+          const test = line ? line + ' ' + w : w;
+          if (ctx.measureText(test).width > maxW && line) {
+            ctx.fillText(line, cx, y);
+            line = w;
+            y += lh;
+          } else {
+            line = test;
+          }
+        }
+        if (line) ctx.fillText(line, cx, y);
+      }
+
+      function initThreeStage() {
+        if (state.mode2d || typeof window.THREE === 'undefined') {
+          activateFallback2D('2D Reading Mode');
+          return;
+        }
+        try {
+          const THREE = window.THREE;
+          const renderer = new THREE.WebGLRenderer({ canvas: canvas3d, antialias: true, powerPreference: 'low-power' });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+          renderer.setSize(window.innerWidth, window.innerHeight);
+
+          const scene = new THREE.Scene();
+          scene.fog = new THREE.FogExp2(0x030712, 0.065);
+
+          const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 80);
+          camera.position.set(0, 1.15, 4.7);
+          camera.lookAt(0, 0.35, 0);
+
+          scene.add(new THREE.AmbientLight(0x88d8e6, 0.95));
+          const key = new THREE.DirectionalLight(0xffffff, 1.25);
+          key.position.set(3, 5, 4);
+          scene.add(key);
+          const rim = new THREE.PointLight(0x10b981, 1.6, 12);
+          rim.position.set(-2.5, 2, -1.5);
+          scene.add(rim);
+
+          // Pedestal base + Dragon 9 Chronos halo ring
+          const ped = new THREE.Mesh(
+            new THREE.CylinderGeometry(1.05, 1.28, 0.24, 40),
+            new THREE.MeshStandardMaterial({ color: 0x091627, metalness: 0.65, roughness: 0.3 })
+          );
+          ped.position.y = -0.78;
+          scene.add(ped);
+
+          const ringMat = new THREE.MeshBasicMaterial({ color: 0x10b981 });
+          const ringMesh = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.022, 12, 64), ringMat);
+          ringMesh.rotation.x = Math.PI / 2;
+          ringMesh.position.y = -0.64;
+          scene.add(ringMesh);
+
+          // Coastal fern frond ring integrated with Ferns & Flows foyer aesthetic
+          const fernGroup = new THREE.Group();
+          const fernMat = new THREE.MeshStandardMaterial({ color: 0x059669, emissive: 0x064e3b, roughness: 0.55 });
+          for (let i = 0; i < 10; i++) {
+            const angle = (i / 10) * Math.PI * 2;
+            const frond = new THREE.Mesh(new THREE.ConeGeometry(0.14, 1.35, 5), fernMat);
+            frond.position.set(Math.cos(angle) * 2.55, -0.55, Math.sin(angle) * 2.55);
+            frond.rotation.z = -Math.cos(angle) * 0.45;
+            frond.rotation.x = Math.sin(angle) * 0.45;
+            fernGroup.add(frond);
+          }
+          scene.add(fernGroup);
+
+          // Matariki starfield (lightweight low-VRAM buffer)
+          const starCount = 260;
+          const starPos = new Float32Array(starCount * 3);
+          for (let i = 0; i < starCount; i++) {
+            starPos[i * 3] = (Math.random() - 0.5) * 28;
+            starPos[i * 3 + 1] = Math.random() * 11 - 1;
+            starPos[i * 3 + 2] = -3 - Math.random() * 18;
+          }
+          const starGeo = new THREE.BufferGeometry();
+          starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+          const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xa7f3d0, size: 0.06, transparent: true, opacity: 0.78 }));
+          scene.add(stars);
+
+          // Floating 3D Holographic Book
+          const coverCanvas = document.createElement('canvas');
+          coverCanvas.width = 512;
+          coverCanvas.height = 680;
+          const coverCtx = coverCanvas.getContext('2d');
+          const coverTex = new THREE.CanvasTexture(coverCanvas);
+
+          const bookGroup = new THREE.Group();
+          bookGroup.position.y = 0.48;
+          const bookMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(1.34, 1.78, 0.24),
+            [
+              new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.5 }),
+              new THREE.MeshStandardMaterial({ color: 0x065f46, emissive: 0x064e3b }),
+              new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.5 }),
+              new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.5 }),
+              new THREE.MeshStandardMaterial({ map: coverTex, roughness: 0.32 }),
+              new THREE.MeshStandardMaterial({ color: 0x0b1628, roughness: 0.45 })
+            ]
+          );
+          bookGroup.add(bookMesh);
+          scene.add(bookGroup);
+
+          // Orbiting chapter resonance gem
+          const orbMesh = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.16, 0),
+            new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x0891b2, metalness: 0.4, roughness: 0.2 })
+          );
+          orbMesh.position.set(1.35, 1.25, -0.35);
+          scene.add(orbMesh);
+
+          // Hidden FlowTouch Kombucha Easter Egg Orb (clickable)
+          const kombuchaMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.55, roughness: 0.2 });
+          const kombuchaMesh = new THREE.Mesh(new THREE.SphereGeometry(0.13, 18, 18), kombuchaMat);
+          kombuchaMesh.position.set(-1.38, -0.18, -0.55);
+          kombuchaMesh.userData.isKombucha = true;
+          scene.add(kombuchaMesh);
+
+          // Raycaster for hidden Kombucha orb click
+          const raycaster = new THREE.Raycaster();
+          const pointer = new THREE.Vector2();
+          canvas3d.addEventListener('click', (e) => {
+            pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+            pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+            raycaster.setFromCamera(pointer, camera);
+            if (raycaster.intersectObject(kombuchaMesh).length > 0) {
+              triggerKombuchaEasterEgg();
+            }
+          });
+
+          // Pointer orbit + touch swipe
+          let touchStartX = 0;
+          let touchStartY = 0;
+          canvas3d.addEventListener('pointerdown', (e) => {
+            threeState.dragging = true;
+            threeState.dragX = e.clientX;
+            threeState.dragY = e.clientY;
+            touchStartX = e.clientX;
+            touchStartY = e.clientY;
+          });
+          window.addEventListener('pointermove', (e) => {
+            if (!threeState.dragging) return;
+            threeState.yaw += (e.clientX - threeState.dragX) * 0.008;
+            threeState.pitch = Math.max(-0.45, Math.min(0.45, threeState.pitch + (e.clientY - threeState.dragY) * 0.005));
+            threeState.dragX = e.clientX;
+            threeState.dragY = e.clientY;
+          });
+          window.addEventListener('pointerup', (e) => {
+            if (!threeState.dragging) return;
+            threeState.dragging = false;
+            const dx = e.clientX - touchStartX;
+            const dy = Math.abs(e.clientY - touchStartY);
+            if (e.pointerType === 'touch' && Math.abs(dx) > 54 && dy < 45) {
+              if (dx < 0) stepScene(1);
+              else stepScene(-1);
+            }
+          });
+
+          window.addEventListener('resize', () => {
+            if (!threeState.ready) return;
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+          });
+
+          canvas3d.addEventListener('webglcontextlost', (ev) => {
+            ev.preventDefault();
+            activateFallback2D('2D Fallback (WebGL Lost)');
+          });
+
+          threeState.ready = true;
+          threeState.scene = scene;
+          threeState.camera = camera;
+          threeState.renderer = renderer;
+          threeState.bookGroup = bookGroup;
+          threeState.ringMesh = ringMesh;
+          threeState.orbMesh = orbMesh;
+          threeState.kombuchaMesh = kombuchaMesh;
+          threeState.kombuchaMat = kombuchaMat;
+          threeState.fernGroup = fernGroup;
+          threeState.stars = stars;
+          threeState.coverCanvas = coverCanvas;
+          threeState.coverCtx = coverCtx;
+          threeState.coverTex = coverTex;
+          state.webglAvailable = true;
+          renderBadgeEl.textContent = '3D WebGL';
+          renderBadgeEl.classList.remove('fallback');
+        } catch (_) {
+          activateFallback2D('2D Fallback (No WebGL)');
+        }
+      }
+
+      function activateFallback2D(label) {
+        state.mode2d = true;
+        document.body.classList.add('mode-2d');
+        renderBadgeEl.textContent = label || '2D Reading Mode';
+        renderBadgeEl.classList.add('fallback');
+        modeBtn.textContent = state.webglAvailable ? '3D Mode' : '2D Mode';
+        modeBtn.classList.add('active');
+      }
+
+      function setMode2D(enable) {
+        if (!enable && !state.webglAvailable) {
+          initThreeStage();
+        }
+        state.mode2d = enable || !state.webglAvailable;
+        document.body.classList.toggle('mode-2d', state.mode2d);
+        if (state.mode2d) {
+          renderBadgeEl.textContent = state.webglAvailable ? '2D Reading Mode' : '2D Fallback (No WebGL)';
+          renderBadgeEl.classList.add('fallback');
+          modeBtn.textContent = state.webglAvailable ? '3D Mode' : '2D Mode';
+          modeBtn.classList.add('active');
+        } else {
+          renderBadgeEl.textContent = '3D WebGL';
+          renderBadgeEl.classList.remove('fallback');
+          modeBtn.textContent = '2D Mode';
+          modeBtn.classList.remove('active');
+          if (threeState.ready) {
+            threeState.camera.aspect = window.innerWidth / window.innerHeight;
+            threeState.camera.updateProjectionMatrix();
+            threeState.renderer.setSize(window.innerWidth, window.innerHeight);
+          }
+        }
+        saveReadingPosition();
+      }
+
+      // ── Book Normalization (Supports AETH-2.1 Self-Playing & Legacy AETH-2.0) ─
+      function loadStructuredBook(manifest, nodesMap) {
+        legacyStage.style.display = 'none';
+        closeLegacyBtn.style.display = 'none';
+        state.manifest = manifest || {};
+        state.bookId = (manifest && manifest.book_id) ||
+          String((manifest && manifest.title) || 'aeth-book').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+        const rawOrder = Array.isArray(manifest && manifest.chapter_order) && manifest.chapter_order.length
+          ? manifest.chapter_order
+          : Object.keys(nodesMap);
+
+        const chapters = [];
+        const seen = new Set();
+        for (const id of rawOrder) {
+          if (nodesMap[id] && !seen.has(id)) {
+            chapters.push(nodesMap[id]);
+            seen.add(id);
+          }
+        }
+        for (const id of Object.keys(nodesMap)) {
+          if (!seen.has(id)) chapters.push(nodesMap[id]);
+        }
+
+        const defaultSec = (manifest && manifest.playback && Number(manifest.playback.default_page_sec)) || 11;
+        const flatScenes = [];
+        chapters.forEach((ch, ci) => {
+          const pages = Array.isArray(ch.pages) && ch.pages.length
+            ? ch.pages
+            : [{ id: 'p1', title: ch.heading || ch.id, text: ch.body || '', duration_sec: Number(ch.duration_sec) || defaultSec }];
+          pages.forEach((p, pi) => {
+            flatScenes.push({
+              chapterIdx: ci,
+              pageIdx: pi,
+              chapter: ch,
+              page: {
+                id: p.id || ('p' + (pi + 1)),
+                title: p.title || ch.heading || ch.id,
+                text: p.text || ch.body || '',
+                duration_sec: Math.max(4, Number(p.duration_sec) || Number(ch.duration_sec) || defaultSec),
+                narration: p.narration || ''
+              }
+            });
+          });
+        });
+
+        state.chapters = chapters;
+        state.flatScenes = flatScenes;
+
+        bookTitleEl.textContent = (manifest && manifest.title) || 'Aetheria .AETH Book';
+        bookMetaEl.textContent = ((manifest && manifest.author) || 'Fluid Motion TV') + ' · ' + chapters.length + ' chapters · ' + flatScenes.length + ' scenes';
+        fallbackBookHead.textContent = bookTitleEl.textContent;
+
+        renderChapterDrawer();
+
+        // Determine initial scene: Deep Link > Saved Reading Position > Scene 0
+        const deep = parseDeepLink();
+        const saved = loadReadingPosition();
+        let startIdx = 0;
+        if (deep) {
+          const found = flatScenes.findIndex(s => s.chapter.id === deep.chapterId && s.pageIdx === deep.pageIdx);
+          const foundCh = flatScenes.findIndex(s => s.chapter.id === deep.chapterId);
+          startIdx = found >= 0 ? found : (foundCh >= 0 ? foundCh : 0);
+        } else if (saved && Number.isInteger(saved.flatIndex) && saved.flatIndex >= 0 && saved.flatIndex < flatScenes.length) {
+          startIdx = saved.flatIndex;
+          state.resumedFromStorage = startIdx > 0;
+          if (saved.speed && [0.5, 0.75, 1, 1.5, 2].includes(Number(saved.speed))) {
+            state.speed = Number(saved.speed);
+            speedSelect.value = String(state.speed);
+          }
+          if (qp.get('fallback') !== '2d' && typeof saved.mode2d === 'boolean') {
+            setMode2D(saved.mode2d);
+          }
+        }
+
+        goToFlatIndex(startIdx, false);
+        if (state.resumedFromStorage) {
+          showToast('Resumed saved position: Chapter ' + (flatScenes[startIdx].chapterIdx + 1) + ', Scene ' + (startIdx + 1), 2800);
+        }
+      }
+
+      function renderChapterDrawer() {
+        chapterListEl.innerHTML = '';
+        state.chapters.forEach((ch, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'ch-item';
+          b.dataset.chapterId = ch.id;
+          const sceneCount = state.flatScenes.filter(s => s.chapter.id === ch.id).length;
+          b.innerHTML = `<strong>${idx + 1}. ${escapeHtml(ch.heading || ch.id)}</strong><small>${escapeHtml(ch.subtitle || (sceneCount + ' scenes'))}</small>`;
+          b.addEventListener('click', () => {
+            const target = state.flatScenes.findIndex(s => s.chapter.id === ch.id);
+            if (target >= 0) goToFlatIndex(target, true);
+            toggleDrawer(false);
+          });
+          chapterListEl.appendChild(b);
+        });
+      }
+
+      function escapeHtml(s) {
+        return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      function goToFlatIndex(idx, userTriggered) {
+        if (!state.flatScenes.length) return;
+        const clamped = Math.max(0, Math.min(state.flatScenes.length - 1, idx));
+        const changed = clamped !== state.flatIndex;
+        state.flatIndex = clamped;
+        state.sceneElapsedSec = 0;
+
+        const cur = state.flatScenes[clamped];
+        const pct = Math.round(((clamped + 1) / state.flatScenes.length) * 100);
+
+        chapterKickerEl.textContent = (cur.chapter.heading || ('Chapter ' + (cur.chapterIdx + 1))).toUpperCase();
+        scenePosEl.textContent = 'Scene ' + (clamped + 1) + ' / ' + state.flatScenes.length + ' · ' + pct + '%';
+        sceneTitleEl.textContent = cur.page.title;
+        sceneTextEl.textContent = cur.page.text;
+        fallbackChapterSub.textContent = cur.chapter.subtitle || cur.chapter.heading || '';
+
+        const accent = (cur.chapter.scene && cur.chapter.scene.accent_hex) || '#10b981';
+        document.documentElement.style.setProperty('--accent', accent);
+        if (threeState.ringMesh && window.THREE) {
+          threeState.ringMesh.material.color.set(accent);
+          threeState.orbMesh.material.color.set(accent);
+          if (changed && !state.reducedMotion) threeState.turnFlip = 1.0;
+        }
+        drawBookCoverCanvas(cur);
+
+        // Render Pick-a-Path choices on last page of each chapter
+        branchRowEl.innerHTML = '';
+        const isLastInChapter = (clamped === state.flatScenes.length - 1) ||
+          (state.flatScenes[clamped + 1].chapter.id !== cur.chapter.id);
+        if (isLastInChapter && Array.isArray(cur.chapter.choices) && cur.chapter.choices.length) {
+          cur.chapter.choices.forEach(c => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn';
+            btn.textContent = '↳ ' + (c.label || c.target);
+            btn.addEventListener('click', () => {
+              const tIdx = state.flatScenes.findIndex(s => s.chapter.id === c.target);
+              if (tIdx >= 0) goToFlatIndex(tIdx, true);
+            });
+            branchRowEl.appendChild(btn);
+          });
+        }
+
+        document.querySelectorAll('.ch-item').forEach(el => {
+          el.classList.toggle('active', el.dataset.chapterId === cur.chapter.id);
+        });
+
+        prevBtn.disabled = clamped === 0;
+        nextBtn.disabled = clamped === state.flatScenes.length - 1;
+
+        updateProgressUI();
+        updateUrlDeepLink(cur);
+        saveReadingPosition();
+        if (userTriggered || state.playing) {
+          syncChapterMusic(cur.chapter);
+          if (state.narrationEnabled) speakCurrentScene();
+        }
+      }
+
+      function stepScene(delta) {
+        const next = state.flatIndex + delta;
+        if (next >= state.flatScenes.length) {
+          setPlaying(false);
+          showToast('Reached end of collection. Press Play to replay from Chapter I.', 3000);
+          return;
+        }
+        if (next < 0) return;
+        goToFlatIndex(next, true);
+      }
+
+      function setPlaying(shouldPlay) {
+        if (shouldPlay && state.flatIndex >= state.flatScenes.length - 1 && state.sceneElapsedSec >= getEffectiveDuration()) {
+          goToFlatIndex(0, true);
+        }
+        state.playing = shouldPlay;
+        state.lastTickMs = performance.now();
+        playPauseBtn.textContent = shouldPlay ? '⏸ Pause' : '▶ Play';
+        playPauseBtn.classList.toggle('active', shouldPlay);
+        if (!shouldPlay) {
+          stopNarration();
+        } else {
+          const cur = state.flatScenes[state.flatIndex];
+          if (cur) syncChapterMusic(cur.chapter);
+          if (state.narrationEnabled) speakCurrentScene();
+        }
+        updateProgressUI();
+      }
+
+      function getEffectiveDuration() {
+        const cur = state.flatScenes[state.flatIndex];
+        const base = cur ? cur.page.duration_sec : 10;
+        return Math.max(2, base / state.speed);
+      }
+
+      function updateProgressUI() {
+        const total = Math.max(1, state.flatScenes.length);
+        const dur = getEffectiveDuration();
+        const sceneFrac = Math.min(1, state.sceneElapsedSec / dur);
+        const overallPct = Math.min(100, ((state.flatIndex + sceneFrac) / total) * 100);
+        progressFillEl.style.width = overallPct.toFixed(1) + '%';
+        progressBarEl.setAttribute('aria-valuenow', String(Math.round(overallPct)));
+        const rem = Math.max(0, Math.ceil(dur - state.sceneElapsedSec));
+        timerMetaEl.textContent = (state.playing ? 'Auto-Playing (' + state.speed + '×) · ' : 'Paused · ') + rem + 's in scene';
+      }
+
+      // ── Universal .AETH File Loader (ZIP 2.0/2.1, JSON Self-Contained, Raw HTML)
+      async function loadAethArrayBuffer(buf, fileName) {
+        const head = new Uint8Array(buf.slice(0, 4));
+        if (head[0] === 0x50 && head[1] === 0x4b && head[2] === 0x03 && head[3] === 0x04) {
+          const entries = await readZip(buf);
+          const dec = new TextDecoder('utf-8');
+          const manifest = entries['manifest.json'] ? JSON.parse(dec.decode(entries['manifest.json'])) : { title: fileName };
+          const nodes = {};
+          Object.keys(entries).filter(k => k.startsWith('nodes/') && k.endsWith('.json')).forEach(k => {
+            const obj = JSON.parse(dec.decode(entries[k]));
+            const id = obj.id || k.replace(/^nodes\//, '').replace(/\.json$/, '');
+            nodes[id] = obj;
+          });
+          if (Object.keys(nodes).length > 0) {
+            loadStructuredBook(manifest, nodes);
+            return;
+          }
+          const htmlName = (manifest.entry && entries[manifest.entry]) ? manifest.entry : Object.keys(entries).find(k => k.endsWith('.html'));
+          if (htmlName) {
+            openLegacyHtml(dec.decode(entries[htmlName]), manifest.title || fileName);
+            return;
+          }
+          throw new Error('ZIP .aeth archive has no nodes/*.json or HTML entry.');
+        }
+
+        const txt = new TextDecoder('utf-8').decode(buf);
+        if (txt.trimStart().startsWith('<')) {
+          openLegacyHtml(txt, fileName);
+          return;
+        }
+        const json = JSON.parse(txt);
+        if (json.format === 'AETH-2.0-SELF-CONTAINED' && json.payload && json.payload.data) {
+          const html = await decodeAethJsonPayload(json.payload);
+          openLegacyHtml(html, json.title || fileName);
+          return;
+        }
+        throw new Error('Unsupported .aeth format.');
+      }
+
+      function openLegacyHtml(html, title) {
+        setPlaying(false);
+        bookTitleEl.textContent = title;
+        legacyStage.style.display = 'block';
+        closeLegacyBtn.style.display = 'inline-flex';
+        legacyStage.srcdoc = html;
+        showToast('Opened standalone .aeth bundle: ' + title, 2600);
+      }
+
+      closeLegacyBtn.addEventListener('click', () => {
+        legacyStage.srcdoc = '';
+        legacyStage.style.display = 'none';
+        closeLegacyBtn.style.display = 'none';
+        if (state.manifest) bookTitleEl.textContent = state.manifest.title || 'Aetheria .AETH';
+      });
+
+      // ── UI Event Bindings ───────────────────────────────────────────────────
+      function toggleDrawer(force) {
+        const open = typeof force === 'boolean' ? force : !chapterDrawer.classList.contains('open');
+        chapterDrawer.classList.toggle('open', open);
+        chaptersBtn.setAttribute('aria-expanded', String(open));
+      }
+      chaptersBtn.addEventListener('click', () => toggleDrawer());
+      closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
+
+      playPauseBtn.addEventListener('click', () => setPlaying(!state.playing));
+      prevBtn.addEventListener('click', () => stepScene(-1));
+      nextBtn.addEventListener('click', () => stepScene(1));
+
+      speedSelect.addEventListener('change', () => {
+        state.speed = Number(speedSelect.value) || 1;
+        updateProgressUI();
+        saveReadingPosition();
+      });
+
+      modeBtn.addEventListener('click', () => setMode2D(!state.mode2d));
+
+      musicBtn.addEventListener('click', () => {
+        state.musicEnabled = !state.musicEnabled;
+        musicBtn.setAttribute('aria-pressed', String(state.musicEnabled));
+        musicBtn.classList.toggle('active', state.musicEnabled);
+        musicBtn.textContent = state.musicEnabled ? '♪ Music: On' : '♪ Music: Off';
+        const cur = state.flatScenes[state.flatIndex];
+        syncChapterMusic(cur ? cur.chapter : null);
+      });
+
+      narrateBtn.addEventListener('click', () => {
+        if (!('speechSynthesis' in window)) {
+          showToast('Speech narration is not supported in this browser.', 2600);
+          return;
+        }
+        state.narrationEnabled = !state.narrationEnabled;
+        narrateBtn.setAttribute('aria-pressed', String(state.narrationEnabled));
+        narrateBtn.classList.toggle('active', state.narrationEnabled);
+        narrateBtn.textContent = state.narrationEnabled ? '🗣 Narrate: On' : '🗣 Narrate: Off';
+        if (state.narrationEnabled) speakCurrentScene();
+        else stopNarration();
+      });
+
+      function updateMotionUI() {
+        motionBtn.setAttribute('aria-pressed', String(state.reducedMotion));
+        motionBtn.classList.toggle('active', state.reducedMotion);
+        motionBtn.textContent = state.reducedMotion ? 'Motion: Reduced' : 'Motion: Full';
+      }
+      updateMotionUI();
+      motionBtn.addEventListener('click', () => {
+        state.reducedMotion = !state.reducedMotion;
+        updateMotionUI();
+      });
+
+      fsBtn.addEventListener('click', () => {
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        } else {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+      });
+
+      copyLinkBtn.addEventListener('click', () => {
+        const url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast('Chapter deep link copied!', 2200)).catch(() => showToast(url, 3200));
+        } else {
+          showToast(url, 3200);
+        }
+      });
+
+      offlineBtn.addEventListener('click', async () => {
+        if (!('caches' in window)) {
+          showToast('Offline Cache API unavailable in this browser context.', 2600);
+          return;
+        }
+        try {
+          const cache = await caches.open('dragon9-pwa-v3.2');
+          const targets = [
+            './aeth_player.html',
+            './delivery-xmas-kit-3.html',
+            './js/three.min.js',
+            './books/aetheria_ferns_collection.aeth',
+            './packs/xmas_kit_3_manifest.json'
+          ];
+          await Promise.all(targets.map(u => fetch(u).then(r => r.ok && !r.redirected ? cache.put(u, r) : null).catch(() => null)));
+          offlineBtn.classList.add('active');
+          offlineBtn.textContent = '✓ Offline Ready';
+          showToast('Saved .aeth player & collection book to offline cache.', 2800);
+        } catch (_) {
+          showToast('Offline save skipped.', 2400);
+        }
+      });
+
+      openAethInput.addEventListener('change', async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        try {
+          await loadAethArrayBuffer(await f.arrayBuffer(), f.name);
+          showToast('Loaded ' + f.name, 2400);
+        } catch (err) {
+          showToast('Could not open .aeth file: ' + err.message, 3200);
+        }
+      });
+
+      // Touch swipe on the reader card itself (works in both 2D and 3D modes)
+      const readerCard = document.getElementById('readerCard');
+      let cardSwipeX = 0, cardSwipeY = 0;
+      readerCard.addEventListener('touchstart', (e) => {
+        if (!e.touches || !e.touches[0]) return;
+        cardSwipeX = e.touches[0].clientX;
+        cardSwipeY = e.touches[0].clientY;
+      }, { passive: true });
+      readerCard.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - cardSwipeX;
+        const dy = Math.abs(e.changedTouches[0].clientY - cardSwipeY);
+        if (Math.abs(dx) > 58 && dy < 45) {
+          if (dx < 0) stepScene(1);
+          else stepScene(-1);
+        }
+      }, { passive: true });
+
+      // Keyboard navigation
+      window.addEventListener('keydown', (e) => {
+        if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+        if (e.code === 'Space') { e.preventDefault(); setPlaying(!state.playing); }
+        else if (e.code === 'ArrowRight') { e.preventDefault(); stepScene(1); }
+        else if (e.code === 'ArrowLeft') { e.preventDefault(); stepScene(-1); }
+        else if (e.key === 'f' || e.key === 'F') { fsBtn.click(); }
+        else if (e.key === 'm' || e.key === 'M') { musicBtn.click(); }
+        else if (e.key === 'n' || e.key === 'N') { narrateBtn.click(); }
+        else if (e.key === 'r' || e.key === 'R') { motionBtn.click(); }
+        else if (e.key === '2') { modeBtn.click(); }
+        else if (e.key === 'k' || e.key === 'K') { triggerKombuchaEasterEgg(); }
+      });
+
+      // Handle live hash deep-link changes
+      window.addEventListener('hashchange', () => {
+        const deep = parseDeepLink();
+        if (!deep) return;
+        const found = state.flatScenes.findIndex(s => s.chapter.id === deep.chapterId && s.pageIdx === deep.pageIdx);
+        const foundCh = state.flatScenes.findIndex(s => s.chapter.id === deep.chapterId);
+        const idx = found >= 0 ? found : foundCh;
+        if (idx >= 0 && idx !== state.flatIndex) goToFlatIndex(idx, false);
+      });
+
+      // ── Main Frame & Self-Playing Progression Loop ──────────────────────────
+      function tick(now) {
+        requestAnimationFrame(tick);
+        const dt = state.lastTickMs ? Math.min(0.25, (now - state.lastTickMs) / 1000) : 0;
+        state.lastTickMs = now;
+
+        if (state.playing && state.flatScenes.length) {
+          state.sceneElapsedSec += dt;
+          const dur = getEffectiveDuration();
+          if (state.sceneElapsedSec >= dur) {
+            if (state.flatIndex < state.flatScenes.length - 1) {
+              goToFlatIndex(state.flatIndex + 1, false);
+            } else {
+              state.sceneElapsedSec = dur;
+              setPlaying(false);
+              showToast('Collection complete — press Play to replay from Chapter I.', 3000);
+            }
+          } else {
+            updateProgressUI();
+          }
+        }
+
+        if (threeState.ready && !state.mode2d) {
+          const t = now * 0.001;
+          if (!state.reducedMotion) {
+            if (!threeState.dragging) threeState.yaw += 0.0032;
+            threeState.bookGroup.position.y = 0.48 + Math.sin(t * 1.4) * 0.05;
+            threeState.orbMesh.position.y = 1.2 + Math.cos(t * 1.9) * 0.09;
+            threeState.orbMesh.rotation.y = t * 0.8;
+            threeState.fernGroup.rotation.y = t * 0.06;
+            threeState.stars.rotation.y = t * 0.02;
+          } else {
+            threeState.bookGroup.position.y = 0.48;
+          }
+          if (threeState.turnFlip > 0) {
+            threeState.turnFlip = Math.max(0, threeState.turnFlip - dt * 2.4);
+          }
+          threeState.bookGroup.rotation.y = threeState.yaw + threeState.turnFlip * 0.6;
+          threeState.bookGroup.rotation.x = threeState.pitch;
+
+          if (threeState.kombuchaPulse > 0) {
+            threeState.kombuchaPulse = Math.max(0, threeState.kombuchaPulse - dt * 0.9);
+            const s = 1 + threeState.kombuchaPulse * 0.65;
+            threeState.kombuchaMesh.scale.set(s, s, s);
+            threeState.kombuchaMat.emissiveIntensity = 0.55 + threeState.kombuchaPulse * 1.6;
+          }
+          threeState.renderer.render(threeState.scene, threeState.camera);
+        }
+      }
+
+      // ── Boot Sequence ───────────────────────────────────────────────────────
+      initThreeStage();
+      const targetBookUrl = qp.get('book') || './books/aetheria_ferns_collection.aeth';
+      fetch(targetBookUrl)
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+        .then(buf => loadAethArrayBuffer(buf, targetBookUrl.split('/').pop()))
+        .catch(err => {
+          sceneTitleEl.textContent = 'Offline / Local .AETH Loader Ready';
+          sceneTextEl.textContent = 'Could not fetch ' + targetBookUrl + ' (' + err.message + '). Use "Open .aeth" above to open any local .aeth archive.';
+        });
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+
+      // Expose read-only diagnostic hook for Playwright verification
+      window.__AETH_PLAYER__ = {
+        getState: () => ({
+          bookId: state.bookId,
+          chapters: state.chapters.length,
+          scenes: state.flatScenes.length,
+          flatIndex: state.flatIndex,
+          chapterId: state.flatScenes[state.flatIndex] ? state.flatScenes[state.flatIndex].chapter.id : null,
+          playing: state.playing,
+          speed: state.speed,
+          mode2d: state.mode2d,
+          webglAvailable: state.webglAvailable,
+          reducedMotion: state.reducedMotion,
+          musicEnabled: state.musicEnabled,
+          narrationEnabled: state.narrationEnabled,
+          resumedFromStorage: state.resumedFromStorage,
+          kombuchaClicks: state.kombuchaClicks
+        })
+      };
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

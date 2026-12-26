@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0f1115" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>Bobby's Tyres × Tyremax NZ | 3D Wheel & Tyre Showroom</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: rgba(15, 17, 21, 0.94);
+    --surface: #151820;
+    --border: rgba(255, 255, 255, 0.14);
+    --orange: #f97316;
+    --silver: #e2e8f0;
+    --teal: #18e0b8;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--silver);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  #webgl-canvas {
+    position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 1;
+    touch-action: none;
+  }
+  #webgl-fallback {
+    position: fixed; inset: 0; z-index: 2; display: none;
+    align-items: center; justify-content: center; padding: 24px;
+    background: radial-gradient(circle at 50% 35%, rgba(249,115,22,0.14), #0f1115 70%);
+    text-align: center;
+  }
+  .hud {
+    position: fixed; inset: 0; z-index: 10; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 14px;
+  }
+  .top-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px;
+  }
+  .brand-card {
+    pointer-events: auto;
+    background: var(--panel);
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: 10px 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+  }
+  .brand-eyebrow {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--orange); font-weight: 700;
+  }
+  .brand-title {
+    font-size: 16px; font-weight: 800; letter-spacing: -0.01em; margin-top: 2px; color: #ffffff;
+  }
+  .brand-sub {
+    font-size: 12px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums;
+  }
+  .action-pills {
+    pointer-events: auto; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  }
+  button {
+    cursor: pointer; border: 1px solid var(--border);
+    background: var(--panel); color: var(--silver);
+    border-radius: 10px;
+    padding: 8px 13px; font-size: 12px; font-weight: 600;
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  button:hover { border-color: var(--orange); }
+  button.active {
+    background: var(--orange);
+    color: #0f1115; border-color: transparent; font-weight: 800;
+  }
+  button.teal-btn.active {
+    background: var(--teal);
+    color: #071018;
+  }
+  .bottom-area {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .controls-toggle-row {
+    pointer-events: auto; display: flex; align-items: center; gap: 8px;
+  }
+  .controls-panel {
+    pointer-events: auto;
+    background: var(--panel);
+    border: 1px solid var(--border); border-radius: 16px;
+    padding: 12px 14px; max-width: 940px; width: 100%;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.65);
+    display: grid; gap: 8px;
+  }
+  .controls-panel.collapsed { display: none; }
+  .control-row {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  }
+  .control-label {
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--muted); font-weight: 700; min-width: 78px;
+  }
+  .swatch-group { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .swatch { padding: 6px 10px; font-size: 11.5px; border-radius: 8px; background: var(--surface); }
+  .drawer {
+    pointer-events: auto;
+    position: fixed; top: 78px; bottom: 20px;
+    width: min(400px, calc(100vw - 28px));
+    background: rgba(15, 17, 21, 0.97);
+    border: 1px solid var(--border); border-radius: 16px;
+    padding: 16px; overflow-y: auto; z-index: 25;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.75);
+  }
+  .drawer-left { left: 14px; transform: translateX(-118%); }
+  .drawer-left.open { transform: translateX(0); }
+  .drawer-right { right: 14px; transform: translateX(118%); }
+  .drawer-right.open { transform: translateX(0); }
+  .sku-card {
+    width: 100%; display: block; text-align: left; white-space: normal;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 11px 12px; margin-bottom: 8px;
+  }
+  .sku-card.selected { border-color: var(--orange); background: rgba(249, 115, 22, 0.14); }
+  .sku-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; width: 100%; }
+  .sku-name { font-size: 13.5px; font-weight: 700; color: #ffffff; }
+  .sku-meta { font-size: 11px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .sku-price { font-size: 13.5px; font-weight: 800; color: var(--orange); text-align: right; font-variant-numeric: tabular-nums; }
+  .search-input {
+    width: 100%; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--surface); color: #ffffff; padding: 8px 11px; font-size: 12px;
+    margin: 10px 0 8px; outline: none;
+  }
+  .search-input:focus { border-color: var(--orange); }
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 40; display: none;
+    align-items: center; justify-content: center; padding: 16px;
+    background: rgba(0,0,0,0.8); pointer-events: auto;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    width: 100%; max-width: 520px; background: #0f1115;
+    border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+  }
+  .vu-meter { display: inline-flex; align-items: flex-end; gap: 3px; height: 14px; margin-left: 3px; }
+  .vu-bar { width: 3px; height: 4px; background: currentColor; border-radius: 2px; transition: height 0.08s ease; }
+  @media (max-width: 640px) {
+    html, body { height: 100dvh; }
+    .hud { padding: 10px; }
+    .brand-card { width: 100%; padding: 8px 12px; }
+    .brand-title { font-size: 14px; }
+    .action-pills { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+    .controls-toggle-row { max-width: 100%; overflow-x: auto; }
+    .controls-panel { padding: 10px 12px; max-height: 44dvh; overflow-y: auto; }
+    .drawer { top: 10px; bottom: 10px; width: calc(100vw - 20px); }
+    .drawer-left { left: 10px; }
+    .drawer-right { right: 10px; }
+    button { min-height: 38px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="webgl-canvas"></canvas>
+<div id="webgl-fallback">
+  <div style="max-width:420px;background:#0f1115;border:1px solid rgba(249,115,22,0.4);border-radius:16px;padding:24px;">
+    <h2 style="color:#f97316;margin-bottom:8px;">3D Showroom Ready</h2>
+    <p style="font-size:14px;color:#cbd5e1;line-height:1.5;">Your browser paused WebGL rendering. Open this file in Chrome, Safari, or Edge with hardware acceleration enabled to inspect the interactive 3D wheel &amp; tyre.</p>
+  </div>
+</div>
+
+<div class="hud">
+  <div class="top-bar">
+    <div class="brand-card">
+      <div class="brand-eyebrow">Bobby's Tyres · 1 Madill St, Tuakau</div>
+      <div class="brand-title" id="active-sku-title">Maxxis RAZR AT811 · 265/65R17</div>
+      <div class="brand-sub" id="active-sku-sub">$345 ea · Set of 4: $1,380 NZD est. · 116S</div>
+    </div>
+
+    <div class="action-pills">
+      <button id="catalog-btn">Tyremax Catalog</button>
+      <button id="quote-btn" class="active">Fitment Quote</button>
+      <button id="audio-btn" class="teal-btn" title="432 Hz G-Funk Alleyway Synth">
+        <span>432 Hz Beat</span>
+        <span class="vu-meter" id="vu-meter">
+          <span class="vu-bar"></span><span class="vu-bar"></span><span class="vu-bar"></span><span class="vu-bar"></span>
+        </span>
+      </button>
+      <button id="holiday-btn">Holiday Mode</button>
+      <button id="pitch-btn">Tyremax Pitch</button>
+    </div>
+  </div>
+
+  <div class="bottom-area">
+    <div class="controls-toggle-row">
+      <button id="toggle-dock-btn">Hide Controls</button>
+      <button id="cam-angle-btn" class="swatch active" data-cam="angle">3/4 View</button>
+      <button id="cam-front-btn" class="swatch" data-cam="front">Front</button>
+      <button id="cam-tread-btn" class="swatch" data-cam="tread">Tread</button>
+      <button id="cam-side-btn" class="swatch" data-cam="side">Sidewall</button>
+    </div>
+
+    <div class="controls-panel" id="controls-panel">
+      <div class="control-row">
+        <span class="control-label">Size</span>
+        <div class="swatch-group" id="size-group"></div>
+        <span class="control-label" style="min-width:66px;margin-left:8px;">Sidewall</span>
+        <div class="swatch-group" id="sidewall-group">
+          <button class="swatch active" data-sw="owl">OWL White</button>
+          <button class="swatch" data-sw="black">Stealth Black</button>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <span class="control-label">Rim Style</span>
+        <div class="swatch-group" id="style-group">
+          <button class="swatch active" data-style="5-spoke">5-Spoke</button>
+          <button class="swatch" data-style="twin-spoke">Twin-Spoke</button>
+          <button class="swatch" data-style="beadlock-4x4">4x4 Beadlock</button>
+          <button class="swatch" data-style="multi-turbine">Multi-Turbine</button>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <span class="control-label">Rim Finish</span>
+        <div class="swatch-group" id="finish-group">
+          <button class="swatch active" data-finish="machined">Machined Silver</button>
+          <button class="swatch" data-finish="carbon">Matte Carbon</button>
+          <button class="swatch" data-finish="bronze">Satin Bronze</button>
+          <button class="swatch" data-finish="gunmetal">Gunmetal</button>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <span class="control-label">Wheel Spin</span>
+        <div class="swatch-group" id="spin-group">
+          <button class="swatch active" data-spin="cruise">Cruise</button>
+          <button class="swatch" data-spin="highway">100 km/h</button>
+          <button class="swatch" data-spin="stop">Stop</button>
+        </div>
+        <span class="control-label" style="min-width:64px;margin-left:8px;">Explode</span>
+        <input id="explode-range" type="range" min="0" max="100" value="0" style="accent-color:#f97316;width:110px;" />
+        <span id="explode-val" style="font-size:11px;color:#94a3b8;font-variant-numeric:tabular-nums;">0%</span>
+        <button id="env-cycle-btn" class="swatch" style="margin-left:auto;" title="Click to cycle 3D lighting preset">Env: Warehouse Studio</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<aside class="drawer drawer-left" id="catalog-drawer">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <div>
+      <div style="font-size:11px;font-weight:700;color:#f97316;text-transform:uppercase;letter-spacing:0.08em;">Tyremax NZ Catalog</div>
+      <h2 style="font-size:17px;color:#fff;">Select Tyre &amp; Fitment</h2>
+    </div>
+    <button id="close-catalog" style="padding:6px 10px;">Close</button>
+  </div>
+  <input id="catalog-search" class="search-input" type="text" placeholder="Search brand, model, or size..." />
+  <div class="swatch-group" id="cat-tabs" style="margin-bottom:10px;">
+    <button class="swatch active" data-cat="All">All</button>
+    <button class="swatch" data-cat="4x4">4x4</button>
+    <button class="swatch" data-cat="Passenger">Passenger</button>
+    <button class="swatch" data-cat="Performance">Performance</button>
+    <button class="swatch" data-cat="Commercial">Commercial</button>
+  </div>
+  <div id="catalog-list"></div>
+</aside>
+
+<aside class="drawer drawer-right" id="pitch-drawer">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:10px;">
+    <div>
+      <h2 style="font-size:17px;color:#f97316;">Tyremax NZ Contra Proposal</h2>
+      <p style="font-size:11.5px;color:#94a3b8;margin-top:2px;">Glenn &amp; Noah · Bobby's Tyres, 1 Madill St, Tuakau</p>
+    </div>
+    <button id="close-pitch" style="padding:6px 10px;">Close</button>
+  </div>
+  <div style="margin-top:12px;font-size:13px;line-height:1.5;color:#cbd5e1;display:grid;gap:10px;">
+    <p><b style="color:#fff;">Interactive 3D Showroom:</b> Put Tyremax NZ's flagship alloy, 4x4, passenger, performance, and light commercial tyres directly in drivers' hands—offline-ready in a single HTML file.</p>
+    <p><b style="color:#fff;">In-Bay &amp; Waikato Launch:</b> Full Tyremax catalog integration, fitment quote builder, and co-branded QR displays at 1 Madill Street, Tuakau.</p>
+    <button id="save-copy-btn">Save Offline Copy (.html)</button>
+  </div>
+</aside>
+
+<div class="modal-backdrop" id="quote-modal">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:12px;">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:#f97316;text-transform:uppercase;">Bobby's Tyres · 1 Madill Street, Tuakau</div>
+        <h2 style="font-size:18px;color:#fff;margin-top:2px;">Fitment Estimate</h2>
+      </div>
+      <button id="close-quote" style="padding:6px 10px;">Close</button>
+    </div>
+    <div id="quote-body" style="margin-top:14px;font-size:13px;line-height:1.55;color:#cbd5e1;"></div>
+    <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid rgba(255,255,255,0.1);padding-top:12px;">
+      <span style="font-size:12px;color:#94a3b8;">Ask for Glenn or Noah</span>
+      <button id="copy-quote-btn" class="active">Copy Estimate</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var CATALOG = [{"id":"maxxis-razr-at811","brand":"Maxxis","model":"RAZR AT811","category":"4x4","sizes":["265/65R17","265/60R18","285/70R17","265/70R16"],"loadSpeedRating":"116S","treadType":"all-terrain","treadDepthMm":12.2,"wetGripRating":"B","noiseDb":72,"warrantyKm":80000,"nzPriceEstimate":345,"highlights":["Dual-cord casing resists sharp Waikato forestry metal and chip seal","Aggressive armour sidewall lugs protect against gravel ruts","3D stepped tread blocks keep highway noise remarkably low"]},{"id":"maxxis-razr-mt772","brand":"Maxxis","model":"RAZR MT772","category":"4x4","sizes":["285/70R17","265/75R16","33x12.5R17","265/70R17"],"loadSpeedRating":"121Q","treadType":"mud-terrain","treadDepthMm":15.1,"wetGripRating":"C","noiseDb":75,"warrantyKm":65000,"nzPriceEstimate":415,"highlights":["Deep sculpted mud-claw blocks eject thick clay and river silt","Stone ejectors prevent gravel drilling on backcountry tracks","Maxxis dual-layer sidewall armour built for tough NZ bush runs"]},{"id":"goodyear-wrangler-duratrac-rt","brand":"Goodyear","model":"Wrangler DuraTrac RT","category":"4x4","sizes":["265/65R17","265/60R18","275/65R18","265/70R17"],"loadSpeedRating":"112T","treadType":"all-terrain","treadDepthMm":12.8,"wetGripRating":"B","noiseDb":73,"warrantyKm":80000,"nzPriceEstimate":389,"highlights":["DuPont Kevlar reinforced tread resists punctures on farm tracks","Tri-Shield sidewall compound shields against rock bruising","Confident wet-weather traction across State Highway 1 & rural roads"]},{"id":"bfgoodrich-ko3","brand":"BFGoodrich","model":"All-Terrain T/A KO3","category":"4x4","sizes":["265/65R17","285/70R17","265/70R17","265/60R18"],"loadSpeedRating":"121S","treadType":"all-terrain","treadDepthMm":12.6,"wetGripRating":"B","noiseDb":73,"warrantyKm":85000,"nzPriceEstimate":449,"highlights":["CoreGard Max sidewall technology defends against splitters and rocks","Full-depth locking 3D sipes deliver consistent grip as tread wears","Updated footprint ensures even wear under loaded ute & trailer weights"]},{"id":"vredestein-pinza-at","brand":"Vredestein","model":"Pinza AT","category":"4x4","sizes":["265/65R17","265/60R18","255/55R19","245/70R16"],"loadSpeedRating":"112T","treadType":"all-terrain","treadDepthMm":11.6,"wetGripRating":"A","noiseDb":71,"warrantyKm":80000,"nzPriceEstimate":329,"highlights":["3-ply casing & jagged shoulder blocks handle gravel and mud confidently","Herringbone grooves evacuate standing water on wet NZ motorways","Refined multi-pitch tread cuts cabin hum for family SUV touring"]},{"id":"vitora-wildlife-at","brand":"Vitora","model":"Wildlife A/T","category":"4x4","sizes":["265/65R17","265/70R16","245/70R16","265/60R18"],"loadSpeedRating":"112T","treadType":"all-terrain","treadDepthMm":11.8,"wetGripRating":"B","noiseDb":72,"warrantyKm":70000,"nzPriceEstimate":259,"highlights":["Engineered specifically for NZ coarse chip seal & wet rural roads","Staggered shoulder blocks add bite in soft Waikato paddocks","Strong value 4WD all-rounder with tough puncture-resistant belt"]},{"id":"hankook-dynapro-at2","brand":"Hankook","model":"Dynapro AT2 Xtreme","category":"4x4","sizes":["265/65R17","265/60R18","265/70R16","285/70R17"],"loadSpeedRating":"112T","treadType":"all-terrain","treadDepthMm":12,"wetGripRating":"B","noiseDb":71,"warrantyKm":90000,"nzPriceEstimate":335,"highlights":["Multi-directional sipes bite on wet gravel & muddy farm tracks","Staged block edges suppress highway noise on State Highway 1","Max-mileage compound rated up to 90,000 km on NZ 4WD utes"]},{"id":"sailun-terramax-at","brand":"Sailun","model":"Terramax A/T","category":"4x4","sizes":["265/65R17","245/70R16","265/70R16","265/60R18"],"loadSpeedRating":"112S","treadType":"all-terrain","treadDepthMm":11.9,"wetGripRating":"B","noiseDb":72,"warrantyKm":70000,"nzPriceEstimate":239,"highlights":["Value-leading 4x4 all-terrain popular with Waikato lifestyle block owners","Solid centre rib steadies highway tracking while towing","Deep open shoulder slots evacuate rainwater and loose metal"]},{"id":"toyo-open-country-at3","brand":"Toyo","model":"Open Country A/T III","category":"4x4","sizes":["265/65R17","285/70R17","265/60R18","275/65R18"],"loadSpeedRating":"116T","treadType":"all-terrain","treadDepthMm":12.7,"wetGripRating":"A","noiseDb":71,"warrantyKm":85000,"nzPriceEstimate":369,"highlights":["Japanese high-cut-and-chip tread compound built for sharp NZ gravel","3D multi-wave sipes improve wet braking stability on slick tarmac","Even-wear block distribution keeps Ranger & Hilux rides smooth"]},{"id":"michelin-primacy-4-plus","brand":"Michelin","model":"Primacy 4+","category":"Passenger","sizes":["205/55R16","215/55R17","225/50R17","235/45R18"],"loadSpeedRating":"94W","treadType":"touring-rib","treadDepthMm":7.8,"wetGripRating":"A","noiseDb":68,"warrantyKm":75000,"nzPriceEstimate":279,"highlights":["EverGrip self-rejuvenating grooves preserve wet braking down to legal limit","MaxTouch construction extends tread life on abrasive NZ chip seal","Whisper-quiet rolling profile tuned for daily motorway commuting"]},{"id":"bridgestone-turanza-t005","brand":"Bridgestone","model":"Turanza T005","category":"Passenger","sizes":["205/55R16","215/50R17","225/45R17","235/55R18"],"loadSpeedRating":"95V","treadType":"touring-rib","treadDepthMm":7.6,"wetGripRating":"A","noiseDb":69,"warrantyKm":70000,"nzPriceEstimate":265,"highlights":["NanoPro-Tech high-silica compound shortens stopping distances in heavy rain","High-volume shoulder slots clear standing water to resist aquaplaning","Low rolling resistance boosts fuel economy and EV range"]},{"id":"maxxis-hp5-premitra","brand":"Maxxis","model":"Premitra HP5","category":"Passenger","sizes":["205/55R16","215/45R17","225/45R17","235/45R18"],"loadSpeedRating":"94W","treadType":"touring-rib","treadDepthMm":8,"wetGripRating":"A","noiseDb":69,"warrantyKm":65000,"nzPriceEstimate":189,"highlights":["Full-silica compound delivers confident wet braking at an everyday price","4 circumferential grooves quickly disperse water on Southern Motorway","Curved inner shoulder sipes suppress harmonic road hum on coarse seal"]},{"id":"vitora-citylife","brand":"Vitora","model":"Citylife","category":"Passenger","sizes":["185/65R15","195/65R15","205/55R16","215/55R17"],"loadSpeedRating":"91V","treadType":"touring-rib","treadDepthMm":7.9,"wetGripRating":"B","noiseDb":70,"warrantyKm":60000,"nzPriceEstimate":145,"highlights":["Tuned by Tyremax NZ for popular hatchbacks and family sedans","Reinforced shoulder ribs resist uneven wear on roundabouts","Smooth ride comfort over patched suburban streets"]},{"id":"laufenn-g-fit-eq-plus","brand":"Laufenn","model":"G FIT EQ+","category":"Passenger","sizes":["195/65R15","205/55R16","215/60R16","225/55R17"],"loadSpeedRating":"91H","treadType":"touring-rib","treadDepthMm":7.7,"wetGripRating":"B","noiseDb":70,"warrantyKm":60000,"nzPriceEstimate":159,"highlights":["4-rib asymmetric design balances dry cornering stability with wet drainage","Second-gen silica tread compound lowers rolling heat on long trips","Dependable everyday commuter value backed by Hankook engineering"]},{"id":"goodride-rp28","brand":"Goodride","model":"RP28 Touring","category":"Passenger","sizes":["185/65R15","195/60R15","205/55R16","215/55R17"],"loadSpeedRating":"91V","treadType":"touring-rib","treadDepthMm":7.8,"wetGripRating":"C","noiseDb":71,"warrantyKm":50000,"nzPriceEstimate":129,"highlights":["Budget-friendly commuter fitment ideal for town runabouts and fleets","SILENT-pitch shoulder layout reduces cabin drone on NZ highways","Enhanced siping density improves wet-morning traction"]},{"id":"michelin-pilot-sport-5","brand":"Michelin","model":"Pilot Sport 5","category":"Performance","sizes":["225/45R17","235/40R18","245/40R18","255/35R19"],"loadSpeedRating":"97Y","treadType":"asymmetric-sport","treadDepthMm":7.5,"wetGripRating":"A","noiseDb":70,"warrantyKm":50000,"nzPriceEstimate":385,"highlights":["Dynamic Response aramid-nylon belt translates steering inputs instantly","Dual Sport tread design pairs wet inner channels with rigid dry outer blocks","Velvet-touch Premium Touch sidewall finish elevates sports alloy stance"]},{"id":"goodyear-eagle-f1-asym6","brand":"Goodyear","model":"Eagle F1 Asymmetric 6","category":"Performance","sizes":["225/45R17","245/40R18","245/35R19","255/35R19"],"loadSpeedRating":"97Y","treadType":"asymmetric-sport","treadDepthMm":7.4,"wetGripRating":"A","noiseDb":69,"warrantyKm":50000,"nzPriceEstimate":339,"highlights":["Dry Contact Plus adaptive footprint hugs the road under hard cornering","EV-ready acoustic noise cancellation for quiet high-speed cruising","Resin-infused Wet Braking Pro compound excels in Auckland rain"]},{"id":"hankook-ventus-s1-evo3","brand":"Hankook","model":"Ventus S1 evo3","category":"Performance","sizes":["225/40R18","245/40R18","255/35R19","275/35R19"],"loadSpeedRating":"97Y","treadType":"asymmetric-sport","treadDepthMm":7.6,"wetGripRating":"A","noiseDb":70,"warrantyKm":50000,"nzPriceEstimate":295,"highlights":["Interlocking outer grooves prevent hydroplaning on winding coastal highways","Aramid hybrid reinforcement belt prevents growth at high speeds","High-stiffness outer shoulder delivers crisp turn-in on performance sedans"]},{"id":"falken-azenis-fk510","brand":"Falken","model":"Azenis FK510","category":"Performance","sizes":["225/45R17","245/40R18","245/45R18","255/35R19"],"loadSpeedRating":"97Y","treadType":"asymmetric-sport","treadDepthMm":7.8,"wetGripRating":"A","noiseDb":69,"warrantyKm":50000,"nzPriceEstimate":275,"highlights":["4D Nano Design compound blends supple wet grip with sharp dry response","Adaptive constant pressure profile keeps contact patch flat under load","Blade sipes slice through surface water film for confident wet braking"]},{"id":"pirelli-p-zero","brand":"Pirelli","model":"P Zero (PZ4)","category":"Performance","sizes":["245/40R18","245/35R19","255/35R19","275/35R20"],"loadSpeedRating":"97Y","treadType":"asymmetric-sport","treadDepthMm":7.5,"wetGripRating":"A","noiseDb":70,"warrantyKm":45000,"nzPriceEstimate":425,"highlights":["OE-grade performance compound tuned for European sports & luxury builds","High-silica outer shoulder delivers razor-sharp lateral grip","Wide longitudinal channels maintain composure in heavy NZ downpours"]},{"id":"bridgestone-duravis-r660","brand":"Bridgestone","model":"Duravis R660","category":"Commercial","sizes":["195R15C","205/70R15C","215/65R16C","225/70R15C"],"loadSpeedRating":"109/107T","treadType":"commercial-heavy","treadDepthMm":9.8,"wetGripRating":"B","noiseDb":72,"warrantyKm":85000,"nzPriceEstimate":249,"highlights":["Heavy-duty shoulder blocks resist kerb scrubbing on trade delivery runs","Super-tensile steel belts handle full Hiace and Transit payloads safely","High-mileage tread compound cuts cost-per-kilometre for Waikato fleets"]},{"id":"hankook-vantra-lt","brand":"Hankook","model":"Vantra LT RA18","category":"Commercial","sizes":["195R15C","205/65R16C","215/65R16C","225/65R16C"],"loadSpeedRating":"109/107R","treadType":"commercial-heavy","treadDepthMm":9.6,"wetGripRating":"B","noiseDb":71,"warrantyKm":80000,"nzPriceEstimate":219,"highlights":["3 wide drainage channels maintain loaded braking control in wet weather","Sidewall protection shield guards against urban kerb damage","Balanced footprint reduces irregular heel-toe wear on long regional hauls"]},{"id":"sailun-commercio-vx1","brand":"Sailun","model":"Commercio VX1","category":"Commercial","sizes":["195R14C","195R15C","215/65R16C","235/65R16C"],"loadSpeedRating":"106/104R","treadType":"commercial-heavy","treadDepthMm":9.5,"wetGripRating":"C","noiseDb":72,"warrantyKm":70000,"nzPriceEstimate":179,"highlights":["Reinforced twin steel belts support heavy tradie vans & box trailers","Deep straight grooves resist hydroplaning under commercial payloads","Strong fleet value with durable chip-resistant rubber formulation"]},{"id":"hifly-super2000","brand":"Hifly","model":"Super2000 LT","category":"Commercial","sizes":["195R14C","195R15C","205/70R15C","215/70R15C"],"loadSpeedRating":"106/104Q","treadType":"commercial-heavy","treadDepthMm":9.4,"wetGripRating":"C","noiseDb":73,"warrantyKm":65000,"nzPriceEstimate":155,"highlights":["Economy commercial tyre stocked via Tyremax NZ for workhorse vans","Rigid centre rib promotes straight-line tracking under heavy loads","Sturdy carcass construction built for rural courier & farm service vehicles"]},{"id":"firestone-transforce-ht2","brand":"Firestone","model":"Transforce HT2","category":"Commercial","sizes":["215/65R16C","225/70R15C","235/65R16C","245/75R16"],"loadSpeedRating":"115/112R","treadType":"commercial-heavy","treadDepthMm":10.2,"wetGripRating":"B","noiseDb":72,"warrantyKm":85000,"nzPriceEstimate":259,"highlights":["Chip-and-tear resistant commercial compound for heavy ute & van fleets","Full-depth lateral slots maintain wet braking under max payload","Saw-tooth edge sipes resist irregular wear on rural Waikato routes"]}];
+  var activeSku = CATALOG[0];
+  var activeSize = activeSku.sizes[0];
+  var activeCategory = 'All';
+  var searchQuery = '';
+  var rimStyle = '5-spoke';
+  var sidewallStyle = 'owl';
+  var explodeAmount = 0;
+  var currentExplode = 0;
+
+  var finishPresets = {
+    machined: { color: [0.86, 0.89, 0.93], metalness: 0.94, roughness: 0.16, label: 'Machined Silver' },
+    carbon:   { color: [0.14, 0.16, 0.20], metalness: 0.72, roughness: 0.42, label: 'Matte Carbon' },
+    bronze:   { color: [0.70, 0.48, 0.26], metalness: 0.90, roughness: 0.24, label: 'Satin Bronze' },
+    gunmetal: { color: [0.27, 0.30, 0.36], metalness: 0.88, roughness: 0.26, label: 'Gunmetal' }
+  };
+  var currentFinish = finishPresets.machined;
+  var finishKey = 'machined';
+  var spinSpeed = 0.012;
+  var holidayMode = false;
+
+  function parseSize(str) {
+    var clean = String(str || '265/65R17').toUpperCase();
+    var mFloat = clean.match(/^(\d+(?:\.\d+)?)X(\d+(?:\.\d+)?)R(\d+(?:\.\d+)?)/);
+    var widthMm = 265, aspect = 65, rimIn = 17, swMm = 172;
+    if (mFloat) {
+      var outIn = parseFloat(mFloat[1]);
+      widthMm = parseFloat(mFloat[2]) * 25.4;
+      rimIn = parseFloat(mFloat[3]);
+      swMm = ((outIn - rimIn) / 2) * 25.4;
+    } else {
+      var mMet = clean.match(/^(\d{3})\/(\d{2})R(\d{2})/);
+      if (mMet) {
+        widthMm = parseInt(mMet[1], 10);
+        aspect = parseInt(mMet[2], 10);
+        rimIn = parseInt(mMet[3], 10);
+        swMm = widthMm * (aspect / 100);
+      } else {
+        var mCom = clean.match(/^(\d{3})R(\d{2})/);
+        if (mCom) {
+          widthMm = parseInt(mCom[1], 10);
+          rimIn = parseInt(mCom[2], 10);
+          swMm = widthMm * 0.8;
+        }
+      }
+    }
+    var rimR = Math.max(0.68, Math.min(0.98, (rimIn / 17) * 0.82));
+    var swThick = Math.max(0.18, Math.min(0.56, (swMm / 172) * 0.38));
+    var widthScale = Math.max(0.74, Math.min(1.32, widthMm / 255));
+    return { rimR: rimR, outerR: rimR + swThick, swThick: swThick, widthScale: widthScale };
+  }
+
+  var dims = parseSize(activeSize);
+
+  function updateHeaderAndSizes() {
+    document.getElementById('active-sku-title').textContent = activeSku.brand + ' ' + activeSku.model + ' · ' + activeSize;
+    document.getElementById('active-sku-sub').textContent = '$' + activeSku.nzPriceEstimate + ' ea · Set of 4: $' + (activeSku.nzPriceEstimate * 4).toLocaleString('en-NZ') + ' NZD est. · ' + activeSku.loadSpeedRating;
+
+    var sg = document.getElementById('size-group');
+    sg.innerHTML = '';
+    activeSku.sizes.forEach(function(sz) {
+      var b = document.createElement('button');
+      b.className = 'swatch' + (sz === activeSize ? ' active' : '');
+      b.textContent = sz;
+      b.addEventListener('click', function() {
+        activeSize = sz;
+        dims = parseSize(activeSize);
+        rebuildTyreGeometry();
+        updateHeaderAndSizes();
+      });
+      sg.appendChild(b);
+    });
+  }
+
+  function renderCatalogList() {
+    var list = document.getElementById('catalog-list');
+    var q = searchQuery.trim().toLowerCase();
+    list.innerHTML = '';
+    CATALOG.filter(function(item) {
+      if (activeCategory !== 'All' && item.category !== activeCategory) return false;
+      if (!q) return true;
+      return item.brand.toLowerCase().indexOf(q) !== -1 ||
+        item.model.toLowerCase().indexOf(q) !== -1 ||
+        item.sizes.some(function(s) { return s.toLowerCase().indexOf(q) !== -1; });
+    }).forEach(function(sku) {
+      var btn = document.createElement('button');
+      btn.className = 'sku-card' + (sku.id === activeSku.id ? ' selected' : '');
+      btn.innerHTML =
+        '<div class="sku-top">' +
+          '<div>' +
+            '<div class="sku-meta">' + sku.category + ' · ' + sku.treadType + ' · ' + sku.loadSpeedRating + '</div>' +
+            '<div class="sku-name">' + sku.brand + ' ' + sku.model + '</div>' +
+          '</div>' +
+          '<div class="sku-price">$' + sku.nzPriceEstimate + '<div class="sku-meta">Set 4: $' + (sku.nzPriceEstimate * 4).toLocaleString('en-NZ') + '</div></div>' +
+        '</div>' +
+        '<div class="sku-meta" style="margin-top:6px;">Depth ' + sku.treadDepthMm + 'mm · Wet ' + sku.wetGripRating + ' · ' + sku.noiseDb + ' dB · ' + (sku.warrantyKm / 1000) + 'k km</div>';
+      btn.addEventListener('click', function() {
+        activeSku = sku;
+        activeSize = sku.sizes[0];
+        dims = parseSize(activeSize);
+        rebuildTyreGeometry();
+        updateHeaderAndSizes();
+        renderCatalogList();
+      });
+      list.appendChild(btn);
+    });
+  }
+
+  document.getElementById('catalog-search').addEventListener('input', function(e) {
+    searchQuery = e.target.value;
+    renderCatalogList();
+  });
+  document.getElementById('cat-tabs').addEventListener('click', function(e) {
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    document.querySelectorAll('#cat-tabs button').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    activeCategory = btn.dataset.cat;
+    renderCatalogList();
+  });
+
+  var catalogDrawer = document.getElementById('catalog-drawer');
+  var pitchDrawer = document.getElementById('pitch-drawer');
+  var quoteModal = document.getElementById('quote-modal');
+
+  document.getElementById('catalog-btn').addEventListener('click', function() { catalogDrawer.classList.toggle('open'); });
+  document.getElementById('close-catalog').addEventListener('click', function() { catalogDrawer.classList.remove('open'); });
+  document.getElementById('pitch-btn').addEventListener('click', function() { pitchDrawer.classList.toggle('open'); });
+  document.getElementById('close-pitch').addEventListener('click', function() { pitchDrawer.classList.remove('open'); });
+
+  function openQuote() {
+    var set4 = activeSku.nzPriceEstimate * 4;
+    var withAlign = set4 + 95;
+    document.getElementById('quote-body').innerHTML =
+      '<div style="background:#151820;border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:12px;margin-bottom:10px;">' +
+        '<div style="font-size:15px;font-weight:800;color:#fff;">' + activeSku.brand + ' ' + activeSku.model + '</div>' +
+        '<div style="color:#94a3b8;font-size:12px;margin-top:2px;">Size: ' + activeSize + ' (' + activeSku.loadSpeedRating + ') · Rim Preview: ' + rimStyle + ' (' + finishPresets[finishKey].label + ')</div>' +
+        '<ul style="margin-top:8px;padding-left:16px;color:#cbd5e1;font-size:12px;">' +
+          activeSku.highlights.map(function(h) { return '<li>' + h + '</li>'; }).join('') +
+        '</ul>' +
+      '</div>' +
+      '<div style="display:flex;justify-content:space-between;padding:6px 0;"><span>Set of 4 Fitted Est. ($' + activeSku.nzPriceEstimate + ' ea)</span><b style="color:#fff;">$' + set4.toLocaleString('en-NZ') + ' NZD</b></div>' +
+      '<div style="display:flex;justify-content:space-between;padding:6px 0;"><span>4-Wheel Precision Alignment (Recommended)</span><b style="color:#fff;">+$95 NZD</b></div>' +
+      '<div style="display:flex;justify-content:space-between;padding:10px 12px;margin-top:6px;background:rgba(249,115,22,0.12);border:1px solid rgba(249,115,22,0.35);border-radius:10px;">' +
+        '<b style="color:#fff;">Total Estimate (incl. fitting & GST)</b><b style="color:#f97316;font-size:16px;">$' + withAlign.toLocaleString('en-NZ') + ' NZD</b>' +
+      '</div>';
+    quoteModal.classList.add('open');
+  }
+  document.getElementById('quote-btn').addEventListener('click', openQuote);
+  document.getElementById('close-quote').addEventListener('click', function() { quoteModal.classList.remove('open'); });
+  document.getElementById('copy-quote-btn').addEventListener('click', function() {
+    var set4 = activeSku.nzPriceEstimate * 4;
+    var text = "BOBBY'S TYRES (1 Madill St, Tuakau) — " + activeSku.brand + " " + activeSku.model + " (" + activeSize + ") | Set of 4 + Alignment est: $" + (set4 + 95).toLocaleString('en-NZ') + " NZD";
+    if (navigator.clipboard) navigator.clipboard.writeText(text);
+    this.textContent = 'Copied!';
+    var self = this;
+    setTimeout(function() { self.textContent = 'Copy Estimate'; }, 1800);
+  });
+
+  var toggleDockBtn = document.getElementById('toggle-dock-btn');
+  var controlsPanel = document.getElementById('controls-panel');
+  toggleDockBtn.addEventListener('click', function() {
+    var collapsed = controlsPanel.classList.toggle('collapsed');
+    toggleDockBtn.textContent = collapsed ? 'Show Controls' : 'Hide Controls';
+  });
+
+  document.getElementById('explode-range').addEventListener('input', function(e) {
+    explodeAmount = Number(e.target.value) / 100;
+    document.getElementById('explode-val').textContent = e.target.value + '%';
+  });
+
+  document.getElementById('style-group').addEventListener('click', function(e) {
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    document.querySelectorAll('#style-group button').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    rimStyle = btn.dataset.style;
+  });
+  document.getElementById('finish-group').addEventListener('click', function(e) {
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    document.querySelectorAll('#finish-group button').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    finishKey = btn.dataset.finish;
+    currentFinish = finishPresets[finishKey];
+  });
+  document.getElementById('sidewall-group').addEventListener('click', function(e) {
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    document.querySelectorAll('#sidewall-group button').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    sidewallStyle = btn.dataset.sw;
+  });
+
+  var spinPresets = { cruise: 0.012, highway: 0.06, stop: 0.0 };
+  document.getElementById('spin-group').addEventListener('click', function(e) {
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    document.querySelectorAll('#spin-group button').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    spinSpeed = spinPresets[btn.dataset.spin];
+  });
+
+  var holidayBtn = document.getElementById('holiday-btn');
+  holidayBtn.addEventListener('click', function() {
+    holidayMode = !holidayMode;
+    holidayBtn.classList.toggle('active', holidayMode);
+  });
+
+  var envPresets = [
+    { id: 'warehouse', label: 'Warehouse Studio', bg: [0.059, 0.067, 0.082], key: [1.0, 0.86, 0.72], rim: [0.22, 0.76, 0.96], amb: 0.25, floor: [0.06, 0.075, 0.10] },
+    { id: 'neon-night', label: 'Neon Night', bg: [0.027, 0.031, 0.071], key: [0.49, 0.83, 0.99], rim: [0.91, 0.47, 0.98], amb: 0.22, floor: [0.03, 0.04, 0.08] },
+    { id: 'daylight', label: 'Bright Daylight', bg: [0.835, 0.867, 0.906], key: [1.0, 0.98, 0.92], rim: [0.73, 0.90, 0.99], amb: 0.52, floor: [0.65, 0.70, 0.76] }
+  ];
+  var envIdx = 0;
+  var currentEnv = envPresets[0];
+  document.getElementById('env-cycle-btn').addEventListener('click', function() {
+    envIdx = (envIdx + 1) % envPresets.length;
+    currentEnv = envPresets[envIdx];
+    this.textContent = 'Env: ' + currentEnv.label;
+    if (gl) gl.clearColor(currentEnv.bg[0], currentEnv.bg[1], currentEnv.bg[2], 1.0);
+  });
+
+  var saveCopyBtn = document.getElementById('save-copy-btn');
+  if (saveCopyBtn) {
+    saveCopyBtn.addEventListener('click', function() {
+      var html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'Bobbys_Tyres_Tyremax_3D_Showroom.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+    });
+  }
+
+  // 432 Hz G-Funk Audio Engine
+  var audioCtx = null, isPlaying = false, loopTimer = null, stepIndex = 0, bassEnergy = 0;
+  var bassPattern = [72.08, 0, 0, 72.08, 85.72, 0, 96.22, 0, 108.0, 0, 0, 0, 96.22, 0, 85.72, 0];
+  var leadPattern = [0, 0, 864.0, 769.74, 685.76, 0, 0, 0, 576.65, 0, 685.76, 0, 0, 0, 0, 0];
+
+  function triggerStep() {
+    if (!isPlaying || !audioCtx) return;
+    var now = audioCtx.currentTime;
+    var bf = bassPattern[stepIndex % bassPattern.length];
+    var lf = leadPattern[stepIndex % leadPattern.length];
+    if (bf > 0) {
+      var osc = audioCtx.createOscillator(), g = audioCtx.createGain(), flt = audioCtx.createBiquadFilter();
+      osc.type = 'sawtooth'; osc.frequency.setValueAtTime(bf, now);
+      flt.type = 'lowpass'; flt.frequency.setValueAtTime(340, now); flt.frequency.exponentialRampToValueAtTime(110, now + 0.24);
+      g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.26, now + 0.02); g.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+      osc.connect(flt); flt.connect(g); g.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.27);
+      bassEnergy = 1.0;
+    }
+    if (lf > 0) {
+      var l = audioCtx.createOscillator(), lg = audioCtx.createGain();
+      l.type = 'sine'; l.frequency.setValueAtTime(lf * 0.94, now); l.frequency.exponentialRampToValueAtTime(lf, now + 0.09);
+      lg.gain.setValueAtTime(0.001, now); lg.gain.linearRampToValueAtTime(0.08, now + 0.04); lg.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+      l.connect(lg); lg.connect(audioCtx.destination);
+      l.start(now); l.stop(now + 0.35);
+    }
+    stepIndex++;
+  }
+
+  var audioBtn = document.getElementById('audio-btn');
+  var vuBars = document.querySelectorAll('#vu-meter .vu-bar');
+  audioBtn.addEventListener('click', function() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    isPlaying = !isPlaying;
+    if (isPlaying) {
+      audioBtn.classList.add('active');
+      audioBtn.querySelector('span').textContent = 'Pause Beat';
+      stepIndex = 0; triggerStep(); loopTimer = setInterval(triggerStep, 165);
+    } else {
+      audioBtn.classList.remove('active');
+      audioBtn.querySelector('span').textContent = '432 Hz Beat';
+      clearInterval(loopTimer);
+    }
+  });
+
+  // WebGL Renderer
+  var canvas = document.getElementById('webgl-canvas');
+  var fallback = document.getElementById('webgl-fallback');
+  var gl = canvas.getContext('webgl', { antialias: true, alpha: false }) || canvas.getContext('experimental-webgl');
+  if (!gl) { fallback.style.display = 'flex'; return; }
+
+  canvas.addEventListener('webglcontextlost', function(e) { e.preventDefault(); fallback.style.display = 'flex'; });
+  canvas.addEventListener('webglcontextrestored', function() { fallback.style.display = 'none'; });
+
+  var Mat4 = {
+    create: function() { return new Float32Array(16); },
+    identity: function(out) { out.fill(0); out[0] = out[5] = out[10] = out[15] = 1; return out; },
+    perspective: function(out, fovy, aspect, near, far) {
+      var f = 1.0 / Math.tan(fovy / 2), nf = 1 / (near - far);
+      out.fill(0); out[0] = f / aspect; out[5] = f; out[10] = (far + near) * nf; out[11] = -1; out[14] = (2 * far * near) * nf; return out;
+    },
+    lookAt: function(out, eye, center, up) {
+      var zx = eye[0] - center[0], zy = eye[1] - center[1], zz = eye[2] - center[2];
+      var len = Math.hypot(zx, zy, zz) || 1; zx /= len; zy /= len; zz /= len;
+      var xx = up[1]*zz - up[2]*zy, xy = up[2]*zx - up[0]*zz, xz = up[0]*zy - up[1]*zx;
+      len = Math.hypot(xx, xy, xz) || 1; xx /= len; xy /= len; xz /= len;
+      var yx = zy*xz - zz*xy, yy = zz*xx - zx*xz, yz = zx*xy - zy*xx;
+      out[0]=xx; out[1]=yx; out[2]=zx; out[3]=0;
+      out[4]=xy; out[5]=yy; out[6]=zy; out[7]=0;
+      out[8]=xz; out[9]=yz; out[10]=zz; out[11]=0;
+      out[12]=-(xx*eye[0]+xy*eye[1]+xz*eye[2]);
+      out[13]=-(yx*eye[0]+yy*eye[1]+yz*eye[2]);
+      out[14]=-(zx*eye[0]+zy*eye[1]+zz*eye[2]);
+      out[15]=1; return out;
+    },
+    multiply: function(out, a, b) {
+      var r = new Float32Array(16);
+      for (var i=0;i<4;i++) for (var j=0;j<4;j++) r[j*4+i]=a[i]*b[j*4]+a[4+i]*b[j*4+1]+a[8+i]*b[j*4+2]+a[12+i]*b[j*4+3];
+      out.set(r); return out;
+    },
+    translate: function(out, a, v) { var m = Mat4.identity(Mat4.create()); m[12]=v[0]; m[13]=v[1]; m[14]=v[2]; return Mat4.multiply(out,a,m); },
+    rotateX: function(out, a, r) { var s=Math.sin(r),c=Math.cos(r),m=Mat4.identity(Mat4.create()); m[5]=c;m[6]=s;m[9]=-s;m[10]=c; return Mat4.multiply(out,a,m); },
+    rotateY: function(out, a, r) { var s=Math.sin(r),c=Math.cos(r),m=Mat4.identity(Mat4.create()); m[0]=c;m[2]=-s;m[8]=s;m[10]=c; return Mat4.multiply(out,a,m); },
+    rotateZ: function(out, a, r) { var s=Math.sin(r),c=Math.cos(r),m=Mat4.identity(Mat4.create()); m[0]=c;m[1]=s;m[4]=-s;m[5]=c; return Mat4.multiply(out,a,m); },
+    scale: function(out, a, v) { var m=Mat4.identity(Mat4.create()); m[0]=v[0];m[5]=v[1];m[10]=v[2]; return Mat4.multiply(out,a,m); }
+  };
+
+  var vsSource = 'attribute vec3 aPosition; attribute vec3 aNormal; uniform mat4 uProjection; uniform mat4 uView; uniform mat4 uModel; varying vec3 vNormal; varying vec3 vWorldPos; void main() { vec4 wp = uModel * vec4(aPosition, 1.0); vWorldPos = wp.xyz; vNormal = mat3(uModel) * aNormal; gl_Position = uProjection * uView * wp; }';
+  var fsSource = 'precision mediump float; varying vec3 vNormal; varying vec3 vWorldPos; uniform vec3 uColor; uniform float uMetalness; uniform float uRoughness; uniform vec3 uCameraPos; uniform float uBassGlow; uniform vec3 uKeyCol; uniform vec3 uRimCol; uniform float uAmbScale; void main() { vec3 N = normalize(vNormal); vec3 V = normalize(uCameraPos - vWorldPos); vec3 L1 = normalize(vec3(4.5, 5.2, 3.8)); vec3 H1 = normalize(L1 + V); float diff1 = max(dot(N, L1), 0.0); float sh = mix(128.0, 10.0, uRoughness); float spec1 = pow(max(dot(N, H1), 0.0), sh) * mix(0.25, 2.2, uMetalness); vec3 L2 = normalize(vec3(-3.5, 2.0, -3.0)); vec3 H2 = normalize(L2 + V); float diff2 = max(dot(N, L2), 0.0); float spec2 = pow(max(dot(N, H2), 0.0), sh * 0.8) * mix(0.2, 1.6, uMetalness); float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.0) * mix(0.15, 0.95, uMetalness); vec3 amb = uColor * uAmbScale; vec3 k = uKeyCol * (uColor * diff1 * 1.15 + vec3(1.0, 0.94, 0.84) * spec1); vec3 r = uRimCol * (uColor * diff2 * 0.55 + vec3(0.6, 0.9, 1.0) * spec2); vec3 u = vec3(0.98, 0.45, 0.09) * uColor * (0.25 + uBassGlow * 0.75) * max(-N.y, 0.0); vec3 env = mix(vec3(0.12, 0.16, 0.22), vec3(0.95, 0.82, 0.65), max(N.y * 0.5 + 0.5, 0.0)) * fresnel; vec3 col = amb + k + r + u + env; col = col / (col + vec3(0.75)); col = pow(col, vec3(1.0 / 1.15)); gl_FragColor = vec4(col, 1.0); }';
+
+  function compileShader(t, s) { var sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); return sh; }
+  var prog = gl.createProgram();
+  gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, vsSource));
+  gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, fsSource));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+
+  var locs = {
+    aPosition: gl.getAttribLocation(prog, 'aPosition'),
+    aNormal: gl.getAttribLocation(prog, 'aNormal'),
+    uProjection: gl.getUniformLocation(prog, 'uProjection'),
+    uView: gl.getUniformLocation(prog, 'uView'),
+    uModel: gl.getUniformLocation(prog, 'uModel'),
+    uColor: gl.getUniformLocation(prog, 'uColor'),
+    uMetalness: gl.getUniformLocation(prog, 'uMetalness'),
+    uRoughness: gl.getUniformLocation(prog, 'uRoughness'),
+    uCameraPos: gl.getUniformLocation(prog, 'uCameraPos'),
+    uBassGlow: gl.getUniformLocation(prog, 'uBassGlow'),
+    uKeyCol: gl.getUniformLocation(prog, 'uKeyCol'),
+    uRimCol: gl.getUniformLocation(prog, 'uRimCol'),
+    uAmbScale: gl.getUniformLocation(prog, 'uAmbScale')
+  };
+
+  function createMesh(pos, norm, idx) {
+    var pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pos), gl.STATIC_DRAW);
+    var nb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, nb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(norm), gl.STATIC_DRAW);
+    var ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+    return { pb: pb, nb: nb, ib: ib, count: idx.length };
+  }
+
+  function buildTorus(R, r, segR, segT) {
+    var pos=[], norm=[], idx=[];
+    for (var i=0;i<=segR;i++) {
+      var u=(i/segR)*Math.PI*2, cu=Math.cos(u), su=Math.sin(u);
+      for (var j=0;j<=segT;j++) {
+        var v=(j/segT)*Math.PI*2, cv=Math.cos(v), sv=Math.sin(v);
+        pos.push((R+r*cv)*cu, (R+r*cv)*su, r*sv);
+        norm.push(cv*cu, cv*su, sv);
+      }
+    }
+    for (var i=0;i<segR;i++) for (var j=0;j<segT;j++) {
+      var a=i*(segT+1)+j, b=(i+1)*(segT+1)+j;
+      idx.push(a,b,a+1,b,b+1,a+1);
+    }
+    return createMesh(pos, norm, idx);
+  }
+
+  function buildCylinder(rT, rB, h, segs) {
+    var pos=[], norm=[], idx=[], hh=h/2;
+    for (var i=0;i<=segs;i++) {
+      var a=(i/segs)*Math.PI*2, ca=Math.cos(a), sa=Math.sin(a);
+      pos.push(ca*rT, sa*rT, hh); norm.push(ca, sa, 0);
+      pos.push(ca*rB, sa*rB, -hh); norm.push(ca, sa, 0);
+    }
+    for (var i=0;i<segs;i++) { var p=i*2; idx.push(p,p+2,p+1,p+2,p+3,p+1); }
+    var fc=pos.length/3; pos.push(0,0,hh); norm.push(0,0,1);
+    var bc=pos.length/3; pos.push(0,0,-hh); norm.push(0,0,-1);
+    for (var i=0;i<segs;i++) { var a=i*2, b=(i+1)*2; idx.push(fc,a,b,bc,b+1,a+1); }
+    return createMesh(pos, norm, idx);
+  }
+
+  function buildBox(w, h, d) {
+    var hw=w/2, hh=h/2, hd=d/2;
+    var faces = [
+      {n:[0,0,1],v:[[-hw,-hh,hd],[hw,-hh,hd],[hw,hh,hd],[-hw,hh,hd]]},
+      {n:[0,0,-1],v:[[hw,-hh,-hd],[-hw,-hh,-hd],[-hw,hh,-hd],[hw,hh,-hd]]},
+      {n:[0,1,0],v:[[-hw,hh,hd],[hw,hh,hd],[hw,hh,-hd],[-hw,hh,-hd]]},
+      {n:[0,-1,0],v:[[-hw,-hh,-hd],[hw,-hh,-hd],[hw,-hh,hd],[-hw,-hh,hd]]},
+      {n:[1,0,0],v:[[hw,-hh,hd],[hw,-hh,-hd],[hw,hh,-hd],[hw,hh,hd]]},
+      {n:[-1,0,0],v:[[-hw,-hh,-hd],[-hw,-hh,hd],[-hw,hh,hd],[-hw,hh,-hd]]}
+    ];
+    var pos=[], norm=[], idx=[];
+    faces.forEach(function(f, fi) {
+      f.v.forEach(function(pt) { pos.push(pt[0],pt[1],pt[2]); norm.push(f.n[0],f.n[1],f.n[2]); });
+      var o=fi*4; idx.push(o,o+1,o+2,o,o+2,o+3);
+    });
+    return createMesh(pos, norm, idx);
+  }
+
+  var tireMesh, rimBarrelMesh, rimLipMesh, owlRingMesh;
+  function rebuildTyreGeometry() {
+    var midR = (dims.rimR + dims.outerR) * 0.5;
+    var tubeR = dims.swThick * 0.56;
+    tireMesh = buildTorus(midR, tubeR, 72, 26);
+    rimBarrelMesh = buildCylinder(dims.rimR, dims.rimR, 0.62 * dims.widthScale, 48);
+    rimLipMesh = buildTorus(dims.rimR, 0.044, 48, 16);
+    owlRingMesh = buildTorus(dims.rimR + dims.swThick * 0.44, 0.016, 48, 10);
+  }
+  rebuildTyreGeometry();
+
+  var spokeMesh = buildBox(0.068, 0.64, 0.06);
+  var hubMesh = buildCylinder(0.22, 0.24, 0.24, 32);
+  var capMesh = buildCylinder(0.11, 0.11, 0.27, 24);
+  var rotorMesh = buildCylinder(0.66, 0.66, 0.04, 36);
+  var caliperMesh = buildBox(0.24, 0.36, 0.15);
+  var floorMesh = buildBox(24, 0.02, 24);
+  var lugMesh = buildBox(1, 1, 1);
+  var boltMesh = buildCylinder(0.022, 0.022, 0.04, 10);
+  var starMesh = buildBox(0.06, 0.06, 0.06);
+
+  function drawMesh(m, mat, col, met, rgh) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.pb); gl.vertexAttribPointer(locs.aPosition, 3, gl.FLOAT, false, 0, 0); gl.enableVertexAttribArray(locs.aPosition);
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.nb); gl.vertexAttribPointer(locs.aNormal, 3, gl.FLOAT, false, 0, 0); gl.enableVertexAttribArray(locs.aNormal);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib);
+    gl.uniformMatrix4fv(locs.uModel, false, mat);
+    gl.uniform3fv(locs.uColor, col);
+    gl.uniform1f(locs.uMetalness, met);
+    gl.uniform1f(locs.uRoughness, rgh);
+    gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
+  }
+
+  var holidayStars = [];
+  var starColors = [[0.98, 0.45, 0.09], [0.98, 0.75, 0.14], [0.09, 0.88, 0.72], [0.95, 0.98, 1.0]];
+  for (var i=0;i<90;i++) holidayStars.push({ x:(Math.random()-0.5)*10, y:Math.random()*5.0-1.0, z:(Math.random()-0.5)*8, phase:Math.random()*Math.PI*2, col:starColors[i%4] });
+
+  var targetRotY = -0.52, targetRotX = 0.1, targetZoom = 4.5;
+  var goalRotY = -0.52, goalRotX = 0.1, goalZoom = 4.5;
+  var pointers = new Map(), lastPinch = null;
+
+  var camPresets = {
+    angle: { ry: -0.52, rx: 0.10, z: 4.5 },
+    front: { ry: 0.0,   rx: 0.04, z: 4.3 },
+    tread: { ry: -1.48, rx: 0.14, z: 4.3 },
+    side:  { ry: 0.12,  rx: 0.02, z: 4.1 }
+  };
+  document.querySelectorAll('[data-cam]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('[data-cam]').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var p = camPresets[btn.dataset.cam];
+      goalRotY = p.ry; goalRotX = p.rx; goalZoom = p.z;
+    });
+  });
+
+  canvas.addEventListener('pointerdown', function(e) {
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 2) {
+      var pts = Array.from(pointers.values());
+      lastPinch = Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y);
+    }
+  });
+  window.addEventListener('pointerup', function(e) { pointers.delete(e.pointerId); if (pointers.size < 2) lastPinch = null; });
+  window.addEventListener('pointercancel', function(e) { pointers.delete(e.pointerId); if (pointers.size < 2) lastPinch = null; });
+  window.addEventListener('pointermove', function(e) {
+    var prev = pointers.get(e.pointerId);
+    if (!prev) return;
+    if (pointers.size === 1) {
+      goalRotY += (e.clientX - prev.x) * 0.008;
+      goalRotX = Math.max(-0.45, Math.min(0.55, goalRotX + (e.clientY - prev.y) * 0.006));
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    } else if (pointers.size === 2) {
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      var pts = Array.from(pointers.values());
+      var dist = Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y);
+      if (lastPinch !== null) goalZoom = Math.max(2.6, Math.min(7.2, goalZoom + (lastPinch - dist) * 0.012));
+      lastPinch = dist;
+    }
+  });
+  canvas.addEventListener('wheel', function(e) {
+    e.preventDefault();
+    goalZoom = Math.max(2.6, Math.min(7.2, goalZoom + e.deltaY * 0.003));
+  }, { passive: false });
+
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  updateHeaderAndSizes();
+  renderCatalogList();
+
+  gl.enable(gl.DEPTH_TEST);
+  gl.clearColor(0.059, 0.067, 0.082, 1.0);
+
+  var wheelAngle = 0, startTime = performance.now();
+  function render(nowMs) {
+    requestAnimationFrame(render);
+    var t = (nowMs - startTime) * 0.001;
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    targetRotY += (goalRotY - targetRotY) * 0.14;
+    targetRotX += (goalRotX - targetRotX) * 0.14;
+    targetZoom += (goalZoom - targetZoom) * 0.14;
+    currentExplode += (explodeAmount - currentExplode) * 0.14;
+
+    var aspect = canvas.width / Math.max(1, canvas.height);
+    var proj = Mat4.perspective(Mat4.create(), 42 * Math.PI / 180, aspect, 0.1, 100.0);
+    var camPos = [Math.sin(targetRotY) * targetZoom, 0.25 + targetRotX * 2.5, Math.cos(targetRotY) * targetZoom];
+    var view = Mat4.lookAt(Mat4.create(), camPos, [0, -0.05, 0], [0, 1, 0]);
+    gl.uniformMatrix4fv(locs.uProjection, false, proj);
+    gl.uniformMatrix4fv(locs.uView, false, view);
+    gl.uniform3fv(locs.uCameraPos, camPos);
+
+    bassEnergy *= 0.91;
+    gl.uniform1f(locs.uBassGlow, bassEnergy);
+    gl.uniform3fv(locs.uKeyCol, currentEnv.key);
+    gl.uniform3fv(locs.uRimCol, currentEnv.rim);
+    gl.uniform1f(locs.uAmbScale, currentEnv.amb);
+    vuBars.forEach(function(bar, idx) {
+      bar.style.height = (isPlaying ? Math.max(4, Math.min(14, 4 + bassEnergy * (11 - idx * 1.5) + Math.sin(t * 12 + idx) * 2)) : 4) + 'px';
+    });
+
+    wheelAngle -= spinSpeed + bassEnergy * 0.012;
+    var wheelBase = Mat4.identity(Mat4.create());
+    Mat4.rotateZ(wheelBase, wheelBase, wheelAngle);
+
+    var tyreMat = new Float32Array(wheelBase);
+    Mat4.translate(tyreMat, tyreMat, [0, 0, -currentExplode * 0.35]);
+    drawMesh(tireMesh, tyreMat, [0.09, 0.10, 0.12], 0.06, 0.88);
+
+    if (sidewallStyle === 'owl') {
+      var owlMat = new Float32Array(tyreMat);
+      Mat4.translate(owlMat, owlMat, [0, 0, dims.swThick * 0.54]);
+      drawMesh(owlRingMesh, owlMat, [0.92, 0.94, 0.96], 0.05, 0.6);
+    }
+
+    var isMT = activeSku.treadType === 'mud-terrain';
+    var isSport = activeSku.treadType === 'asymmetric-sport' || activeSku.treadType === 'touring-rib';
+    var lugCount = isMT ? 28 : (isSport ? 44 : 36);
+    var lugW = isMT ? 0.13 : 0.085;
+    var lugH = isMT ? 0.06 : 0.03;
+    for (var i=0;i<lugCount;i++) {
+      var a = (i / lugCount) * Math.PI * 2;
+      var lm = new Float32Array(tyreMat);
+      var rPos = dims.outerR + 0.015;
+      Mat4.translate(lm, lm, [Math.cos(a) * rPos, Math.sin(a) * rPos, (i % 2 === 0 ? 0.05 : -0.05) * dims.widthScale]);
+      Mat4.rotateZ(lm, lm, a + Math.PI / 2 + (isMT ? 0.18 : 0.06));
+      Mat4.scale(lm, lm, [lugW, lugH, 0.52 * dims.widthScale]);
+      drawMesh(lugMesh, lm, [0.10, 0.11, 0.13], 0.08, 0.86);
+    }
+
+    var rimMat = new Float32Array(wheelBase);
+    Mat4.translate(rimMat, rimMat, [0, 0, currentExplode * 0.45]);
+    drawMesh(rimBarrelMesh, rimMat, currentFinish.color, currentFinish.metalness, currentFinish.roughness);
+
+    var lipZ = 0.29 * dims.widthScale;
+    var lipF = new Float32Array(rimMat); Mat4.translate(lipF, lipF, [0, 0, lipZ]);
+    drawMesh(rimLipMesh, lipF, currentFinish.color, currentFinish.metalness, currentFinish.roughness);
+    var lipB = new Float32Array(rimMat); Mat4.translate(lipB, lipB, [0, 0, -lipZ]);
+    drawMesh(rimLipMesh, lipB, currentFinish.color, currentFinish.metalness, currentFinish.roughness);
+
+    var rScale = dims.rimR / 0.82;
+    if (rimStyle === '5-spoke') {
+      for (var i=0;i<5;i++) {
+        var a=(i/5)*Math.PI*2, sm=new Float32Array(rimMat);
+        Mat4.translate(sm, sm, [Math.cos(a)*0.44*rScale, Math.sin(a)*0.44*rScale, 0.16*dims.widthScale]);
+        Mat4.rotateZ(sm, sm, a - Math.PI/2); Mat4.scale(sm, sm, [1.35, rScale, 1.0]);
+        drawMesh(spokeMesh, sm, currentFinish.color, currentFinish.metalness, currentFinish.roughness);
+      }
+    } else if (rimStyle === 'twin-spoke') {
+      for (var i=0;i<6;i++) {
+        var ba=(i/6)*Math.PI*2;
+        [-0.11, 0.11].forEach(function(off) {
+          var a=ba+off, sm=new Float32Array(rimMat);
+          Mat4.translate(sm, sm, [Math.cos(a)*0.46*rScale, Math.sin(a)*0.46*rScale, 0.16*dims.widthScale]);
+          Mat4.rotateZ(sm, sm, a - Math.PI/2); Mat4.scale(sm, sm, [0.82, rScale, 1.0]);
+          drawMesh(spokeMesh, sm, currentFinish.color, currentFinish.metalness, currentFinish.roughness);
+        });
+      }
+    } else if (rimStyle === 'beadlock-4x4') {
+      for (var i=0;i<6;i++) {
+        var a=(i/6)*Math.PI*2, sm=new Float32Array(rimMat);
+        Mat4.translate(sm, sm, [Math.cos(a)*0.44*rScale, Math.sin(a)*0.44*rScale, 0.14*dims.widthScale]);
+        Mat4.rotateZ(sm, sm, a - Math.PI/2); Mat4.scale(sm, sm, [1.7, rScale*0.95, 1.1]);
+        drawMesh(spokeMesh, sm, currentFinish.color, currentFinish.metalness, currentFinish.roughness);
+      }
+      for (var b=0;b<16;b++) {
+        var ba=(b/16)*Math.PI*2, bm=new Float32Array(rimMat);
+        Mat4.translate(bm, bm, [Math.cos(ba)*(dims.rimR*0.96), Math.sin(ba)*(dims.rimR*0.96), lipZ + 0.03]);
+        drawMesh(boltMesh, bm, [0.98, 0.45, 0.09], 0.85, 0.25);
+      }
+    } else {
+      for (var i=0;i<12;i++) {
+        var a=(i/12)*Math.PI*2, sm=new Float32Array(rimMat);
+        Mat4.translate(sm, sm, [Math.cos(a)*0.45*rScale, Math.sin(a)*0.45*rScale, 0.16*dims.widthScale]);
+        Mat4.rotateZ(sm, sm, a - Math.PI/2 + 0.22); Mat4.scale(sm, sm, [0.68, rScale, 0.9]);
+        drawMesh(spokeMesh, sm, currentFinish.color, currentFinish.metalness, currentFinish.roughness);
+      }
+    }
+
+    var hubMat = new Float32Array(rimMat); Mat4.translate(hubMat, hubMat, [0, 0, 0.15*dims.widthScale]);
+    drawMesh(hubMesh, hubMat, currentFinish.color, currentFinish.metalness, currentFinish.roughness);
+
+    var capMat = new Float32Array(wheelBase); Mat4.translate(capMat, capMat, [0, 0, 0.16*dims.widthScale + currentExplode * 0.9]);
+    drawMesh(capMesh, capMat, [0.98, 0.45, 0.09], 0.85, 0.22);
+
+    var rotorMat = new Float32Array(wheelBase); Mat4.translate(rotorMat, rotorMat, [0, 0, -0.04 - currentExplode * 0.55]);
+    drawMesh(rotorMesh, rotorMat, [0.36, 0.40, 0.45], 0.82, 0.35);
+
+    var calMat = Mat4.identity(Mat4.create());
+    Mat4.translate(calMat, calMat, [0.50 * rScale, 0.24 * rScale, 0.0 - currentExplode * 0.55]);
+    Mat4.rotateZ(calMat, calMat, -0.35);
+    drawMesh(caliperMesh, calMat, [0.98, 0.45, 0.09], 0.45, 0.28);
+
+    var floorMat = Mat4.identity(Mat4.create());
+    Mat4.translate(floorMat, floorMat, [0, -(dims.outerR + 0.04), 0]);
+    drawMesh(floorMesh, floorMat, [0.06, 0.075, 0.10], 0.55, 0.32);
+
+    if (holidayMode) {
+      holidayStars.forEach(function(s) {
+        var m = Mat4.identity(Mat4.create()), oa = t * 0.25;
+        var rx = s.x*Math.cos(oa)-s.z*Math.sin(oa), rz = s.x*Math.sin(oa)+s.z*Math.cos(oa);
+        Mat4.translate(m, m, [rx, s.y + Math.sin(t*2+s.phase)*0.16, rz]);
+        Mat4.rotateY(m, m, t*1.8+s.phase);
+        drawMesh(starMesh, m, s.col, 0.9, 0.15);
+      });
+    }
+  }
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>

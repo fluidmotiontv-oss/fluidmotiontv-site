@@ -113,10 +113,10 @@ for cat_path in CATALOG_PATHS:
 
         if sku == "aetheria-ebook-54-slot":
             ebook_54_found = True
-            if entry.get("status") != "TBD_BY_CREATOR":
-                errors.append(f"{cat_path}: $54 eBook slot status must be TBD_BY_CREATOR, got {entry.get('status')!r}")
-            if entry.get("deliverable") is not None:
-                errors.append(f"{cat_path}: $54 eBook slot must not have a deliverable while TBD_BY_CREATOR")
+            if entry.get("status") not in ("for_sale", "LOCKED"):
+                errors.append(f"{cat_path}: $54 eBook slot status must be for_sale or LOCKED, got {entry.get('status')!r}")
+            if entry.get("title") != "The 54-Minute Hour":
+                errors.append(f"{cat_path}: $54 eBook slot title must be 'The 54-Minute Hour', got {entry.get('title')!r}")
 
     for prod in data.get("products", []):
         cat_val = str(prod.get("category", "")).lower()

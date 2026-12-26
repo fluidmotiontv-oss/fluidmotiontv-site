@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" style="background-color:#030712;color:#f8fafc;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#030712">
+  <link rel="icon" href="data:,">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>Creator Xmas Kit ($3 USD) — Customer Delivery Hub | Fluid Motion TV</title>
+  <meta name="description" content="Customer-safe delivery hub for Fluid Motion TV Creator Xmas Kit (D9-TIER-01-3USD -> prod-xmas-kit-3). Eight verified downloads plus honest manual-delivery support.">
+  <style>
+    :root {
+      --bg: #030712;
+      --panel: rgba(10, 19, 34, 0.88);
+      --border: rgba(16, 185, 129, 0.34);
+      --emerald: #10b981;
+      --teal: #06b6d4;
+      --gold: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: radial-gradient(circle at 20% 0%, #072226 0%, #030712 58%, #02050d 100%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 56px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 18px;
+    }
+    .brand { display: flex; flex-direction: column; gap: 2px; }
+    .brand-kicker { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--emerald); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .brand h1 { font-size: clamp(1.25rem, 3vw, 1.75rem); color: #fff; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill, button.pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      text-decoration: none; color: #e2e8f0; cursor: pointer;
+      background: rgba(15, 23, 42, 0.84); border: 1px solid rgba(148, 163, 184, 0.32);
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .pill:hover, button.pill:hover { border-color: var(--emerald); background: rgba(16, 185, 129, 0.16); color: #fff; }
+    .pill.accent { border-color: rgba(6, 182, 212, 0.6); color: #a5f3fc; background: rgba(6, 182, 212, 0.14); }
+    .pill.gold { border-color: rgba(251, 191, 36, 0.6); color: #fde68a; background: rgba(245, 158, 11, 0.14); }
+
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px; margin-bottom: 16px;
+      backdrop-filter: blur(10px);
+    }
+    .notice-honest {
+      background: var(--amber-bg);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 16px;
+    }
+    .notice-honest strong { color: #fde68a; display: block; margin-bottom: 4px; font-size: 14px; }
+    .notice-honest p { font-size: 13px; color: #fef3c7; }
+
+    .sku-strip {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
+    }
+    .tag {
+      padding: 4px 9px; border-radius: 8px;
+      background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+    .tag.pending { border-color: rgba(251, 191, 36, 0.55); color: #fde68a; }
+
+    h2 { font-size: 1.08rem; color: #ecfeff; margin-bottom: 8px; }
+    .sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+
+    .bundle-box {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px; border-radius: 12px;
+      background: rgba(6, 78, 59, 0.24); border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 13px;
+      text-decoration: none; cursor: pointer; border: 1px solid var(--emerald);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.32), rgba(6, 182, 212, 0.28));
+      color: #ecfdf5;
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, rgba(16, 185, 129, 0.5), rgba(6, 182, 212, 0.44)); }
+
+    .asset-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .asset-card {
+      background: rgba(7, 13, 26, 0.85); border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 12px; padding: 13px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .asset-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .asset-title { font-size: 14px; font-weight: 700; color: #f8fafc; }
+    .asset-kind {
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 2px 7px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4);
+      flex-shrink: 0;
+    }
+    .asset-kind.book { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.4); }
+    .asset-meta { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--muted); word-break: break-all; }
+    .asset-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
+    .btn-sm {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      text-decoration: none; cursor: pointer; color: #e0f2fe;
+      background: rgba(14, 116, 144, 0.28); border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+    .btn-sm:hover { background: rgba(14, 116, 144, 0.5); }
+
+    .audio-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+      background: rgba(2, 6, 23, 0.72); border: 1px solid rgba(16, 185, 129, 0.28);
+      font-size: 12px;
+    }
+    audio { max-width: 100%; height: 34px; flex: 1 1 240px; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+    label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #cbd5e1; }
+    input.inp {
+      width: 100%; padding: 9px 10px; border-radius: 8px; font-size: 13px;
+      background: rgba(2, 6, 23, 0.9); color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+    .receipt-out {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background: rgba(2, 6, 23, 0.85); border: 1px solid rgba(251, 191, 36, 0.35);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
+      color: #e2e8f0; white-space: pre-wrap; word-break: break-word; display: none;
+    }
+    footer {
+      margin-top: 22px; padding-top: 14px; border-top: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-kicker">FLUID MOTION TV // WEST COAST, NEW ZEALAND (TAURANGANUI)</span>
+        <h1 id="pageTitle">Creator Xmas Kit ($3 USD) — Delivery Hub</h1>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./ferns-preview.html" class="pill">← Ferns &amp; Flows 3D Foyer</a>
+        <a href="./aeth_player.html" class="pill accent">▶ 3D .AETH Self-Playing Reader</a>
+        <button type="button" class="pill gold" id="langToggle" aria-label="Switch language">日本語 / EN</button>
+      </nav>
+    </header>
+
+    <section class="notice-honest" role="status" aria-live="polite">
+      <strong id="honestTitle">Delivery Status: Manual Delivery Active (Automatic Server-Side Payment Verification Not Yet Enabled)</strong>
+      <p id="honestBody">
+        This page provides direct access to the eight Creator Xmas Kit downloads and a clean starter bundle. Client-side pages never claim a payment is “Verified” without server-side PayPal IPN verification. If you purchased via PayPal and need manual confirmation or re-delivery, use the manual support fallback below.
+      </p>
+      <div class="sku-strip">
+        <span class="tag">Storefront SKU: D9-TIER-01-3USD</span>
+        <span class="tag">Fulfillment SKU: prod-xmas-kit-3</span>
+        <span class="tag">Tier: $3.00 USD</span>
+        <span class="tag" id="autoOrderStatus">PayPal Orders v2: Ready</span>
+      </div>
+      <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <button type="button" class="btn-primary" id="buyXmasKitBtn">PayPal Checkout — $3.00 USD</button>
+        <span id="captureBanner" style="font-size:12px;color:#a7f3d0;font-family:ui-monospace,monospace;"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="bundleTitle">Clean Customer Starter Package + Interactive 3D .AETH Edition</h2>
+      <p class="sub" id="bundleSub">
+        Packaged cleanly with zero internal device paths and sized under Cloudflare’s 25 MiB per-file edge limit. Includes <code>raw-power.mp3</code>, <code>peace-to-the-world.mp3</code>, the self-playing <code>aetheria_ferns_collection.aeth</code> 3D book, and clean offline text guides. Download <code>dawn1music.mp3</code> (20.4 MiB) directly from the 8-asset list below.
+      </p>
+      <div class="bundle-box">
+        <div>
+          <div style="font-weight:700;color:#ecfdf5;font-size:14px">FluidMotionTV_Creator_Xmas_Kit_3_Clean.zip</div>
+          <div id="cleanZipMeta" style="font-size:12px;color:#a7f3d0;font-family:ui-monospace,monospace;">Loading package checksum…</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a href="./packs/FluidMotionTV_Creator_Xmas_Kit_3_Clean.zip" download="FluidMotionTV_Creator_Xmas_Kit_3_Clean.zip" class="btn-primary">⬇ Download Clean Starter ZIP</a>
+          <a href="./books/aetheria_ferns_collection.aeth" download="aetheria_ferns_collection.aeth" class="pill accent">⬇ Download .AETH 3D Book</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="assetsTitle">All 8 Verified Creator Xmas Kit Downloads</h2>
+      <p class="sub" id="assetsSub">
+        Every link below resolves directly to the eight verified assets in this deployment. Audio previews play only after you click a preview button (35% default volume, zero autoplay).
+      </p>
+      <div class="asset-grid" id="assetGrid"></div>
+      <div class="audio-bar">
+        <span id="audioLabel" style="color:#6ee7b7;font-family:ui-monospace,monospace;">Audio Preview: Idle (click Preview on any MP3)</span>
+        <audio id="audioPlayer" controls preload="none"></audio>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="manualTitle">Manual Delivery Fallback &amp; Receipt Helper</h2>
+      <p class="sub" id="manualSub">
+        Paid via PayPal (<code>fluidmotion.tv@gmail.com</code>) for SKU <code>D9-TIER-01-3USD</code> and want manual confirmation or a direct download email? Enter your receipt reference below to prepare a pre-filled support email (kept locally in your browser; nothing is transmitted automatically).
+      </p>
+      <div class="form-grid">
+        <label class="field">
+          <span>PayPal Transaction ID</span>
+          <input id="txnInput" class="inp" type="text" placeholder="e.g. 9AB12345CD678901E" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Purchase Email</span>
+          <input id="emailInput" class="inp" type="email" placeholder="buyer@example.com" autocomplete="off">
+        </label>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+        <button type="button" class="btn-primary" id="buildRequestBtn">Prepare Manual Delivery Request</button>
+        <a id="mailtoLink" href="mailto:fluidmotion.tv@gmail.com?subject=Manual%20Delivery%20Request%20%E2%80%94%20D9-TIER-01-3USD%20(prod-xmas-kit-3)" class="pill gold">✉ Open Email to fluidmotion.tv@gmail.com</a>
+      </div>
+      <pre id="receiptOut" class="receipt-out"></pre>
+    </section>
+
+    <footer>
+      <span>Fluid Motion TV · West Coast, New Zealand (Tauranganui) · Sole PayPal: fluidmotion.tv@gmail.com</span>
+      <span>Deniro 9 Split: 5 Buyer / 3 Community / 1 Reserve · Zero Tracking</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const FALLBACK_ASSETS = [
+        { id: 'audio-raw-power', kind: 'audio', title: 'Raw Power (432 Hz Audio Stem)', path: 'audio/raw-power.mp3', bytes: 4008937, sha256: 'ea4fa0cc84a3d67becdb57ab7a19252c03706842159971e842262288435312ca' },
+        { id: 'audio-dawn1music', kind: 'audio', title: 'Dawn 1 Music (Full Audio Stem)', path: 'audio/dawn1music.mp3', bytes: 21381437, sha256: 'bdda98e76399eca192ff5019a14c658e10f314cfbfb7276673a2b611697efad0' },
+        { id: 'audio-peace', kind: 'audio', title: 'Peace to the World (Audio Stem)', path: 'audio/peace-to-the-world.mp3', bytes: 6735788, sha256: '1b319dd207b70524f79955b150d6816cd816ef477a0f2011ee81ff612a573f40' },
+        { id: 'book-01', kind: 'book', title: '01 — Distinguished Thoughts (Archive Markdown)', path: 'books/01_distinguished_thoughts.md', bytes: 23502, sha256: 'e7eb9fefa3f71e1fa04a7ee0c82782ca158fd8d5cc54ca682bb82c311a40cb61' },
+        { id: 'book-02', kind: 'book', title: '02 — Angles and Daemons (Archive Markdown)', path: 'books/02_angles_and_daemons.md', bytes: 23478, sha256: '24700d2a783e6ab356787ff1a70e5bc8058ddb2212a1b8d580c3c9d05f326659' },
+        { id: 'book-03', kind: 'book', title: '03 — Dragon 9 Clock Handbook (Archive Markdown)', path: 'books/03_dragon9_clock_handbook.md', bytes: 23506, sha256: 'c0ed9492d4d0922a40e2f439fccf727adef5dc6a880a6fdb3f7097ad881ed5d5' },
+        { id: 'book-04', kind: 'book', title: '04 — Future Fluid Media (Archive Markdown)', path: 'books/04_future_fluid_media.md', bytes: 23478, sha256: 'f99425edf356db1c13a5895063f896e2201a72e9c5062ca001ad4a2da175cccf' },
+        { id: 'book-05', kind: 'book', title: '05 — The Augmentum (Archive Markdown)', path: 'books/05_the_augmentum.md', bytes: 23448, sha256: '5e822515cbc0ab5fa6d7aff31dd57e4dcfa75d28acd96f34da69e5d909722246' }
+      ];
+
+      const I18N = {
+        en: {
+          pageTitle: 'Creator Xmas Kit ($3 USD) — Delivery Hub',
+          honestTitle: 'Delivery Status: Manual Delivery Active (Automatic Server-Side Payment Verification Not Yet Enabled)',
+          honestBody: 'This page provides direct access to the eight Creator Xmas Kit downloads and a clean starter bundle. Client-side pages never claim a payment is “Verified” without server-side PayPal IPN verification. If you purchased via PayPal and need manual confirmation or re-delivery, use the manual support fallback below.',
+          bundleTitle: 'Clean Customer Starter Package + Interactive 3D .AETH Edition',
+          assetsTitle: 'All 8 Verified Creator Xmas Kit Downloads',
+          manualTitle: 'Manual Delivery Fallback & Receipt Helper'
+        },
+        ja: {
+          pageTitle: 'クリエイター・クリスマスキット ($3 USD) — 配信ハブ',
+          honestTitle: '配信ステータス: 手動配信対応中（サーバー側PayPal自動検証は未有効化）',
+          honestBody: 'このページではクリエイター・クリスマスキット（D9-TIER-01-3USD → prod-xmas-kit-3）の8つの確認済みアセットとクリーン版スターターパッケージを直接ダウンロードできます。サーバー側の決済検証なしに「検証済み」と表示することはありません。',
+          bundleTitle: 'クリーン版スターターパッケージ ＋ 3D .AETH エディション',
+          assetsTitle: '全8件の確認済みダウンロード一覧',
+          manualTitle: '手動配信サポート・領収書ヘルパー'
+        }
+      };
+
+      let lang = 'en';
+      document.getElementById('langToggle').addEventListener('click', () => {
+        lang = lang === 'en' ? 'ja' : 'en';
+        const t = I18N[lang];
+        document.getElementById('pageTitle').textContent = t.pageTitle;
+        document.getElementById('honestTitle').textContent = t.honestTitle;
+        document.getElementById('honestBody').textContent = t.honestBody;
+        document.getElementById('bundleTitle').textContent = t.bundleTitle;
+        document.getElementById('assetsTitle').textContent = t.assetsTitle;
+        document.getElementById('manualTitle').textContent = t.manualTitle;
+      });
+
+      function fmtBytes(n) {
+        if (!Number.isFinite(n)) return '';
+        if (n >= 1048576) return (n / 1048576).toFixed(2) + ' MiB';
+        return (n / 1024).toFixed(1) + ' KiB';
+      }
+
+      const audioEl = document.getElementById('audioPlayer');
+      const audioLabel = document.getElementById('audioLabel');
+      audioEl.volume = 0.35;
+
+      function renderAssets(assets) {
+        const grid = document.getElementById('assetGrid');
+        grid.innerHTML = '';
+        assets.forEach(item => {
+          const card = document.createElement('article');
+          card.className = 'asset-card';
+          const fileName = item.path.split('/').pop();
+          const relHref = './' + item.path;
+          card.innerHTML = `
+            <div class="asset-head">
+              <div class="asset-title"></div>
+              <span class="asset-kind ${item.kind === 'book' ? 'book' : ''}">${item.kind === 'audio' ? 'MP3 AUDIO' : 'EBOOK MD'}</span>
+            </div>
+            <div class="asset-meta">Path: ${item.path}<br>Size: ${fmtBytes(item.bytes)}<br>SHA-256: ${String(item.sha256).slice(0, 24)}…</div>
+            <div class="asset-actions">
+              <a class="btn-sm" href="${relHref}" download="${fileName}">⬇ Download</a>
+            </div>
+          `;
+          card.querySelector('.asset-title').textContent = item.title;
+          if (item.kind === 'audio') {
+            const playBtn = document.createElement('button');
+            playBtn.type = 'button';
+            playBtn.className = 'btn-sm';
+            playBtn.textContent = '▶ Preview (35% vol)';
+            playBtn.addEventListener('click', () => {
+              audioEl.src = relHref;
+              audioEl.volume = 0.35;
+              audioEl.play().catch(() => {});
+              audioLabel.textContent = 'Previewing: ' + item.title;
+            });
+            card.querySelector('.asset-actions').appendChild(playBtn);
+          } else {
+            const viewLink = document.createElement('a');
+            viewLink.className = 'btn-sm';
+            viewLink.href = relHref;
+            viewLink.target = '_blank';
+            viewLink.rel = 'noopener noreferrer';
+            viewLink.textContent = 'Open Text ↗';
+            card.querySelector('.asset-actions').appendChild(viewLink);
+          }
+          grid.appendChild(card);
+        });
+      }
+
+      // Hydrate from clean manifest with built-in fallback
+      fetch('./packs/xmas_kit_3_manifest.json')
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (data && Array.isArray(data.verified_assets)) {
+            renderAssets(data.verified_assets);
+            if (data.clean_starter_pack) {
+              document.getElementById('cleanZipMeta').textContent =
+                fmtBytes(data.clean_starter_pack.bytes) + ' · SHA-256 ' + String(data.clean_starter_pack.sha256).slice(0, 20) + '…';
+            }
+          } else {
+            renderAssets(FALLBACK_ASSETS);
+            document.getElementById('cleanZipMeta').textContent = 'Clean starter bundle (< 25 MiB, zero internal paths)';
+          }
+        })
+        .catch(() => {
+          renderAssets(FALLBACK_ASSETS);
+          document.getElementById('cleanZipMeta').textContent = 'Clean starter bundle (< 25 MiB, zero internal paths)';
+        });
+
+      // Pre-fill PayPal query tx parameter strictly in DOM (never claim Verified client-side)
+      const qp = new URLSearchParams(window.location.search);
+      const qTx = qp.get('tx') || qp.get('txn_id') || '';
+      if (qTx) document.getElementById('txnInput').value = qTx.slice(0, 64);
+
+      const buyBtn = document.getElementById('buyXmasKitBtn');
+      const captureBanner = document.getElementById('captureBanner');
+      const statusTag = document.getElementById('autoOrderStatus');
+
+      if (buyBtn) {
+        buyBtn.addEventListener('click', async () => {
+          buyBtn.disabled = true;
+          captureBanner.textContent = 'Creating PayPal order…';
+          try {
+            const res = await fetch('/api/paypal/create-order', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ sku: 'xmas-kit-3' })
+            });
+            const data = await res.json();
+            if (res.ok && data.approve_url) {
+              window.location.href = data.approve_url;
+              return;
+            }
+            captureBanner.textContent = 'Checkout error: ' + (data.error || res.status);
+          } catch (err) {
+            captureBanner.textContent = 'Checkout network error';
+          } finally {
+            buyBtn.disabled = false;
+          }
+        });
+      }
+
+      const returnToken = qp.get('token');
+      if (returnToken) {
+        statusTag.textContent = 'Capturing Order ' + returnToken.slice(0, 12) + '…';
+        captureBanner.textContent = 'Verifying PayPal capture on server…';
+        fetch('/api/paypal/capture-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderId: returnToken, sku: 'xmas-kit-3' })
+        })
+          .then(r => r.json().then(d => ({ ok: r.ok, data: d })))
+          .then(({ ok, data }) => {
+            if (ok && data.ok) {
+              const usd = data.amount_cents ? ' · $' + (data.amount_cents / 100).toFixed(2) + ' USD' : '';
+              statusTag.textContent = 'Verified Order: ' + data.order_id + (data.sku ? ' (' + data.sku + usd + ')' : '');
+              document.getElementById('honestTitle').textContent = 'Order Verified & Downloads Unlocked (' + data.order_id + ')';
+              captureBanner.textContent = data.delivered
+                ? 'Capture complete — download email sent.'
+                : 'Capture complete — downloads unlocked below.';
+            } else {
+              statusTag.textContent = 'Capture Status: ' + (data.error || 'Pending');
+              captureBanner.textContent = 'Order not captured yet (' + (data.error || 'cancelled') + ').';
+            }
+          })
+          .catch(() => {
+            captureBanner.textContent = 'Could not reach capture-order endpoint.';
+          });
+      }
+
+      document.getElementById('buildRequestBtn').addEventListener('click', () => {
+        const tx = document.getElementById('txnInput').value.trim() || '[Insert PayPal Transaction ID]';
+        const em = document.getElementById('emailInput').value.trim() || '[Insert Purchase Email]';
+        const body = [
+          'Manual Delivery Request — Fluid Motion TV',
+          'Storefront SKU: D9-TIER-01-3USD',
+          'Fulfillment SKU: prod-xmas-kit-3 ($3.00 USD)',
+          'PayPal Transaction ID: ' + tx,
+          'Buyer Email: ' + em,
+          'Client Verification Note: Pending manual/server-side verification (not client-verified).'
+        ].join('\n');
+        const out = document.getElementById('receiptOut');
+        out.textContent = body;
+        out.style.display = 'block';
+        document.getElementById('mailtoLink').href =
+          'mailto:fluidmotion.tv@gmail.com?subject=' +
+          encodeURIComponent('Manual Delivery Request — D9-TIER-01-3USD (' + tx + ')') +
+          '&body=' + encodeURIComponent(body);
+      });
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>

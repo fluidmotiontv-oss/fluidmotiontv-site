@@ -424,8 +424,11 @@
 
     <!-- Top-Right Three-Domain Relay, Bilingual Toggle & Glide Controls -->
     <div class="fixed top-20 sm:top-4 right-4 z-20 flex flex-wrap justify-end gap-1.5 max-w-2xl">
+        <a href="./store.html" class="relay-pill gold" id="nav-store-hub">Store Hub ($3–$54)</a>
         <a href="./index.html" class="relay-pill gold" id="nav-storefront">Storefront (12 Tiers)</a>
         <a href="/xmas-drop" class="relay-pill gold" id="nav-xmas">WebGL2 Xmas Drop</a>
+        <a href="./aeth_player.html" class="relay-pill" id="nav-aeth-player">▶ 3D .AETH Player</a>
+        <a href="./delivery-xmas-kit-3.html" class="relay-pill" id="nav-xmas-delivery">$3 Kit Delivery</a>
         <a href="https://fluidmotiontv.tech/" target="_blank" rel="noopener noreferrer" class="relay-pill hidden sm:inline-flex">Tech</a>
         <a href="https://dragon9.online/" target="_blank" rel="noopener noreferrer" class="relay-pill hidden sm:inline-flex">Dragon 9</a>
         <a href="https://lights.dragon9.online/" target="_blank" rel="noopener noreferrer" class="relay-pill hidden xl:inline-flex">Lights</a>
@@ -629,6 +632,8 @@
                 <div class="flex flex-wrap gap-2">
                     <a href="./index.html" class="glass-btn rounded-xl px-3 py-1 text-amber-200">Full Storefront ↗</a>
                     <a href="/xmas-drop" class="glass-btn rounded-xl px-3 py-1 text-amber-200">WebGL2 Xmas Drop ↗</a>
+                    <a href="./delivery-xmas-kit-3.html" class="glass-btn rounded-xl px-3 py-1 text-amber-200">$3 Xmas Kit Delivery ↗</a>
+                    <a href="./aeth_player.html" class="glass-btn rounded-xl px-3 py-1 text-teal-200">3D .AETH Self-Player ↗</a>
                     <a href="./aeth_reader.html" class="glass-btn rounded-xl px-3 py-1 text-teal-200">Aetheria Reader ↗</a>
                     <a href="./aetheria.html" class="glass-btn rounded-xl px-3 py-1 text-teal-200">Aetheria Books ↗</a>
                     <a href="./bodyboard_room.html" class="glass-btn rounded-xl px-3 py-1 text-teal-200">Bodyboard Room ↗</a>
@@ -1882,8 +1887,32 @@
                 </div>`;
             }).join('');
             grid.querySelectorAll('.fmtv-pp-form').forEach(form => {
-                form.addEventListener('submit', () => {
-                    recordLastOrder(form.dataset.sku, form.dataset.title, form.dataset.amount);
+                form.addEventListener('submit', async (e) => {
+                    const amount = Number(form.dataset.amount || 0);
+                    const sku = form.dataset.sku || '';
+                    recordLastOrder(sku, form.dataset.title, form.dataset.amount);
+                    if (amount >= 3 && amount <= 5400 && sku) {
+                        e.preventDefault();
+                        const btn = form.querySelector('button[type="submit"]');
+                        if (btn) btn.disabled = true;
+                        try {
+                            const res = await fetch('/api/paypal/create-order', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ sku })
+                            });
+                            const data = await res.json();
+                            if (res.ok && data.approve_url) {
+                                window.location.href = data.approve_url;
+                                return;
+                            }
+                        } catch {
+                            // Fall back to standard PayPal form submit if REST endpoint unreachable
+                        } finally {
+                            if (btn) btn.disabled = false;
+                        }
+                        form.submit();
+                    }
                 });
             });
         }
@@ -2008,15 +2037,30 @@
                 });
             }
 
-            // Non-blocking order continuity capture on book checkout form
+            // Non-blocking order continuity capture on book checkout form + Orders v2 redirect
             const bookForm = document.getElementById('book-paypal-form');
             if (bookForm) {
-                bookForm.addEventListener('submit', () => {
-                    recordLastOrder(
-                        document.getElementById('pp-book-item-number')?.value || 'D9-BOOK',
-                        document.getElementById('pp-book-item-name')?.value || 'Fluid Motion TV Edition',
-                        document.getElementById('pp-book-amount')?.value || '9'
-                    );
+                bookForm.addEventListener('submit', async (e) => {
+                    const sku = document.getElementById('pp-book-item-number')?.value || 'D9-TIER-02-9USD';
+                    const name = document.getElementById('pp-book-item-name')?.value || 'Fluid Motion TV Edition';
+                    const amount = document.getElementById('pp-book-amount')?.value || '9';
+                    recordLastOrder(sku, name, amount);
+                    e.preventDefault();
+                    try {
+                        const res = await fetch('/api/paypal/create-order', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ sku })
+                        });
+                        const data = await res.json();
+                        if (res.ok && data.approve_url) {
+                            window.location.href = data.approve_url;
+                            return;
+                        }
+                    } catch {
+                        // Fall back to standard PayPal form submit
+                    }
+                    bookForm.submit();
                 });
             }
 

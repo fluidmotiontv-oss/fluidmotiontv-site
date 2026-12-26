@@ -1,0 +1,7 @@
+name = "fluidmotiontv-foyer-preview"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-25"
+
+[[kv_namespaces]]
+binding = "ORDERS_KV"
+id = "46f8cc2557af4fd3b0eca36fffe3686d"
