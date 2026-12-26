@@ -30,7 +30,13 @@
       "sku": "D9-TIER-01-3USD",
       "flagship": false,
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 27, "buyer_spend_30d": 9, "buyer_save": 6, "community_fund": 9, "reserve": 3 }
+      "deniro9": {
+        "total_d9": 27,
+        "buyer_spend_30d": 9,
+        "buyer_save": 6,
+        "community_fund": 9,
+        "reserve": 3
+      }
     },
     {
       "tier": 2,
@@ -41,7 +47,13 @@
       "sku": "D9-TIER-02-9USD",
       "flagship": false,
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 81, "buyer_spend_30d": 27, "buyer_save": 18, "community_fund": 27, "reserve": 9 }
+      "deniro9": {
+        "total_d9": 81,
+        "buyer_spend_30d": 27,
+        "buyer_save": 18,
+        "community_fund": 27,
+        "reserve": 9
+      }
     },
     {
       "tier": 3,
@@ -52,7 +64,13 @@
       "sku": "D9-TIER-03-18USD",
       "flagship": false,
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 162, "buyer_spend_30d": 54, "buyer_save": 36, "community_fund": 54, "reserve": 18 }
+      "deniro9": {
+        "total_d9": 162,
+        "buyer_spend_30d": 54,
+        "buyer_save": 36,
+        "community_fund": 54,
+        "reserve": 18
+      }
     },
     {
       "tier": 4,
@@ -63,7 +81,13 @@
       "sku": "D9-TIER-04-27USD",
       "flagship": false,
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 243, "buyer_spend_30d": 81, "buyer_save": 54, "community_fund": 81, "reserve": 27 }
+      "deniro9": {
+        "total_d9": 243,
+        "buyer_spend_30d": 81,
+        "buyer_save": 54,
+        "community_fund": 81,
+        "reserve": 27
+      }
     },
     {
       "tier": 5,
@@ -74,7 +98,13 @@
       "sku": "D9-TIER-05-54USD",
       "flagship": true,
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 486, "buyer_spend_30d": 162, "buyer_save": 108, "community_fund": 162, "reserve": 54 }
+      "deniro9": {
+        "total_d9": 486,
+        "buyer_spend_30d": 162,
+        "buyer_save": 108,
+        "community_fund": 162,
+        "reserve": 54
+      }
     },
     {
       "tier": 6,
@@ -85,7 +115,13 @@
       "sku": "D9-TIER-06-108USD",
       "flagship": false,
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 972, "buyer_spend_30d": 324, "buyer_save": 216, "community_fund": 324, "reserve": 108 }
+      "deniro9": {
+        "total_d9": 972,
+        "buyer_spend_30d": 324,
+        "buyer_save": 216,
+        "community_fund": 324,
+        "reserve": 108
+      }
     },
     {
       "tier": 7,
@@ -96,7 +132,13 @@
       "sku": "D9-TIER-07-270USD",
       "flagship": false,
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 2430, "buyer_spend_30d": 810, "buyer_save": 540, "community_fund": 810, "reserve": 270 }
+      "deniro9": {
+        "total_d9": 2430,
+        "buyer_spend_30d": 810,
+        "buyer_save": 540,
+        "community_fund": 810,
+        "reserve": 270
+      }
     },
     {
       "tier": 8,
@@ -107,7 +149,13 @@
       "sku": "D9-TIER-08-540USD",
       "flagship": false,
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 4860, "buyer_spend_30d": 1620, "buyer_save": 1080, "community_fund": 1620, "reserve": 540 }
+      "deniro9": {
+        "total_d9": 4860,
+        "buyer_spend_30d": 1620,
+        "buyer_save": 1080,
+        "community_fund": 1620,
+        "reserve": 540
+      }
     },
     {
       "tier": 9,
@@ -118,7 +166,13 @@
       "sku": "D9-TIER-09-810USD",
       "flagship": false,
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 7290, "buyer_spend_30d": 2430, "buyer_save": 1620, "community_fund": 2430, "reserve": 810 }
+      "deniro9": {
+        "total_d9": 7290,
+        "buyer_spend_30d": 2430,
+        "buyer_save": 1620,
+        "community_fund": 2430,
+        "reserve": 810
+      }
     },
     {
       "tier": 10,
@@ -129,7 +183,13 @@
       "sku": "D9-TIER-10-1800USD",
       "flagship": false,
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 16200, "buyer_spend_30d": 5400, "buyer_save": 3600, "community_fund": 5400, "reserve": 1800 }
+      "deniro9": {
+        "total_d9": 16200,
+        "buyer_spend_30d": 5400,
+        "buyer_save": 3600,
+        "community_fund": 5400,
+        "reserve": 1800
+      }
     },
     {
       "tier": 11,
@@ -140,7 +200,13 @@
       "sku": "D9-TIER-11-2700USD",
       "flagship": false,
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 24300, "buyer_spend_30d": 8100, "buyer_save": 5400, "community_fund": 8100, "reserve": 2700 }
+      "deniro9": {
+        "total_d9": 24300,
+        "buyer_spend_30d": 8100,
+        "buyer_save": 5400,
+        "community_fund": 8100,
+        "reserve": 2700
+      }
     },
     {
       "tier": 12,
@@ -151,7 +217,13 @@
       "sku": "D9-TIER-12-5400USD",
       "flagship": false,
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 48600, "buyer_spend_30d": 16200, "buyer_save": 10800, "community_fund": 16200, "reserve": 5400 }
+      "deniro9": {
+        "total_d9": 48600,
+        "buyer_spend_30d": 16200,
+        "buyer_save": 10800,
+        "community_fund": 16200,
+        "reserve": 5400
+      }
     }
   ],
   "collections": [
@@ -169,7 +241,13 @@
       "bytes": 2686,
       "status": "ready_in_vault",
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 27, "buyer_spend_30d": 9, "buyer_save": 6, "community_fund": 9, "reserve": 3 }
+      "deniro9": {
+        "total_d9": 27,
+        "buyer_spend_30d": 9,
+        "buyer_save": 6,
+        "community_fund": 9,
+        "reserve": 3
+      }
     },
     {
       "sku": "prod-aetheria-reader-9",
@@ -185,7 +263,13 @@
       "bytes": 2847,
       "status": "ready_in_vault",
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 81, "buyer_spend_30d": 27, "buyer_save": 18, "community_fund": 27, "reserve": 9 }
+      "deniro9": {
+        "total_d9": 81,
+        "buyer_spend_30d": 27,
+        "buyer_save": 18,
+        "community_fund": 27,
+        "reserve": 9
+      }
     },
     {
       "sku": "prod-tauranganui-surf-18",
@@ -201,7 +285,13 @@
       "bytes": 1340,
       "status": "ready_in_vault",
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 162, "buyer_spend_30d": 54, "buyer_save": 36, "community_fund": 54, "reserve": 18 }
+      "deniro9": {
+        "total_d9": 162,
+        "buyer_spend_30d": 54,
+        "buyer_save": 36,
+        "community_fund": 54,
+        "reserve": 18
+      }
     },
     {
       "sku": "prod-chronos-dial-27",
@@ -217,7 +307,13 @@
       "bytes": 1593,
       "status": "ready_in_vault",
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 243, "buyer_spend_30d": 81, "buyer_save": 54, "community_fund": 81, "reserve": 27 }
+      "deniro9": {
+        "total_d9": 243,
+        "buyer_spend_30d": 81,
+        "buyer_save": 54,
+        "community_fund": 81,
+        "reserve": 27
+      }
     },
     {
       "sku": "prod-harmonic-432-54",
@@ -233,7 +329,13 @@
       "bytes": 1926,
       "status": "ready_in_vault",
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 486, "buyer_spend_30d": 162, "buyer_save": 108, "community_fund": 162, "reserve": 54 }
+      "deniro9": {
+        "total_d9": 486,
+        "buyer_spend_30d": 162,
+        "buyer_save": 108,
+        "community_fund": 162,
+        "reserve": 54
+      }
     },
     {
       "sku": "aetheria-ebook-54-slot",
@@ -249,7 +351,13 @@
       "bytes": null,
       "status": "for_sale",
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 486, "buyer_spend_30d": 162, "buyer_save": 108, "community_fund": 162, "reserve": 54 }
+      "deniro9": {
+        "total_d9": 486,
+        "buyer_spend_30d": 162,
+        "buyer_save": 108,
+        "community_fund": 162,
+        "reserve": 54
+      }
     },
     {
       "sku": "prod-resonant-archive-108",
@@ -265,7 +373,13 @@
       "bytes": 1515,
       "status": "ready_in_vault",
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 972, "buyer_spend_30d": 324, "buyer_save": 216, "community_fund": 324, "reserve": 108 }
+      "deniro9": {
+        "total_d9": 972,
+        "buyer_spend_30d": 324,
+        "buyer_save": 216,
+        "community_fund": 324,
+        "reserve": 108
+      }
     },
     {
       "sku": "prod-flowtouch-pedestal-270",
@@ -281,7 +395,13 @@
       "bytes": 1823,
       "status": "ready_in_vault",
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 2430, "buyer_spend_30d": 810, "buyer_save": 540, "community_fund": 810, "reserve": 270 }
+      "deniro9": {
+        "total_d9": 2430,
+        "buyer_spend_30d": 810,
+        "buyer_save": 540,
+        "community_fund": 810,
+        "reserve": 270
+      }
     },
     {
       "sku": "prod-sovereign-broadcast-540",
@@ -297,7 +417,13 @@
       "bytes": 1824,
       "status": "ready_in_vault",
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 4860, "buyer_spend_30d": 1620, "buyer_save": 1080, "community_fund": 1620, "reserve": 540 }
+      "deniro9": {
+        "total_d9": 4860,
+        "buyer_spend_30d": 1620,
+        "buyer_save": 1080,
+        "community_fund": 1620,
+        "reserve": 540
+      }
     },
     {
       "sku": "xmas-solstice-9",
@@ -313,7 +439,13 @@
       "bytes": null,
       "status": "for_sale",
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 81, "buyer_spend_30d": 27, "buyer_save": 18, "community_fund": 27, "reserve": 9 }
+      "deniro9": {
+        "total_d9": 81,
+        "buyer_spend_30d": 27,
+        "buyer_save": 18,
+        "community_fund": 27,
+        "reserve": 9
+      }
     },
     {
       "sku": "xmas-aoi-9",
@@ -329,7 +461,13 @@
       "bytes": null,
       "status": "for_sale",
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 81, "buyer_spend_30d": 27, "buyer_save": 18, "community_fund": 27, "reserve": 9 }
+      "deniro9": {
+        "total_d9": 81,
+        "buyer_spend_30d": 27,
+        "buyer_save": 18,
+        "community_fund": 27,
+        "reserve": 9
+      }
     },
     {
       "sku": "xmas-codex-18",
@@ -345,7 +483,13 @@
       "bytes": null,
       "status": "for_sale",
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 162, "buyer_spend_30d": 54, "buyer_save": 36, "community_fund": 54, "reserve": 18 }
+      "deniro9": {
+        "total_d9": 162,
+        "buyer_spend_30d": 54,
+        "buyer_save": 36,
+        "community_fund": 54,
+        "reserve": 18
+      }
     },
     {
       "sku": "xmas-lotus-27",
@@ -361,7 +505,13 @@
       "bytes": null,
       "status": "for_sale",
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 243, "buyer_spend_30d": 81, "buyer_save": 54, "community_fund": 81, "reserve": 27 }
+      "deniro9": {
+        "total_d9": 243,
+        "buyer_spend_30d": 81,
+        "buyer_save": 54,
+        "community_fund": 81,
+        "reserve": 27
+      }
     },
     {
       "sku": "xmas-wellness-27",
@@ -377,7 +527,13 @@
       "bytes": null,
       "status": "for_sale",
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 243, "buyer_spend_30d": 81, "buyer_save": 54, "community_fund": 81, "reserve": 27 }
+      "deniro9": {
+        "total_d9": 243,
+        "buyer_spend_30d": 81,
+        "buyer_save": 54,
+        "community_fund": 81,
+        "reserve": 27
+      }
     },
     {
       "sku": "xmas-flagship-54",
@@ -389,11 +545,17 @@
       "price_usd": 54,
       "price_cents": 5400,
       "deliverable": "FluidMotionTV_Flagship_Holiday_Bundle_54.zip",
-      "sha256": null,
-      "bytes": null,
-      "status": "for_sale",
+      "sha256": "5e8004c8570bffdd930799ccdea7584cf9875bbc8edc515882c4ba088c114647",
+      "bytes": 1486,
+      "status": "ready_in_vault",
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 486, "buyer_spend_30d": 162, "buyer_save": 108, "community_fund": 162, "reserve": 54 }
+      "deniro9": {
+        "total_d9": 486,
+        "buyer_spend_30d": 162,
+        "buyer_save": 108,
+        "community_fund": 162,
+        "reserve": 54
+      }
     },
     {
       "sku": "xmas-augmentum-270",
@@ -405,11 +567,17 @@
       "price_usd": 270,
       "price_cents": 27000,
       "deliverable": "FluidMotionTV_Augmentum_APB_Pro_270.zip",
-      "sha256": null,
-      "bytes": null,
-      "status": "for_sale",
+      "sha256": "e4451666eb10627d3170fce68328e1d927f5156c48d86409a513dc39bf34a0c0",
+      "bytes": 1395,
+      "status": "ready_in_vault",
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 2430, "buyer_spend_30d": 810, "buyer_save": 540, "community_fund": 810, "reserve": 270 }
+      "deniro9": {
+        "total_d9": 2430,
+        "buyer_spend_30d": 810,
+        "buyer_save": 540,
+        "community_fund": 810,
+        "reserve": 270
+      }
     },
     {
       "sku": "xmas-sovereign-540",
@@ -421,11 +589,17 @@
       "price_usd": 540,
       "price_cents": 54000,
       "deliverable": "FluidMotionTV_Grand_Sovereign_Suite_540.zip",
-      "sha256": null,
-      "bytes": null,
-      "status": "for_sale",
+      "sha256": "709a283e91357762b9b4d3810dbb1986ad1210f532fca09a3012b7524133e8b3",
+      "bytes": 1438,
+      "status": "ready_in_vault",
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 4860, "buyer_spend_30d": 1620, "buyer_save": 1080, "community_fund": 1620, "reserve": 540 }
+      "deniro9": {
+        "total_d9": 4860,
+        "buyer_spend_30d": 1620,
+        "buyer_save": 1080,
+        "community_fund": 1620,
+        "reserve": 540
+      }
     },
     {
       "sku": "xmas-showroom-810",
@@ -437,11 +611,17 @@
       "price_usd": 810,
       "price_cents": 81000,
       "deliverable": "FluidMotionTV_3D_Showroom_Build_Kit_810.zip",
-      "sha256": null,
-      "bytes": null,
-      "status": "for_sale",
+      "sha256": "9cc422b9dc6bf81b1fb60277d39969aecdc1532267d04d5b046743e8db4eb017",
+      "bytes": 1441,
+      "status": "ready_in_vault",
       "buy1_get2_eligible": true,
-      "deniro9": { "total_d9": 7290, "buyer_spend_30d": 2430, "buyer_save": 1620, "community_fund": 2430, "reserve": 810 }
+      "deniro9": {
+        "total_d9": 7290,
+        "buyer_spend_30d": 2430,
+        "buyer_save": 1620,
+        "community_fund": 2430,
+        "reserve": 810
+      }
     }
   ]
 }
