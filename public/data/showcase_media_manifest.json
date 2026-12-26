@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-26T15:21:00+13:00",
+  "region": "West Coast, New Zealand (Tauranganui)",
+  "paypal_business": "fluidmotion.tv@gmail.com",
+  "flagship_ebook_54_status": "THE_54_MINUTE_HOUR",
+  "pricing_tiers_usd": [3, 9, 18, 27, 54, 108, 270, 540, 810, 1800, 2700, 5400],
+  "local_showcases": [
+    {
+      "id": "superpuff-leo-3d-keys",
+      "path": "/SuperPuff_Dragon9_Leo_3D_KeysToTheBook.html",
+      "three_js": "./js/three.min.js",
+      "dpr_cap": "2 (1.5 screenshot)",
+      "shadow_maps": false
+    },
+    {
+      "id": "dragon9-cortex-shader-showcase",
+      "path": "/dragon9_shader_showcase.html",
+      "shaders": ["./shaders/shader.vert", "./shaders/shader.frag"],
+      "dpr_cap": "2 (1.5 screenshot)",
+      "shadow_maps": false
+    }
+  ],
+  "r2_vault_assets": [
+    {
+      "name": "AETHER9_Master_Framework_Executive_Report.pdf",
+      "r2_target": "r2:fluidmotiontv-vault/AETHER9_Master_Framework_Executive_Report.pdf"
+    }
+  ],
+  "r2_showcase_exports": [
+    "r2:fluidmotion-holo-exports/showcase/Cyber_Dragon_Stage_LOTUS_CORE_1791012336598.png",
+    "r2:fluidmotion-holo-exports/showcase/Cyber_Dragon_Stage_LOTUS_CORE_1791012670943.png",
+    "r2:fluidmotion-holo-exports/showcase/Cyber_Dragon_Stage_MOON_GRID_1791012730312.png",
+    "r2:fluidmotion-holo-exports/showcase/cyber-dragon-cyber-neon-1790923171383.png",
+    "r2:fluidmotion-holo-exports/showcase/horizon_plasma_geothermal_432Hz.png",
+    "r2:fluidmotion-holo-exports/showcase/fluidmotion-cinematic-lotus-1790984157741.png",
+    "r2:fluidmotion-holo-exports/showcase/Producers-7.png.webp"
+  ]
+}

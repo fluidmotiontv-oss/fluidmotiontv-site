@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dragon 9 — Cortex Shader Showcase | Fluid Motion TV</title>
+  <style>
+    :root { color-scheme: dark; }
+    html, body { margin: 0; height: 100%; background: #050b14; color: #e8fbff; font-family: system-ui, sans-serif; overflow: hidden; }
+    canvas { display: block; width: 100%; height: 100%; }
+    .hud {
+      position: fixed; inset: 16px auto auto 16px; z-index: 2;
+      background: rgba(5, 11, 20, 0.78); border: 1px solid rgba(0, 240, 255, 0.28);
+      border-radius: 12px; padding: 12px 16px; max-width: 420px; backdrop-filter: blur(8px);
+    }
+    .hud h1 { margin: 0 0 4px; font-size: 15px; letter-spacing: 0.04em; color: #00f0ff; }
+    .hud p { margin: 0; font-size: 12px; line-height: 1.45; color: #b7d7e6; }
+    .hud a { color: #ffb703; text-decoration: none; }
+    .fallback { display: none; position: fixed; inset: 0; place-items: center; padding: 24px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <h1>DRAGON 9 — CORTEX SHADER SHOWCASE</h1>
+    <p>West Coast, New Zealand · Tauranganui | 432/528 Hz Harmonic Visuals (Zero Mic / Zero Drones)</p>
+    <p style="margin-top:6px;">
+      Flagship: <strong>The 54-Minute Hour</strong> ($54 USD) ·
+      Checkout: <a href="mailto:fluidmotion.tv@gmail.com">fluidmotion.tv@gmail.com</a>
+    </p>
+  </div>
+  <canvas id="gl"></canvas>
+  <div id="fallback" class="fallback">
+    <div>
+      <h2>WebGL Fallback Active</h2>
+      <p>Your device or browser has WebGL disabled. Dragon 9 shader sources are available at <code>./shaders/shader.vert</code> and <code>./shaders/shader.frag</code>.</p>
+    </div>
+  </div>
+  <script>
+    (async function () {
+      const canvas = document.getElementById('gl');
+      const fallback = document.getElementById('fallback');
+      const gl = canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'default' });
+      if (!gl) { fallback.style.display = 'grid'; return; }
+
+      const isScreenshot = new URLSearchParams(location.search).has('screenshot');
+      const maxDpr = isScreenshot ? 1.5 : 2;
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      const [vsSrc, fsSrc] = await Promise.all([
+        fetch('./shaders/shader.vert').then(r => r.text()),
+        fetch('./shaders/shader.frag').then(r => r.text())
+      ]);
+
+      function compile(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+        return s;
+      }
+
+      try {
+        const prog = gl.createProgram();
+        gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+        gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+        gl.useProgram(prog);
+
+        const quad = new Float32Array([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0]);
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, quad, gl.STATIC_DRAW);
+        const posLoc = gl.getAttribLocation(prog, 'a_position');
+        gl.enableVertexAttribArray(posLoc);
+        gl.vertexAttribPointer(posLoc, 3, gl.FLOAT, false, 0, 0);
+
+        let mouse = [0.5, 0.5];
+        window.addEventListener('pointermove', e => {
+          mouse = [e.clientX / Math.max(1, window.innerWidth), 1 - e.clientY / Math.max(1, window.innerHeight)];
+        });
+
+        const uTime = gl.getUniformLocation(prog, 'u_time');
+        const uRes = gl.getUniformLocation(prog, 'u_resolution');
+        const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+        const uPulsar = gl.getUniformLocation(prog, 'u_somaticPulsar');
+        const uEnergy = gl.getUniformLocation(prog, 'u_cortexEnergy');
+        const uGold = gl.getUniformLocation(prog, 'u_dragonGold');
+        const uCyan = gl.getUniformLocation(prog, 'u_coastalCyan');
+
+        const start = performance.now();
+        function frame(now) {
+          const t = (now - start) * 0.001;
+          gl.uniform1f(uTime, t);
+          gl.uniform2f(uRes, canvas.width, canvas.height);
+          gl.uniform2f(uMouse, mouse[0], mouse[1]);
+          gl.uniform1f(uPulsar, 0.65 + 0.08 * Math.sin(t * 1.618));
+          gl.uniform1f(uEnergy, 0.72);
+          gl.uniform3f(uGold, 1.0, 0.72, 0.01);
+          gl.uniform3f(uCyan, 0.0, 0.94, 1.0);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      } catch (err) {
+        console.error(err);
+        fallback.style.display = 'grid';
+      }
+    })();
+  </script>
+</body>
+</html>
