@@ -320,16 +320,15 @@
 
     /* ---------------- ERBIN RADIO 369 & DRAGON 9 MUSIC ---------------- */
     const PLAYLIST = [
-      { title: 'Raw Power', artist: 'Fluid Motion TV / Dragon 9', src: 'audio/raw-power.mp3', tag: 'Core Repo Track' },
+      { title: 'Raw Power', artist: 'Raw Proof / Fluid Motion TV', src: 'audio/raw-power.mp3', tag: 'Core Repo Track' },
       { title: 'Dawn 1 Music', artist: 'Dawn Rainstar Milazzo', src: 'audio/dawn1music.mp3', tag: 'Featured Collaborator' },
-      { title: 'Peace to the World', artist: 'Fluid Motion TV & Valemma Wright', src: 'audio/peace-to-the-world.mp3', tag: 'Anthem & Remix' },
       { title: 'Summer Beach Session', artist: 'Tauranganui West Coast', src: 'audio/summer-beach.mp3', tag: 'Coastal Rotation' }
     ];
 
     let currentIdx = 0;
     const radioAudio = new Audio();
     radioAudio.crossOrigin = 'anonymous';
-    radioAudio.volume = 0.85;
+    radioAudio.volume = 0.35;
     let rCtx = null, rAnalyser = null, rSource = null, rVizRunning = false;
 
     function initRadioAudio() {

@@ -126,10 +126,53 @@
       .hud .panel { width: 100%; flex-wrap: wrap; }
       .dock { max-height: 44vh; overflow-y: auto; }
     }
+    html, body { overflow-x: hidden; max-width: 100%; }
+    .btn, .clean-pill, .ped-select { min-height: 44px; min-width: 44px; }
+    #vramPoster {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(640px 360px at 20% 15%, rgba(34, 211, 238, 0.22), transparent 60%),
+        radial-gradient(620px 360px at 80% 80%, rgba(251, 191, 36, 0.18), transparent 60%),
+        linear-gradient(180deg, #040812 0%, #0a1426 100%);
+      text-align: center;
+    }
+    body.vram-low #vramPoster { display: flex; }
+    body.vram-low #stage { display: none; }
+    .vram-card {
+      max-width: 460px;
+      width: 100%;
+      background: rgba(8, 16, 30, 0.94);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 18px;
+      padding: 22px;
+      display: grid;
+      gap: 12px;
+    }
   </style>
 </head>
 <body class="clean-ui">
   <canvas id="stage"></canvas>
+  <div id="vramPoster" role="region" aria-label="Low-VRAM Static Poster">
+    <div class="vram-card">
+      <div style="font-family:monospace;font-size:11px;color:#fbbf24;letter-spacing:0.1em;">LOW-VRAM MODE ACTIVE · STATIC POSTER</div>
+      <h2 style="font-size:20px;color:#fff;">FlowTouch 3D · 14-Zone World</h2>
+      <p style="font-size:13px;color:#98b4d0;line-height:1.5;">
+        WebGL rendering is paused to save GPU memory on low-VRAM / mobile devices. Direct local audio, 12 harmonic storefront tiers, and the Kombucha easter egg remain available.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+        <button type="button" class="btn" id="enableFull3dBtn" style="border-color:#34d399;color:#a7f3d0;">Enable Full 3D</button>
+        <a class="btn" href="index.html?vram=low">Storefront (.site)</a>
+        <a class="btn" href="https://dragon9.online/?vram=low">Clock (.online)</a>
+        <a class="btn" href="https://dragon9-aether-os.pages.dev/?vram=low">Aether OS</a>
+      </div>
+    </div>
+  </div>
 
   <div class="clean-bar">
     <a class="clean-pill" href="hub/" style="border-color:#f43f5e;color:#ffe4e6;">🐉 3D Mall</a>
@@ -316,6 +359,30 @@
       rawAudioEl.addEventListener("loadedmetadata", () => { rawAudioEl.volume = 0.35; });
     }
 
+    // Low-VRAM static poster guard (reads ?vram=low or localStorage fmtv_vram)
+    const _vramParams = new URLSearchParams(window.location.search);
+    const _qVram = _vramParams.get("vram");
+    let isLowVram = false;
+    try {
+      if (_qVram) localStorage.setItem("fmtv_vram", _qVram === "low" ? "low" : "full");
+      isLowVram = (_qVram || localStorage.getItem("fmtv_vram")) === "low";
+    } catch (_) {
+      isLowVram = _qVram === "low";
+    }
+    const enable3dBtn = document.getElementById("enableFull3dBtn");
+    if (enable3dBtn) {
+      enable3dBtn.addEventListener("click", () => {
+        try { localStorage.setItem("fmtv_vram", "full"); } catch (_) {}
+        const u = new URL(window.location.href);
+        u.searchParams.set("vram", "full");
+        window.location.href = u.toString();
+      });
+    }
+    if (isLowVram) {
+      document.body.classList.add("vram-low");
+      THREE = null;
+    }
+
     if (THREE) {
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -454,7 +521,7 @@
         slateCtx.textAlign = "center";
         slateCtx.fillStyle = "#ffffff";
         slateCtx.font = "900 54px system-ui, sans-serif";
-        slateCtx.fillText("PORT WAIKATO WHARF", w / 2, 235);
+        slateCtx.fillText("TAURANGANUI WHARF", w / 2, 235);
         slateCtx.fillStyle = "#00e5ff";
         slateCtx.font = "900 44px system-ui, sans-serif";
         slateCtx.fillText("MANU BOMB LIVE BROADCAST", w / 2, 298);
@@ -511,7 +578,7 @@
       marqMesh.position.set(0, 0.55, -16.45);
       beachGroup.add(marqMesh);
 
-      let manuMarqueeText = "💦 PORT WAIKATO WHARF MANU BOMB LIVE · SCAN & UPLOAD AT FLUIDMOTIONTV.SITE/MANU-LIVE.HTML · 9,054 DENIRO 9 · VIVA LA RESOLUTION!";
+      let manuMarqueeText = "💦 TAURANGANUI WHARF MANU BOMB LIVE · SCAN & UPLOAD AT FLUIDMOTIONTV.SITE/MANU-LIVE.HTML · 9,054 DENIRO 9 · VIVA LA RESOLUTION!";
       let manuHeatText = "OPEN WHARF WARMUP";
       function drawBeachMarquee(textLine, heatLine) {
         const w = marqCanvas.width, h = marqCanvas.height;
@@ -612,7 +679,7 @@
           if (!r.ok) return;
           const d = await r.json();
           manuClips = d.clips || [];
-          manuHeatText = d.heatLabel || "PORT WAIKATO WHARF LIVE";
+          manuHeatText = d.heatLabel || "TAURANGANUI WHARF LIVE";
           if (d.announcement) {
             manuMarqueeText = `📢 ${d.announcement}`;
           } else if (d.d9Shops && d.d9Shops.length) {
@@ -660,10 +727,10 @@
         pitch = 0.24;
         dist = 13.5;
         camDesiredLook.set(0, 4.4, -15.5);
-        titleEl.textContent = "💦 Beach Mountain Cinema — Port Waikato Manu Bomb Live";
+        titleEl.textContent = "💦 Beach Mountain Cinema — Tauranganui Manu Bomb Live";
         descEl.textContent = manuClips.length
           ? `${manuClips.length} jump(s) looping live on the mountain screen · Tap 'Upload Jump' to add yours!`
-          : "Live mountain projection stage ready for Port Waikato Wharf jumps · Tap 'Upload Jump' to drop the first bomb!";
+          : "Live mountain projection stage ready for Tauranganui Wharf jumps · Tap 'Upload Jump' to drop the first bomb!";
       }
 
       document.getElementById("beachScreenBtn")?.addEventListener("click", focusBeachScreen);
@@ -789,7 +856,7 @@
         renderer.render(scene, camera);
       }
       requestAnimationFrame(render);
-    } else {
+    } else if (!isLowVram) {
       const ctx = canvas.getContext("2d");
       let projected = [];
       function resize2d() { canvas.width = innerWidth; canvas.height = innerHeight; }
