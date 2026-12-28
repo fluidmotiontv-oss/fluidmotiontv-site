@@ -1763,5 +1763,20 @@
       }
     })();
   </script>
+  <style>
+    #fmtvQuickDock{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:45;display:inline-flex;align-items:center;gap:4px;padding:4px 6px;border-radius:999px;background:rgba(4,10,20,0.92);border:1px solid rgba(56,189,248,0.34);backdrop-filter:blur(12px);box-shadow:0 8px 28px rgba(0,0,0,0.45);max-width:calc(100vw - 16px)}
+    body.vram-low #fmtvQuickDock{backdrop-filter:none}
+    #fmtvQuickDock a,#fmtvQuickDock button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;color:#eef6ff;text-decoration:none;background:transparent;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+    #fmtvQuickDock a:hover,#fmtvQuickDock button:hover{border-color:rgba(34,211,238,0.5);color:#22d3ee}
+    #fmtvQuickDock .qd-active{background:rgba(16,185,129,0.16);border-color:rgba(52,211,153,0.6);color:#a7f3d0}
+    @media (max-width:860px){body{padding-bottom:76px}}
+  </style>
+  <nav id="fmtvQuickDock" aria-label="Quick Domain Switcher">
+    <a class="qd-active" href="#top" aria-current="page">● Store</a>
+    <a data-relay href="https://dragon9.online/">Clock</a>
+    <a data-relay href="https://dragon9-aether-os.pages.dev/">Aether</a>
+    <button type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})">↑ Top</button>
+  </nav>
+  <script>(function(){try{const l=(localStorage.getItem('fmtv_lang')||'lang-dual').replace('lang-',''),v=localStorage.getItem('fmtv_vram')||'full';document.querySelectorAll('#fmtvQuickDock a[data-relay]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('lang',l);u.searchParams.set('vram',v);a.href=u.toString();});}catch(_){}})();</script>
 </body>
 </html>
