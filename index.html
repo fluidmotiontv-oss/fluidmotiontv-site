@@ -628,9 +628,28 @@
     body.lang-en .ja-only { display: none; }
     body.lang-ja .en-only { display: none; }
 
+    /* Unified Relay Accessibility & Motion Polish */
+    .pill, .btn {
+      transition: border-color 160ms ease, transform 160ms ease, filter 160ms ease;
+    }
+    .pill:hover, .btn:hover { transform: translateY(-1px); }
+    .pill.active {
+      border-color: var(--emerald);
+      color: #a7f3d0;
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.25);
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
     @media (max-width: 860px) {
       .hero-grid, .holo-banner { grid-template-columns: 1fr; }
       .holo-form { justify-content: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
@@ -645,7 +664,10 @@
         </div>
       </div>
 
-      <nav class="nav-links" aria-label="Primary navigation">
+      <nav class="nav-links" aria-label="Three-Domain Relay and Primary Navigation">
+        <span class="pill active" aria-current="page">● Storefront (.site)</span>
+        <a class="pill emerald" href="https://fluidmotiontv.tech/">Studio (.tech)</a>
+        <a class="pill" href="https://dragon9.online/">Clock (.online)</a>
         <a class="pill gold" href="/xmas-drop">WebGL2 Xmas Drop / 特設ドロップ</a>
         <a class="pill gold" href="#tiers">12 Tiers / 12段階</a>
         <a class="pill emerald" href="#ebooks">5 .aeth eBooks / 電子書籍</a>
@@ -1608,17 +1630,26 @@
         });
       }
 
-      // Bilingual Language Toggle (Dual -> EN -> JA)
+      // Bilingual Language Toggle (Dual -> EN -> JA, persisted across visits)
       const langModes = ['lang-dual', 'lang-en', 'lang-ja'];
       const langLabels = ['EN / 日本語', 'EN Only', '日本語'];
       let langIdx = 0;
       const langBtn = document.getElementById('langToggle');
       if (langBtn) {
+        try {
+          const saved = localStorage.getItem('fmtv_lang');
+          const found = langModes.indexOf(saved);
+          if (found >= 0) langIdx = found;
+        } catch (_) {}
+        document.body.classList.remove(...langModes);
+        document.body.classList.add(langModes[langIdx]);
+        langBtn.textContent = langLabels[langIdx];
         langBtn.addEventListener('click', () => {
           document.body.classList.remove(langModes[langIdx]);
           langIdx = (langIdx + 1) % langModes.length;
           document.body.classList.add(langModes[langIdx]);
           langBtn.textContent = langLabels[langIdx];
+          try { localStorage.setItem('fmtv_lang', langModes[langIdx]); } catch (_) {}
         });
       }
 
