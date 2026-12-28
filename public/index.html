@@ -628,9 +628,57 @@
     body.lang-en .ja-only { display: none; }
     body.lang-ja .en-only { display: none; }
 
+    /* Unified Relay Accessibility & Motion Polish */
+    html, body { overflow-x: hidden; max-width: 100%; }
+    .pill, .btn {
+      min-height: 44px;
+      min-width: 44px;
+      justify-content: center;
+      transition: border-color 160ms ease, transform 160ms ease, filter 160ms ease;
+    }
+    audio, select { max-width: 100%; min-height: 44px; }
+    .pill:hover, .btn:hover { transform: translateY(-1px); }
+    .pill.active {
+      border-color: var(--emerald);
+      color: #a7f3d0;
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.25);
+    }
+    .pill.vram-on {
+      border-color: var(--gold);
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.16);
+    }
+    .approval-lock {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      margin: 6px 0 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: var(--mono);
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+    body.vram-low .topbar { backdrop-filter: none; }
+    @media (max-width: 480px) {
+      .container { padding: 0 12px; }
+      .topbar-inner { padding: 10px 12px; }
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
     @media (max-width: 860px) {
       .hero-grid, .holo-banner { grid-template-columns: 1fr; }
       .holo-form { justify-content: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
@@ -645,7 +693,11 @@
         </div>
       </div>
 
-      <nav class="nav-links" aria-label="Primary navigation">
+      <nav class="nav-links" aria-label="Three-Domain Relay and Primary Navigation">
+        <span class="pill active" aria-current="page">● Storefront (.site)</span>
+        <a class="pill emerald" data-relay href="https://fluidmotiontv.tech/">Studio (.tech)</a>
+        <a class="pill" data-relay href="https://dragon9.online/">Clock (.online)</a>
+        <a class="pill" data-relay href="https://dragon9-aether-os.pages.dev/">Aether OS</a>
         <a class="pill gold" href="/xmas-drop">WebGL2 Xmas Drop / 特設ドロップ</a>
         <a class="pill gold" href="#tiers">12 Tiers / 12段階</a>
         <a class="pill emerald" href="#ebooks">5 .aeth eBooks / 電子書籍</a>
@@ -654,6 +706,7 @@
         <a class="pill" href="./ferns-preview.html">3D Foyer</a>
         <a class="pill" href="./thank-you-d9.html">Order Delivery</a>
         <span class="pill clock-pill" id="d9Clock" title="Dragon 9 Nonary Solar Clock (26x54m + twin 18m Apex)">D9 · 432Hz</span>
+        <button type="button" class="pill" id="vramToggle" aria-pressed="false" aria-label="Toggle low-VRAM mode">Full 3D</button>
         <button type="button" class="pill" id="langToggle" aria-label="Toggle language">EN / 日本語</button>
       </nav>
     </div>
@@ -1446,8 +1499,16 @@
           const itemName = `Fluid Motion TV — Tier ${pad}: ${t.label}`;
           const btnText = `Buy Now — $${priceFmt} ${curr} / 購入 ↗`;
 
+          const isLocked = t.tim_approved === false;
+          const gateBadge = isLocked
+            ? `<div class="approval-lock" title="Manual approval gate (tim_approved=false)">🔒 Upcoming Release · Awaiting Approval / 発売予定</div>`
+            : '';
+          const actionHtml = isLocked
+            ? `<button type="button" class="btn btn-ghost btn-block" disabled aria-disabled="true">Upcoming Release (Locked) / 承認待ち</button>`
+            : buildPayPalForm({ itemName, sku, amount: price, tier: num, buttonText: btnText, btnClass: `${meta.btn} btn-block` });
+
           return `
-            <article class="tier-card ${meta.cls}" data-tier="${num}">
+            <article class="tier-card ${meta.cls}" data-tier="${num}" data-tim-approved="${isLocked ? 'false' : 'true'}">
               <div>
                 <div class="tier-top">
                   <span class="tier-num">${escHtml(meta.badge)}</span>
@@ -1457,9 +1518,10 @@
                 <div class="tier-title">${escHtml(t.label)}</div>
                 <div class="tier-jp">${escHtml(meta.jp)}</div>
                 <p class="tier-desc">${escHtml(meta.desc)}</p>
+                ${gateBadge}
               </div>
               <div class="tier-bonus">Buy 1, Get 2 Bonus · +${d9} D9 (5/3/1 split)</div>
-              ${buildPayPalForm({ itemName, sku, amount: price, tier: num, buttonText: btnText, btnClass: `${meta.btn} btn-block` })}
+              ${actionHtml}
             </article>
           `;
         }).join('');
@@ -1608,17 +1670,66 @@
         });
       }
 
-      // Bilingual Language Toggle (Dual -> EN -> JA)
+      // Cross-domain state persistence: EN / JA + low-VRAM via localStorage & ?lang=&vram=
       const langModes = ['lang-dual', 'lang-en', 'lang-ja'];
       const langLabels = ['EN / 日本語', 'EN Only', '日本語'];
+      const urlParams = new URLSearchParams(window.location.search);
+      const qLang = urlParams.get('lang');
+      const qVram = urlParams.get('vram');
+      const langMap = { dual: 'lang-dual', en: 'lang-en', ja: 'lang-ja' };
       let langIdx = 0;
+      let vramLow = false;
       const langBtn = document.getElementById('langToggle');
+      const vramBtn = document.getElementById('vramToggle');
+      try {
+        const initLang = (qLang && langMap[qLang]) || localStorage.getItem('fmtv_lang');
+        const found = langModes.indexOf(initLang);
+        if (found >= 0) langIdx = found;
+        const initVram = qVram || localStorage.getItem('fmtv_vram');
+        vramLow = initVram === 'low';
+      } catch (_) {}
+
+      function decorateRelayLinks() {
+        const lp = langModes[langIdx].replace('lang-', '');
+        const vp = vramLow ? 'low' : 'full';
+        document.querySelectorAll('a[data-relay], a[href^="https://dragon9.online"], a[href^="https://fluidmotiontv.tech"], a[href^="https://dragon9-aether-os.pages.dev"], a[href="./webgl.html"]').forEach((a) => {
+          try {
+            const u = new URL(a.href, window.location.origin);
+            u.searchParams.set('lang', lp);
+            u.searchParams.set('vram', vp);
+            a.href = u.origin === window.location.origin ? (u.pathname + u.search + u.hash) : u.toString();
+          } catch (_) {}
+        });
+      }
+
+      function applyUxState() {
+        document.body.classList.remove(...langModes);
+        document.body.classList.add(langModes[langIdx]);
+        if (langBtn) langBtn.textContent = langLabels[langIdx];
+        document.body.classList.toggle('vram-low', vramLow);
+        if (vramBtn) {
+          vramBtn.classList.toggle('vram-on', vramLow);
+          vramBtn.setAttribute('aria-pressed', String(vramLow));
+          vramBtn.textContent = vramLow ? 'Low-VRAM: ON' : 'Full 3D';
+        }
+        try {
+          localStorage.setItem('fmtv_lang', langModes[langIdx]);
+          localStorage.setItem('fmtv_vram', vramLow ? 'low' : 'full');
+        } catch (_) {}
+        decorateRelayLinks();
+      }
+      applyUxState();
+
       if (langBtn) {
         langBtn.addEventListener('click', () => {
-          document.body.classList.remove(langModes[langIdx]);
           langIdx = (langIdx + 1) % langModes.length;
-          document.body.classList.add(langModes[langIdx]);
-          langBtn.textContent = langLabels[langIdx];
+          applyUxState();
+        });
+      }
+      if (vramBtn) {
+        vramBtn.addEventListener('click', () => {
+          vramLow = !vramLow;
+          applyUxState();
         });
       }
 
