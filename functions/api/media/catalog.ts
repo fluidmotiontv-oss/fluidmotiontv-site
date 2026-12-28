@@ -58,3 +58,8 @@ export async function onRequestGet({ env }: PagesContext): Promise<Response> {
     },
   );
 }
+
+export async function onRequestHead(context: PagesContext): Promise<Response> {
+  const res = await onRequestGet(context);
+  return new Response(null, { status: res.status, headers: res.headers });
+}
