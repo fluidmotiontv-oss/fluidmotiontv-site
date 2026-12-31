@@ -107,23 +107,6 @@
       }
     },
     {
-      "tier": 6,
-      "price": 108,
-      "currency": "USD",
-      "label": "108 Resonant Archive",
-      "label_ja": "108レゾナント・アーカイブ",
-      "sku": "D9-TIER-06-108USD",
-      "flagship": false,
-      "buy1_get2_eligible": true,
-      "deniro9": {
-        "total_d9": 972,
-        "buyer_spend_30d": 324,
-        "buyer_save": 216,
-        "community_fund": 324,
-        "reserve": 108
-      }
-    },
-    {
       "tier": 7,
       "price": 270,
       "currency": "USD",
@@ -357,28 +340,6 @@
         "buyer_save": 108,
         "community_fund": 162,
         "reserve": 54
-      }
-    },
-    {
-      "sku": "prod-resonant-archive-108",
-      "task_id": "PROD-07",
-      "group": "vault_collection",
-      "category": "Production & Sound Pack",
-      "title": "108 Resonant Archive & 432/528 Hz Producer Pack",
-      "title_ja": "108レゾナント・アーカイブ＆プロデューサーパック",
-      "price_usd": 108,
-      "price_cents": 10800,
-      "deliverable": "FluidMotionTV_108_Resonant_Archive_108.zip",
-      "sha256": "15947d8dcbeba3f091a308ef132569a47432535d9ee2556afc051fc9db29b31d",
-      "bytes": 1515,
-      "status": "ready_in_vault",
-      "buy1_get2_eligible": true,
-      "deniro9": {
-        "total_d9": 972,
-        "buyer_spend_30d": 324,
-        "buyer_save": 216,
-        "community_fund": 324,
-        "reserve": 108
       }
     },
     {

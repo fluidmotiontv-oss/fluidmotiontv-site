@@ -15,7 +15,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 root = Path(".")
 errors = []
 
-EXPECTED_TIERS = [3, 9, 18, 27, 54, 108, 270, 540, 810, 1800, 2700, 5400]
+EXPECTED_TIERS = [3, 9, 18, 27, 54, 270, 540, 810, 1800, 2700, 5400]
 ALLOWED_TIER_SET = set(EXPECTED_TIERS)
 EXPECTED_EMAIL = "fluidmotion.tv@gmail.com"
 EXPECTED_RETURN = "https://fluidmotiontv.site/thank-you-d9.html"
@@ -136,7 +136,7 @@ if len(catalog_digests) == 4:
         errors.append(f"products_catalog.json sha256sum mismatch across 4 copies: {catalog_digests}")
     else:
         digest_val = next(iter(unique_digests))
-        print(f"[OK] All 4 products_catalog.json copies match sha256={digest_val} (12 tiers + {len(collections)} collection SKUs)")
+        print(f"[OK] All 4 products_catalog.json copies match sha256={digest_val} ({len(EXPECTED_TIERS)} tiers + {len(collections)} collection SKUs)")
 
 # 2. Verify ebooks_manifest.json & SHA-256 hashes (books/ and public/ebooks/)
 for m_path, base_dir, expected_prefix in [
@@ -286,8 +286,8 @@ for page_path in AUDITED_PAGES:
 
     # Validate TIERS array in deniro9.html
     if page_path.name == "deniro9.html":
-        if "11 harmonic usd tiers" in low:
-            errors.append(f"{page_path}: stale '11 Harmonic USD Tiers' header found")
+        if "12 harmonic usd tiers" in low:
+            errors.append(f"{page_path}: stale '12 Harmonic USD Tiers' header found")
         tm = re.search(r"const\s+TIERS\s*=\s*\[([^\]]+)\]", text)
         if not tm:
             errors.append(f"{page_path}: missing const TIERS array")
@@ -298,7 +298,7 @@ for page_path in AUDITED_PAGES:
 
     if page_path.name == "index.html":
         if len(pp_forms) < 18:
-            errors.append(f"{page_path}: expected >=18 PayPal forms (hero + holo + 12 tiers + 5 ebooks), found {len(pp_forms)}")
+            errors.append(f"{page_path}: expected >=18 PayPal forms (hero + holo + 11 tiers + 5 ebooks), found {len(pp_forms)}")
         tier_amounts = set()
         for f in pp_forms:
             inp = f["inputs"]

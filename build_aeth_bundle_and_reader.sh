@@ -81,7 +81,7 @@ bundle = {
         "clock": "Dragon 9 Nonary Clock (26x54m + twin 18m Apex windows)",
         "story": "15-node bilingual EN/JA Pick-a-Path engine",
         "audio": "Web Audio API 432Hz/528Hz synth + Web Speech API narration",
-        "commerce": "Local Relic Drawer (12 harmonic tiers, zero tracking)",
+        "commerce": "Local Relic Drawer (11 harmonic tiers, zero tracking)",
         "external_dependencies": []
     },
     "payload": {
