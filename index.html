@@ -699,7 +699,7 @@
         <a class="pill" data-relay href="https://portal.fluidmotiontv.site/">Portal</a>
         <a class="pill" data-relay href="https://dragon9.online/">Clock (.online)</a>
         <a class="pill" data-relay href="https://dragon9-aether-os.pages.dev/">Aether OS</a>
-        <a class="pill" data-relay href="https://super-puff-cyber-dragon.pages.dev/">Cyber Dragon</a>
+        <a class="pill" data-relay href="https://dragon9.fluidmotiontv.site/">Cyber Dragon</a>
         <a class="pill gold" href="/xmas-drop">WebGL2 Xmas Drop / 特設ドロップ</a>
         <a class="pill gold" href="#tiers">11 Tiers / 11段階</a>
         <a class="pill emerald" href="#ebooks">5 .aeth eBooks / 電子書籍</a>
@@ -1670,7 +1670,7 @@
       function decorateRelayLinks() {
         const lp = langModes[langIdx].replace('lang-', '');
         const vp = vramLow ? 'low' : 'full';
-        document.querySelectorAll('a[data-relay], a[href^="https://dragon9.online"], a[href^="https://fluidmotiontv.tech"], a[href^="https://portal.fluidmotiontv.site"], a[href^="https://dragon9-aether-os.pages.dev"], a[href^="https://super-puff-cyber-dragon.pages.dev"], a[href="./webgl.html"]').forEach((a) => {
+        document.querySelectorAll('a[data-relay], a[href^="https://dragon9.online"], a[href^="https://fluidmotiontv.tech"], a[href^="https://portal.fluidmotiontv.site"], a[href^="https://dragon9.fluidmotiontv.site"], a[href^="https://dragon9-aether-os.pages.dev"], a[href^="https://super-puff-cyber-dragon.pages.dev"], a[href="./webgl.html"]').forEach((a) => {
           try {
             const u = new URL(a.href, window.location.origin);
             u.searchParams.set('lang', lp);
@@ -1754,7 +1754,7 @@
     <a data-relay href="https://portal.fluidmotiontv.site/">Portal</a>
     <a data-relay href="https://dragon9.online/">Clock</a>
     <a data-relay href="https://dragon9-aether-os.pages.dev/">Aether</a>
-    <a data-relay href="https://super-puff-cyber-dragon.pages.dev/">Dragon</a>
+    <a data-relay href="https://dragon9.fluidmotiontv.site/">Dragon</a>
     <button type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})">↑ Top</button>
   </nav>
   <script>(function(){try{const l=(localStorage.getItem('fmtv_lang')||'lang-dual').replace('lang-',''),v=localStorage.getItem('fmtv_vram')||'full';document.querySelectorAll('#fmtvQuickDock a[data-relay]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('lang',l);u.searchParams.set('vram',v);a.href=u.toString();});}catch(_){}})();</script>
