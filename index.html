@@ -697,6 +697,7 @@
         <span class="pill active" aria-current="page">● Storefront (.site)</span>
         <a class="pill emerald" data-relay href="https://fluidmotiontv.tech/">Studio (.tech)</a>
         <a class="pill" data-relay href="https://portal.fluidmotiontv.site/">Portal</a>
+        <a class="pill" data-relay href="https://tv.fluidmotiontv.site/">TV</a>
         <a class="pill" data-relay href="https://dragon9.online/">Clock (.online)</a>
         <a class="pill" data-relay href="https://dragon9-aether-os.pages.dev/">Aether OS</a>
         <a class="pill" data-relay href="https://dragon9.fluidmotiontv.site/">Cyber Dragon</a>
@@ -1670,7 +1671,7 @@
       function decorateRelayLinks() {
         const lp = langModes[langIdx].replace('lang-', '');
         const vp = vramLow ? 'low' : 'full';
-        document.querySelectorAll('a[data-relay], a[href^="https://dragon9.online"], a[href^="https://fluidmotiontv.tech"], a[href^="https://portal.fluidmotiontv.site"], a[href^="https://dragon9.fluidmotiontv.site"], a[href^="https://dragon9-aether-os.pages.dev"], a[href^="https://super-puff-cyber-dragon.pages.dev"], a[href="./webgl.html"]').forEach((a) => {
+        document.querySelectorAll('a[data-relay], a[href^="https://dragon9.online"], a[href^="https://fluidmotiontv.tech"], a[href^="https://portal.fluidmotiontv.site"], a[href^="https://tv.fluidmotiontv.site"], a[href^="https://dragon9.fluidmotiontv.site"], a[href^="https://dragon9-aether-os.pages.dev"], a[href^="https://super-puff-cyber-dragon.pages.dev"], a[href="./webgl.html"]').forEach((a) => {
           try {
             const u = new URL(a.href, window.location.origin);
             u.searchParams.set('lang', lp);
@@ -1752,6 +1753,7 @@
   <nav id="fmtvQuickDock" aria-label="Quick Domain Switcher">
     <a class="qd-active" href="#top" aria-current="page">● Store</a>
     <a data-relay href="https://portal.fluidmotiontv.site/">Portal</a>
+    <a data-relay href="https://tv.fluidmotiontv.site/">TV</a>
     <a data-relay href="https://dragon9.online/">Clock</a>
     <a data-relay href="https://dragon9-aether-os.pages.dev/">Aether</a>
     <a data-relay href="https://dragon9.fluidmotiontv.site/">Dragon</a>
