@@ -701,6 +701,8 @@
         <a class="pill" data-relay href="https://dragon9.online/">Clock (.online)</a>
         <a class="pill" data-relay href="https://aether.fluidmotiontv.site/">Aether OS</a>
         <a class="pill" data-relay href="https://studio.fluidmotiontv.site/">Master Studio</a>
+        <a class="pill" data-relay href="https://reader.fluidmotiontv.site/">Reader 3D</a>
+        <a class="pill" data-relay href="https://radio.fluidmotiontv.site/">Radio 369</a>
         <a class="pill" data-relay href="https://dragon9.fluidmotiontv.site/">Cyber Dragon</a>
         <a class="pill gold" href="/xmas-drop">WebGL2 Xmas Drop / 特設ドロップ</a>
         <a class="pill gold" href="#tiers">11 Tiers / 11段階</a>
@@ -1672,7 +1674,7 @@
       function decorateRelayLinks() {
         const lp = langModes[langIdx].replace('lang-', '');
         const vp = vramLow ? 'low' : 'full';
-        document.querySelectorAll('a[data-relay], a[href^="https://dragon9.online"], a[href^="https://fluidmotiontv.tech"], a[href^="https://portal.fluidmotiontv.site"], a[href^="https://tv.fluidmotiontv.site"], a[href^="https://dragon9.fluidmotiontv.site"], a[href^="https://aether.fluidmotiontv.site"], a[href^="https://studio.fluidmotiontv.site"], a[href^="https://dragon9-aether-os.pages.dev"], a[href^="https://super-puff-cyber-dragon.pages.dev"], a[href="./webgl.html"]').forEach((a) => {
+        document.querySelectorAll('a[data-relay], a[href^="https://dragon9.online"], a[href^="https://fluidmotiontv.tech"], a[href^="https://portal.fluidmotiontv.site"], a[href^="https://tv.fluidmotiontv.site"], a[href^="https://dragon9.fluidmotiontv.site"], a[href^="https://aether.fluidmotiontv.site"], a[href^="https://studio.fluidmotiontv.site"], a[href^="https://reader.fluidmotiontv.site"], a[href^="https://radio.fluidmotiontv.site"], a[href^="https://dragon9-aether-os.pages.dev"], a[href^="https://super-puff-cyber-dragon.pages.dev"], a[href="./webgl.html"]').forEach((a) => {
           try {
             const u = new URL(a.href, window.location.origin);
             u.searchParams.set('lang', lp);
