@@ -1,4 +1,4 @@
-name = "fluidmotiontv-foyer-preview"
+name = "fluidmotiontv-site"
 pages_build_output_dir = "."
 compatibility_date = "2026-12-25"
 
@@ -8,3 +8,8 @@ id = "46f8cc2557af4fd3b0eca36fffe3686d"
 
 [vars]
 CLOUDFLARE_R2_PUBLIC_URL = "https://pub-ff6ae78f2bb84596b84aa1f2217d7e43.r2.dev"
+PAYPAL_RECEIVER_EMAIL = "fluidmotion.tv@gmail.com"
+PAYPAL_IPN_VERIFY_URL = "https://ipnpb.paypal.com/cgi-bin/webscr"
+DELIVERY_EMAIL_PROVIDER = "resend"
+DELIVERY_FROM_EMAIL = "delivery@mail.fluidmotiontv.site"
+DELIVERY_BASE_URL = "https://fluidmotiontv.site"
