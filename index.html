@@ -1763,5 +1763,64 @@
     <button type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})">↑ Top</button>
   </nav>
   <script>(function(){try{const l=(localStorage.getItem('fmtv_lang')||'lang-dual').replace('lang-',''),v=localStorage.getItem('fmtv_vram')||'full';document.querySelectorAll('#fmtvQuickDock a[data-relay]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('lang',l);u.searchParams.set('vram',v);a.href=u.toString();});}catch(_){}})();</script>
+<!-- FM PIMP OVERLY 2027-01-02 : additive polish, touches no existing markup -->
+<style id="fm-pimp-style">
+.fm-pimp-hidden{display:none!important}
+.fm-pimp-open .fm-pimp-hidden{display:flex!important}
+.fm-pimp-notice{position:fixed;top:54px;left:50%;transform:translateX(-50%);z-index:60;background:rgba(4,12,26,.94);border:1px solid rgba(52,211,153,.5);color:#d8ecff;font:600 12px/1.4 var(--mono,monospace);padding:8px 14px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:calc(100vw - 24px);text-align:center;backdrop-filter:blur(12px)}
+.fm-pimp-xmas{position:fixed;right:14px;bottom:100px;z-index:46;display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:999px;font-weight:800;font-size:14px;color:#04101a;text-decoration:none;background:linear-gradient(135deg,#fbbf24,#f59e0b 55%,#34d399);border:1px solid rgba(251,191,36,.9);box-shadow:0 10px 28px rgba(251,191,36,.35);animation:fmPimpPulse 2.6s ease-in-out infinite}
+.fm-pimp-xmas:hover{text-decoration:none;filter:brightness(1.07)}
+@keyframes fmPimpPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.fm-pimp-tier-toggle{margin:14px auto 0;display:flex}
+.fm-pimp-samples{margin:10px 0 0;font-size:12.5px;color:var(--muted);text-align:center}
+.fm-pimp-samples a{color:var(--cyan);margin:0 4px}
+.ebook-hash{display:none}
+.audio-bar{position:sticky;bottom:76px;z-index:30;box-shadow:0 -6px 24px rgba(0,0,0,.35)}
+.hero{padding:52px 0 30px}
+h1{font-size:clamp(28px,5.2vw,54px)}
+.card{backdrop-filter:blur(10px)}
+@media (max-width:600px){.fm-pimp-xmas{right:10px;bottom:92px;font-size:13px;padding:0 14px}.fm-pimp-notice{top:50px;font-size:11px}}
+@media (prefers-reduced-motion:reduce){.fm-pimp-xmas{animation:none}}
+</style>
+<script id="fm-pimp-script">
+(function(){
+try{
+var n=document.createElement('div');
+n.className='fm-pimp-notice';
+n.setAttribute('role','status');
+n.textContent='\26a1 Digital delivery by email \2014 usually within 24h. Questions: fluidmotion.tv@gmail.com';
+document.body.appendChild(n);
+var b=document.createElement('a');
+b.className='fm-pimp-xmas';
+b.href='#tiers';
+b.setAttribute('aria-label','Creator Xmas Kit 3 USD');
+b.textContent='\f1df1 $3 Creator Kit';
+document.body.appendChild(b);
+var grid=document.querySelector('.tiers-grid');
+if(grid){
+var cards=grid.querySelectorAll('.tier-card');
+if(cards.length>4){
+for(var i=5;i<cards.length;i+{cards[i].classList.add('fm-pimp-hidden');}
+var t=document.createElement('button');
+t.type='button';
+t.className='fm-pimp-tier-toggle btn btn-ghost';
+t.textContent='Show all '+cards.length+' tiers \257e';
+t.addEventListener('click',function(){
+grid.classList.toggle('fm-pimp-open');
+var open=grid.classList.contains('fm-pimp-open');
+t.textContent=open?'Show starter 5 \25b4':'Show all '+cards.length+' tiers \257e';
+});
+grid.parentNode.insertBefore(t,grid.nextSibling);
+}}
+var ab=document.querySelector('.audio-bar');
+if(ab){
+var d=document.createElement('div');
+d.className='fm-pimp-samples';
+d.innerHTML='Free 432Hz samples: <a href="/audio/raw-power.mp3">Raw Power</a> _3rd ; <a href="/audio/dawn1music.mp3">Dawn</a> _3rd ; <a href="/audio/peace-to-the-world.mp3">Peace to the World</a>';
+ab.parentNode.insertBefore(d,ab.nextSibling);
+}
+}catch(e){if(window.console)console.warn('fm-pimp',e);}
+})();
+</script>
 </body>
 </html>
