@@ -1800,7 +1800,8 @@ var grid=document.querySelector('.tiers-grid');
 if(grid){
 var cards=grid.querySelectorAll('.tier-card');
 if(cards.length>4){
-for(var i=5;i<cards.length;i+{cards[i].classList.add('fm-pimp-hidden');}
+for(var i=5;i<cards.length;i++){cards[i].classList.add('fm-pimp-hidden');}
+
 var t=document.createElement('button');
 t.type='button';
 t.className='fm-pimp-tier-toggle btn btn-ghost';
