@@ -121,7 +121,7 @@ export async function getPayPalAccessToken(env, fetchImpl = fetch) {
 export async function sendOrderDeliveryEmail(env, fetchImpl, { to, orderId, product }) {
   const provider = String(env?.DELIVERY_EMAIL_PROVIDER || 'resend').trim().toLowerCase();
   const apiKey = String(env?.DELIVERY_EMAIL_API_KEY || '').trim();
-  const from = String(env?.DELIVERY_FROM_EMAIL || 'delivery@mail.fluidmotiontv.site').trim();
+  const from = String(env?.DELIVERY_FROM_EMAIL || 'delivery@amail.fluidmotiontv.site').trim();
   const baseUrl = String(env?.DELIVERY_BASE_URL || 'https://foyer.fluidmotiontv.site').trim().replace(/\/+$/, '');
 
   if (!provider || !apiKey || !from || !to) {
